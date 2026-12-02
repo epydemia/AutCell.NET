@@ -126,9 +126,10 @@ l'effetto sulla dinamica.
 
 ---
 
-## 3. Scalabilità su Mac M1 (16 GB)
+## 3. Scalabilità su MacBook Air M1 (16 GB)
 
-**Hardware di riferimento: Apple M1 con 16 GB di memoria unificata.**
+**Hardware di riferimento: MacBook Air, Apple M1 base (CPU 8 core, GPU 7/8 core),
+16 GB di memoria unificata, raffreddamento passivo (senza ventola).**
 
 L'originale arrivava a 10³ = 1000 neuroni e ~342 000 sinapsi. Il modello si presta
 bene alla GPU integrata dell'M1:
@@ -144,10 +145,12 @@ Vincoli specifici dell'M1:
 - dei 16 GB, la GPU può usarne in pratica ~10–11 GB (macOS ne riserva una parte al
   sistema), e bisogna lasciare spazio al resto: **budget realistico ~5–6 GB per i pesi**;
 - l'M1 non ha `bf16` nativo: pesi in **`fp16`** (2 byte), stato in `fp32`;
-- la banda di memoria è il collo di bottiglia: ~68 GB/s sull'M1 base, ~200 GB/s su
-  M1 Pro, ~400 GB/s su M1 Max;
-- un MacBook Air (senza ventola) rallenta per surriscaldamento nelle simulazioni
-  lunghe; Pro, Mac mini e iMac no.
+- la banda di memoria è il collo di bottiglia: **~68 GB/s** sull'M1 base;
+- **niente ventola**: sotto carico GPU prolungato il chip si scalda e dopo alcuni
+  minuti abbassa le frequenze. Le prestazioni vanno quindi misurate *a regime*
+  (dopo 10–15 minuti), non nei primi secondi; il calo è da misurare.
+- un portatile si sospende, va a batteria, si chiude: i run lunghi devono
+  sopravvivere a interruzioni (vedi §3.5).
 
 ### 3.1 Dimensioni raggiungibili
 
@@ -171,13 +174,15 @@ In pratica: **fino a ~2 miliardi di sinapsi**, circa 6000 volte l'originale.
 
 A ogni ciclo i pesi si leggono e si riscrivono una volta, quindi conta la banda:
 
-| Configurazione | Traffico/ciclo | M1 base | M1 Pro |
+| Configurazione | Traffico/ciclo | Tempo/ciclo (teorico) | 10 000 cicli |
 |---|---|---|---|
-| 128³, lv=2 | ~1 GB | ~15–20 ms (≈50 cicli/s) | ~5 ms |
-| 256³, lv=2 | ~8,5 GB | ~0,13 s (≈8 cicli/s) | ~45 ms |
+| 64³, lv=2 | ~0,13 GB | ~2–3 ms | < 1 minuto |
+| 128³, lv=2 | ~1 GB | ~15–20 ms (≈50 cicli/s) | ~3–5 minuti |
+| 256³, lv=2 | ~8,5 GB | ~0,13 s (≈8 cicli/s) | ~25 minuti |
 
-Quindi 10 000 cicli (la durata tipica delle prove del 2002) richiedono qualche
-minuto a 128³ e circa 20–25 minuti a 256³ sull'M1 base.
+Sono limiti teorici di banda: in pratica aspettarsi tempi più lunghi, e sull'Air
+ancora di più nei run lunghi per il rallentamento termico. 10 000 cicli era la
+durata tipica delle prove del 2002.
 
 Per arrivarci:
 - **un solo passaggio sui pesi per ciclo**: attivazione, Hebb e aggiornamento in un
@@ -209,10 +214,19 @@ sulla GPU e si salvano:
 - snapshot sotto-campionati o a sezioni per la visualizzazione;
 - checkpoint completi periodici (`safetensors`, supportato nativamente da MLX).
 
-Un run a 256³ con checkpoint pesa ~5 GB per checkpoint: serve spazio su disco
-e una politica di rotazione.
+Un run a 256³ con checkpoint pesa ~5 GB per checkpoint: su un Air con SSD da
+256/512 GB serve una politica di rotazione (es. tenere solo gli ultimi 2).
 
-### 3.5 Oltre il Mac (eventuale, non pianificato ora)
+### 3.5 Run lunghi su un portatile
+
+- **checkpoint e ripresa** automatici (ogni *n* minuti, non ogni *n* cicli): un run
+  interrotto riparte dall'ultimo checkpoint con lo stesso risultato;
+- esecuzione con `caffeinate -i` per impedire lo stop del sistema, e
+  alimentatore collegato;
+- log di cicli/s e memoria nel tempo, per vedere il rallentamento termico;
+- dimensioni di default prudenti (128³ lv=2): 256³ riservato a run notturni.
+
+### 3.6 Oltre il Mac (eventuale, non pianificato ora)
 
 Se in futuro servissero reti più grandi, il core resta portabile: si aggiunge un
 backend PyTorch/CUDA da eseguire in cloud, con decomposizione del dominio su più
@@ -272,8 +286,10 @@ dalle configurazioni "caotiche" documentate; decisioni di §2.
 ### Fase 3 — Ottimizzazione M1
 - Kernel Metal fuso (attivazione + Hebb + aggiornamento pesi) via `mx.fast.metal_kernel`.
 - Pesi `fp16`, Kandel come GEMM ogni *n* cicli, retrodiffusione come convoluzione.
-- Controllo della memoria di picco e del comportamento termico su run lunghi.
-- Obiettivo: 128³ lv=2 interattivo (decine di cicli/s), 256³ lv=2 per run lunghi.
+- Controllo della memoria di picco (sotto ~10 GB complessivi) e prestazioni a
+  regime termico sull'Air (run di 30–60 minuti).
+- Obiettivi: 64³ lv=2 per gli sweep, 128³ lv=2 interattivo (decine di cicli/s),
+  256³ lv=2 per run notturni.
 
 ### Fase 4 — Analisi scientifica
 - Misure di caos: spettro di potenza dell'attività globale e dei potenziali locali,
@@ -314,8 +330,6 @@ docs/model.md
 
 ## 6. Domande aperte
 
-- **Quale M1** (base, Pro o Max) e **quale Mac** (Air, Pro, mini, iMac)? Cambiano
-  banda di memoria e comportamento termico, quindi gli obiettivi della Fase 3.
 - Le modalità A e F vanno mantenute entrambe?
 - Ha senso estendere il concept con connessioni a lungo raggio (piccolo mondo) o
   con più popolazioni (strati) oltre al cubo omogeneo?
