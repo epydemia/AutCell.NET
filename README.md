@@ -11,7 +11,7 @@ Questo repository contiene:
 
 L'obiettivo del nuovo lavoro **non è un port fedele**: si riprende il *concept*
 dell'originale (`AUTC6.BAS`) e lo si reimplementa da zero, in modo moderno e
-**scalabile su GPU**, per simulare reti molto più grandi di quanto fosse possibile
+**scalabile sulla GPU di un Mac M1**, per simulare reti molto più grandi di quanto fosse possibile
 nel 1990–2002. Il porting .NET resta solo come riferimento.
 
 ---
@@ -111,7 +111,7 @@ anomalie trovate nel listato diventano decisioni esplicite:
 
 | Aspetto | Originale | Nuova versione |
 |---|---|---|
-| Aritmetica | interi a 16 bit, scale 10000/100 | `float32` per lo stato, `bf16/fp16` opzionale per i pesi |
+| Aritmetica | interi a 16 bit, scale 10000/100 | `float32` per lo stato, `fp16` per i pesi |
 | Ritardi nella plasticità | leggono slot fisici del buffer (bug) | stessi ritardi dell'attivazione (`x(t − li)`) |
 | Indici Kandel/retrodiffusione | probabilmente scambiati | riformulati da zero (vedi §3.3) |
 | Neuroni morti | continuano a emettere vecchi valori | attività 0, sinapsi congelate |
@@ -119,105 +119,133 @@ anomalie trovate nel listato diventano decisioni esplicite:
 | Griglia | cubo `N³`, toro | `Nx×Ny×Nz`, bordi periodici o aperti |
 | Retrodiffusione | loop annidati sull'intorno | campo di concentrazione con diffusione (convoluzione 3D) |
 | Aggiornamento | sequenziale cella per cella | sincrono, interamente parallelo |
-| RNG | `RND` di QuickBASIC | generatore moderno con seme, riproducibile anche su GPU |
+| RNG | `RND` di QuickBASIC | generatore moderno con seme, riproducibile |
 
 Ogni scelta sarà un parametro di configurazione, così da poterne misurare
 l'effetto sulla dinamica.
 
 ---
 
-## 3. Scalabilità
+## 3. Scalabilità su Mac M1 (16 GB)
+
+**Hardware di riferimento: Apple M1 con 16 GB di memoria unificata.**
 
 L'originale arrivava a 10³ = 1000 neuroni e ~342 000 sinapsi. Il modello si presta
-molto bene all'hardware moderno:
+bene alla GPU integrata dell'M1:
 
 - tutti i neuroni si aggiornano **in parallelo**: nessuno legge valori scritti nello
   stesso ciclo, grazie ai ritardi ≥ 1;
 - la connettività è **locale e regolare** (stencil 3D): niente matrici sparse, gli
   indici dei vicini si calcolano e non si memorizzano;
-- per ogni neurone le operazioni sono poche e uguali per tutti: è il caso ideale
-  per una GPU.
+- la **memoria unificata** evita le copie CPU↔GPU: analisi e visualizzazione leggono
+  direttamente i dati della simulazione.
 
-### 3.1 Dimensioni raggiungibili (memoria dei soli pesi, `fp32`)
+Vincoli specifici dell'M1:
+- dei 16 GB, la GPU può usarne in pratica ~10–11 GB (macOS ne riserva una parte al
+  sistema), e bisogna lasciare spazio al resto: **budget realistico ~5–6 GB per i pesi**;
+- l'M1 non ha `bf16` nativo: pesi in **`fp16`** (2 byte), stato in `fp32`;
+- la banda di memoria è il collo di bottiglia: ~68 GB/s sull'M1 base, ~200 GB/s su
+  M1 Pro, ~400 GB/s su M1 Max;
+- un MacBook Air (senza ventola) rallenta per surriscaldamento nelle simulazioni
+  lunghe; Pro, Mac mini e iMac no.
 
-`K = (2·lv+1)³ − 1` sinapsi afferenti per neurone (26 / 124 / 342).
+### 3.1 Dimensioni raggiungibili
 
-| Lato `N` | Neuroni | lv=1 | lv=2 | lv=3 |
+`K = (2·lv+1)³ − 1` sinapsi afferenti per neurone (26 / 124 / 342). Memoria dei
+soli pesi in `fp16`; lo stato (buffer dei ritardi, soglie, contatori,
+concentrazione) è trascurabile rispetto ai pesi.
+
+| Configurazione | Neuroni | Sinapsi | Pesi `fp16` | Uso |
 |---|---|---|---|---|
-| 128 | 2,1 M | 0,2 GB | 1,0 GB | 2,9 GB |
-| 256 | 16,8 M | 1,7 GB | 8,3 GB | 23 GB |
-| 512 | 134 M | 14 GB | 67 GB | 184 GB |
-| 1024 | 1,07 G | 112 GB | 532 GB | — |
+| 10³, lv=3 (originale) | 1 000 | 0,34 M | <1 MB | confronto con il 2002 |
+| 64³, lv=2 | 0,26 M | 33 M | 65 MB | sviluppo, test, sweep |
+| 128³, lv=2 | 2,1 M | 260 M | 0,5 GB | **esplorazione interattiva** |
+| 192³, lv=3 | 7,1 M | 2,4 G | 4,8 GB | massimo con lv=3 |
+| 256³, lv=2 | 16,8 M | 2,1 G | 4,2 GB | **massimo consigliato** con lv=2 |
+| 384³, lv=1 | 57 M | 1,5 G | 2,9 GB | reti grandi con intorno minimo |
+| 448³, lv=1 | 90 M | 2,3 G | 4,7 GB | massimo con lv=1 |
 
-Con pesi in `bf16` la memoria si dimezza. Lo stato (buffer dei ritardi `lv+1`
-copie, soglia, contatori, concentrazione) è trascurabile rispetto ai pesi.
-Esempi: una GPU consumer da 24 GB gestisce `256³` con `lv=2`, cioè ~2 miliardi di
-sinapsi, circa 6000 volte l'originale; una GPU da 80 GB arriva a `512³` con `lv=1`
-o `256³` con `lv=3`; oltre si va su più GPU.
+In pratica: **fino a ~2 miliardi di sinapsi**, circa 6000 volte l'originale.
 
-### 3.2 Prestazioni attese
+### 3.2 Prestazioni attese (stime da misurare)
 
-Il passo è **limitato dalla banda di memoria**: si leggono e si riscrivono i pesi
-una volta per ciclo. Ordine di grandezza (da misurare): con 8 GB di pesi servono
-~5–6 ms per passo su una GPU con ~3 TB/s e ~15–20 ms con ~1 TB/s, cioè decine o
-centinaia di cicli al secondo.
+A ogni ciclo i pesi si leggono e si riscrivono una volta, quindi conta la banda:
+
+| Configurazione | Traffico/ciclo | M1 base | M1 Pro |
+|---|---|---|---|
+| 128³, lv=2 | ~1 GB | ~15–20 ms (≈50 cicli/s) | ~5 ms |
+| 256³, lv=2 | ~8,5 GB | ~0,13 s (≈8 cicli/s) | ~45 ms |
+
+Quindi 10 000 cicli (la durata tipica delle prove del 2002) richiedono qualche
+minuto a 128³ e circa 20–25 minuti a 256³ sull'M1 base.
 
 Per arrivarci:
-- **kernel fuso**: attivazione + Hebb + applicazione di `Δw` in un solo passaggio
-  sui pesi, senza l'array `dt` (che raddoppierebbe la memoria);
-- **layout struttura-di-array** `w[K, Nz, Ny, Nx]`: accessi contigui (coalesced) per
-  ogni offset del vicinato;
-- buffer dei ritardi come array circolare `x[lv+1, Nz, Ny, Nx]` indicizzato a modulo.
+- **un solo passaggio sui pesi per ciclo**: attivazione, Hebb e aggiornamento in un
+  kernel fuso, senza l'array `dt` (raddoppierebbe la memoria);
+- **pesi divisi per offset** `w[a]` = K array `[Nz, Ny, Nx]`: accessi contigui e,
+  soprattutto, aggiornamento un offset alla volta. In MLX gli array sono immutabili,
+  quindi `w + Δw` crea una copia: dividendo in K blocchi il picco di memoria
+  extra è 1/K invece del 100%;
+- buffer dei ritardi circolare `x[lv+1, Nz, Ny, Nx]` indicizzato a modulo.
 
 ### 3.3 Riformulazione delle regole costose
 
 - **Kandel**: nell'originale è O(K²) per neurone con loop annidati. Si riscrive come
   `Δw_a ∝ sgn(w_a)·|x_a|·Σ_b M_ab·|x_b·w_b|`, dove `M_ab = 1/dist²(a,b)` è una matrice
-  fissa K×K. Per tutta la rete diventa una **moltiplicazione di matrici**
-  `(neuroni × K)·(K × K)`, eseguita dai tensor core (per `256³`, `lv=2`: ~0,5 TFLOP
-  per passo). Si attiva solo ogni *n* cicli, coerentemente con il suo ruolo di legge
-  lenta.
-- **Retrodiffusione**: campo di concentrazione `C` con
-  `C ← (C + y)/der` seguito da una **convoluzione 3D** con kernel ∝ 1/r² (diffusione
-  sferica); poi `Δw_a ∝ C_post · x_pre · sgn(w_a)`. Costo O(neuroni·K).
+  fissa K×K: per tutta la rete diventa una **moltiplicazione di matrici**
+  `(neuroni × K)·(K × K)`. Su M1 (~2,6 TFLOPS) costa ~30 ms a 128³ e ~0,3 s a 256³
+  (lv=2), quindi si applica ogni *n* cicli, coerentemente con il suo ruolo di legge lenta.
+- **Retrodiffusione**: campo di concentrazione `C` con `C ← (C + y)/der` seguito da
+  una **convoluzione 3D** con kernel ∝ 1/r² (diffusione sferica); poi
+  `Δw_a ∝ C_post · x_pre · sgn(w_a)`. Costo O(neuroni·K).
 
-### 3.4 Multi-GPU
+### 3.4 Misure e output
 
-Decomposizione del dominio in lastre lungo un asse: ogni GPU possiede un blocco di
-neuroni con i loro pesi afferenti e a ogni passo scambia con le vicine solo un
-**alone** spesso `lv` celle dell'attività (NCCL via `torch.distributed`). L'alone è
-piccolo rispetto al volume, quindi lo scaling è quasi lineare. Permette di andare
-oltre `512³`.
-
-### 3.5 Misure e output su larga scala
-
-Non si salva lo stato completo a ogni passo (con miliardi di sinapsi sarebbe
-impossibile). Si calcolano sulla GPU e si salvano:
+A queste dimensioni non si salva lo stato completo a ogni passo. Si calcolano
+sulla GPU e si salvano:
 - attività globale (l'"EEG") e **potenziali di campo locali** (medie su
   sotto-volumi, gli "elettrodi" moderni);
 - istogrammi dei pesi per livello, numero di neuroni vivi, statistiche delle soglie;
 - snapshot sotto-campionati o a sezioni per la visualizzazione;
-- checkpoint completi periodici (`safetensors`/Zarr) per riprendere le simulazioni.
+- checkpoint completi periodici (`safetensors`, supportato nativamente da MLX).
+
+Un run a 256³ con checkpoint pesa ~5 GB per checkpoint: serve spazio su disco
+e una politica di rotazione.
+
+### 3.5 Oltre il Mac (eventuale, non pianificato ora)
+
+Se in futuro servissero reti più grandi, il core resta portabile: si aggiunge un
+backend PyTorch/CUDA da eseguire in cloud, con decomposizione del dominio su più
+GPU (scambio di un alone spesso `lv` celle a ogni passo). L'architettura lo
+prevede, ma non fa parte del piano attuale.
 
 ---
 
 ## 4. Scelta del linguaggio
 
-**Raccomandazione: Python 3.12+ con PyTorch, e kernel personalizzati in Triton
-per le parti critiche.**
+**Raccomandazione: Python 3.12+ con [MLX](https://github.com/ml-explore/mlx)
+(il framework di Apple per Apple Silicon), più NumPy come implementazione di
+riferimento.**
 
-- PyTorch gira sulla stessa base di codice su CPU, GPU NVIDIA (CUDA), AMD (ROCm) e
-  Apple (MPS); include `torch.compile` e il supporto multi-GPU (`torch.distributed`/NCCL).
-- La prima versione si scrive con operazioni tensoriali standard
-  (`torch.roll`, `conv3d`, `matmul`): leggibile, vicina alle formule e già veloce.
-- Con **Triton** (kernel GPU scritti in Python) si scrive poi il kernel fuso di §3.2,
-  senza passare a CUDA C++.
-- Per analisi, sweep di parametri e notebook l'ecosistema Python (NumPy, SciPy,
-  pandas, Jupyter, PyVista/napari per il 3D) non ha rivali.
+Perché MLX e non PyTorch su Mac:
+- è progettato per la memoria unificata e la GPU Apple, ed è in genere più efficiente
+  del backend MPS di PyTorch su questo hardware;
+- `mx.compile` fonde automaticamente sequenze di operazioni elementari (meno
+  passaggi in memoria, cioè quello che conta qui);
+- `mx.fast.metal_kernel` permette di scrivere **kernel Metal personalizzati** da
+  Python per il kernel fuso di §3.2 (Triton, l'equivalente per NVIDIA, su Mac non esiste);
+- API simile a NumPy: il codice resta vicino alle formule.
 
-Alternative: **JAX** (elegante, ottima compilazione XLA, ma kernel custom e
-multi-GPU meno immediati); **CUDA C++/Rust** (massimo controllo, ma sviluppo molto
-più lento e solo NVIDIA nel caso di CUDA); **Julia + CUDA.jl** (valida ma meno diffusa).
+Ruolo di NumPy: implementazione **di riferimento** semplice, su CPU, usata dai test
+per verificare che la versione MLX ottimizzata dia gli stessi risultati (entro
+tolleranza) su reti piccole. Funziona anche su qualunque macchina senza MLX.
+
+Ecosistema per analisi e grafica: SciPy, pandas, Jupyter, matplotlib,
+PyVista/napari per il 3D (tutti disponibili su macOS ARM).
+
+Alternative scartate: **PyTorch + MPS** (portabile ma kernel custom più scomodi e
+prestazioni inferiori su M1); **Swift + Metal** (massime prestazioni ma niente
+ecosistema di analisi); **JAX** (supporto Metal sperimentale).
 
 ---
 
@@ -228,39 +256,38 @@ più lento e solo NVIDIA nel caso di CUDA); **Julia + CUDA.jl** (valida ma meno 
 Hebb, Kandel, retrodiffusione; tabella dei parametri con valori di default ricavati
 dalle configurazioni "caotiche" documentate; decisioni di §2.
 
-### Fase 1 — Implementazione di riferimento (piccola scala)
-- PyTorch puro, `torch.roll`/`conv3d`/`matmul`, funziona su CPU e GPU.
+### Fase 1 — Implementazione di riferimento (NumPy, piccola scala)
+- NumPy puro, `np.roll` per il vicinato, leggibile e vicina alle formule.
 - Configurazione TOML validata, CLI (`autcell run config.toml`), output Zarr/HDF5.
 - Test (pytest): topologia, ritardi, simmetria delle sinapsi, ciascuna regola di
   plasticità su casi calcolabili a mano, riproducibilità con seme.
-- Verifica qualitativa del concept: con i parametri documentati, l'attività
-  globale deve risultare irregolare ("caotica") su dimensioni simili all'originale
-  (10³). Facoltativo: un'esecuzione dell'originale con QB64 solo per un confronto
-  visivo dei tracciati, non numerico.
+- Verifica qualitativa del concept: con i parametri documentati l'attività globale
+  deve risultare irregolare ("caotica") su dimensioni simili all'originale (10³–32³).
 
-### Fase 2 — Ottimizzazione su singola GPU
-- Benchmark e profilazione (cicli/s, banda di memoria raggiunta).
-- Kernel Triton fuso (attivazione + Hebb + aggiornamento pesi), layout SoA, pesi
-  in `bf16`, Kandel come GEMM, retrodiffusione come convoluzione.
-- Test di equivalenza tra kernel ottimizzato e implementazione di riferimento
-  (entro tolleranza numerica).
-- Obiettivo indicativo: `256³`, `lv=2` (~2·10⁹ sinapsi) su una GPU da 24 GB.
+### Fase 2 — Backend MLX
+- Stessa interfaccia della versione NumPy, pesi divisi per offset, `mx.compile`.
+- Test di equivalenza NumPy ↔ MLX su reti piccole.
+- Benchmark: cicli/s e banda effettiva a 64³, 128³, 256³.
 
-### Fase 3 — Multi-GPU
-- Decomposizione del dominio con scambio di alone, test di equivalenza con la
-  versione a una GPU, misure di scaling forte e debole.
+### Fase 3 — Ottimizzazione M1
+- Kernel Metal fuso (attivazione + Hebb + aggiornamento pesi) via `mx.fast.metal_kernel`.
+- Pesi `fp16`, Kandel come GEMM ogni *n* cicli, retrodiffusione come convoluzione.
+- Controllo della memoria di picco e del comportamento termico su run lunghi.
+- Obiettivo: 128³ lv=2 interattivo (decine di cicli/s), 256³ lv=2 per run lunghi.
 
 ### Fase 4 — Analisi scientifica
 - Misure di caos: spettro di potenza dell'attività globale e dei potenziali locali,
   esponente di Lyapunov massimo (due copie con perturbazione minima), entropia,
   ricostruzione dell'attrattore.
-- **Effetto della scala**: la metastabilità caotica persiste, cambia o
-  scompare all'aumentare di `N`? Compaiono onde o strutture spaziali?
-- Sweep di parametri in batch (più reti piccole in parallelo sulla stessa GPU)
-  per mappare le regioni caotiche, periodiche e "morte" (equivalente moderno di AutSeq).
+- **Effetto della scala**: la metastabilità caotica persiste, cambia o scompare
+  all'aumentare di `N`? Compaiono onde o strutture spaziali?
+- Sweep di parametri in batch: più reti piccole (es. 32³) simulate insieme in un
+  unico tensore sulla GPU, per mappare le regioni caotiche, periodiche e "morte"
+  (equivalente moderno di AutSeq).
 
 ### Fase 5 — Visualizzazione e apprendimento
-- Rendering volumetrico e a sezioni dell'attività (PyVista/napari o viewer web).
+- Visualizzazione live a sezioni e volumetrica dell'attività (PyVista/napari),
+  sfruttando la memoria unificata.
 - Stimoli esterni su sotto-volumi (già sperimentati nel porting .NET) e verifica
   della capacità di apprendimento, la domanda rimasta aperta nel 2002.
 
@@ -269,11 +296,12 @@ dalle configurazioni "caotiche" documentate; decisioni di §2.
 autcell/
   config.py         # parametri e validazione
   topology.py       # griglia, offset del vicinato, livelli, matrice M di Kandel
-  state.py          # tensori di stato e buffer dei ritardi
-  dynamics.py       # attivazione A/F, soglia, apoptosi
+  backends/
+    numpy_ref.py    # implementazione di riferimento (CPU)
+    mlx_backend.py  # implementazione GPU Apple Silicon
+    metal/          # kernel Metal fusi
+  dynamics.py       # attivazione A/F, soglia, apoptosi (formule comuni)
   plasticity/       # hebb.py, kandel.py, retro.py
-  kernels/          # kernel Triton fusi
-  distributed.py    # decomposizione del dominio, alone
   probes.py         # attività globale, potenziali locali, istogrammi
   io.py, cli.py
   analysis/         # spettri, Lyapunov, entropia, sweep
@@ -286,8 +314,8 @@ docs/model.md
 
 ## 6. Domande aperte
 
-- **Hardware disponibile** (GPU locale? modello e memoria? cloud?): determina gli
-  obiettivi di dimensione della Fase 2 e se la Fase 3 serve davvero.
+- **Quale M1** (base, Pro o Max) e **quale Mac** (Air, Pro, mini, iMac)? Cambiano
+  banda di memoria e comportamento termico, quindi gli obiettivi della Fase 3.
 - Le modalità A e F vanno mantenute entrambe?
 - Ha senso estendere il concept con connessioni a lungo raggio (piccolo mondo) o
   con più popolazioni (strati) oltre al cubo omogeneo?
