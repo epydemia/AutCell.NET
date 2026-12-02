@@ -9,9 +9,10 @@ Questo repository contiene:
 | `AutCell_Lib`, `AutCell_CLI`, `AutCell_GUI` | Porting VB.NET (libreria, console, WinForms) |
 | `ViewPortOpenGL` | Visualizzatore 3D C# (OpenTK) usato dalla GUI |
 
-L'obiettivo del nuovo lavoro è **ricostruire con precisione l'algoritmo originale** e
-ripartire da lì con un'implementazione attuale, verificabile e misurabile.
-Il porting .NET resta come riferimento secondario: la *fonte di verità* è `AUTC6.BAS`.
+L'obiettivo del nuovo lavoro **non è un port fedele**: si riprende il *concept*
+dell'originale (`AUTC6.BAS`) e lo si reimplementa da zero, in modo moderno e
+**scalabile su GPU**, per simulare reti molto più grandi di quanto fosse possibile
+nel 1990–2002. Il porting .NET resta solo come riferimento.
 
 ---
 
@@ -33,7 +34,7 @@ sinapsi sempre capaci di modificarsi.
   (vicini enumerati in ordine x→y→z saltando il centro). Simmetria utile: la sinapsi
   *efferente* verso il vicino con offset `d` è `w(vicino, nci − a)`.
 
-### 1.2 Stato (aritmetica a virgola fissa, `INTEGER` a 16 bit)
+### 1.2 Stato nell'originale (aritmetica a virgola fissa, `INTEGER` a 16 bit)
 | Array | Significato | Scala |
 |---|---|---|
 | `sp(t, i,j,k)` | buffer circolare delle attività degli ultimi `lv+1` cicli | 0…10000 ≙ 0…1 |
@@ -89,7 +90,7 @@ neurone legge valori scritti nello stesso ciclo → l'aggiornamento è di fatto
 La documentazione originale riporta configurazioni risultate caotiche, ad es.:
 `lato 6, lv 1, ar 2.5, pr 3, cla 50, vmw .5, vw 50%, e .5, sga 6, der 1.2, ec/in 7/6, Hebb, 10000 cicli, seme 2, modalità A, tipo 2`.
 
-### 1.7 I/O su disco
+### 1.7 I/O su disco nell'originale
 `<data><ora>.UC3` (parametri) + `.A01` attività globale, `.A02` attività,
 `.A03` pesi degli elettrodi, `.A04` distribuzione pesi, `.A05` parametri di
 sequenza (AutSeq), `.A06` coordinate elettrodi, `.A07` checkpoint completo,
@@ -97,123 +98,203 @@ sequenza (AutSeq), `.A06` coordinate elettrodi, `.A07` checkpoint completo,
 Tutto è binario QB (INTEGER LE 16 bit, SINGLE in formato **MBF** o IEEE a
 seconda delle opzioni di compilazione — da verificare).
 
----
-
-## 2. Punti critici emersi dall'analisi
-
-Da trattare esplicitamente: nella versione "fedele" vanno **riprodotti**, in quella
-moderna vanno **corretti e resi opzionali** (flag di compatibilità).
-
-1. **Tipi QB**: in `COMMON SHARED a, b, c AS INTEGER` solo l'ultima variabile è
-   `INTEGER`; le altre sono `SINGLE`. Le variabili locali delle `SUB` ripartono da 0
-   a ogni chiamata. L'assegnazione a `INTEGER` arrotonda (round-half-even) → la
-   quantizzazione a 16 bit fa parte della dinamica.
-2. **Hebb, Kandel e retrodiffusione leggono `sp(li, …)` e `sp(0, …)`** invece di
-   `sp(t(li), …)`: correlano gli slot fisici del buffer, quindi il ritardo effettivo
-   ruota ciclicamente. Probabile bug.
-3. **Kandel**: `li = wl(a)` è applicato al neurone del loop esterno ma `a` è l'indice
-   del loop interno (indici scambiati?).
-4. **Retrodiffusione, seconda parte**: l'indice `a = ab + ac·le + ad·le²` sembra avere
-   gli assi invertiti rispetto all'enumerazione di `w` (x è il più significativo), e
-   `GOTO rit3` sul neurone centrale esce da tutti e tre i loop interni.
-5. **Neuroni morti**: vengono saltati ma il loro slot `sp(t(0))` non viene azzerato,
-   quindi continuano a "emettere" le ultime `lv+1` attività in modo periodico.
-6. **`datelettr`**: `LOOP UNTIL p = nr − 1` non controlla l'ultimo elettrodo e con
-   `nr = 1` non termina.
-7. **Soglia**: l'aggiornamento è moltiplicativo, una soglia arrivata a 0 resta 0.
-8. **`wlw`** è identico per tutti i neuroni (basta `wl`).
-9. **RNG**: per una riproduzione bit-exact serve emulare `RND`/`RANDOMIZE` di QB
-   (LCG a 24 bit) e l'ordine esatto delle chiamate.
+I file storici non verranno riletti: la nuova versione usa formati propri.
 
 ---
 
-## 3. Scelta del linguaggio
+## 2. Scelte di modello (concept sì, port fedele no)
 
-**Raccomandazione: Python 3.12+ con NumPy, accelerato con Numba dove serve.**
+Non si cerca la compatibilità con l'originale: se ne conserva il **concept**
+(automa 3D, ritardi proporzionali alla distanza, soglia adattativa, apoptosi,
+plasticità Hebb/Kandel/retrodiffusione, stato caotico metastabile). Le
+anomalie trovate nel listato diventano decisioni esplicite:
 
-- Il modello è *stencil* su un toro 3D: con `np.roll` (o una convoluzione) attivazione
-  e Hebb diventano poche righe vettorizzate e leggibili, vicine alle formule.
-- L'obiettivo è **scientifico** (verificare se lo stato caotico persiste e se la
-  rete apprende): servono analisi spettrale, esponenti di Lyapunov, entropia,
-  sweep di parametri, notebook → l'ecosistema Python (SciPy, pandas, Jupyter,
-  matplotlib/PyVista per il 3D) è il più adatto.
-- Le parti non vettorizzabili (Kandel O(nci²), versione legacy cella-per-cella)
-  si compilano con **Numba**; un domani si passa a GPU con CuPy/JAX quasi senza
-  modifiche.
-- Dimensioni del problema (≤ 1000 neuroni × ≤ 342 sinapsi) piccole: le
-  prestazioni non impongono C++/Rust.
+| Aspetto | Originale | Nuova versione |
+|---|---|---|
+| Aritmetica | interi a 16 bit, scale 10000/100 | `float32` per lo stato, `bf16/fp16` opzionale per i pesi |
+| Ritardi nella plasticità | leggono slot fisici del buffer (bug) | stessi ritardi dell'attivazione (`x(t − li)`) |
+| Indici Kandel/retrodiffusione | probabilmente scambiati | riformulati da zero (vedi §3.3) |
+| Neuroni morti | continuano a emettere vecchi valori | attività 0, sinapsi congelate |
+| Soglia | moltiplicativa, bloccata a 0 | `θ ← θ + α·y − (θ − θ₀)/pr` (rilassamento verso θ₀) |
+| Griglia | cubo `N³`, toro | `Nx×Ny×Nz`, bordi periodici o aperti |
+| Retrodiffusione | loop annidati sull'intorno | campo di concentrazione con diffusione (convoluzione 3D) |
+| Aggiornamento | sequenziale cella per cella | sincrono, interamente parallelo |
+| RNG | `RND` di QuickBASIC | generatore moderno con seme, riproducibile anche su GPU |
 
-Alternative valutate: **C#/.NET 8** (continuità con il porting esistente, buono per
-app desktop, ecosistema scientifico povero); **Julia** (ottimo per simulazioni, meno
-diffuso); **Rust** (prestazioni e sicurezza, ma sviluppo più lento per un progetto
-esplorativo). Se in futuro servisse una GUI interattiva, il core Python può essere
-esposto a un frontend web (es. Panel/Dash o un viewer three.js).
+Ogni scelta sarà un parametro di configurazione, così da poterne misurare
+l'effetto sulla dinamica.
 
 ---
 
-## 4. Piano di lavoro
+## 3. Scalabilità
 
-### Fase 0 — Specifica (archeologia del codice)
-- `docs/spec.md`: formule esatte di ogni `SUB`, tabella variabili QB → nomi
-  moderni, ordine delle operazioni, convenzioni di indicizzazione, elenco delle
-  anomalie (§2) con decisione presa per ciascuna.
-- Conversione di `AUTC6.BAS` e `INFO_AUTCELL2.TXT` in UTF-8 per la lettura.
+L'originale arrivava a 10³ = 1000 neuroni e ~342 000 sinapsi. Il modello si presta
+molto bene all'hardware moderno:
 
-### Fase 1 — Riferimento "golden"
-- Eseguire l'originale con **QB64** (compila QuickBASIC quasi senza modifiche) o
-  QuickBASIC 4.5 in **DOSBox**, sostituendo gli `INPUT` con parametri fissi.
-- Salvare per un insieme di configurazioni (incluse quelle "caotiche" documentate)
-  le tracce di riferimento: attività globale, attività/soglie per neurone, pesi
-  degli elettrodi, per i primi N cicli.
-- Lettori Python dei file `.UC3/.A0x` per riusare eventuali dati storici.
+- tutti i neuroni si aggiornano **in parallelo**: nessuno legge valori scritti nello
+  stesso ciclo, grazie ai ritardi ≥ 1;
+- la connettività è **locale e regolare** (stencil 3D): niente matrici sparse, gli
+  indici dei vicini si calcolano e non si memorizzano;
+- per ogni neurone le operazioni sono poche e uguali per tutti: è il caso ideale
+  per una GPU.
 
-### Fase 2 — Port fedele (`legacy`)
-- Implementazione cella-per-cella (Numba) che riproduce aritmetica a 16 bit,
-  arrotondamenti, RNG QB e anomalie.
-- Test di regressione contro le tracce golden: prima i primi cicli bit-exact, poi
-  confronto statistico sul lungo periodo (il sistema è caotico: le traiettorie
-  divergono comunque al minimo scarto).
+### 3.1 Dimensioni raggiungibili (memoria dei soli pesi, `fp32`)
 
-### Fase 3 — Core moderno (`modern`)
-- Stato in `float32`, kernel vettorizzati, RNG `numpy.random.Generator` con seme.
-- Ritardi corretti (`t(li)`), indici corretti, neuroni morti silenziati;
-  ogni correzione attivabile/disattivabile tramite flag per misurarne l'effetto.
-- Configurazione dichiarativa (TOML/YAML validata con pydantic), CLI (`autcell run
-  config.toml`), output in **HDF5/Zarr** con metadati e checkpoint/resume.
-- Test unitari (pytest) per topologia, buffer dei ritardi, ogni regola di
-  plasticità; test di proprietà (simmetria `w(vicino, nci−a)`, conservazione
-  del numero di sinapsi nell'istogramma, ecc.).
+`K = (2·lv+1)³ − 1` sinapsi afferenti per neurone (26 / 124 / 342).
 
-### Fase 4 — Analisi
-- Notebook/strumenti per: spettro di potenza dell'attività globale, esponente di
-  Lyapunov massimo, entropia, attrattori (spazio delle fasi, come la finestra 3D
-  del porting .NET), statistiche dei pesi per livello, conteggio apoptosi.
-- Sweep di parametri parallelo (equivalente moderno di **AutSeq**, i parametri
-  `*i/*f/inter*`) con mappa delle regioni caotiche / periodiche / morte.
+| Lato `N` | Neuroni | lv=1 | lv=2 | lv=3 |
+|---|---|---|---|---|
+| 128 | 2,1 M | 0,2 GB | 1,0 GB | 2,9 GB |
+| 256 | 16,8 M | 1,7 GB | 8,3 GB | 23 GB |
+| 512 | 134 M | 14 GB | 67 GB | 184 GB |
+| 1024 | 1,07 G | 112 GB | 532 GB | — |
 
-### Fase 5 — Visualizzazione ed estensioni
-- Viewer 3D dell'attività (PyVista o web), grafici live.
-- Stimoli esterni (già sperimentati nel porting .NET), verifica della capacità di
-  apprendimento, eventuale backend GPU.
+Con pesi in `bf16` la memoria si dimezza. Lo stato (buffer dei ritardi `lv+1`
+copie, soglia, contatori, concentrazione) è trascurabile rispetto ai pesi.
+Esempi: una GPU consumer da 24 GB gestisce `256³` con `lv=2`, cioè ~2 miliardi di
+sinapsi, circa 6000 volte l'originale; una GPU da 80 GB arriva a `512³` con `lv=1`
+o `256³` con `lv=3`; oltre si va su più GPU.
+
+### 3.2 Prestazioni attese
+
+Il passo è **limitato dalla banda di memoria**: si leggono e si riscrivono i pesi
+una volta per ciclo. Ordine di grandezza (da misurare): con 8 GB di pesi servono
+~5–6 ms per passo su una GPU con ~3 TB/s e ~15–20 ms con ~1 TB/s, cioè decine o
+centinaia di cicli al secondo.
+
+Per arrivarci:
+- **kernel fuso**: attivazione + Hebb + applicazione di `Δw` in un solo passaggio
+  sui pesi, senza l'array `dt` (che raddoppierebbe la memoria);
+- **layout struttura-di-array** `w[K, Nz, Ny, Nx]`: accessi contigui (coalesced) per
+  ogni offset del vicinato;
+- buffer dei ritardi come array circolare `x[lv+1, Nz, Ny, Nx]` indicizzato a modulo.
+
+### 3.3 Riformulazione delle regole costose
+
+- **Kandel**: nell'originale è O(K²) per neurone con loop annidati. Si riscrive come
+  `Δw_a ∝ sgn(w_a)·|x_a|·Σ_b M_ab·|x_b·w_b|`, dove `M_ab = 1/dist²(a,b)` è una matrice
+  fissa K×K. Per tutta la rete diventa una **moltiplicazione di matrici**
+  `(neuroni × K)·(K × K)`, eseguita dai tensor core (per `256³`, `lv=2`: ~0,5 TFLOP
+  per passo). Si attiva solo ogni *n* cicli, coerentemente con il suo ruolo di legge
+  lenta.
+- **Retrodiffusione**: campo di concentrazione `C` con
+  `C ← (C + y)/der` seguito da una **convoluzione 3D** con kernel ∝ 1/r² (diffusione
+  sferica); poi `Δw_a ∝ C_post · x_pre · sgn(w_a)`. Costo O(neuroni·K).
+
+### 3.4 Multi-GPU
+
+Decomposizione del dominio in lastre lungo un asse: ogni GPU possiede un blocco di
+neuroni con i loro pesi afferenti e a ogni passo scambia con le vicine solo un
+**alone** spesso `lv` celle dell'attività (NCCL via `torch.distributed`). L'alone è
+piccolo rispetto al volume, quindi lo scaling è quasi lineare. Permette di andare
+oltre `512³`.
+
+### 3.5 Misure e output su larga scala
+
+Non si salva lo stato completo a ogni passo (con miliardi di sinapsi sarebbe
+impossibile). Si calcolano sulla GPU e si salvano:
+- attività globale (l'"EEG") e **potenziali di campo locali** (medie su
+  sotto-volumi, gli "elettrodi" moderni);
+- istogrammi dei pesi per livello, numero di neuroni vivi, statistiche delle soglie;
+- snapshot sotto-campionati o a sezioni per la visualizzazione;
+- checkpoint completi periodici (`safetensors`/Zarr) per riprendere le simulazioni.
+
+---
+
+## 4. Scelta del linguaggio
+
+**Raccomandazione: Python 3.12+ con PyTorch, e kernel personalizzati in Triton
+per le parti critiche.**
+
+- PyTorch gira sulla stessa base di codice su CPU, GPU NVIDIA (CUDA), AMD (ROCm) e
+  Apple (MPS); include `torch.compile` e il supporto multi-GPU (`torch.distributed`/NCCL).
+- La prima versione si scrive con operazioni tensoriali standard
+  (`torch.roll`, `conv3d`, `matmul`): leggibile, vicina alle formule e già veloce.
+- Con **Triton** (kernel GPU scritti in Python) si scrive poi il kernel fuso di §3.2,
+  senza passare a CUDA C++.
+- Per analisi, sweep di parametri e notebook l'ecosistema Python (NumPy, SciPy,
+  pandas, Jupyter, PyVista/napari per il 3D) non ha rivali.
+
+Alternative: **JAX** (elegante, ottima compilazione XLA, ma kernel custom e
+multi-GPU meno immediati); **CUDA C++/Rust** (massimo controllo, ma sviluppo molto
+più lento e solo NVIDIA nel caso di CUDA); **Julia + CUDA.jl** (valida ma meno diffusa).
+
+---
+
+## 5. Piano di lavoro
+
+### Fase 0 — Specifica del modello
+`docs/model.md`: equazioni in unità reali per attivazione A/F, soglia, apoptosi,
+Hebb, Kandel, retrodiffusione; tabella dei parametri con valori di default ricavati
+dalle configurazioni "caotiche" documentate; decisioni di §2.
+
+### Fase 1 — Implementazione di riferimento (piccola scala)
+- PyTorch puro, `torch.roll`/`conv3d`/`matmul`, funziona su CPU e GPU.
+- Configurazione TOML validata, CLI (`autcell run config.toml`), output Zarr/HDF5.
+- Test (pytest): topologia, ritardi, simmetria delle sinapsi, ciascuna regola di
+  plasticità su casi calcolabili a mano, riproducibilità con seme.
+- Verifica qualitativa del concept: con i parametri documentati, l'attività
+  globale deve risultare irregolare ("caotica") su dimensioni simili all'originale
+  (10³). Facoltativo: un'esecuzione dell'originale con QB64 solo per un confronto
+  visivo dei tracciati, non numerico.
+
+### Fase 2 — Ottimizzazione su singola GPU
+- Benchmark e profilazione (cicli/s, banda di memoria raggiunta).
+- Kernel Triton fuso (attivazione + Hebb + aggiornamento pesi), layout SoA, pesi
+  in `bf16`, Kandel come GEMM, retrodiffusione come convoluzione.
+- Test di equivalenza tra kernel ottimizzato e implementazione di riferimento
+  (entro tolleranza numerica).
+- Obiettivo indicativo: `256³`, `lv=2` (~2·10⁹ sinapsi) su una GPU da 24 GB.
+
+### Fase 3 — Multi-GPU
+- Decomposizione del dominio con scambio di alone, test di equivalenza con la
+  versione a una GPU, misure di scaling forte e debole.
+
+### Fase 4 — Analisi scientifica
+- Misure di caos: spettro di potenza dell'attività globale e dei potenziali locali,
+  esponente di Lyapunov massimo (due copie con perturbazione minima), entropia,
+  ricostruzione dell'attrattore.
+- **Effetto della scala**: la metastabilità caotica persiste, cambia o
+  scompare all'aumentare di `N`? Compaiono onde o strutture spaziali?
+- Sweep di parametri in batch (più reti piccole in parallelo sulla stessa GPU)
+  per mappare le regioni caotiche, periodiche e "morte" (equivalente moderno di AutSeq).
+
+### Fase 5 — Visualizzazione e apprendimento
+- Rendering volumetrico e a sezioni dell'attività (PyVista/napari o viewer web).
+- Stimoli esterni su sotto-volumi (già sperimentati nel porting .NET) e verifica
+  della capacità di apprendimento, la domanda rimasta aperta nel 2002.
 
 ### Struttura prevista
 ```
-autcell/            # pacchetto Python
-  topology.py       # toro 3D, vicinato, livelli, indici
-  state.py          # stato e buffer dei ritardi
+autcell/
+  config.py         # parametri e validazione
+  topology.py       # griglia, offset del vicinato, livelli, matrice M di Kandel
+  state.py          # tensori di stato e buffer dei ritardi
   dynamics.py       # attivazione A/F, soglia, apoptosi
   plasticity/       # hebb.py, kandel.py, retro.py
-  legacy/           # port fedele + RNG QB + lettori file .UC3/.A0x
-  io.py, config.py, cli.py
+  kernels/          # kernel Triton fusi
+  distributed.py    # decomposizione del dominio, alone
+  probes.py         # attività globale, potenziali locali, istogrammi
+  io.py, cli.py
   analysis/         # spettri, Lyapunov, entropia, sweep
-tests/              # unit + regressione contro tracce golden
-reference/          # harness QB64 e tracce golden
-docs/spec.md
+tests/
+benchmarks/
+docs/model.md
 ```
 
 ---
 
-## 5. Stato
+## 6. Domande aperte
+
+- **Hardware disponibile** (GPU locale? modello e memoria? cloud?): determina gli
+  obiettivi di dimensione della Fase 2 e se la Fase 3 serve davvero.
+- Le modalità A e F vanno mantenute entrambe?
+- Ha senso estendere il concept con connessioni a lungo raggio (piccolo mondo) o
+  con più popolazioni (strati) oltre al cubo omogeneo?
+
+---
+
+## 7. Stato
 
 Solo pianificazione: nessun codice nuovo ancora scritto. Il codice VB.NET e QB
 originale è invariato.
