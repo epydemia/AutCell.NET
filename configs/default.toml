@@ -1,0 +1,33 @@
+# Rete di medie dimensioni per esplorare il concept su CPU (NumPy).
+# Stessi parametri neuronali della configurazione storica, griglia più grande.
+
+[grid]
+shape = [32, 32, 32]
+levels = 1
+boundary = "periodic"
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [7, 6]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 6.0
+slope = 2.5
+refractory = 3
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.5
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = [[16, 16, 16]]

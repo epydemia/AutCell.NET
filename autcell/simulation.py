@@ -1,0 +1,113 @@
+"""Simulazione di riferimento in NumPy (docs/model.md §6)."""
+
+from __future__ import annotations
+
+import time
+from typing import Callable
+
+import numpy as np
+
+from . import dynamics
+from .config import Config
+from .plasticity import apply_delta, hebb, kandel, retro
+from .probes import Recorder
+from .state import State, init_state
+from .topology import Topology
+
+
+class Simulation:
+    def __init__(self, config: Config, state: State | None = None):
+        self.config = config.validate()
+        g = config.grid
+        self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
+        self.state = state if state is not None else init_state(config, self.topo)
+        self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
+        r = config.run
+        self.recorder = Recorder(
+            self.topo, r.electrodes, r.histogram_every, r.record_electrode_weights, config.plasticity.w_max
+        )
+
+    # ------------------------------------------------------------------ ciclo
+    def step(self) -> None:
+        cfg, topo, s = self.config, self.topo, self.state
+        nc, pc = cfg.neuron, cfg.plasticity
+        t = s.t
+
+        # 1. attività presinaptiche ritardate
+        p = dynamics.presynaptic(topo, s.buf, t)
+        counts = dynamics.presynaptic_counts(topo, s.active_count) if nc.mode == "frequency" else None
+
+        # 2. attivazione
+        u = dynamics.effective_input(topo, p, nc, counts)
+        net, y = dynamics.activation(s.w, u, s.theta, nc)
+        y = np.where(s.alive, y, np.float32(0.0))
+
+        # 3. soglia, contatori, apoptosi (solo neuroni vivi)
+        theta = np.where(s.alive, dynamics.update_threshold(s.theta, y, nc, cfg.init.theta0), s.theta)
+        s.active_count = np.where(s.alive & (y > nc.fm_active_level), s.active_count + 1, 0).astype(np.int32)
+        quiet, dying = dynamics.apoptosis_step(net, theta, s.quiet_count, cfg.apoptosis)
+        dying &= s.alive
+        s.quiet_count = np.where(s.alive, quiet, s.quiet_count).astype(np.int32)
+        s.theta = theta.astype(np.float32)
+        if dying.any():
+            s.alive = s.alive & ~dying
+            y = np.where(dying, np.float32(0.0), y)
+
+        # 4. scrittura nel buffer dei ritardi
+        s.buf[t % s.buf.shape[0]] = y
+
+        # 5. plasticità
+        dw = None
+        if pc.hebb.enabled and t % pc.hebb.every == 0:
+            dw = _acc(dw, hebb.delta(p, y, s.w, pc.hebb.rate * pc.hebb.every, pc.hebb.forget))
+        if pc.kandel.enabled and t % pc.kandel.every == 0:
+            dw = _acc(dw, kandel.delta(p, s.w, self._kandel_m, pc.kandel.rate * pc.kandel.every))
+        if pc.retro.enabled:
+            s.conc = retro.update_concentration(s.conc, y, pc.retro.decay)
+            if t % pc.retro.every == 0:
+                c_hat = retro.diffuse(topo, s.conc)
+                dw = _acc(dw, retro.delta(p, s.w, c_hat, pc.retro.rate * pc.retro.every))
+        if dw is not None:
+            s.w = apply_delta(s.w, dw, s.alive, pc.w_max, pc.preserve_sign)
+
+        # 6. misure
+        self.recorder.record(t, y, s.theta, s.alive, s.w)
+        s.t = t + 1
+
+    def run(
+        self,
+        steps: int | None = None,
+        *,
+        checkpoint: Callable[["Simulation"], None] | None = None,
+        checkpoint_every_s: float | None = None,
+        progress: Callable[["Simulation", float], None] | None = None,
+        should_stop: Callable[[], bool] | None = None,
+    ) -> bool:
+        """Esegue fino al ciclo ``steps`` (default ``config.run.steps``).
+
+        ``checkpoint`` viene chiamato ogni ``checkpoint_every_s`` secondi e alla fine.
+        ``should_stop`` viene controllato tra un ciclo e l'altro: se restituisce True il
+        run si ferma dopo un ciclo completo. Restituisce True se il run è completo.
+        """
+        target = self.config.run.steps if steps is None else steps
+        every = self.config.run.checkpoint_every_s if checkpoint_every_s is None else checkpoint_every_s
+        t0 = last_ck = last_pr = time.monotonic()
+        start = self.state.t
+        while self.state.t < target:
+            if should_stop and should_stop():
+                break
+            self.step()
+            now = time.monotonic()
+            if progress and now - last_pr >= 1.0:
+                progress(self, (self.state.t - start) / max(now - t0, 1e-9))
+                last_pr = now
+            if checkpoint and every and now - last_ck >= every:
+                checkpoint(self)
+                last_ck = now
+        if checkpoint:
+            checkpoint(self)
+        return self.state.t >= target
+
+
+def _acc(total, d):
+    return d if total is None else total + d

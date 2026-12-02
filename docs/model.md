@@ -1,0 +1,326 @@
+# AutCell — specifica del modello
+
+Questo documento definisce il modello implementato dal pacchetto `autcell`.
+Riprende il **concept** di `OriginalQB/AUTC6.BAS` (QuickBASIC 4.5, 1990–2002) ma non
+ne è un port fedele: le formule sono riscritte in unità reali, i difetti trovati
+nel listato sono corretti e ogni scelta è un parametro di configurazione.
+
+Notazione: `i` indica un neurone (una cella della griglia 3D), `a` una sinapsi
+afferente, `t` il ciclo. Tutte le grandezze sono `float32`.
+
+---
+
+## 1. Topologia
+
+- Griglia `n0 × n1 × n2` (l'originale usava solo cubi `N³`, con N da 3 a 10).
+- Bordi **periodici** (toro 3D, come l'originale) oppure **aperti** (le celle
+  fuori dalla griglia non esistono e contribuiscono 0).
+- Intorno di raggio `lv` (detto anche "livelli"): tutti gli offset
+  `d ∈ {−lv … lv}³ \ {0}`, quindi `K = (2·lv+1)³ − 1` sinapsi afferenti per neurone
+  (26, 124, 342 per `lv` = 1, 2, 3).
+- Gli offset sono enumerati in **ordine lessicografico** `(d0, d1, d2)`, come
+  nell'originale. Ne segue una proprietà utile: l'offset opposto di `a` è
+  `K − 1 − a`.
+- **Livello** della sinapsi `a`: distanza di Chebyshev `ℓ_a = max(|d0|, |d1|, |d2|)`,
+  da 1 a `lv` (gli "strati di cipolla" della documentazione originale).
+
+Pesi: `w[a, i]` è il peso della sinapsi dal neurone `i + d_a` (presinaptico) al
+neurone `i` (postsinaptico), con valori in `[−1, 1]`.
+
+> Originale: `w(i,j,k,a)` interi in ±10000; `wlw`/`wl` (tabelle dei livelli,
+> identiche per tutti i neuroni) qui diventano il vettore `ℓ_a`.
+
+---
+
+## 2. Ritardi assonali
+
+Il segnale impiega **un ciclo per livello** a raggiungere il neurone
+postsinaptico. L'attività presinaptica vista dalla sinapsi `a` al ciclo `t` è
+
+```
+p[a, i](t) = y(i + d_a, t − ℓ_a)
+```
+
+L'implementazione tiene un buffer circolare `buf[lv+1, n0, n1, n2]` delle ultime
+`lv+1` attività; `y(t)` viene scritta nello slot `t mod (lv+1)`, e i ritardi da 1 a
+`lv` leggono gli altri slot.
+
+Poiché `ℓ_a ≥ 1`, nessun neurone legge un valore calcolato nello stesso ciclo:
+l'aggiornamento è **sincrono** e completamente parallelo.
+
+> Originale: `sp(t(li), …)` con i puntatori `t()` ruotati da `sequenza`. Le regole
+> di plasticità leggevano invece gli slot fisici `sp(li, …)`, quindi con un ritardo
+> che cambiava ciclicamente (difetto). Qui **tutte** le regole usano `p[a, i](t)`.
+
+---
+
+## 3. Attivazione
+
+### 3.1 Ingresso efficace
+
+- Modalità **ampiezza** (`mode = "amplitude"`, originale `r2$ = "a"`):
+  `u[a, i] = p[a, i]`
+- Modalità **frequenza** (`mode = "frequency"`, originale `r2$ = "f"`): il
+  presinaptico emette un segnale oscillante, la cui frequenza cresce con la sua
+  attività e con il numero di cicli consecutivi in cui è stato attivo:
+
+  ```
+  u[a, i] = p[a, i] · cos(2π · p[a, i] · c(i + d_a) + ℓ_a · φ),   φ = 2π / lv
+  ```
+
+  `c(j)` conta i cicli consecutivi in cui `y(j) > fm_active_level` (default 0,1),
+  valore al ciclo precedente.
+
+### 3.2 Risposta
+
+```
+net(i) = g · Σ_a w[a, i] · u[a, i]
+y(i)   = σ((net(i) − θ(i)) / s),     σ(z) = 1 / (1 + e^(−z))
+```
+
+- `g` = guadagno (`gain`, originale `sga`, 1–10);
+- `s` = pendenza della sigmoide (`slope`, originale `ar`, 1 ripida … 8 dolce);
+- i neuroni morti hanno `y = 0`.
+
+> Originale: `nt = sga · Σ w·u / 1e8` (pesi e attività in unità 10⁴) e
+> `θ = s(0)/100`: stessa formula in unità reali.
+
+### 3.3 Soglia adattativa (refrattarietà)
+
+Regola **moltiplicativa** dell'originale (default, `threshold_rule = "multiplicative"`):
+
+```
+θ ← max(θ_min, θ · (1 + y / y_spike − 1 / pr))
+```
+
+con `y_spike = 0,9` (lo "spike ≥ 90%" dell'originale) e `pr` = periodo
+refrattario in cicli. La soglia sale dopo un'attività alta e decade con costante
+di tempo `pr`. La regola è **omeostatica**: `θ` è stazionaria quando
+`y = y_spike / pr`, quindi tende a portare l'attività media del neurone verso
+quel valore (0,3 con `pr = 3`).
+
+`θ_min` (default 10⁻³) corregge un difetto dell'originale: con l'arrotondamento a
+interi la soglia poteva arrivare a 0 e restarci per sempre.
+
+Alternativa **additiva** (`threshold_rule = "additive"`):
+`θ ← θ + α·y − (θ − θ₀) / pr`, che rilassa verso `θ₀` invece di imporre
+un'attività media.
+
+Valore iniziale: `θ₀ = 0,1` (originale `s(0) = 10`).
+
+### 3.4 Apoptosi
+
+Un neurone che per `cla` cicli consecutivi ha **ingresso quasi nullo**
+(`|net| < net_level`, default 1) e **soglia quasi nulla** (`θ < theta_level`,
+default 0,02) muore: da quel momento emette 0, non si aggiorna e le sue sinapsi
+afferenti restano congelate. `cla = 0` disattiva l'apoptosi.
+
+> Originale: `s(1)` contatore, `-1` = morto; condizioni `ABS(nt) < 1 AND
+> ABS(s(0)) < 2`. Il neurone morto però non veniva azzerato e continuava a
+> "emettere" le sue ultime `lv+1` attività in modo periodico (difetto).
+
+---
+
+## 4. Plasticità
+
+Tre leggi, attivabili separatamente o insieme. Le variazioni `Δw` dei tre termini
+si sommano e si applicano a fine ciclo, solo ai neuroni postsinaptici vivi:
+
+```
+w ← clip(w + Δw, −w_max, w_max)
+```
+
+Con `preserve_sign = true` (default) una sinapsi non può cambiare segno: le
+eccitatorie restano in `[0, w_max]`, le inibitorie in `[−w_max, 0]`, in linea con
+l'identità eccitatoria/inibitoria scelta all'inizializzazione.
+
+Ogni legge ha un parametro `every`: viene calcolata ogni `every` cicli con
+variazione moltiplicata per `every`, così il tasso medio resta lo stesso. Serve
+per le leggi lente e costose (Kandel).
+
+### 4.1 Hebb
+
+```
+Δw[a, i] = η_H · ( p[a, i] · y(i) · sgn(w[a, i]) − λ · w[a, i] )
+```
+
+Il modulo del peso cresce quando presinaptico e postsinaptico sono attivi insieme
+e decade proporzionalmente al peso ("dimenticanza"). Equilibrio:
+`|w| = ⟨p·y⟩ / λ`.
+
+- `η_H = 0,01` (`rate`);
+- `λ = forget²`, con `forget` = coefficiente di dimenticanza dell'originale
+  (0,1–1).
+
+> Originale: `dh = 1e-6 · (sp·sp·sgn(w) − e·w)` con `e = forget² · 10⁴` e
+> grandezze in unità 10⁴ → in unità reali
+> `Δw = 0,01 · (p·y·sgn(w) − forget²·w)`.
+
+### 4.2 Kandel (facilitazione eterosinaptica)
+
+Due sinapsi che convergono sullo stesso neurone si rinforzano se i rispettivi
+presinaptici sono attivi insieme, con un effetto che decresce con il quadrato
+della distanza tra i due presinaptici:
+
+```
+Δw[a, i] = (η_K / K) · sgn(w[a, i]) · |p[a, i]| · Σ_{b≠a} M[a, b] · |p[b, i] · w[b, i]|
+M[a, b]  = 1 / ‖d_a − d_b‖²
+```
+
+`M` è una matrice fissa `K × K` (diagonale nulla): per tutta la rete la somma è
+il prodotto di matrici `M · Q` con `Q[b, i] = |p[b, i] · w[b, i]|`.
+Costo: `O(K² · neuroni)`.
+
+- `η_K` (`rate`), default 0,01. L'originale corrisponde a `η_K = 1`, ma con quel
+  valore i pesi saturano a ±1 in poche decine di cicli, mentre la documentazione
+  del 2002 descrive Kandel come una legge "estremamente più lenta" di Hebb: con
+  0,01 la variazione tipica per ciclo è inferiore a quella di Hebb.
+
+> Originale: `dk = |sp_a · sp_b · w_b| / (dist² · 1e8 · nc1)` (unità 10⁴, con
+> `nc1 = K`) → in unità reali la formula sopra con `η_K = 1`. Nel listato gli
+> indici dei livelli erano scambiati tra loop esterno e interno (difetto).
+> La legge non ha un termine di decadimento: da sola porta i pesi a saturazione.
+
+### 4.3 Retrodiffusione (fattore "ormonale")
+
+Ogni neurone attivo rilascia un fattore la cui concentrazione `C` decade nel
+tempo e si diffonde in forma sferica nell'intorno; il fattore rinforza le
+sinapsi afferenti dei neuroni che raggiunge, in proporzione all'attività
+presinaptica:
+
+```
+C(i)     ← (C(i) + y(i)) / der                       (der > 1: decadimento)
+Ĉ(i)     = C(i) + Σ_a C(i + d_a) / ‖d_a‖²             (diffusione sferica)
+Δw[a, i] = (η_R / K) · sgn(w[a, i]) · Ĉ(i) · p[a, i]
+```
+
+- `der` = decadimento (1,1–10).
+- `η_R` (`rate`), default 0,001. Come per Kandel, il valore che corrisponde
+  all'originale (1) porta i pesi a saturazione in pochi cicli: in regime
+  `C ≈ y/(der − 1)` e `Ĉ` somma i contributi di tutto l'intorno, quindi il termine
+  è grande.
+
+> Originale: la prima parte (`d1 ← (sp + d1)/der`, rinforzo
+> `d1 · sp · 1/ℓ² / K`) è mantenuta; la seconda (rinforzo delle sinapsi dei vicini)
+> aveva indici con assi invertiti e un `GOTO` che usciva dai loop. Qui è
+> riformulata come diffusione esplicita del campo `C`.
+
+---
+
+## 5. Inizializzazione
+
+Con un generatore pseudo-casuale moderno inizializzato dal seme (`seed`):
+
+- tutti gli slot del buffer delle attività: uniformi in `[0, 1)`;
+- soglie: `θ₀`; contatori a 0; `C = 0`; tutti i neuroni vivi;
+- modulo dei pesi: uniforme in `[m·(1 − v), m·(1 + v)]`, con `m` = valore medio
+  (`weight_mean`, 0–1) e `v` = variabilità relativa (`weight_spread`, 0–1, cioè
+  l'originale "variabilità %" / 100); poi limitato a `w_max`;
+- segno, con `r = in / (ec + in)` frazione di inibitorie
+  (`inhibitory_fraction`, oppure il rapporto `excitatory_inhibitory = [ec, in]`):
+  - `sign_mode = "synapse"` (originale tipo 1): segno estratto **per sinapsi**;
+  - `sign_mode = "neuron"` (originale tipo 2, **principio di Dale**): segno
+    estratto **per neurone presinaptico**, così tutte le sinapsi efferenti di un
+    neurone hanno lo stesso segno.
+
+Poiché il generatore è usato solo all'inizializzazione, una simulazione è
+deterministica e la ripresa da checkpoint dà lo stesso risultato di un'esecuzione
+continua.
+
+---
+
+## 6. Ciclo
+
+Per ogni ciclo `t`:
+
+1. lettura delle attività ritardate `p[a, i]` (§2) e, in modalità frequenza, dei
+   contatori `c` dei presinaptici;
+2. ingresso `u`, `net`, attività `y` (§3.1–3.2), `y = 0` per i morti;
+3. aggiornamento di soglie, contatori di attività e apoptosi (§3.3–3.4);
+4. scrittura di `y` nel buffer dei ritardi;
+5. plasticità (§4) e applicazione di `Δw`;
+6. misure (§7).
+
+---
+
+## 7. Misure
+
+Per ogni ciclo:
+- **attività globale** `A(t) = Σ_i y(i)` (il tracciato "EEG" dell'originale) e
+  attività media;
+- numero di neuroni vivi, soglia media, modulo medio dei pesi.
+
+Ogni `histogram_every` cicli: **istogramma dei pesi per livello** (21 classi su
+`[−1, 1]`, come l'originale `dps`).
+
+Per gli **elettrodi** (neuroni scelti per coordinate): attività e soglia a ogni
+ciclo e, se richiesto, i pesi afferenti.
+
+---
+
+## 8. Parametri
+
+| Sezione TOML | Parametro | Originale | Default | Note |
+|---|---|---|---|---|
+| `grid` | `shape` | `ncl+1` | `[32, 32, 32]` | dimensioni della griglia |
+| | `levels` | `lv` | 1 | raggio dell'intorno |
+| | `boundary` | — | `"periodic"` | o `"open"` |
+| `init` | `seed` | `seme` | 0 | |
+| | `weight_mean` | `vmw` | 0,5 | |
+| | `weight_spread` | `vw`/100 | 0,5 | variabilità relativa |
+| | `inhibitory_fraction` | `in/(ec+in)` | 6/13 | o `excitatory_inhibitory` |
+| | `sign_mode` | `r3$` | `"neuron"` | o `"synapse"` |
+| | `theta0` | `s(0)/100` | 0,1 | |
+| `neuron` | `mode` | `r2$` | `"amplitude"` | o `"frequency"` |
+| | `gain` | `sga` | 6 | |
+| | `slope` | `ar` | 2,5 | |
+| | `refractory` | `pr` | 3 | ≥ 1 |
+| | `threshold_rule` | — | `"multiplicative"` | o `"additive"` |
+| | `spike_level` | 0,9 | 0,9 | |
+| | `theta_min` | — | 0,001 | |
+| | `threshold_step` | — | 0,1 | `α`, solo regola additiva |
+| | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
+| `apoptosis` | `cycles` | `cla` | 50 | 0 = disattivata |
+| | `net_level` | 1 | 1,0 | |
+| | `theta_level` | 0,02 | 0,02 | |
+| `plasticity` | `w_max` | 1 | 1,0 | |
+| | `preserve_sign` | — | `true` | |
+| `plasticity.hebb` | `enabled` | `ru` | `true` | |
+| | `rate` | 0,01 | 0,01 | `η_H` |
+| | `forget` | `e` | 0,5 | `λ = forget²` |
+| `plasticity.kandel` | `enabled` | `rd` | `false` | |
+| | `rate` | 1 | 0,01 | `η_K`, vedi §4.2 |
+| | `every` | — | 1 | |
+| `plasticity.retro` | `enabled` | `rt` | `false` | |
+| | `decay` | `der` | 1,2 | > 1 |
+| | `rate` | 1 | 0,001 | `η_R`, vedi §4.3 |
+| `run` | `steps` | `y1` | 1000 | |
+| | `histogram_every` | — | 100 | |
+| | `checkpoint_every_s` | — | 600 | secondi |
+| | `electrodes` | `el` | `[]` | lista di `[i, j, k]` |
+| | `record_electrode_weights` | — | `false` | |
+
+I default di `init`, `neuron` e `apoptosis` sono quelli della prima configurazione
+che la documentazione originale riporta come caotica (lato 6, `lv` 1, pendenza 2,5,
+refrattario 3, apoptosi 50, pesi 0,5 ± 50%, dimenticanza 0,5, guadagno 6,
+retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
+`configs/autcell2002.toml`.
+
+---
+
+## 9. Differenze rispetto all'originale (riepilogo)
+
+| Aspetto | Originale | Qui |
+|---|---|---|
+| Aritmetica | interi 16 bit, scale 10⁴ e 10² | `float32` in unità reali |
+| Ritardi nella plasticità | slot fisici del buffer | stessi ritardi dell'attivazione |
+| Kandel | indici dei livelli scambiati | formula vettoriale `M · Q` |
+| Retrodiffusione | seconda parte con indici errati | diffusione esplicita del campo `C` |
+| Neuroni morti | emettono le ultime attività | emettono 0, sinapsi congelate |
+| Soglia | può bloccarsi a 0 | limite inferiore `θ_min`, regola alternativa |
+| Segno dei pesi | preservato solo di fatto | `preserve_sign` esplicito |
+| Tassi di Kandel e retrodiffusione | saturano i pesi in pochi cicli | ridotti (0,01 e 0,001) |
+| Griglia | solo cubo periodico | `n0×n1×n2`, bordi periodici o aperti |
+| Aggiornamento | sequenziale | sincrono, vettoriale |
+| Generatore casuale | `RND` QuickBASIC | `numpy.random.Generator` (PCG64) |
+| I/O | file binari `.UC3`/`.A0x` | `.npz` + `.json` |

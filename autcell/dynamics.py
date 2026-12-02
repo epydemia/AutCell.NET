@@ -1,0 +1,65 @@
+"""Attivazione, soglia adattativa e apoptosi (docs/model.md §2–3)."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from .config import ApoptosisConfig, NeuronConfig
+from .topology import Topology
+
+
+def presynaptic(topo: Topology, buf: np.ndarray, t: int) -> np.ndarray:
+    """p[a, i] = y(i + d_a, t - level_a): attività presinaptica ritardata (§2)."""
+    L = buf.shape[0]
+    out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
+    for a, (d, lvl) in enumerate(zip(topo.offsets, topo.level_of)):
+        out[a] = topo.shift(buf[(t - lvl) % L], d)
+    return out
+
+
+def presynaptic_counts(topo: Topology, counts: np.ndarray) -> np.ndarray:
+    """c(i + d_a) per ogni sinapsi: contatori di attività dei presinaptici."""
+    return np.stack([topo.shift(counts, d) for d in topo.offsets])
+
+
+def effective_input(
+    topo: Topology, p: np.ndarray, cfg: NeuronConfig, pre_counts: np.ndarray | None = None
+) -> np.ndarray:
+    """Ingresso u[a, i] in modalità ampiezza o frequenza (§3.1)."""
+    if cfg.mode == "amplitude":
+        return p
+    phase_step = 2.0 * np.pi / topo.levels
+    level_phase = (topo.level_of * phase_step).astype(np.float32).reshape(-1, 1, 1, 1)
+    return (p * np.cos(2.0 * np.pi * p * pre_counts + level_phase)).astype(np.float32)
+
+
+def sigmoid(z: np.ndarray) -> np.ndarray:
+    # forma con tanh: numericamente stabile per |z| grandi
+    return 0.5 * (1.0 + np.tanh(0.5 * z))
+
+
+def activation(w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig):
+    """net = g · Σ_a w·u ;  y = σ((net − θ)/s)  (§3.2). Restituisce (net, y)."""
+    net = np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)
+    y = sigmoid((net - theta) / np.float32(cfg.slope)).astype(np.float32)
+    return net.astype(np.float32), y
+
+
+def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0: float) -> np.ndarray:
+    """Soglia adattativa (§3.3)."""
+    if cfg.threshold_rule == "multiplicative":
+        new = theta * (1.0 + y / cfg.spike_level - 1.0 / cfg.refractory)
+    else:
+        new = theta + cfg.threshold_step * y - (theta - theta0) / cfg.refractory
+    return np.maximum(new, cfg.theta_min).astype(np.float32)
+
+
+def apoptosis_step(
+    net: np.ndarray, theta: np.ndarray, quiet_count: np.ndarray, cfg: ApoptosisConfig
+) -> tuple[np.ndarray, np.ndarray]:
+    """Aggiorna il contatore di quiescenza; restituisce (contatore, neuroni che muoiono) (§3.4)."""
+    if cfg.cycles == 0:
+        return quiet_count, np.zeros(quiet_count.shape, dtype=bool)
+    quiet = (np.abs(net) < cfg.net_level) & (theta < cfg.theta_level)
+    count = np.where(quiet, quiet_count + 1, 0).astype(np.int32)
+    return count, count >= cfg.cycles

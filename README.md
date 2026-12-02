@@ -8,11 +8,43 @@ Questo repository contiene:
 | `OriginalQB/INFO_AUTCELL2.TXT/.DOC` | Documentazione originale (2002): descrizione del modello, commento al listato, configurazioni "caotiche" note |
 | `AutCell_Lib`, `AutCell_CLI`, `AutCell_GUI` | Porting VB.NET (libreria, console, WinForms) |
 | `ViewPortOpenGL` | Visualizzatore 3D C# (OpenTK) usato dalla GUI |
+| `autcell/` | **Nuova implementazione** in Python (NumPy) |
+| `docs/model.md` | Specifica del nuovo modello: equazioni, parametri, differenze dall'originale |
+| `configs/` | Configurazioni di esempio (TOML) |
+| `tests/` | Test (pytest) |
 
 L'obiettivo del nuovo lavoro **non è un port fedele**: si riprende il *concept*
 dell'originale (`AUTC6.BAS`) e lo si reimplementa da zero, in modo moderno e
 **scalabile sulla GPU di un Mac M1**, per simulare reti molto più grandi di quanto fosse possibile
 nel 1990–2002. Il porting .NET resta solo come riferimento.
+
+---
+
+## Avvio rapido
+
+Serve Python ≥ 3.11 (macOS, Linux o Windows); unica dipendenza: NumPy.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+autcell info configs/default.toml                   # dimensioni e memoria stimata
+autcell run configs/autcell2002.toml -o runs/2002   # configurazione storica (6³, 10 000 cicli)
+autcell run configs/default.toml --set grid.shape=[48,48,48] --set run.steps=500
+autcell resume runs/2002 --steps 20000              # riprende/prolunga dal checkpoint
+autcell summary runs/2002                           # riassunto della dinamica
+autcell lyapunov configs/autcell2002.toml           # esponente di Lyapunov (caos se > 0)
+pytest                                              # test
+```
+
+Ogni run scrive nella sua cartella `results.npz` (serie temporali, istogrammi dei
+pesi, elettrodi), `config.json` e `checkpoint.npz`. Il checkpoint si aggiorna
+ogni `run.checkpoint_every_s` secondi e con Ctrl-C il run si ferma a fine ciclo
+salvando tutto. I risultati si leggono con
+`autcell.io.load_results("runs/2002")`, che restituisce un dizionario di array NumPy.
+
+Questo capitolo e i successivi descrivono il **modello originale**; quello nuovo
+è in [`docs/model.md`](docs/model.md).
 
 ---
 
@@ -226,7 +258,22 @@ Un run a 256³ con checkpoint pesa ~5 GB per checkpoint: su un Air con SSD da
 - log di cicli/s e memoria nel tempo, per vedere il rallentamento termico;
 - dimensioni di default prudenti (128³ lv=2): 256³ riservato a run notturni.
 
-### 3.6 Oltre il Mac (eventuale, non pianificato ora)
+### 3.6 PC Intel/AMD senza GPU dedicata (es. Intel i3)
+
+- MLX non funziona; la grafica integrata Intel non conviene: il modello è limitato
+  dalla banda di memoria e la GPU integrata usa la stessa RAM del processore.
+- La versione NumPy (Fase 1) gira così com'è.
+- Per le prestazioni: backend **Numba** (Fase 2), con kernel compilato e
+  multi-thread che passa sui pesi una volta per ciclo, pesi in `float32`.
+- Banda tipica: ~20–35 GB/s (DDR4 a doppio canale). Stime da misurare:
+
+| Rete | Pesi `float32` | Numba (stima) | Uso |
+|---|---|---|---|
+| 32³–64³, lv=2 | 16–130 MB | da ~100 a qualche decina di cicli/s | sviluppo, sweep |
+| 128³, lv=2 | ~1 GB | ~0,1–0,3 s/ciclo (≈1 h per 10 000 cicli) | run lunghi |
+| 256³ | 8 GB | fuori portata in tempi ragionevoli | — |
+
+### 3.7 Oltre il Mac (eventuale, non pianificato ora)
 
 Se in futuro servissero reti più grandi, il core resta portabile: si aggiunge un
 backend PyTorch/CUDA da eseguire in cloud, con decomposizione del dominio su più
@@ -251,8 +298,12 @@ Perché MLX e non PyTorch su Mac:
 - API simile a NumPy: il codice resta vicino alle formule.
 
 Ruolo di NumPy: implementazione **di riferimento** semplice, su CPU, usata dai test
-per verificare che la versione MLX ottimizzata dia gli stessi risultati (entro
-tolleranza) su reti piccole. Funziona anche su qualunque macchina senza MLX.
+per verificare che le versioni ottimizzate diano gli stessi risultati (entro
+tolleranza) su reti piccole. Funziona su qualunque macchina.
+
+Per i PC Intel/AMD (§3.6) si aggiunge un backend **Numba**: compila in codice
+macchina funzioni Python scritte a cicli, con parallelismo multi-thread, ed è il
+modo più semplice per avvicinarsi alla banda di memoria della CPU.
 
 Ecosistema per analisi e grafica: SciPy, pandas, Jupyter, matplotlib,
 PyVista/napari per il 3D (tutti disponibili su macOS ARM).
@@ -272,16 +323,19 @@ dalle configurazioni "caotiche" documentate; decisioni di §2.
 
 ### Fase 1 — Implementazione di riferimento (NumPy, piccola scala)
 - NumPy puro, `np.roll` per il vicinato, leggibile e vicina alle formule.
-- Configurazione TOML validata, CLI (`autcell run config.toml`), output Zarr/HDF5.
+- Configurazione TOML validata, CLI (`autcell run config.toml`), output `.npz`
+  (Zarr/HDF5 quando le dimensioni lo richiederanno).
 - Test (pytest): topologia, ritardi, simmetria delle sinapsi, ciascuna regola di
   plasticità su casi calcolabili a mano, riproducibilità con seme.
 - Verifica qualitativa del concept: con i parametri documentati l'attività globale
   deve risultare irregolare ("caotica") su dimensioni simili all'originale (10³–32³).
 
-### Fase 2 — Backend MLX
-- Stessa interfaccia della versione NumPy, pesi divisi per offset, `mx.compile`.
-- Test di equivalenza NumPy ↔ MLX su reti piccole.
-- Benchmark: cicli/s e banda effettiva a 64³, 128³, 256³.
+### Fase 2 — Backend accelerati
+- **MLX** (Mac M1): stessa interfaccia della versione NumPy, pesi divisi per
+  offset, `mx.compile`.
+- **Numba** (PC Intel/AMD): kernel CPU fuso e multi-thread.
+- Test di equivalenza NumPy ↔ MLX e NumPy ↔ Numba su reti piccole.
+- Benchmark: cicli/s e banda effettiva a 64³, 128³, 256³ (MLX) e 32³–128³ (Numba).
 
 ### Fase 3 — Ottimizzazione M1
 - Kernel Metal fuso (attivazione + Hebb + aggiornamento pesi) via `mx.fast.metal_kernel`.
@@ -307,22 +361,22 @@ dalle configurazioni "caotiche" documentate; decisioni di §2.
 - Stimoli esterni su sotto-volumi (già sperimentati nel porting .NET) e verifica
   della capacità di apprendimento, la domanda rimasta aperta nel 2002.
 
-### Struttura prevista
+### Struttura
 ```
 autcell/
-  config.py         # parametri e validazione
-  topology.py       # griglia, offset del vicinato, livelli, matrice M di Kandel
-  backends/
-    numpy_ref.py    # implementazione di riferimento (CPU)
-    mlx_backend.py  # implementazione GPU Apple Silicon
-    metal/          # kernel Metal fusi
-  dynamics.py       # attivazione A/F, soglia, apoptosi (formule comuni)
-  plasticity/       # hebb.py, kandel.py, retro.py
-  probes.py         # attività globale, potenziali locali, istogrammi
-  io.py, cli.py
-  analysis/         # spettri, Lyapunov, entropia, sweep
+  config.py         # parametri e validazione (dataclass + TOML)
+  topology.py       # griglia, offset del vicinato, livelli, spostamenti, matrice M
+  state.py          # stato della rete e inizializzazione
+  dynamics.py       # ritardi, attivazione A/F, soglia, apoptosi
+  plasticity/       # hebb.py, kandel.py, retro.py, apply.py
+  simulation.py     # ciclo principale (riferimento NumPy)
+  probes.py         # attività globale, istogrammi, elettrodi
+  io.py             # checkpoint e risultati
+  cli.py            # comando `autcell`
+  analysis/         # classificazione della dinamica, entropia spettrale, Lyapunov
+  backends/         # (Fase 2) mlx, numba
+configs/            # autcell2002.toml, default.toml, all_rules.toml
 tests/
-benchmarks/
 docs/model.md
 ```
 
@@ -338,5 +392,19 @@ docs/model.md
 
 ## 7. Stato
 
-Solo pianificazione: nessun codice nuovo ancora scritto. Il codice VB.NET e QB
-originale è invariato.
+- **Fase 0 completata**: [`docs/model.md`](docs/model.md).
+- **Fase 1 completata**: pacchetto `autcell` in NumPy, CLI, checkpoint/ripresa,
+  47 test.
+- Prime verifiche del concept (CPU di un container cloud, 4 core):
+  - configurazione storica `configs/autcell2002.toml` (6³, solo Hebb): attività
+    globale irregolare per tutti i 10 000 cicli, nessun neurone morto, entropia
+    spettrale ≈ 0,83, **esponente di Lyapunov ≈ +0,15 per ciclo** (dinamica
+    caotica), 10 000 cicli in ~4 s;
+  - 32³ (`configs/default.toml`): ~80 cicli/s, attività irregolare;
+  - 16³ con tutte e tre le leggi (`configs/all_rules.toml`): ~80 cicli/s, pesi
+    distribuiti senza saturare, dopo aver ridotto i tassi di Kandel e retrodiffusione
+    (con i tassi equivalenti all'originale i pesi saturano a ±1 in poche decine di
+    cicli, vedi `docs/model.md` §4.2–4.3).
+- Prossimo passo: Fase 2 (backend MLX per il Mac, Numba per i PC Intel/AMD).
+
+Il codice VB.NET e QB originale è invariato.
