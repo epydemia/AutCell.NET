@@ -21,6 +21,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 7 | 3 dic | [`2026-12-03-evolutivo-membrana`](2026-12-03-evolutivo-membrana/README.md) | Pi 4 | giro evolutivo con la membrana; robustezza sui semi |
 | 8 | 3 dic | [`2026-12-03-fitness-v4`](2026-12-03-fitness-v4/README.md) | Mac M1 | una fitness che non scambi una gobba per un 1/f |
 | 9 | 3 dic | [`2026-12-03-velocita`](2026-12-03-velocita/README.md) | Pi 4, Mac M1 | quanto si può accelerare la simulazione? |
+| 10 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
 
 ## L'obiettivo
 
