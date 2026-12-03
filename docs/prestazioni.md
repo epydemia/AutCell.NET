@@ -62,6 +62,35 @@ guadagno ed è stato scartato.
 - Le misure registrate a ogni ciclo pesano: con Numba a 32³ si passa da 10 a 15 ms/ciclo
   con `weight_stats_every = 1`. Per run lunghi conviene `weight_stats_every` ≥ 100.
 
+## Misure su Mac Apple M1
+
+Misure del 3 dicembre 2026 su Mac Apple M1 (8 core: 4 di prestazione e 4 di efficienza,
+16 GB), Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68. Stessa configurazione e stesso
+script (`bench.py` con `BENCH=stats`). Tra parentesi il Raspberry Pi 4 della tabella
+sopra.
+
+| lato | NumPy | Numba, 1 thread | Numba, 4 thread | Numba, 8 thread |
+|---|---|---|---|---|
+| 16 | 0,62 (8,8) | 0,50 | 0,21 (1,6) | 0,23 |
+| 32 | 6,4 (50) | 3,7 | 1,11 (10) | 1,11 |
+| 48 | 22,8 (172) | 14,6 | 3,6 (33) | 3,5 |
+| 64 | 58,7 (472) | 29,3 | 8,4 (67) | 8,25 |
+
+- L'M1 è **8–9 volte più veloce** del Pi 4 con entrambi i backend.
+- Numba con 4 thread è 6–7 volte più veloce di NumPy, come sul Pi.
+- Da 4 a 8 thread non si guadagna nulla: i core in più sono di efficienza e il kernel è
+  limitato dalla banda di memoria (~30 M neuroni·ciclo/s da 32³ in su).
+- Molte simulazioni in parallelo (algoritmo genetico), 32³, Numba a 1 thread per
+  processo:
+
+  | configurazione | ms/ciclo per processo | throughput totale |
+  |---|---|---|
+  | 1 processo × 4 thread | 1,11 | ~900 cicli/s |
+  | 4 processi × 1 thread | ~4,2 | ~960 cicli/s |
+  | 8 processi × 1 thread | 6,1–8,8 | ~1.150 cicli/s |
+
+  Per il GA sull'M1 conviene quindi usare 8 processi con `NUMBA_NUM_THREADS=1`.
+
 ## Ottimizzazioni ancora possibili
 
 - Calcolare |w| medio dentro il kernel (gratis, i pesi sono già in cache).

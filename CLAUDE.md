@@ -110,8 +110,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Numba con 4 thread: 1,6 / 10 / 33 ms (tabella in `docs/prestazioni.md`). NumPy è
   limitato dalla banda di memoria: riscriverlo "in place" non aiuta. Modalità frequenza
   circa 4 volte più lenta in NumPy.
-- Prestazioni su Mac Apple M1, backend NumPy (8 core, 16 GB, Python 3.13 di Homebrew; 3 dicembre 2026),
-  modalità ampiezza: 16³ 0,84 ms/ciclo, 32³ 7,7 ms, 48³ 27,5 ms (circa 7–12 volte il Pi 4);
-  frequenza circa 2 volte più lenta; la membrana non costa nulla. In parallelo conviene
-  usare 4 processi: con 8 il throughput totale resta uguale a 32³ e 48³ (~360 e ~100
-  cicli/s), per la banda di memoria e i 4 core di efficienza.
+- Prestazioni su Mac Apple M1 (8 core di cui 4 di efficienza, 16 GB, Python 3.13 di
+  Homebrew, Numba 0.68; 3 dicembre 2026), ricetta della membrana con
+  `weight_stats_every = 100`: NumPy 16³ 0,62 ms/ciclo, 32³ 6,4, 48³ 23, 64³ 59; Numba
+  con 4 thread 0,21 / 1,11 / 3,6 / 8,4 ms (8–9 volte il Pi 4, 6–7 volte NumPy). Con 8
+  thread non si guadagna nulla. Per il GA: **8 processi × `NUMBA_NUM_THREADS=1`** danno
+  ~1.150 cicli/s totali a 32³, contro ~960 con 4 processi e ~900 con 1 processo × 4
+  thread. In NumPy la modalità frequenza è circa 2 volte più lenta, la membrana non
+  costa nulla, e oltre 4 processi il throughput non cresce.

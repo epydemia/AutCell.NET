@@ -422,19 +422,19 @@ docs/model.md
   al seme casuale (5 run su 20 con un vero spettro da EEG). Nel frattempo la fitness è
   arrivata alla v4, che non scambia più una gobba spettrale per un 1/f
   ([sintesi](docs/esperimenti/README.md#dopo-la-baseline-la-membrana-con-memoria)).
-- Prestazioni del modello NumPy (modalità ampiezza, un processo):
-
-  | rete | Raspberry Pi 4 | Mac M1 |
-  |---|---|---|
-  | 16³ | 10 ms/ciclo | 0,84 ms/ciclo |
-  | 32³ | 56 ms/ciclo | 7,7 ms/ciclo |
-  | 48³ | 200 ms/ciclo | 27,5 ms/ciclo |
-
-  La modalità frequenza costa 2–4 volte tanto, la membrana nulla. In parallelo
-  conviene usare 4 processi: oltre, le reti grandi sono limitate dalla banda di memoria.
 - **Backend Numba** (`run.backend = "numba"`, [`docs/prestazioni.md`](docs/prestazioni.md)):
-  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy sul Raspberry Pi 4 (32³:
-  10 ms/ciclo con 4 thread).
+  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy. Prestazioni in ms/ciclo
+  (ricetta della membrana, `weight_stats_every = 100`, Numba con 4 thread):
+
+  | rete | Pi 4 NumPy | Pi 4 Numba | M1 NumPy | M1 Numba |
+  |---|---|---|---|---|
+  | 16³ | 8,8 | 1,6 | 0,62 | 0,21 |
+  | 32³ | 50 | 10 | 6,4 | 1,11 |
+  | 48³ | 172 | 33 | 22,8 | 3,6 |
+  | 64³ | 472 | 67 | 58,7 | 8,4 |
+
+  Per molte simulazioni in parallelo sull'M1 conviene usare 8 processi con
+  `NUMBA_NUM_THREADS=1`.
 - Prossimi passi: algoritmo genetico con fitness v4 valutato su più semi; misura della
   **capacità di apprendere** (memoria degli ingressi, reservoir computing); poi backend
   MLX per la GPU del Mac.
