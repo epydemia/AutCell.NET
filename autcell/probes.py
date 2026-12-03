@@ -14,8 +14,10 @@ class Recorder:
 
     SERIES = ("global_activity", "mean_activity", "alive", "mean_theta", "mean_abs_w")
 
-    def __init__(self, topo: Topology, electrodes, histogram_every: int, record_weights: bool, w_max: float):
+    def __init__(self, topo: Topology, electrodes, histogram_every: int, record_weights: bool, w_max: float,
+                 weight_stats_every: int = 1):
         self.topo = topo
+        self.weight_stats_every = weight_stats_every
         self.electrodes = [tuple(e) for e in electrodes]
         self.histogram_every = histogram_every
         self.record_weights = record_weights
@@ -32,7 +34,11 @@ class Recorder:
         d["mean_activity"].append(gl / max(n_alive, 1))
         d["alive"].append(n_alive)
         d["mean_theta"].append(float(theta[alive].mean()) if n_alive else 0.0)
-        d["mean_abs_w"].append(float(np.abs(w).mean(dtype=np.float64)))
+        # |w| medio legge tutti i pesi: con weight_stats_every > 1 solo ogni N cicli (NaN negli altri)
+        if t % self.weight_stats_every == 0:
+            d["mean_abs_w"].append(float(np.abs(w).mean(dtype=np.float64)))
+        else:
+            d["mean_abs_w"].append(float("nan"))
         if self.electrodes:
             idx = tuple(np.array(self.electrodes).T)
             d["electrode_y"].append(y[idx].copy())

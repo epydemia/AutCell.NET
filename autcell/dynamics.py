@@ -8,12 +8,27 @@ from .config import ApoptosisConfig, NeuronConfig
 from .topology import Topology
 
 
-def presynaptic(topo: Topology, buf: np.ndarray, t: int) -> np.ndarray:
-    """p[a, i] = y(i + d_a, t - level_a): attività presinaptica ritardata (§2)."""
-    L = buf.shape[0]
-    out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
+def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None = None) -> np.ndarray:
+    """p[a, i] = y(i + d_a, t - level_a): attività presinaptica ritardata (§2).
+
+    Per ogni livello di ritardo la griglia viene allargata una volta sola con un
+    "alone" di ``levels`` celle (copie periodiche o zeri con bordi aperti); ogni
+    sinapsi è poi una semplice finestra di quella griglia, copiata in ``out``
+    (riusabile tra un ciclo e l'altro per non allocare memoria).
+    """
+    L, lv = buf.shape[0], topo.levels
+    if out is None:
+        out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
+    n0, n1, n2 = buf.shape[1:]
+    mode = "wrap" if topo.periodic else "constant"
+    padded = {}
     for a, (d, lvl) in enumerate(zip(topo.offsets, topo.level_of)):
-        out[a] = topo.shift(buf[(t - lvl) % L], d)
+        lvl = int(lvl)
+        if lvl not in padded:
+            padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)
+        g = padded[lvl]
+        x, y, z = (lv + int(c) for c in d)
+        np.copyto(out[a], g[x:x + n0, y:y + n1, z:z + n2])
     return out
 
 

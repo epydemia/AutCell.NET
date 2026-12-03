@@ -22,9 +22,12 @@ class Simulation:
         self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
         self.state = state if state is not None else init_state(config, self.topo)
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
+        # buffer dei presinaptici, riusato a ogni ciclo
+        self._p = np.empty((self.topo.K, *self.topo.shape), np.float32)
         r = config.run
         self.recorder = Recorder(
-            self.topo, r.electrodes, r.histogram_every, r.record_electrode_weights, config.plasticity.w_max
+            self.topo, r.electrodes, r.histogram_every, r.record_electrode_weights, config.plasticity.w_max,
+            r.weight_stats_every,
         )
 
     # ------------------------------------------------------------------ ciclo
@@ -34,7 +37,7 @@ class Simulation:
         t = s.t
 
         # 1. attività presinaptiche ritardate
-        p = dynamics.presynaptic(topo, s.buf, t)
+        p = dynamics.presynaptic(topo, s.buf, t, out=self._p)
         counts = dynamics.presynaptic_counts(topo, s.active_count) if nc.mode == "frequency" else None
 
         # 2. attivazione

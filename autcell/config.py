@@ -156,12 +156,18 @@ class RunConfig:
     checkpoint_every_s: float = 600.0
     electrodes: list[tuple[int, int, int]] = field(default_factory=list)
     record_electrode_weights: bool = False
+    weight_stats_every: int = 1
+    backend: str = "numpy"
 
     def validate(self, shape: tuple[int, int, int]) -> None:
         if self.steps < 0:
             raise ConfigError("run.steps deve essere >= 0")
         if self.histogram_every < 0:
             raise ConfigError("run.histogram_every deve essere >= 0 (0 = mai)")
+        if self.weight_stats_every < 1:
+            raise ConfigError("run.weight_stats_every deve essere >= 1")
+        if self.backend not in ("numpy", "numba"):
+            raise ConfigError("run.backend deve essere 'numpy' o 'numba'")
         electrodes = []
         for e in self.electrodes:
             if len(e) != 3:
