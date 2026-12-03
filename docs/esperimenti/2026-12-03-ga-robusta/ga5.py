@@ -1,7 +1,11 @@
 """Giro evolutivo 5, "GA robusta": ogni individuo valutato su più semi, fitness = minimo.
 
-Uso: python ga5.py CARTELLA_OUT [generazioni] [popolazione] [cicli] [scarto] [processi]
+Uso: python ga5.py CARTELLA_OUT [generazioni] [popolazione] [cicli] [scarto] [processi] [--riprendi]
 Default: 8 generazioni da 12, 32³, 10.000 cicli di cui i primi 1.500 scartati, 8 processi.
+Con --riprendi ricarica i risultati già salvati in CARTELLA_OUT (semi.jsonl, individui.jsonl,
+meta.json) e ripercorre il GA dallo stesso seme casuale: le popolazioni sono le stesse del
+run interrotto (ogni scelta dipende solo dai risultati, che sono in cache) e si calcolano
+solo i run mancanti. Versione e hardware restano quelli del lancio originale.
 
 Rispetto a ga4.py (giro 4, cartella 2026-12-03-evolutivo-membrana):
 - fitness EEG v4 (eegscore4.py) × cancello sul caos (λ 0,02–0,2, gemelli con V);
@@ -160,6 +164,8 @@ def fmt(r):
 
 
 if __name__ == "__main__":
+    RIPRENDI = "--riprendi" in sys.argv
+    sys.argv = [a for a in sys.argv if a != "--riprendi"]
     OUT = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
     GENS = int(sys.argv[2]) if len(sys.argv) > 2 else 8
     POP = int(sys.argv[3]) if len(sys.argv) > 3 else 12
@@ -168,10 +174,18 @@ if __name__ == "__main__":
     nproc = int(sys.argv[6]) if len(sys.argv) > 6 else 8
     meta = dict(versione=versione(), hardware=hardware(nproc), fitness_fn="eegscore4.py", backend="numba",
                 lato=SIDE, cicli=steps, scarto=skip)
-    json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
+    seed_cache, ind_cache = {}, {}
+    if RIPRENDI:
+        meta = json.load(open(os.path.join(OUT, "meta.json")))
+        for f, c, k in (("semi.jsonl", seed_cache, lambda r: (r["key"], r["seed"])), ("individui.jsonl", ind_cache, lambda r: r["ikey"])):
+            p = os.path.join(OUT, f)
+            if os.path.exists(p):
+                for r in map(json.loads, open(p)): c[k(r)] = r
+        print(f"RIPRESA: {len(seed_cache)} run e {len(ind_cache)} individui già calcolati", flush=True)
+    else:
+        json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
     print("META", json.dumps(meta, ensure_ascii=False), flush=True)
     random.seed(2030)
-    seed_cache, ind_cache = {}, {}
     pop = seed_population()
     t_start = time.time()
     with Pool(nproc) as pool, open(os.path.join(OUT, "individui.jsonl"), "a") as fo, \
