@@ -15,6 +15,7 @@ Ogni cartella contiene il README dettagliato, gli script, i dati grezzi e i graf
 | 2–3 dic | [`2026-12-03-evolutivo-eeg-giro2`](2026-12-03-evolutivo-eeg-giro2/README.md) | e con una fitness onesta e il caos vincolato? |
 | 3 dic | [`2026-12-03-evolutivo-eeg-giro3`](2026-12-03-evolutivo-eeg-giro3/README.md) | la soglia additiva sblocca le fluttuazioni lente? |
 | 3 dic | [`2026-12-03-scala-32-48`](2026-12-03-scala-32-48/README.md) | le reti migliori reggono su griglie più grandi? |
+| 3 dic | [`2026-12-03-membrana-test`](2026-12-03-membrana-test/README.md) | *dopo la baseline*: la membrana con memoria porta l'1/f? |
 
 ## L'obiettivo
 
