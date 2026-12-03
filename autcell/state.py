@@ -20,6 +20,12 @@ class State:
     alive: np.ndarray  # (*shape) bool
     conc: np.ndarray  # (*shape) f32: concentrazione del fattore di retrodiffusione
     w: np.ndarray  # (K, *shape) f32: w[a, i] peso dal neurone i + d_a al neurone i
+    v: np.ndarray | None = None  # (*shape) f32: potenziale di membrana integrato (§3.2)
+
+    def __post_init__(self) -> None:
+        # checkpoint precedenti alla membrana con memoria: potenziale nullo
+        if self.v is None:
+            self.v = np.zeros(self.theta.shape, dtype=np.float32)
 
     def arrays(self) -> dict[str, np.ndarray]:
         return {f.name: getattr(self, f.name) for f in fields(self) if f.name != "t"}
@@ -68,4 +74,5 @@ def init_state(config: Config, topo: Topology) -> State:
         alive=np.ones(shape, dtype=bool),
         conc=np.zeros(shape, dtype=np.float32),
         w=w,
+        v=np.zeros(shape, dtype=np.float32),
     )

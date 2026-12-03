@@ -74,13 +74,21 @@ l'aggiornamento è **sincrono** e completamente parallelo.
 ### 3.2 Risposta
 
 ```
-net(i) = g · Σ_a w[a, i] · u[a, i]
-y(i)   = σ((net(i) − θ(i)) / s),     σ(z) = 1 / (1 + e^(−z))
+net(i)  = g · Σ_a w[a, i] · u[a, i]
+V(i, t) = (1 − α_m) · V(i, t−1) + α_m · net(i, t)
+y(i)    = σ((V(i) − θ(i)) / s),     σ(z) = 1 / (1 + e^(−z))
 ```
 
 - `g` = guadagno (`gain`, originale `sga`, 1–10);
 - `s` = pendenza della sigmoide (`slope`, originale `ar`, 1 ripida … 8 dolce);
-- i neuroni morti hanno `y = 0`.
+- `α_m` = `membrane_alpha` in (0, 1]: **membrana con memoria** (integratore con
+  perdita). `V` è il potenziale di membrana; con `α_m = 1` (default) `V = net` e il
+  neurone risponde istantaneamente, come nell'originale. Con `α_m < 1` il potenziale
+  si carica e si scarica con costante di tempo `τ_m ≈ 1/α_m` cicli: è un filtro
+  passa-basso del primo ordine sull'ingresso. Un ingresso che alterna a ogni ciclo
+  viene attenuato di `α_m / (2 − α_m)` (0,11 con `α_m = 0,2`). Motivazione e paralleli
+  biologici: [`membrana.md`](membrana.md);
+- i neuroni morti hanno `y = 0` e `V = 0`.
 
 > Originale: `nt = sga · Σ w·u / 1e8` (pesi e attività in unità 10⁴) e
 > `θ = s(0)/100`: stessa formula in unità reali.
@@ -111,7 +119,7 @@ Valore iniziale: `θ₀ = 0,1` (originale `s(0) = 10`).
 ### 3.4 Apoptosi
 
 Un neurone che per `cla` cicli consecutivi ha **ingresso quasi nullo**
-(`|net| < net_level`, default 1) e **soglia quasi nulla** (`θ < theta_level`,
+(`|V| < net_level`, default 1; `V = net` senza memoria di membrana) e **soglia quasi nulla** (`θ < theta_level`,
 default 0,02) muore: da quel momento emette 0, non si aggiorna e le sue sinapsi
 afferenti restano congelate. `cla = 0` disattiva l'apoptosi.
 
@@ -235,7 +243,8 @@ Per ogni ciclo `t`:
 
 1. lettura delle attività ritardate `p[a, i]` (§2) e, in modalità frequenza, dei
    contatori `c` dei presinaptici;
-2. ingresso `u`, `net`, attività `y` (§3.1–3.2), `y = 0` per i morti;
+2. ingresso `u`, `net`, potenziale `V` e attività `y` (§3.1–3.2), `y = V = 0` per i
+   morti;
 3. aggiornamento di soglie, contatori di attività e apoptosi (§3.3–3.4);
 4. scrittura di `y` nel buffer dei ritardi;
 5. plasticità (§4) e applicazione di `Δw`;
@@ -280,6 +289,7 @@ ciclo e, se richiesto, i pesi afferenti.
 | | `theta_min` | — | 0,001 | |
 | | `threshold_step` | — | 0,1 | `α`, solo regola additiva |
 | | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
+| | `membrane_alpha` | — | 1,0 | `α_m` in (0, 1], 1 = senza memoria |
 | `apoptosis` | `cycles` | `cla` | 50 | 0 = disattivata |
 | | `net_level` | 1 | 1,0 | |
 | | `theta_level` | 0,02 | 0,02 | |
@@ -318,6 +328,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | Retrodiffusione | seconda parte con indici errati | diffusione esplicita del campo `C` |
 | Neuroni morti | emettono le ultime attività | emettono 0, sinapsi congelate |
 | Soglia | può bloccarsi a 0 | limite inferiore `θ_min`, regola alternativa |
+| Membrana | risposta istantanea | opzionale con memoria (`membrane_alpha`) |
 | Segno dei pesi | preservato solo di fatto | `preserve_sign` esplicito |
 | Tassi di Kandel e retrodiffusione | saturano i pesi in pochi cicli | ridotti (0,01 e 0,001) |
 | Griglia | solo cubo periodico | `n0×n1×n2`, bordi periodici o aperti |

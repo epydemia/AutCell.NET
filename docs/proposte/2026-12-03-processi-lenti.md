@@ -1,6 +1,8 @@
 # Proposta: processi lenti nel modello (3 dicembre 2026)
 
-Stato: **proposta, non implementata**. Nasce dai tre giri evolutivi del 2–3 dicembre
+Stato: la modifica 1 (membrana con memoria) è **implementata**, sul potenziale di membrana
+invece che sull'uscita: vedi [`../membrana.md`](../membrana.md). Le modifiche 2–4 sono
+ancora proposte. Nasce dai tre giri evolutivi del 2–3 dicembre
 ([griglia](../esperimenti/2026-12-02-sweep-griglia/README.md),
 [giro 1](../esperimenti/2026-12-02-evolutivo-eeg/README.md),
 [giro 2](../esperimenti/2026-12-03-evolutivo-eeg-giro2/README.md),
@@ -31,6 +33,10 @@ Diagnosi:
 ## Modifiche proposte, in ordine di priorità
 
 ### 1. Membrana con memoria (integrazione con perdita)
+
+> Implementata in forma diversa da quella scritta qui sotto: il filtro è sul potenziale
+> `V` (prima della sigmoide), come nel modello biologico, non sull'uscita `y`. Dettagli
+> in [`../membrana.md`](../membrana.md).
 
 ```
 y(t) = (1 − α) · y(t−1) + α · σ((g·Σw·u − θ) / s)

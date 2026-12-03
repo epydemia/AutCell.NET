@@ -73,6 +73,7 @@ class NeuronConfig:
     theta_min: float = 1e-3
     threshold_step: float = 0.1
     fm_active_level: float = 0.1
+    membrane_alpha: float = 1.0
 
     def validate(self) -> None:
         if self.mode not in ("amplitude", "frequency"):
@@ -87,6 +88,8 @@ class NeuronConfig:
             raise ConfigError("neuron.spike_level deve essere > 0")
         if self.theta_min < 0:
             raise ConfigError("neuron.theta_min deve essere >= 0")
+        if not 0 < self.membrane_alpha <= 1:
+            raise ConfigError("neuron.membrane_alpha deve essere in (0, 1] (1 = membrana senza memoria)")
 
 
 @dataclass

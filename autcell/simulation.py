@@ -39,8 +39,9 @@ class Simulation:
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc)
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v)
         y = np.where(s.alive, y, np.float32(0.0))
+        s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
         # 3. soglia, contatori, apoptosi (solo neuroni vivi)
         theta = np.where(s.alive, dynamics.update_threshold(s.theta, y, nc, cfg.init.theta0), s.theta)
