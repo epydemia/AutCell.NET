@@ -1,0 +1,71 @@
+RETE #2 lato 48: λ=+0.706 (63.6 min) | globale: fit=0.000 β=-1.46 H=0.70 | elettrodo_r6: fit=0.000 β=-1.26 H=0.67 | elettrodo_r3: fit=0.000 β=-1.38 H=0.68
+RETE #1 lato 48: λ=+0.265 (63.9 min) | globale: fit=0.196 β=-1.70 H=0.84 | elettrodo_r6: fit=0.175 β=-2.15 H=0.45 | elettrodo_r3: fit=0.000 β=-3.24 H=0.54
+RETE #1 lato 32: λ=+0.173 (19.2 min) | globale: fit=0.397 β=-1.66 H=0.85 | elettrodo_r6: fit=0.540 β=-0.46 H=0.65 | elettrodo_r3: fit=0.460 β=-0.45 H=0.59
+RETE #3 lato 48: λ=+0.629 (95.3 min) | globale: fit=0.000 β=-1.40 H=0.67 | elettrodo_r6: fit=0.000 β=-1.44 H=0.64 | elettrodo_r3: fit=0.000 β=-1.37 H=0.64
+RETE #4 lato 48: λ=+0.515 (99.5 min) | globale: fit=0.000 β=-1.46 H=0.73 | elettrodo_r6: fit=0.000 β=-1.56 H=0.28 | elettrodo_r3: fit=0.000 β=-2.00 H=0.24
+RETE #2 lato 32: λ=+0.555 (19.5 min) | globale: fit=0.000 β=-1.48 H=0.70 | elettrodo_r6: fit=0.000 β=-1.23 H=0.69 | elettrodo_r3: fit=0.000 β=-1.17 H=0.68
+RETE #5 lato 32: λ=+0.398 (18.3 min) | globale: fit=0.010 β=-1.55 H=0.69 | elettrodo_r6: fit=0.007 β=-1.57 H=0.63 | elettrodo_r3: fit=0.007 β=-1.29 H=0.60
+RETE #3 lato 32: λ=+0.440 (27.8 min) | globale: fit=0.002 β=-1.53 H=0.71 | elettrodo_r6: fit=0.002 β=-1.22 H=0.68 | elettrodo_r3: fit=0.002 β=-1.23 H=0.68
+RETE #5 lato 48: λ=+0.572 (59.4 min) | globale: fit=0.000 β=-1.58 H=0.65 | elettrodo_r6: fit=0.000 β=-1.47 H=0.67 | elettrodo_r3: fit=0.000 β=-1.56 H=0.65
+RETE #4 lato 32: λ=+0.276 (24.5 min) | globale: fit=0.309 β=-1.23 H=0.74 | elettrodo_r6: fit=0.219 β=-1.33 H=0.63 | elettrodo_r3: fit=0.173 β=-1.19 H=0.49
+FINE
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 371, in _run_finalizers
+    finalizer()
+    ~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/util.py", line 295, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+  File "/usr/lib/python3.14/multiprocessing/synchronize.py", line 86, in _cleanup
+    sem_unlink(name)
+    ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
