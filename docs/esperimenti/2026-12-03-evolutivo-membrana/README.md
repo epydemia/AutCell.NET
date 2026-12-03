@@ -78,7 +78,9 @@ guadagno 18 e α 0,35 prende EEG 1,00 ma il suo spettro **non è 1/f**: è una "
 larga intorno a 0,07 cicli⁻¹ con il fondo piatto alle frequenze basse. Il fit robusto
 del fondo, che ignora i picchi, la interpreta come pendenza. Il seme 2 invece mostra un
 vero 1/f, con lunghe pause quiete alternate a raffiche (stati up/down); il seme 3 un 1/f
-con un picco netto. Quindi la fitness v3 confonde ancora un ritmo a banda larga con un
+con un picco netto (*correzione*: a risoluzione più alta anche il seme 3 è una gobba, vedi
+[fitness v4](../2026-12-03-fitness-v4/README.md); lì i run da EEG vero risultano 5 su 20,
+non 13). Quindi la fitness v3 confonde ancora un ritmo a banda larga con un
 fondo 1/f: va migliorata (ad esempio misurando β solo sotto il picco, o controllando che
 la potenza alle frequenze più basse sia davvero la più alta).
 
