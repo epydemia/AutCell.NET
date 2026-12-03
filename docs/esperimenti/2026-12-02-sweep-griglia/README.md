@@ -1,5 +1,7 @@
 # Sweep a griglia, 2 dicembre 2026
 
+Versione: `f92ff76` (branch `claude/keen-fermi-6c1ri5`), backend NumPy, Raspberry Pi 4; misure in `sweep.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
 Prima esplorazione sistematica dei parametri neuronali, per cercare una
 configurazione **viva, al bordo del caos e con un'attività simile a un EEG**,
 candidata per esperimenti di apprendimento.

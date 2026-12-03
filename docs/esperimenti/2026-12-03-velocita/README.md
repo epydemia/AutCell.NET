@@ -1,5 +1,7 @@
 # Ottimizzazione della velocità, 3 dicembre 2026
 
+Versione: `853a548` (passo 1) e `5f1ac65` (passo 2), branch `claude/velocita`; Raspberry Pi 4 e Mac M1 (`eb5f715`). *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
 Risultati e spiegazioni in [`../../prestazioni.md`](../../prestazioni.md).
 
 - `bench.py`: ms/ciclo per lato (`python bench.py numpy|numba 16 32 48`; `REPO=…` per

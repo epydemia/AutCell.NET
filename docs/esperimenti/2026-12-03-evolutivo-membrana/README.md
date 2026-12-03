@@ -1,5 +1,7 @@
 # Giro evolutivo 4: membrana con memoria, 3 dicembre 2026
 
+Versione: `812fc37` (branch `claude/membrana`), backend NumPy, Raspberry Pi 4, fitness `eegscore3.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
 Seguito del [primo test della membrana](../2026-12-03-membrana-test/README.md). Primo
 giro evolutivo con il modello modificato ([`membrana.md`](../../membrana.md)).
 

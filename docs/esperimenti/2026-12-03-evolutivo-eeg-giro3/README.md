@@ -1,5 +1,7 @@
 # Sweep evolutivo, giro 3 (soglia additiva, fitness v3), 3 dicembre 2026
 
+Versione: `f92ff76` (branch `claude/keen-fermi-6c1ri5`), backend NumPy, Raspberry Pi 4, fitness `eegscore3.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
 Seguito di [`../2026-12-03-evolutivo-eeg-giro2`](../2026-12-03-evolutivo-eeg-giro2/README.md).
 
 ## Impostazione

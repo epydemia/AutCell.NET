@@ -1,5 +1,7 @@
 # Primo test della membrana con memoria, 3 dicembre 2026
 
+Versione: `812fc37` (branch `claude/membrana`), backend NumPy, Raspberry Pi 4, fitness `eegscore3.py` (nella cartella del giro 3). *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
 Prima prova della [membrana con memoria](../../membrana.md) (`neuron.membrane_alpha`)
 sulle reti della [baseline](../README.md), 16³, 4.000 cicli, fitness v3, λ con il
 metodo corretto esteso al potenziale `V`.
