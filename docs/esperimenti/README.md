@@ -24,6 +24,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 10 | 3 dic | [`2026-12-03-ga-robusta`](2026-12-03-ga-robusta/README.md) | Mac M1 | una ricetta robusta su 4 semi, a 32³? |
 | 11 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
 | 12 | 3 dic | [`2026-12-03-nonlineare`](2026-12-03-nonlineare/README.md) | Pi 4 | con compiti non lineari (NARMA-10, XOR ritardato) il massimo si sposta verso il caos? |
+| 13 | 3 dic | [`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md) | Pi 4 | esiste una rete con spettro da EEG **e** memoria? (giro 6 e mappa) |
 
 ## L'obiettivo
 
@@ -55,6 +56,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 10 (GA robusta a 32³) | **nessuna rete robusta**: a 32³ la ricetta è troppo caotica e perde gli stati up/down; il transitorio dura ~4.000 cicli e la fitness v4 premia rampe e derive (quarto imbroglio) |
 | esperimento 11 (memory capacity) | la memoria degli ingressi **cala con il caos**: massima nelle reti ordinate ma vive (MC ≈ 25), minima nella ricetta EEG (MC 3–5) |
 | esperimento 12 (compiti non lineari) | anche capacità quadratica, XOR ritardato e NARMA-10 sono **massimi nelle reti ordinate ma vive** e calano con il caos: il massimo non si sposta |
+| esperimento 13 (giro 6, EEG × memoria) | **nessuna rete con entrambe**: le reti da EEG hanno MC ≤ 5,6, quelle con MC ≥ 10 hanno EEG ≈ 0; il "migliore" è di nuovo una rampa (quinto imbroglio). Ipotesi: sincronia (EEG) contro diversità (memoria) |
 
 ## Prima parte: il modello originale
 
