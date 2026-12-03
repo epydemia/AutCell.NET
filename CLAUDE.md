@@ -1,0 +1,95 @@
+# AutCell — note per Claude Code
+
+Questo file viene letto all'avvio da Claude Code, su qualunque macchina. Contiene lo
+stato del lavoro, le regole e le trappole note. **Tienilo aggiornato** alla fine di ogni
+blocco di lavoro (stato, prossimi passi, nuove lezioni).
+
+Lingua: il proprietario scrive in italiano. Rispondi in italiano; documentazione e
+messaggi di commit in italiano.
+
+## Il progetto
+
+AutCell nasce nel 2002 (QuickBASIC, poi VB.NET nel 2015) come simulazione di un
+cervello: automa cellulare 3D di neuroni con soglia adattiva, ritardi assonali e
+plasticità sinaptica. Il pacchetto Python `autcell/` è la riscrittura di riferimento in
+NumPy. Il codice VB.NET e QB originale (`AutCell_*`, `OriginalQB`, `ViewPortOpenGL`) è
+storico: **non modificarlo**.
+
+- Piano generale e fasi: `README.md`
+- Specifica del modello: `docs/model.md`
+- Esperimenti (sintesi e indice): `docs/esperimenti/README.md`
+- Membrana con memoria (motivazione biologica): `docs/membrana.md`
+- Proposte di modifiche future: `docs/proposte/`
+
+## Obiettivo attuale
+
+Trovare configurazioni che siano: **vive**; **debolmente caotiche** (λ ≈ 0,02–0,2 per
+ciclo), così da poter apprendere; con un'attività globale **simile a un EEG umano a
+riposo** (fondo 1/f^β con β 1–2, ritmo con ampiezza che va e viene). Poi verificare che
+sappiano **apprendere** (memoria degli ingressi, reservoir computing).
+
+## Stato (aggiornato al 3 dicembre 2026)
+
+- Tag `originale-2015`: codice VB.NET di partenza. Tag `baseline-2026-12-03`: master con
+  modello NumPy ed esperimenti prima delle modifiche alla dinamica.
+- **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
+  negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
+- Branch **`claude/membrana`** (non ancora in master): `neuron.membrane_alpha`,
+  potenziale di membrana con perdita `V = (1 − α)·V_prec + α·net`, `y = σ((V − θ)/s)`.
+  α = 1 (default) è identico alla baseline bit per bit. Anche `autcell lyapunov` è stato
+  corretto (vale per tutto lo stato).
+- Risultati con la membrana (`docs/esperimenti/2026-12-03-membrana-test/`,
+  `2026-12-03-evolutivo-membrana/`):
+  - ricetta: guadagno 18–33, **α 0,29–0,35**, inibizione 65%, refrattario 2,6, pendenza
+    ~3,3, solo Hebb, modalità ampiezza, soglia moltiplicativa → β 1,3–2,0, λ 0,07–0,15;
+  - **fragile**: con altri semi casuali 13 run su 20 hanno uno spettro da EEG, ma λ varia
+    da 0,003 a 0,50 e circa 1 su 4 si congela lentamente (il seme 4 uccide tutte le reti).
+
+## Prossimi passi proposti
+
+1. GA con ogni individuo valutato su 3–4 semi (fitness = media o minimo).
+2. Correggere la fitness: oggi scambia una "gobba" larga con fondo piatto per un 1/f
+   (vedi README di `2026-12-03-evolutivo-membrana`).
+3. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
+4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
+5. Merge di `claude/membrana` in master quando il proprietario lo chiede.
+
+## Regole di lavoro
+
+- **Ogni fitness viene aggirata**: è successo tre volte (spettro bianco con caos forte;
+  alternanza di periodo 2 con deriva; gobba larga presa per 1/f). Prima di annunciare un
+  vincitore, **guarda la traccia e lo spettro**.
+- Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
+  oscillazione pura).
+- Documenta ogni esperimento in `docs/esperimenti/AAAA-MM-GG-nome/` con README (perché,
+  impostazione, risultati, limiti, prossimi passi), script, dati grezzi e grafici, e
+  aggiungilo all'indice in `docs/esperimenti/README.md`.
+- Durante run lunghi il proprietario vuole aggiornamenti intermedi.
+- Merge in master e tag solo su richiesta esplicita del proprietario.
+- Commit su un branch, non direttamente su master.
+
+## Ambiente e trappole note
+
+- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev]' matplotlib`;
+  test con `.venv/bin/python -m pytest -q` (57 test).
+- Gli script degli esperimenti si aspettano il repo in `~/dev/AutCell.NET` (variabile
+  `REPO`) e cartelle di output relative: adattali se il percorso è diverso.
+- Sostituzioni di configurazione: `autcell.cli._load_config(path, ["neuron.gain=6", …])`.
+  Attenzione: `init.excitatory_inhibitory` (in `configs/default.toml`) prevale su
+  `init.inhibitory_fraction`; per cambiare l'inibizione usa
+  `init.excitatory_inhibitory=[1-inh,inh]`.
+- λ con il metodo dei gemelli: rinormalizza tutte le variabili continue (`buf`, `theta`,
+  `w`, `conc` e, con la membrana, `v`) e riallinea a ogni ciclo `active_count`,
+  `quiet_count` e `alive` della copia. Senza, la stima esplode in modalità frequenza o con
+  la retrodiffusione.
+- Il caos **cresce con la dimensione della rete** (λ da 0,1 a 16³ a 0,3–0,7 a 48³): i
+  parametri vanno tarati alla dimensione finale.
+- Con la membrana l'attività sale lentamente per ~1.000 cicli: scarta almeno 1.500 cicli
+  di transitorio; le pause quiete non sono morte (criterio di congelamento su finestre
+  lunghe).
+- Python 3.14: `multiprocessing` usa forkserver, serve la guardia
+  `if __name__ == "__main__":`; imposta `OMP_NUM_THREADS=1` con più processi.
+- Non usare `pkill -f` con un pattern che compare nella tua stessa riga di comando.
+- Prestazioni su Raspberry Pi 4 (modalità ampiezza): 16³ 10 ms/ciclo, 32³ 56 ms, 48³
+  200 ms; modalità frequenza circa 4 volte più lenta; con 4 processi le reti grandi sono
+  limitate dalla banda di memoria.
