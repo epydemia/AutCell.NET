@@ -1,6 +1,6 @@
 # Membrana con memoria: perché e quali paralleli con il cervello
 
-Modifica introdotta dopo la [baseline del 3 dicembre 2026](esperimenti/README.md),
+Modifica introdotta dopo la [baseline del 3 dicembre 2026](esperimenti/README.md#la-baseline-3-dicembre-2026),
 proposta in [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
 Formula e parametro in [`model.md`](model.md) §3.2.
 

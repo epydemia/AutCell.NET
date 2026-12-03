@@ -8,6 +8,11 @@ nel listato sono corretti e ogni scelta è un parametro di configurazione.
 Notazione: `i` indica un neurone (una cella della griglia 3D), `a` una sinapsi
 afferente, `t` il ciclo. Tutte le grandezze sono `float32`.
 
+Il modello cambia quando gli esperimenti mostrano un limite. Ogni modifica è
+opzionale, ha un default che riproduce il comportamento precedente ed è descritta
+insieme al suo motivo; la cronologia è in §10. Le modifiche ancora da fare sono in
+[`proposte/`](proposte/).
+
 ---
 
 ## 1. Topologia
@@ -86,12 +91,29 @@ y(i)    = σ((V(i) − θ(i)) / s),     σ(z) = 1 / (1 + e^(−z))
   neurone risponde istantaneamente, come nell'originale. Con `α_m < 1` il potenziale
   si carica e si scarica con costante di tempo `τ_m ≈ 1/α_m` cicli: è un filtro
   passa-basso del primo ordine sull'ingresso. Un ingresso che alterna a ogni ciclo
-  viene attenuato di `α_m / (2 − α_m)` (0,11 con `α_m = 0,2`). Motivazione e paralleli
-  biologici: [`membrana.md`](membrana.md);
+  viene attenuato di `α_m / (2 − α_m)` (0,11 con `α_m = 0,2`);
 - i neuroni morti hanno `y = 0` e `V = 0`.
 
 > Originale: `nt = sga · Σ w·u / 1e8` (pesi e attività in unità 10⁴) e
 > `θ = s(0)/100`: stessa formula in unità reali.
+
+**Perché la membrana con memoria** (aggiunta il 3 dicembre 2026). Nell'originale
+tutto avviene su scale di 1–5 cicli: ritardi di un ciclo per livello, soglia con
+costante `refractory`, uscita istantanea. Gli esperimenti della baseline hanno
+trovato reti vive e debolmente caotiche, ma nessuna con lo spettro di un EEG: la
+potenza calava verso le frequenze lente (β tra −1 e −2) invece di crescere (β tra
+1 e 2), e appena si allentava la soglia le reti alternavano alto/basso a ogni
+ciclo. Senza un processo lento una rete non può produrre fluttuazioni lente. La
+membrana con perdita è il processo lento più semplice e più fedele alla biologia:
+la membrana di un neurone è un circuito RC con `τ_m` di 10–30 ms, e la formula è
+l'integrazione di Eulero di quel circuito con `α_m = Δt / τ_m`. Il filtro è sul
+potenziale `V`, prima della sigmoide, e non sull'uscita `y`, come nei modelli a
+frequenza di scarica (Wilson–Cowan): la sigmoide resta la curva frequenza–corrente,
+la soglia resta il meccanismo di refrattarietà, l'apoptosi guarda la corrente
+ricevuta. Con `α_m ≈ 0,3` (`τ_m` ≈ 3 cicli) e un guadagno 3–5 volte più alto le reti
+hanno per la prima volta un fondo 1/f con β 1,3–1,8, caos debole e stati up/down.
+Paralleli biologici e scale di tempo in [`membrana.md`](membrana.md), risultati in
+[`esperimenti/README.md`](esperimenti/README.md).
 
 ### 3.3 Soglia adattativa (refrattarietà)
 
@@ -112,7 +134,11 @@ interi la soglia poteva arrivare a 0 e restarci per sempre.
 
 Alternativa **additiva** (`threshold_rule = "additive"`):
 `θ ← θ + α·y − (θ − θ₀) / pr`, che rilassa verso `θ₀` invece di imporre
-un'attività media.
+un'attività media. È stata aggiunta perché la regola moltiplicativa è un termostato
+rapido che schiaccia le fluttuazioni lente. Negli esperimenti (giro 3) libera sì le
+fluttuazioni, ma con la risposta istantanea crea alternanze di periodo 2 (67–71%
+della potenza sopra 0,3 cicli⁻¹); con la membrana con memoria l'algoritmo genetico
+ha comunque preferito la regola moltiplicativa.
 
 Valore iniziale: `θ₀ = 0,1` (originale `s(0) = 10`).
 
@@ -250,6 +276,31 @@ Per ogni ciclo `t`:
 5. plasticità (§4) e applicazione di `Δw`;
 6. misure (§7).
 
+### 6.1 Backend
+
+Lo stesso ciclo ha due implementazioni (`run.backend`):
+
+- **`"numpy"`** (default, `simulation.py`): implementazione di riferimento,
+  vettoriale, vicina alle formule, deterministica bit per bit, supporta tutte le leggi.
+  È limitata dalla banda di memoria: ogni operazione vettoriale rilegge e riscrive
+  l'intero array dei pesi (`K × neuroni`), una dozzina di volte per ciclo.
+- **`"numba"`** (`numba_backend.py`, `pip install -e '.[fast]'`): un ciclo completo in
+  un kernel compilato e parallelo. Per ogni piano di neuroni legge i presinaptici,
+  calcola ingresso, membrana, attivazione, soglia, contatori e apoptosi e aggiorna i
+  pesi con Hebb, leggendo i pesi due volte e scrivendoli una. È 5–7 volte più veloce
+  di NumPy (misure in [`prestazioni.md`](prestazioni.md)). L'abbiamo introdotto perché
+  gli esperimenti ora richiedono molti run per configurazione (più semi casuali, run
+  più lunghi, reti più grandi). **Non è identico bit per bit** al backend NumPy
+  (ordine delle somme, calcoli intermedi in `float64`): un ciclo coincide entro
+  2·10⁻⁵, poi in una dinamica caotica le traiettorie divergono, ma le statistiche
+  coincidono. Supporta solo la legge di Hebb. Il numero di thread si regola con
+  `NUMBA_NUM_THREADS`.
+
+Nel backend NumPy la lettura dei presinaptici allarga una volta per livello la griglia
+con un "alone" di `lv` celle (copie periodiche o zeri con bordi aperti): ogni sinapsi è
+poi una finestra di quella griglia. Il risultato è identico a quello di `np.roll`, ma
+costa meno.
+
 ---
 
 ## 7. Misure
@@ -257,13 +308,32 @@ Per ogni ciclo `t`:
 Per ogni ciclo:
 - **attività globale** `A(t) = Σ_i y(i)` (il tracciato "EEG" dell'originale) e
   attività media;
-- numero di neuroni vivi, soglia media, modulo medio dei pesi.
+- numero di neuroni vivi, soglia media;
+- modulo medio dei pesi, ogni `weight_stats_every` cicli (`NaN` negli altri). Il
+  default è 1. Per run lunghi conviene 100 o più: la misura rilegge tutti i pesi, e
+  con il backend Numba a 32³ farla a ogni ciclo porta da 10 a 15 ms/ciclo.
 
 Ogni `histogram_every` cicli: **istogramma dei pesi per livello** (21 classi su
 `[−1, 1]`, come l'originale `dps`).
 
 Per gli **elettrodi** (neuroni scelti per coordinate): attività e soglia a ogni
 ciclo e, se richiesto, i pesi afferenti.
+
+### 7.1 Esponente di Lyapunov
+
+`autcell lyapunov` (`analysis.basic.lyapunov_twin`) stima l'esponente di Lyapunov
+massimo con il metodo di Benettin: una copia gemella parte dallo stato della rete con
+le attività perturbate di `ε` (10⁻⁴). A ogni ciclo si misura la distanza tra le due
+copie nello spazio di stato e si riporta la gemella a distanza `ε`. λ > 0 per ciclo
+indica caos; l'obiettivo degli esperimenti è un caos debole, λ ≈ 0,02–0,2.
+
+La distanza comprende **tutte le variabili continue**: attività nel buffer, soglie,
+pesi, concentrazione della retrodiffusione e, con la membrana, il potenziale `V`. I
+contatori interi e i neuroni vivi della gemella sono riallineati alla rete a ogni
+ciclo. Il motivo è che nella prima versione (solo attività, soglie e pesi, contatori
+non riallineati) una differenza discreta restava per sempre: la stima esplodeva in
+modalità frequenza e con la retrodiffusione (circa +12 per ciclo invece di +3). La
+versione corretta è del 3 dicembre 2026.
 
 ---
 
@@ -298,17 +368,21 @@ ciclo e, se richiesto, i pesi afferenti.
 | `plasticity.hebb` | `enabled` | `ru` | `true` | |
 | | `rate` | 0,01 | 0,01 | `η_H` |
 | | `forget` | `e` | 0,5 | `λ = forget²` |
+| | `every` | — | 1 | |
 | `plasticity.kandel` | `enabled` | `rd` | `false` | |
 | | `rate` | 1 | 0,01 | `η_K`, vedi §4.2 |
 | | `every` | — | 1 | |
 | `plasticity.retro` | `enabled` | `rt` | `false` | |
 | | `decay` | `der` | 1,2 | > 1 |
 | | `rate` | 1 | 0,001 | `η_R`, vedi §4.3 |
+| | `every` | — | 1 | |
 | `run` | `steps` | `y1` | 1000 | |
 | | `histogram_every` | — | 100 | |
 | | `checkpoint_every_s` | — | 600 | secondi |
 | | `electrodes` | `el` | `[]` | lista di `[i, j, k]` |
 | | `record_electrode_weights` | — | `false` | |
+| | `weight_stats_every` | — | 1 | ogni quanti cicli misurare \|w\| medio (§7) |
+| | `backend` | — | `"numpy"` | o `"numba"` (§6.1) |
 
 I default di `init`, `neuron` e `apoptosis` sono quelli della prima configurazione
 che la documentazione originale riporta come caotica (lato 6, `lv` 1, pendenza 2,5,
@@ -335,3 +409,20 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | Aggiornamento | sequenziale | sincrono, vettoriale |
 | Generatore casuale | `RND` QuickBASIC | `numpy.random.Generator` (PCG64) |
 | I/O | file binari `.UC3`/`.A0x` | `.npz` + `.json` |
+
+---
+
+## 10. Cronologia delle modifiche e motivazioni
+
+| data | modifica | perché | esito |
+|---|---|---|---|
+| dic 2026, Fase 1 | riscrittura in unità reali, correzione dei difetti dell'originale (tabella §9) | riprendere il concept del 2002 su basi verificabili | 6³ storico caotico (λ ≈ +0,15), test sulle singole leggi |
+| dic 2026, Fase 1 | tassi di Kandel e retrodiffusione ridotti a 0,01 e 0,001 | con i tassi dell'originale i pesi saturano a ±1 in poche decine di cicli, contro la documentazione del 2002 che descrive Kandel come legge lenta | pesi distribuiti senza saturare (§4.2–4.3) |
+| dic 2026, Fase 1 | soglia additiva opzionale (§3.3) | la regola moltiplicativa impone un'attività media e schiaccia le fluttuazioni lente | libera le fluttuazioni ma crea alternanze di periodo 2: scartata dagli esperimenti |
+| 3 dic 2026 | **membrana con memoria** `membrane_alpha` (§3.2) | nessun processo lento nel modello: niente fondo 1/f (β < 0) e alternanze di periodo 2 | con α ≈ 0,3 e guadagno più alto fondo 1/f (β 1,3–1,8), caos debole, stati up/down; zona di parametri stretta e fragile rispetto al seme |
+| 3 dic 2026 | Lyapunov su tutto lo stato (§7.1) | la stima esplodeva in modalità frequenza e con la retrodiffusione | stime coerenti in tutte le modalità |
+| 3 dic 2026 | presinaptici con alone, `weight_stats_every` (§6.1, §7) | il backend NumPy è limitato dalla banda di memoria | risultati identici bit per bit, 4–16% più veloce sul Pi 4, misure dei pesi più leggere |
+| 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
+
+Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
+[`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

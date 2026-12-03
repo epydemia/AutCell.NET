@@ -8,8 +8,12 @@ Questo repository contiene:
 | `OriginalQB/INFO_AUTCELL2.TXT/.DOC` | Documentazione originale (2002): descrizione del modello, commento al listato, configurazioni "caotiche" note |
 | `AutCell_Lib`, `AutCell_CLI`, `AutCell_GUI` | Porting VB.NET (libreria, console, WinForms) |
 | `ViewPortOpenGL` | Visualizzatore 3D C# (OpenTK) usato dalla GUI |
-| `autcell/` | **Nuova implementazione** in Python (NumPy) |
-| `docs/model.md` | Specifica del nuovo modello: equazioni, parametri, differenze dall'originale |
+| `autcell/` | **Nuova implementazione** in Python (NumPy, backend Numba opzionale) |
+| `docs/model.md` | Specifica del nuovo modello: equazioni, parametri, motivazioni delle modifiche, differenze dall'originale |
+| `docs/membrana.md` | La membrana con memoria: perché, paralleli biologici, risultati |
+| `docs/esperimenti/` | Esperimenti: [sintesi](docs/esperimenti/README.md) e un report per cartella |
+| `docs/prestazioni.md` | Backend e misure di velocità (Raspberry Pi 4, Mac M1) |
+| `docs/proposte/` | Modifiche al modello proposte e non ancora fatte |
 | `configs/` | Configurazioni di esempio (TOML) |
 | `tests/` | Test (pytest) |
 
@@ -25,20 +29,23 @@ nel 1990–2002. Il porting .NET resta solo come riferimento.
 Serve Python ≥ 3.11 (macOS, Linux o Windows); unica dipendenza: NumPy. Su macOS il
 Python di sistema è 3.9: installane uno recente (`brew install python@3.13`) e crea il
 venv con quello (`python3.13 -m venv .venv`). Gli script degli esperimenti usano anche
-matplotlib.
+matplotlib; il backend veloce richiede Numba (`.[fast]`).
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev,fast]"                         # fast = backend Numba (opzionale)
 
 autcell info configs/default.toml                   # dimensioni e memoria stimata
 autcell run configs/autcell2002.toml -o runs/2002   # configurazione storica (6³, 10 000 cicli)
-autcell run configs/default.toml --set grid.shape=[48,48,48] --set run.steps=500
+autcell run configs/default.toml --set 'grid.shape=[48,48,48]' --set run.steps=500
+autcell run configs/default.toml --set run.backend=numba --set run.steps=10000
 autcell resume runs/2002 --steps 20000              # riprende/prolunga dal checkpoint
 autcell summary runs/2002                           # riassunto della dinamica
 autcell lyapunov configs/autcell2002.toml           # esponente di Lyapunov (caos se > 0)
 pytest                                              # test
 ```
+
+Con zsh (la shell di macOS) le sostituzioni con parentesi quadre vanno tra virgolette.
 
 Ogni run scrive nella sua cartella `results.npz` (serie temporali, istogrammi dei
 pesi, elettrodi), `config.json` e `checkpoint.npz`. Il checkpoint si aggiorna
@@ -46,8 +53,11 @@ ogni `run.checkpoint_every_s` secondi e con Ctrl-C il run si ferma a fine ciclo
 salvando tutto. I risultati si leggono con
 `autcell.io.load_results("runs/2002")`, che restituisce un dizionario di array NumPy.
 
-Questo capitolo e i successivi descrivono il **modello originale**; quello nuovo
-è in [`docs/model.md`](docs/model.md).
+Il capitolo 1 descrive il **modello originale** del 2002; i capitoli 2–5 sono il piano
+di riscrittura scritto all'inizio del lavoro (con le note su cosa è cambiato); il
+capitolo 7 è lo stato attuale. Il modello nuovo, con le motivazioni di ogni modifica, è
+in [`docs/model.md`](docs/model.md); gli esperimenti sono riassunti in
+[`docs/esperimenti/README.md`](docs/esperimenti/README.md).
 
 ---
 
@@ -146,18 +156,20 @@ anomalie trovate nel listato diventano decisioni esplicite:
 
 | Aspetto | Originale | Nuova versione |
 |---|---|---|
-| Aritmetica | interi a 16 bit, scale 10000/100 | `float32` per lo stato, `fp16` per i pesi |
+| Aritmetica | interi a 16 bit, scale 10000/100 | `float32` (pesi `fp16` previsti solo per un backend GPU) |
 | Ritardi nella plasticità | leggono slot fisici del buffer (bug) | stessi ritardi dell'attivazione (`x(t − li)`) |
 | Indici Kandel/retrodiffusione | probabilmente scambiati | riformulati da zero (vedi §3.3) |
 | Neuroni morti | continuano a emettere vecchi valori | attività 0, sinapsi congelate |
-| Soglia | moltiplicativa, bloccata a 0 | `θ ← θ + α·y − (θ − θ₀)/pr` (rilassamento verso θ₀) |
+| Soglia | moltiplicativa, bloccata a 0 | moltiplicativa con limite `θ_min` (default), o additiva `θ ← θ + α·y − (θ − θ₀)/pr` |
+| Membrana | risposta istantanea | opzionale con memoria (`membrane_alpha`), aggiunta dopo gli esperimenti per avere processi lenti |
+| Tassi di Kandel e retrodiffusione | saturano i pesi in pochi cicli | ridotti (0,01 e 0,001) |
 | Griglia | cubo `N³`, toro | `Nx×Ny×Nz`, bordi periodici o aperti |
 | Retrodiffusione | loop annidati sull'intorno | campo di concentrazione con diffusione (convoluzione 3D) |
 | Aggiornamento | sequenziale cella per cella | sincrono, interamente parallelo |
 | RNG | `RND` di QuickBASIC | generatore moderno con seme, riproducibile |
 
-Ogni scelta sarà un parametro di configurazione, così da poterne misurare
-l'effetto sulla dinamica.
+Ogni scelta è un parametro di configurazione, così da poterne misurare l'effetto sulla
+dinamica. Tabella aggiornata e motivazioni in [`docs/model.md`](docs/model.md) §9–10.
 
 ---
 
@@ -266,8 +278,10 @@ Un run a 256³ con checkpoint pesa ~5 GB per checkpoint: su un Air con SSD da
 - MLX non funziona; la grafica integrata Intel non conviene: il modello è limitato
   dalla banda di memoria e la GPU integrata usa la stessa RAM del processore.
 - La versione NumPy (Fase 1) gira così com'è.
-- Per le prestazioni: backend **Numba** (Fase 2), con kernel compilato e
-  multi-thread che passa sui pesi una volta per ciclo, pesi in `float32`.
+- Per le prestazioni: backend **Numba** (Fase 2, fatto), con kernel compilato e
+  multi-thread che passa sui pesi una volta per ciclo, pesi in `float32`. Si è
+  rivelato utile su tutte le CPU, anche su ARM (Raspberry Pi 4) e sul Mac M1: misure
+  in [`docs/prestazioni.md`](docs/prestazioni.md).
 - Banda tipica: ~20–35 GB/s (DDR4 a doppio canale). Stime da misurare:
 
 | Rete | Pesi `float32` | Numba (stima) | Uso |
@@ -335,8 +349,9 @@ dalle configurazioni "caotiche" documentate; decisioni di §2.
 
 ### Fase 2 — Backend accelerati
 - **MLX** (Mac M1): stessa interfaccia della versione NumPy, pesi divisi per
-  offset, `mx.compile`.
-- **Numba** (PC Intel/AMD): kernel CPU fuso e multi-thread.
+  offset, `mx.compile`. *Da fare.*
+- **Numba** (tutte le CPU): kernel CPU fuso e multi-thread. *Fatto il 3 dicembre
+  2026, solo con la legge di Hebb* (`run.backend = "numba"`).
 - Test di equivalenza NumPy ↔ MLX e NumPy ↔ Numba su reti piccole.
 - Benchmark: cicli/s e banda effettiva a 64³, 128³, 256³ (MLX) e 32³–128³ (Numba).
 
@@ -373,14 +388,14 @@ autcell/
   dynamics.py       # ritardi, attivazione A/F, soglia, apoptosi
   plasticity/       # hebb.py, kandel.py, retro.py, apply.py
   simulation.py     # ciclo principale (riferimento NumPy)
+  numba_backend.py  # ciclo completo in un kernel Numba (run.backend = "numba")
   probes.py         # attività globale, istogrammi, elettrodi
   io.py             # checkpoint e risultati
   cli.py            # comando `autcell`
   analysis/         # classificazione della dinamica, entropia spettrale, Lyapunov
-  backends/         # (Fase 2) mlx, numba
 configs/            # autcell2002.toml, default.toml, all_rules.toml
 tests/
-docs/model.md
+docs/               # model.md, membrana.md, prestazioni.md, esperimenti/, proposte/
 ```
 
 ---
@@ -395,36 +410,31 @@ docs/model.md
 
 ## 7. Stato
 
+Aggiornato al 3 dicembre 2026.
+
 - **Fase 0 completata**: [`docs/model.md`](docs/model.md).
 - **Fase 1 completata**: pacchetto `autcell` in NumPy, CLI, checkpoint/ripresa,
-  57 test.
-- Prime verifiche del concept (CPU di un container cloud, 4 core):
-  - configurazione storica `configs/autcell2002.toml` (6³, solo Hebb): attività
-    globale irregolare per tutti i 10 000 cicli, nessun neurone morto, entropia
-    spettrale ≈ 0,83, **esponente di Lyapunov ≈ +0,15 per ciclo** (dinamica
-    caotica), 10 000 cicli in ~4 s;
-  - 32³ (`configs/default.toml`): ~80 cicli/s, attività irregolare;
-  - 16³ con tutte e tre le leggi (`configs/all_rules.toml`): ~80 cicli/s, pesi
-    distribuiti senza saturare, dopo aver ridotto i tassi di Kandel e retrodiffusione
-    (con i tassi equivalenti all'originale i pesi saturano a ±1 in poche decine di
-    cicli, vedi `docs/model.md` §4.2–4.3).
-- **Esperimenti 2–3 dicembre 2026** (Raspberry Pi 4): sweep a griglia, tre giri di
-  algoritmo genetico con una fitness "EEG" e prove su reti 32³ e 48³. Sintesi e
-  baseline in [`docs/esperimenti/README.md`](docs/esperimenti/README.md): reti vive e
-  debolmente caotiche sì, spettro 1/f come un EEG no, probabilmente per l'assenza di
-  processi lenti nel modello
-  ([proposta](docs/proposte/2026-12-03-processi-lenti.md)).
-- **Membrana con memoria** (`neuron.membrane_alpha`, [`docs/membrana.md`](docs/membrana.md)),
-  il primo processo lento nel modello; con α = 1 il modello è identico alla baseline.
-  Corretto anche `autcell lyapunov`, che ora vale per tutto lo stato. Con α ≈ 0,3 e un
-  guadagno 3–5 volte più alto le reti hanno per la prima volta un **fondo 1/f** (β
-  1,3–1,8), caos debole e stati up/down; la zona buona è però stretta e fragile rispetto
-  al seme casuale (5 run su 20 con un vero spettro da EEG). Nel frattempo la fitness è
-  arrivata alla v4, che non scambia più una gobba spettrale per un 1/f
-  ([sintesi](docs/esperimenti/README.md#dopo-la-baseline-la-membrana-con-memoria)).
-- **Backend Numba** (`run.backend = "numba"`, [`docs/prestazioni.md`](docs/prestazioni.md)):
-  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy. Prestazioni in ms/ciclo
-  (ricetta della membrana, `weight_stats_every = 100`, Numba con 4 thread):
+  69 test (quelli di Numba si saltano se Numba non è installato). Prime verifiche:
+  la configurazione storica `configs/autcell2002.toml` (6³, solo Hebb) è caotica
+  (λ ≈ +0,15 per ciclo, entropia spettrale ≈ 0,83, nessun neurone morto in 10 000
+  cicli); con tutte e tre le leggi i pesi restano distribuiti solo dopo aver ridotto
+  i tassi di Kandel e retrodiffusione (`docs/model.md` §4.2–4.3).
+- **Esperimenti** ([sintesi](docs/esperimenti/README.md)):
+  - con il modello originale (sweep a griglia, tre giri di algoritmo genetico, reti
+    fino a 48³): reti vive e debolmente caotiche sì, **spettro 1/f come un EEG no**,
+    perché nel modello non c'è nessun processo lento. È la baseline (tag
+    `baseline-2026-12-03`);
+  - per questo è stata aggiunta la **membrana con memoria** (`neuron.membrane_alpha`,
+    [`docs/membrana.md`](docs/membrana.md)): con α ≈ 0,3 e un guadagno 3–5 volte più
+    alto le reti hanno per la prima volta un **fondo 1/f** (β 1,3–1,8), caos debole e
+    stati up/down;
+  - la ricetta è però **fragile**: solo 5 run su 20 con semi casuali diversi hanno un
+    vero spettro da EEG. Lo si è scoperto correggendo per la terza volta la fitness
+    (v4), che ora non scambia più una gobba spettrale per un 1/f.
+- **Fase 2, backend Numba** (`run.backend = "numba"`,
+  [`docs/prestazioni.md`](docs/prestazioni.md)): 5–7 volte più veloce di NumPy, solo
+  Hebb. Prestazioni in ms/ciclo (ricetta della membrana, `weight_stats_every = 100`,
+  Numba con 4 thread):
 
   | rete | Pi 4 NumPy | Pi 4 Numba | M1 NumPy | M1 Numba |
   |---|---|---|---|---|
@@ -435,8 +445,10 @@ docs/model.md
 
   Per molte simulazioni in parallelo sull'M1 conviene usare 8 processi con
   `NUMBA_NUM_THREADS=1`.
-- Prossimi passi: algoritmo genetico con fitness v4 valutato su più semi; misura della
-  **capacità di apprendere** (memoria degli ingressi, reservoir computing); poi backend
-  MLX per la GPU del Mac.
+- **Prossimi passi**: algoritmo genetico con la fitness v4 valutato su più semi; misura
+  della **capacità di apprendere** (memoria degli ingressi, reservoir computing); se la
+  fragilità resta, adattamento lento ed eterogeneità tra neuroni
+  ([proposta](docs/proposte/2026-12-03-processi-lenti.md)); poi backend MLX per la GPU
+  del Mac.
 
 Il codice VB.NET e QB originale è invariato.

@@ -101,7 +101,7 @@ di riferimento) e tracce dei casi chiave:
   (8.000–10.000 cicli, ~10 s a 16³ sull'M1) renderebbero la misura molto più stabile.
 - Un ritmo sotto ~0,03 cicli⁻¹ si confonde con il fondo (vedi sintetici).
 - La fitness resta **saturata a 1** per le reti buone: il GA non distingue tra di loro.
-  Un modo per distinguerle è la valutazione su più semi (prossimo passo 2).
+  Un modo per distinguerle è la valutazione su più semi (primo dei prossimi passi).
 
 ## Prossimi passi
 

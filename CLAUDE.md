@@ -16,10 +16,13 @@ NumPy. Il codice VB.NET e QB originale (`AutCell_*`, `OriginalQB`, `ViewPortOpen
 storico: **non modificarlo**.
 
 - Piano generale e fasi: `README.md`
-- Specifica del modello: `docs/model.md`
-- Esperimenti (sintesi e indice): `docs/esperimenti/README.md`
+- Specifica del modello, con le motivazioni di ogni modifica e la cronologia (§10):
+  `docs/model.md`. Quando cambi il modello aggiornala, scrivendo sempre il perché.
+- Esperimenti (sintesi di tutti, in ordine cronologico, e indice): `docs/esperimenti/README.md`
 - Membrana con memoria (motivazione biologica): `docs/membrana.md`
-- Proposte di modifiche future: `docs/proposte/`
+- Backend e prestazioni: `docs/prestazioni.md`
+- Proposte di modifiche non ancora fatte: `docs/proposte/` (quando una proposta entra
+  nel modello, spostane la descrizione in `docs/model.md` e segnala lo stato nella proposta)
 
 ## Obiettivo attuale
 
@@ -83,6 +86,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   in elenco, aggiungila (modello, CPU e core, RAM, sistema operativo, versioni di
   Python, NumPy e Numba). Gli script degli esperimenti dovrebbero salvare versione e
   hardware anche nei file di risultati (es. campi `versione` e `hardware` nel JSON).
+- Durante run lunghi il proprietario vuole aggiornamenti intermedi.
+- Merge in master e tag solo su richiesta esplicita del proprietario.
+- Commit su un branch, non direttamente su master.
 
 ## Macchine
 
@@ -91,9 +97,6 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Python 3.14.4, NumPy 2.5.5, Numba 0.68.1.
 - **Mac M1** (laptop del proprietario): Apple M1, 8 core (4 di prestazione e 4 di
   efficienza), 16 GB, macOS, Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68.
-- Durante run lunghi il proprietario vuole aggiornamenti intermedi.
-- Merge in master e tag solo su richiesta esplicita del proprietario.
-- Commit su un branch, non direttamente su master.
 
 ## Ambiente e trappole note
 
