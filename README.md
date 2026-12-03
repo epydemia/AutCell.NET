@@ -405,6 +405,13 @@ docs/model.md
     distribuiti senza saturare, dopo aver ridotto i tassi di Kandel e retrodiffusione
     (con i tassi equivalenti all'originale i pesi saturano a ±1 in poche decine di
     cicli, vedi `docs/model.md` §4.2–4.3).
-- Prossimo passo: Fase 2 (backend MLX per il Mac, Numba per i PC Intel/AMD).
+- **Esperimenti 2–3 dicembre 2026** (Raspberry Pi 4): sweep a griglia, tre giri di
+  algoritmo genetico con una fitness "EEG" e prove su reti 32³ e 48³. Sintesi e
+  baseline in [`docs/esperimenti/README.md`](docs/esperimenti/README.md): reti vive e
+  debolmente caotiche sì, spettro 1/f come un EEG no, probabilmente per l'assenza di
+  processi lenti nel modello
+  ([proposta](docs/proposte/2026-12-03-processi-lenti.md)).
+- Prossimo passo: processi lenti nel modello (membrana con memoria), poi Fase 2
+  (backend MLX per il Mac, Numba per i PC Intel/AMD).
 
 Il codice VB.NET e QB originale è invariato.
