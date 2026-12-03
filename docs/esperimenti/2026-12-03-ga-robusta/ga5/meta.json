@@ -1,0 +1,9 @@
+{
+ "versione": "c34727b (branch claude/ga-robusta)",
+ "hardware": "Mac M1 (arm64, 8 core), 8 processi \u00d7 1 thread Numba; Python 3.13.18, NumPy 2.5.5, Numba 0.68.1",
+ "fitness_fn": "eegscore4.py",
+ "backend": "numba",
+ "lato": 32,
+ "cicli": 10000,
+ "scarto": 1500
+}

@@ -431,6 +431,10 @@ Aggiornato al 3 dicembre 2026.
   - la ricetta è però **fragile**: solo 5 run su 20 con semi casuali diversi hanno un
     vero spettro da EEG. Lo si è scoperto correggendo per la terza volta la fitness
     (v4), che ora non scambia più una gobba spettrale per un 1/f.
+- **Giro 5, GA robusta a 32³** (branch `claude/ga-robusta`): nessuna rete robusta su 4
+  semi. A 32³ la ricetta è troppo caotica, il transitorio dura ~4.000 cicli e la fitness
+  v4 premia rampe e derive lente: va corretta (v5) prima del prossimo giro
+  ([report](docs/esperimenti/2026-12-03-ga-robusta/README.md)).
 - **Fase 2, backend Numba** (`run.backend = "numba"`,
   [`docs/prestazioni.md`](docs/prestazioni.md)): 5–7 volte più veloce di NumPy, solo
   Hebb. Prestazioni in ms/ciclo (ricetta della membrana, `weight_stats_every = 100`,
@@ -445,7 +449,8 @@ Aggiornato al 3 dicembre 2026.
 
   Per molte simulazioni in parallelo sull'M1 conviene usare 8 processi con
   `NUMBA_NUM_THREADS=1`.
-- **Prossimi passi**: algoritmo genetico con la fitness v4 valutato su più semi; misura
+- **Prossimi passi**: fitness v5 (scarto più lungo, penalità per rampe e derive), poi
+  algoritmo genetico valutato su più semi; misura
   della **capacità di apprendere** (memoria degli ingressi, reservoir computing); se la
   fragilità resta, adattamento lento ed eterogeneità tra neuroni
   ([proposta](docs/proposte/2026-12-03-processi-lenti.md)); poi backend MLX per la GPU
