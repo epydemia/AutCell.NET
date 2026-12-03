@@ -1,0 +1,200 @@
+"""Backend Numba: un ciclo completo della rete in un solo kernel compilato.
+
+Il backend NumPy (`simulation.py`) è limitato dalla banda di memoria: ogni operazione
+vettoriale rilegge e riscrive l'intero array dei pesi (K × neuroni), una dozzina di
+volte per ciclo. Qui ogni neurone legge i presinaptici, calcola ingresso, membrana,
+attivazione, soglia, contatori e apoptosi, e aggiorna i propri pesi con Hebb in un
+unico passaggio: i pesi vengono letti e scritti una volta sola. Il ciclo sui neuroni
+è parallelo su tutti i core (``prange``); il numero di thread si regola con la
+variabile d'ambiente ``NUMBA_NUM_THREADS`` (1 se si lanciano più simulazioni in
+parallelo con ``multiprocessing``).
+
+Stesso modello di docs/model.md, ma **non identico bit per bit** al backend NumPy:
+l'ordine delle somme e la precisione intermedia (float64 qui) cambiano le ultime
+cifre, e in una dinamica caotica le traiettorie poi divergono. I test verificano che
+un ciclo dia gli stessi valori entro 1e-5 e che le statistiche coincidano.
+
+Limiti: solo la legge di Hebb (Kandel e retrodiffusione → usare il backend NumPy).
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+try:
+    import numba
+    from numba import njit, prange
+except ImportError:  # pragma: no cover - dipende dall'ambiente
+    numba = None
+
+
+def available() -> bool:
+    return numba is not None
+
+
+def unsupported(config) -> list[str]:
+    """Funzioni della configurazione che questo backend non implementa."""
+    pc = config.plasticity
+    out = []
+    if pc.kandel.enabled:
+        out.append("plasticity.kandel")
+    if pc.retro.enabled:
+        out.append("plasticity.retro")
+    if min(config.grid.shape) <= config.grid.levels:
+        out.append("griglie con lato <= grid.levels")
+    return out
+
+
+if numba is not None:
+
+    @njit(inline="always")
+    def _wrap(x, n, periodic):
+        """Indice x su un asse lungo n: richiuso (periodico) o -1 se fuori (bordi aperti)."""
+        if x < 0:
+            return x + n if periodic else -1
+        if x >= n:
+            return x - n if periodic else -1
+        return x
+
+    @njit(parallel=True, cache=True)
+    def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
+              periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
+              fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve):
+        # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
+        # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
+        # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
+        # esattamente una griglia, e con lati potenza di 2 si scontrano nella cache.
+        L = buf.shape[0]
+        n0, n1, n2 = theta.shape
+        K = off.shape[0]
+        slot_w = t % L
+        two_pi = 2.0 * math.pi
+        for i in prange(n0):
+            net = np.zeros((n1, n2))
+            # 1. ingresso sinaptico del piano
+            for a in range(K):
+                ii = _wrap(i + off[a, 0], n0, periodic)
+                if ii < 0:
+                    continue
+                src = (t - lvl[a]) % L
+                for j in range(n1):
+                    jj = _wrap(j + off[a, 1], n1, periodic)
+                    if jj < 0:
+                        continue
+                    for k in range(n2):
+                        kk = _wrap(k + off[a, 2], n2, periodic)
+                        if kk < 0:
+                            continue
+                        pa = float(buf[src, ii, jj, kk])
+                        if freq:
+                            pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
+                        net[j, k] += float(w[a, i, j, k]) * pa
+            # 2–4. membrana, attivazione, soglia, contatori, apoptosi, buffer dei ritardi
+            ys = np.zeros((n1, n2))
+            am = np.zeros((n1, n2))
+            for j in range(n1):
+                for k in range(n2):
+                    V = net[j, k] * gain
+                    if alpha < 1.0:
+                        V = (1.0 - alpha) * float(v[i, j, k]) + alpha * V
+                    al = alive[i, j, k]
+                    th = float(theta[i, j, k])
+                    y = 0.0
+                    if al:
+                        y = 0.5 * (1.0 + math.tanh(0.5 * (V - th) / slope))
+                        v[i, j, k] = V
+                        if mult:
+                            th = th * (1.0 + y / spike - 1.0 / refr)
+                        else:
+                            th = th + th_step * y - (th - theta0) / refr
+                        if th < theta_min:
+                            th = theta_min
+                        theta[i, j, k] = th
+                    else:
+                        v[i, j, k] = 0.0
+                    if al and y > fm_level:
+                        ac_new[i, j, k] = ac_old[i, j, k] + 1
+                    else:
+                        ac_new[i, j, k] = 0
+                    if apo_cycles > 0:
+                        cnt = 0
+                        if abs(V) < net_level and th < theta_level:
+                            cnt = qc[i, j, k] + 1
+                        if al:
+                            qc[i, j, k] = cnt
+                            if cnt >= apo_cycles:
+                                al = False
+                                alive[i, j, k] = False
+                                y = 0.0
+                    # slot non letto in questo ciclo: nessuna interferenza tra thread
+                    buf[slot_w, i, j, k] = y
+                    ys[j, k] = y
+                    am[j, k] = 1.0 if al else 0.0
+            # 5. Hebb sui pesi entranti del piano
+            if hebb_on:
+                for a in range(K):
+                    ii = _wrap(i + off[a, 0], n0, periodic)
+                    src = (t - lvl[a]) % L
+                    for j in range(n1):
+                        jj = _wrap(j + off[a, 1], n1, periodic)
+                        for k in range(n2):
+                            kk = _wrap(k + off[a, 2], n2, periodic)
+                            pa = 0.0
+                            if ii >= 0 and jj >= 0 and kk >= 0:
+                                pa = float(buf[src, ii, jj, kk])
+                            wa = float(w[a, i, j, k])
+                            sg = 0.0
+                            if wa > 0.0:
+                                sg = 1.0
+                            elif wa < 0.0:
+                                sg = -1.0
+                            nw = wa + rate * (pa * ys[j, k] * sg - lam * wa) * am[j, k]
+                            if preserve:
+                                if wa >= 0.0:
+                                    nw = min(max(nw, 0.0), w_max)
+                                else:
+                                    nw = min(max(nw, -w_max), 0.0)
+                            else:
+                                nw = min(max(nw, -w_max), w_max)
+                            w[a, i, j, k] = nw
+
+
+class NumbaStepper:
+    """Esegue ``Simulation.step`` con il kernel Numba; stato aggiornato in place."""
+
+    def __init__(self, sim):
+        if numba is None:
+            raise ImportError("run.backend = 'numba' richiede il pacchetto numba (pip install numba)")
+        missing = unsupported(sim.config)
+        if missing:
+            raise ValueError("il backend numba non supporta: " + ", ".join(missing) + " (usa run.backend = 'numpy')")
+        topo, nc = sim.topo, sim.config.neuron
+        self.off = np.ascontiguousarray(topo.offsets, dtype=np.int64)
+        self.lvl = np.ascontiguousarray(topo.level_of, dtype=np.int64)
+        self.level_phase = (topo.level_of * (2.0 * np.pi / topo.levels)).astype(np.float64)
+        self.periodic = bool(topo.periodic)
+        self.freq = nc.mode == "frequency"
+        self._ac_spare = None
+
+    def step(self, sim) -> np.ndarray:
+        cfg, s = sim.config, sim.state
+        nc, ac, pc = cfg.neuron, cfg.apoptosis, cfg.plasticity
+        for name in ("buf", "w", "theta", "v", "active_count", "quiet_count", "alive"):
+            arr = getattr(s, name)
+            if not arr.flags.c_contiguous:
+                setattr(s, name, np.ascontiguousarray(arr))
+        if self._ac_spare is None or self._ac_spare.shape != s.active_count.shape:
+            self._ac_spare = np.empty_like(s.active_count)
+        t = s.t
+        hebb_on = pc.hebb.enabled and t % pc.hebb.every == 0
+        _step(s.buf, t, s.w, s.theta, s.v, s.active_count, self._ac_spare, s.quiet_count, s.alive,
+              self.off, self.lvl, self.level_phase, self.periodic, self.freq,
+              float(nc.gain), float(nc.slope), float(nc.membrane_alpha), nc.threshold_rule == "multiplicative",
+              float(nc.spike_level), float(nc.refractory), float(nc.theta_min), float(nc.threshold_step),
+              float(cfg.init.theta0), float(nc.fm_active_level), int(ac.cycles), float(ac.net_level),
+              float(ac.theta_level), hebb_on, float(pc.hebb.rate * pc.hebb.every),
+              float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign))
+        s.active_count, self._ac_spare = self._ac_spare, s.active_count
+        return s.buf[t % s.buf.shape[0]]

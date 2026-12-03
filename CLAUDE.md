@@ -1,0 +1,140 @@
+# AutCell — note per Claude Code
+
+Questo file viene letto all'avvio da Claude Code, su qualunque macchina. Contiene lo
+stato del lavoro, le regole e le trappole note. **Tienilo aggiornato** alla fine di ogni
+blocco di lavoro (stato, prossimi passi, nuove lezioni).
+
+Lingua: il proprietario scrive in italiano. Rispondi in italiano; documentazione e
+messaggi di commit in italiano.
+
+## Il progetto
+
+AutCell nasce nel 2002 (QuickBASIC, poi VB.NET nel 2015) come simulazione di un
+cervello: automa cellulare 3D di neuroni con soglia adattiva, ritardi assonali e
+plasticità sinaptica. Il pacchetto Python `autcell/` è la riscrittura di riferimento in
+NumPy. Il codice VB.NET e QB originale (`AutCell_*`, `OriginalQB`, `ViewPortOpenGL`) è
+storico: **non modificarlo**.
+
+- Piano generale e fasi: `README.md`
+- Specifica del modello: `docs/model.md`
+- Esperimenti (sintesi e indice): `docs/esperimenti/README.md`
+- Membrana con memoria (motivazione biologica): `docs/membrana.md`
+- Proposte di modifiche future: `docs/proposte/`
+
+## Obiettivo attuale
+
+Trovare configurazioni che siano: **vive**; **debolmente caotiche** (λ ≈ 0,02–0,2 per
+ciclo), così da poter apprendere; con un'attività globale **simile a un EEG umano a
+riposo** (fondo 1/f^β con β 1–2, ritmo con ampiezza che va e viene). Poi verificare che
+sappiano **apprendere** (memoria degli ingressi, reservoir computing).
+
+## Stato (aggiornato al 3 dicembre 2026)
+
+- Tag `originale-2015`: codice VB.NET di partenza. Tag `baseline-2026-12-03`: master con
+  modello NumPy ed esperimenti prima delle modifiche alla dinamica.
+- **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
+  negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
+- Branch **`claude/membrana`** (non ancora in master): `neuron.membrane_alpha`,
+  potenziale di membrana con perdita `V = (1 − α)·V_prec + α·net`, `y = σ((V − θ)/s)`.
+  α = 1 (default) è identico alla baseline bit per bit. Anche `autcell lyapunov` è stato
+  corretto (vale per tutto lo stato).
+- Risultati con la membrana (`docs/esperimenti/2026-12-03-membrana-test/`,
+  `2026-12-03-evolutivo-membrana/`):
+  - ricetta: guadagno 18–33, **α 0,29–0,35**, inibizione 65%, refrattario 2,6, pendenza
+    ~3,3, solo Hebb, modalità ampiezza, soglia moltiplicativa → β 1,3–2,0, λ 0,07–0,15;
+  - **fragile**: con altri semi casuali solo **5 run su 20** hanno un vero spettro da EEG
+    (con la fitness v4; la v3 ne contava 13, ma 8 erano gobbe), λ varia da 0,003 a 0,50 e
+    circa 1 su 4 si congela lentamente (il seme 4 uccide tutte le reti).
+- **Fitness v4** (`docs/esperimenti/2026-12-03-fitness-v4/eegscore4.py`): aggiunge
+  β_basso, la pendenza sotto il picco (0,003–0,03 cicli⁻¹), come fattore moltiplicativo;
+  azzera le gobbe e lascia invariati gli EEG sintetici. Con la v4 le reti del giro 4 a
+  fitness ≥ 0,99 sono 13 su 24, tutte sulla ricetta. Usare la v4 da qui in avanti.
+
+- Branch **`claude/velocita`** (da `claude/membrana`, non ancora in master): backend
+  Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
+  con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
+
+## Prossimi passi proposti
+
+1. GA con fitness v4 e ogni individuo valutato su 3–4 semi (fitness = media o minimo),
+   con run più lunghi (8.000–10.000 cicli: β_basso è rumoroso con 3.500 cicli utili).
+2. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
+3. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
+4. Merge di `claude/membrana` in master quando il proprietario lo chiede.
+
+## Regole di lavoro
+
+- **Ogni fitness viene aggirata**: è successo tre volte (spettro bianco con caos forte;
+  alternanza di periodo 2 con deriva; gobba larga presa per 1/f, corretta nella v4). Prima di annunciare un
+  vincitore, **guarda la traccia e lo spettro**.
+- Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
+  oscillazione pura, gobba AR(2), ginocchio: vedi `2026-12-03-fitness-v4/sintetici.py`).
+- **Dopo ogni run di esperimenti scrivi un report**: il README della cartella
+  `docs/esperimenti/AAAA-MM-GG-nome/` (perché, impostazione, risultati, limiti, prossimi
+  passi), con script, dati grezzi e grafici, e aggiungilo all'indice in
+  `docs/esperimenti/README.md`.
+- **Ogni report indica la versione del programma usata**: in testa al README una riga
+  `Versione: <commit> (branch <nome>)`, con l'hash del commit del pacchetto `autcell` da
+  cui sono partiti i run (`git rev-parse --short HEAD` al lancio). Se al lancio c'erano
+  modifiche non committate al pacchetto, committale prima di lanciare. Indica anche il
+  backend (`numpy`/`numba`) e la fitness (es. `eegscore4.py`).
+- **Ogni report indica anche l'hardware** su cui è stato eseguito: una riga
+  `Hardware: <macchina>` che rimanda a una delle macchine elencate sotto ("Macchine"),
+  più processi e thread usati (es. "4 processi × 1 thread Numba"). Se la macchina non è
+  in elenco, aggiungila (modello, CPU e core, RAM, sistema operativo, versioni di
+  Python, NumPy e Numba). Gli script degli esperimenti dovrebbero salvare versione e
+  hardware anche nei file di risultati (es. campi `versione` e `hardware` nel JSON).
+
+## Macchine
+
+- **Raspberry Pi 4** ("raspi"): Raspberry Pi 4 Model B rev 1.1, 4 core Cortex-A72 a
+  1,5 GHz, 4 GB di RAM (3,7 utilizzabili), Ubuntu 26.04 LTS (kernel 7.0 raspi),
+  Python 3.14.4, NumPy 2.5.5, Numba 0.68.1.
+- **Mac M1** (laptop del proprietario): Apple M1, 8 core (4 di prestazione e 4 di
+  efficienza), 16 GB, macOS, Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68.
+- Durante run lunghi il proprietario vuole aggiornamenti intermedi.
+- Merge in master e tag solo su richiesta esplicita del proprietario.
+- Commit su un branch, non direttamente su master.
+
+## Ambiente e trappole note
+
+- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`;
+  test con `.venv/bin/python -m pytest -q` (69 test; quelli Numba si saltano se Numba
+  non è installato). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+  `/opt/homebrew/bin/python3.13 -m venv .venv`.
+- Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
+  più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit
+  per bit a NumPy (statistiche sì): non mescolare i due backend dentro lo stesso
+  confronto.
+- Ottimizzando il backend NumPy, verifica l'equivalenza bit per bit con
+  `docs/esperimenti/2026-12-03-velocita/ref.py` (save prima, check dopo).
+- Gli script degli esperimenti si aspettano il repo in `~/dev/AutCell.NET` (variabile
+  `REPO`) e cartelle di output relative: adattali se il percorso è diverso.
+- Sostituzioni di configurazione: `autcell.cli._load_config(path, ["neuron.gain=6", …])`.
+  Attenzione: `init.excitatory_inhibitory` (in `configs/default.toml`) prevale su
+  `init.inhibitory_fraction`; per cambiare l'inibizione usa
+  `init.excitatory_inhibitory=[1-inh,inh]`.
+- λ con il metodo dei gemelli: rinormalizza tutte le variabili continue (`buf`, `theta`,
+  `w`, `conc` e, con la membrana, `v`) e riallinea a ogni ciclo `active_count`,
+  `quiet_count` e `alive` della copia. Senza, la stima esplode in modalità frequenza o con
+  la retrodiffusione.
+- Il caos **cresce con la dimensione della rete** (λ da 0,1 a 16³ a 0,3–0,7 a 48³): i
+  parametri vanno tarati alla dimensione finale.
+- Con la membrana l'attività sale lentamente per ~1.000 cicli: scarta almeno 1.500 cicli
+  di transitorio; le pause quiete non sono morte (criterio di congelamento su finestre
+  lunghe).
+- Python 3.14: `multiprocessing` usa forkserver, serve la guardia
+  `if __name__ == "__main__":`; imposta `OMP_NUM_THREADS=1` con più processi.
+- Non usare `pkill -f` con un pattern che compare nella tua stessa riga di comando.
+- Prestazioni su Raspberry Pi 4, NumPy: 16³ ~9 ms/ciclo, 32³ ~50 ms, 48³ ~170 ms;
+  Numba con 4 thread: 1,6 / 10 / 33 ms (tabella in `docs/prestazioni.md`). NumPy è
+  limitato dalla banda di memoria: riscriverlo "in place" non aiuta. Modalità frequenza
+  circa 4 volte più lenta in NumPy.
+- Prestazioni su Mac Apple M1 (8 core di cui 4 di efficienza, 16 GB, Python 3.13 di
+  Homebrew, Numba 0.68; 3 dicembre 2026), ricetta della membrana con
+  `weight_stats_every = 100`: NumPy 16³ 0,62 ms/ciclo, 32³ 6,4, 48³ 23, 64³ 59; Numba
+  con 4 thread 0,21 / 1,11 / 3,6 / 8,4 ms (8–9 volte il Pi 4, 6–7 volte NumPy). Con 8
+  thread non si guadagna nulla. Per il GA: **8 processi × `NUMBA_NUM_THREADS=1`** danno
+  ~1.150 cicli/s totali a 32³, contro ~960 con 4 processi e ~900 con 1 processo × 4
+  thread. In NumPy la modalità frequenza è circa 2 volte più lenta, la membrana non
+  costa nulla, e oltre 4 processi il throughput non cresce.

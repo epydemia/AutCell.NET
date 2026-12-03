@@ -22,9 +22,17 @@ class Simulation:
         self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
         self.state = state if state is not None else init_state(config, self.topo)
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
+        self._numba = None
+        if config.run.backend == "numba":
+            from .numba_backend import NumbaStepper
+
+            self._numba = NumbaStepper(self)
+        # buffer dei presinaptici, riusato a ogni ciclo
+        self._p = np.empty((self.topo.K, *self.topo.shape), np.float32)
         r = config.run
         self.recorder = Recorder(
-            self.topo, r.electrodes, r.histogram_every, r.record_electrode_weights, config.plasticity.w_max
+            self.topo, r.electrodes, r.histogram_every, r.record_electrode_weights, config.plasticity.w_max,
+            r.weight_stats_every,
         )
 
     # ------------------------------------------------------------------ ciclo
@@ -33,14 +41,21 @@ class Simulation:
         nc, pc = cfg.neuron, cfg.plasticity
         t = s.t
 
+        if self._numba is not None:  # ciclo completo in un kernel compilato (numba_backend.py)
+            y = self._numba.step(self)
+            self.recorder.record(t, y, s.theta, s.alive, s.w)
+            s.t = t + 1
+            return
+
         # 1. attività presinaptiche ritardate
-        p = dynamics.presynaptic(topo, s.buf, t)
+        p = dynamics.presynaptic(topo, s.buf, t, out=self._p)
         counts = dynamics.presynaptic_counts(topo, s.active_count) if nc.mode == "frequency" else None
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc)
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v)
         y = np.where(s.alive, y, np.float32(0.0))
+        s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
         # 3. soglia, contatori, apoptosi (solo neuroni vivi)
         theta = np.where(s.alive, dynamics.update_threshold(s.theta, y, nc, cfg.init.theta0), s.theta)

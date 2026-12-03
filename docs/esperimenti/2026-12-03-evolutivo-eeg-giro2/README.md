@@ -1,5 +1,9 @@
 # Sweep evolutivo, giro 2 (fitness ricalibrata e vincolo sul caos), 2–3 dicembre 2026
 
+Versione: `f92ff76` (branch `claude/keen-fermi-6c1ri5`), backend NumPy, Raspberry Pi 4, fitness `eegscore2.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
+
+Hardware: Raspberry Pi 4 (vedi "Macchine" in `CLAUDE.md`), 4 processi in parallelo da 1 thread.
+
 Seguito di [`../2026-12-02-evolutivo-eeg`](../2026-12-02-evolutivo-eeg/README.md), dove
 la fitness era stata "aggirata": spettri quasi bianchi e reti fortemente caotiche
 (λ ≈ +3).

@@ -21,6 +21,8 @@ def test_ratio_sets_inhibitory_fraction():
         {"grid": {"unknown": 1}},
         {"neuron": {"mode": "x"}},
         {"neuron": {"refractory": 0.5}},
+        {"neuron": {"membrane_alpha": 0.0}},
+        {"neuron": {"membrane_alpha": 1.5}},
         {"plasticity": {"retro": {"decay": 1.0}}},
         {"plasticity": {"hebb": {"enabled": 1}}},
         {"run": {"steps": "10"}},

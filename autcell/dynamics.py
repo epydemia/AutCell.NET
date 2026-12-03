@@ -8,12 +8,27 @@ from .config import ApoptosisConfig, NeuronConfig
 from .topology import Topology
 
 
-def presynaptic(topo: Topology, buf: np.ndarray, t: int) -> np.ndarray:
-    """p[a, i] = y(i + d_a, t - level_a): attività presinaptica ritardata (§2)."""
-    L = buf.shape[0]
-    out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
+def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None = None) -> np.ndarray:
+    """p[a, i] = y(i + d_a, t - level_a): attività presinaptica ritardata (§2).
+
+    Per ogni livello di ritardo la griglia viene allargata una volta sola con un
+    "alone" di ``levels`` celle (copie periodiche o zeri con bordi aperti); ogni
+    sinapsi è poi una semplice finestra di quella griglia, copiata in ``out``
+    (riusabile tra un ciclo e l'altro per non allocare memoria).
+    """
+    L, lv = buf.shape[0], topo.levels
+    if out is None:
+        out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
+    n0, n1, n2 = buf.shape[1:]
+    mode = "wrap" if topo.periodic else "constant"
+    padded = {}
     for a, (d, lvl) in enumerate(zip(topo.offsets, topo.level_of)):
-        out[a] = topo.shift(buf[(t - lvl) % L], d)
+        lvl = int(lvl)
+        if lvl not in padded:
+            padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)
+        g = padded[lvl]
+        x, y, z = (lv + int(c) for c in d)
+        np.copyto(out[a], g[x:x + n0, y:y + n1, z:z + n2])
     return out
 
 
@@ -38,11 +53,20 @@ def sigmoid(z: np.ndarray) -> np.ndarray:
     return 0.5 * (1.0 + np.tanh(0.5 * z))
 
 
-def activation(w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig):
-    """net = g · Σ_a w·u ;  y = σ((net − θ)/s)  (§3.2). Restituisce (net, y)."""
-    net = np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)
+def activation(
+    w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None
+):
+    """Risposta del neurone (§3.2). Restituisce (V, y).
+
+    net = g · Σ_a w·u ;  V = (1 − α)·V_prec + α·net ;  y = σ((V − θ)/s).
+    Con ``membrane_alpha`` = 1 (default) V = net: membrana senza memoria, come l'originale.
+    """
+    net = (np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)).astype(np.float32)
+    if cfg.membrane_alpha < 1.0 and v_prev is not None:
+        a = np.float32(cfg.membrane_alpha)
+        net = ((np.float32(1.0) - a) * v_prev + a * net).astype(np.float32)
     y = sigmoid((net - theta) / np.float32(cfg.slope)).astype(np.float32)
-    return net.astype(np.float32), y
+    return net, y
 
 
 def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0: float) -> np.ndarray:

@@ -73,6 +73,7 @@ class NeuronConfig:
     theta_min: float = 1e-3
     threshold_step: float = 0.1
     fm_active_level: float = 0.1
+    membrane_alpha: float = 1.0
 
     def validate(self) -> None:
         if self.mode not in ("amplitude", "frequency"):
@@ -87,6 +88,8 @@ class NeuronConfig:
             raise ConfigError("neuron.spike_level deve essere > 0")
         if self.theta_min < 0:
             raise ConfigError("neuron.theta_min deve essere >= 0")
+        if not 0 < self.membrane_alpha <= 1:
+            raise ConfigError("neuron.membrane_alpha deve essere in (0, 1] (1 = membrana senza memoria)")
 
 
 @dataclass
@@ -153,12 +156,18 @@ class RunConfig:
     checkpoint_every_s: float = 600.0
     electrodes: list[tuple[int, int, int]] = field(default_factory=list)
     record_electrode_weights: bool = False
+    weight_stats_every: int = 1
+    backend: str = "numpy"
 
     def validate(self, shape: tuple[int, int, int]) -> None:
         if self.steps < 0:
             raise ConfigError("run.steps deve essere >= 0")
         if self.histogram_every < 0:
             raise ConfigError("run.histogram_every deve essere >= 0 (0 = mai)")
+        if self.weight_stats_every < 1:
+            raise ConfigError("run.weight_stats_every deve essere >= 1")
+        if self.backend not in ("numpy", "numba"):
+            raise ConfigError("run.backend deve essere 'numpy' o 'numba'")
         electrodes = []
         for e in self.electrodes:
             if len(e) != 3:

@@ -75,3 +75,15 @@ def test_all_rules_and_frequency_mode_run():
     sim.run()
     assert np.all(np.isfinite(sim.state.w))
     assert np.abs(sim.state.w).max() <= 1.0
+
+
+def test_weight_stats_every_skips_mean_abs_w(small_config):
+    d = small_config.to_dict()
+    d["run"]["weight_stats_every"] = 5
+    a, b = Simulation(small_config), Simulation(Config.from_dict(d))
+    a.run()
+    b.run()
+    wa, wb = np.array(a.recorder.data["mean_abs_w"]), np.array(b.recorder.data["mean_abs_w"])
+    np.testing.assert_array_equal(wb[::5], wa[::5])
+    assert np.isnan(wb[1::5]).all()
+    np.testing.assert_array_equal(a.state.w, b.state.w)  # la dinamica non cambia

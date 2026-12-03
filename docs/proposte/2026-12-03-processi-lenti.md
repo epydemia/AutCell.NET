@@ -1,6 +1,10 @@
 # Proposta: processi lenti nel modello (3 dicembre 2026)
 
-Stato: **proposta, non implementata**. Nasce dai tre giri evolutivi del 2–3 dicembre
+Stato: la modifica 1 (membrana con memoria) è **implementata**, sul potenziale di membrana
+invece che sull'uscita: vedi [`../membrana.md`](../membrana.md). Ha portato l'1/f
+(β 1,3–1,8, stati up/down), ma in una zona di parametri stretta e fragile rispetto al
+seme casuale ([sintesi](../esperimenti/README.md#dopo-la-baseline-la-membrana-con-memoria)).
+Le modifiche 2–4 sono ancora proposte, e sono candidate ad allargare quella zona. Nasce dai tre giri evolutivi del 2–3 dicembre
 ([griglia](../esperimenti/2026-12-02-sweep-griglia/README.md),
 [giro 1](../esperimenti/2026-12-02-evolutivo-eeg/README.md),
 [giro 2](../esperimenti/2026-12-03-evolutivo-eeg-giro2/README.md),
@@ -31,6 +35,10 @@ Diagnosi:
 ## Modifiche proposte, in ordine di priorità
 
 ### 1. Membrana con memoria (integrazione con perdita)
+
+> Implementata in forma diversa da quella scritta qui sotto: il filtro è sul potenziale
+> `V` (prima della sigmoide), come nel modello biologico, non sull'uscita `y`. Dettagli
+> in [`../membrana.md`](../membrana.md).
 
 ```
 y(t) = (1 − α) · y(t−1) + α · σ((g·Σw·u − θ) / s)
@@ -75,7 +83,8 @@ prima, prima di implementare le modifiche 1–3.
 
 ## Come valutare
 
-Stesso protocollo dei giri precedenti: algoritmo genetico con fitness v3
-(`eegscore3.py`), i nuovi parametri come geni, e **controllo visivo della traccia del
-vincitore** prima di considerarlo valido (ogni fitness finora è stata aggirata almeno
-una volta).
+Stesso protocollo dei giri precedenti: algoritmo genetico con la fitness v4
+(`../esperimenti/2026-12-03-fitness-v4/eegscore4.py`; la v3 scambiava le gobbe per
+1/f), i nuovi parametri come geni, **ogni individuo valutato su 3–4 semi casuali**, e
+**controllo visivo della traccia e dello spettro del vincitore** prima di considerarlo
+valido (ogni fitness finora è stata aggirata almeno una volta).
