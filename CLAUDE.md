@@ -57,6 +57,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
 
+- Branch **`claude/stimoli`** (da master, non ancora in master): corrente esterna
+  `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
+  Primo risultato (`docs/esperimenti/2026-12-03-memoria/`): la memoria lineare **cala con
+  il caos**; massima (MC ≈ 25) nelle reti ordinate ma vive (A, guadagno 3–4, λ ≈ −0,01),
+  minima nella ricetta EEG (MC 3–5). Spettro da EEG e memoria sembrano in tensione.
+
 ## Prossimi passi proposti
 
 1. GA con fitness v4 e ogni individuo valutato su 3–4 semi (fitness = media o minimo),
