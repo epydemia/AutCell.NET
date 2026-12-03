@@ -45,6 +45,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   - **fragile**: con altri semi casuali 13 run su 20 hanno uno spettro da EEG, ma λ varia
     da 0,003 a 0,50 e circa 1 su 4 si congela lentamente (il seme 4 uccide tutte le reti).
 
+- Branch **`claude/velocita`** (da `claude/membrana`, non ancora in master): backend
+  Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
+  con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
+
 ## Prossimi passi proposti
 
 1. GA con ogni individuo valutato su 3–4 semi (fitness = media o minimo).
@@ -70,8 +74,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Ambiente e trappole note
 
-- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev]' matplotlib`;
-  test con `.venv/bin/python -m pytest -q` (57 test).
+- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`;
+  test con `.venv/bin/python -m pytest -q` (69 test; quelli Numba si saltano se Numba
+  non è installato).
+- Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
+  più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit
+  per bit a NumPy (statistiche sì): non mescolare i due backend dentro lo stesso
+  confronto.
+- Ottimizzando il backend NumPy, verifica l'equivalenza bit per bit con
+  `docs/esperimenti/2026-12-03-velocita/ref.py` (save prima, check dopo).
 - Gli script degli esperimenti si aspettano il repo in `~/dev/AutCell.NET` (variabile
   `REPO`) e cartelle di output relative: adattali se il percorso è diverso.
 - Sostituzioni di configurazione: `autcell.cli._load_config(path, ["neuron.gain=6", …])`.
@@ -90,6 +101,6 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - Python 3.14: `multiprocessing` usa forkserver, serve la guardia
   `if __name__ == "__main__":`; imposta `OMP_NUM_THREADS=1` con più processi.
 - Non usare `pkill -f` con un pattern che compare nella tua stessa riga di comando.
-- Prestazioni su Raspberry Pi 4 (modalità ampiezza): 16³ 10 ms/ciclo, 32³ 56 ms, 48³
-  200 ms; modalità frequenza circa 4 volte più lenta; con 4 processi le reti grandi sono
-  limitate dalla banda di memoria.
+- Prestazioni su Raspberry Pi 4, NumPy: 16³ ~9 ms/ciclo, 32³ ~50 ms, 48³ ~170 ms;
+  Numba con 4 thread: 1,6 / 10 / 33 ms (tabella in `docs/prestazioni.md`). NumPy è
+  limitato dalla banda di memoria: riscriverlo "in place" non aiuta.

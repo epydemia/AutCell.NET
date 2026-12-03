@@ -411,7 +411,11 @@ docs/model.md
   debolmente caotiche sì, spettro 1/f come un EEG no, probabilmente per l'assenza di
   processi lenti nel modello
   ([proposta](docs/proposte/2026-12-03-processi-lenti.md)).
-- Prossimo passo: processi lenti nel modello (membrana con memoria), poi Fase 2
-  (backend MLX per il Mac, Numba per i PC Intel/AMD).
+- **Membrana con memoria** (`neuron.membrane_alpha`, [`docs/membrana.md`](docs/membrana.md)):
+  con α ≈ 0,3 e più guadagno compare lo spettro 1/f da EEG.
+- **Backend Numba** (`run.backend = "numba"`, [`docs/prestazioni.md`](docs/prestazioni.md)):
+  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy sul Raspberry Pi 4.
+- Prossimo passo: robustezza della ricetta con la membrana e misura della capacità di
+  apprendere; poi backend MLX per la GPU del Mac.
 
 Il codice VB.NET e QB originale è invariato.

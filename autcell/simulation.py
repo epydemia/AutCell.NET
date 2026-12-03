@@ -22,6 +22,11 @@ class Simulation:
         self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
         self.state = state if state is not None else init_state(config, self.topo)
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
+        self._numba = None
+        if config.run.backend == "numba":
+            from .numba_backend import NumbaStepper
+
+            self._numba = NumbaStepper(self)
         # buffer dei presinaptici, riusato a ogni ciclo
         self._p = np.empty((self.topo.K, *self.topo.shape), np.float32)
         r = config.run
@@ -35,6 +40,12 @@ class Simulation:
         cfg, topo, s = self.config, self.topo, self.state
         nc, pc = cfg.neuron, cfg.plasticity
         t = s.t
+
+        if self._numba is not None:  # ciclo completo in un kernel compilato (numba_backend.py)
+            y = self._numba.step(self)
+            self.recorder.record(t, y, s.theta, s.alive, s.w)
+            s.t = t + 1
+            return
 
         # 1. attività presinaptiche ritardate
         p = dynamics.presynaptic(topo, s.buf, t, out=self._p)
