@@ -34,7 +34,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   modello NumPy ed esperimenti prima delle modifiche alla dinamica.
 - **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
   negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
-- Branch **`claude/membrana`** (non ancora in master): `neuron.membrane_alpha`,
+- **Membrana** (in master dal 3 dicembre, PR #2): `neuron.membrane_alpha`,
   potenziale di membrana con perdita `V = (1 − α)·V_prec + α·net`, `y = σ((V − θ)/s)`.
   α = 1 (default) è identico alla baseline bit per bit. Anche `autcell lyapunov` è stato
   corretto (vale per tutto lo stato).
@@ -50,7 +50,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   azzera le gobbe e lascia invariati gli EEG sintetici. Con la v4 le reti del giro 4 a
   fitness ≥ 0,99 sono 13 su 24, tutte sulla ricetta. Usare la v4 da qui in avanti.
 
-- Branch **`claude/velocita`** (da `claude/membrana`, non ancora in master): backend
+- **Velocità** (in master, PR #2): backend
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
 
@@ -60,7 +60,6 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
    con run più lunghi (8.000–10.000 cicli: β_basso è rumoroso con 3.500 cicli utili).
 2. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
 3. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
-4. Merge di `claude/membrana` in master quando il proprietario lo chiede.
 
 ## Regole di lavoro
 
