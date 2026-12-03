@@ -1,0 +1,233 @@
+"""Configurazione della simulazione: dataclass validate, caricate da TOML.
+
+Vedi docs/model.md §8 per il significato dei parametri e la corrispondenza con
+le variabili dell'originale QuickBASIC.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+class ConfigError(ValueError):
+    """Configurazione non valida."""
+
+
+@dataclass
+class GridConfig:
+    shape: tuple[int, int, int] = (32, 32, 32)
+    levels: int = 1
+    boundary: str = "periodic"
+
+    def validate(self) -> None:
+        if len(self.shape) != 3 or any(int(n) < 1 for n in self.shape):
+            raise ConfigError("grid.shape deve essere una lista di 3 interi >= 1")
+        self.shape = tuple(int(n) for n in self.shape)
+        if self.levels < 1:
+            raise ConfigError("grid.levels deve essere >= 1")
+        if self.boundary not in ("periodic", "open"):
+            raise ConfigError("grid.boundary deve essere 'periodic' o 'open'")
+
+
+@dataclass
+class InitConfig:
+    seed: int = 0
+    weight_mean: float = 0.5
+    weight_spread: float = 0.5
+    inhibitory_fraction: float = 6 / 13
+    excitatory_inhibitory: tuple[float, float] | None = None
+    sign_mode: str = "neuron"
+    theta0: float = 0.1
+
+    def validate(self) -> None:
+        if self.excitatory_inhibitory is not None:
+            ec, inh = (float(v) for v in self.excitatory_inhibitory)
+            if ec < 0 or inh < 0 or ec + inh <= 0:
+                raise ConfigError("init.excitatory_inhibitory deve contenere due valori >= 0 non entrambi nulli")
+            self.excitatory_inhibitory = (ec, inh)
+            self.inhibitory_fraction = inh / (ec + inh)
+        if not 0.0 <= self.inhibitory_fraction <= 1.0:
+            raise ConfigError("init.inhibitory_fraction deve essere in [0, 1]")
+        if not 0.0 <= self.weight_mean <= 1.0:
+            raise ConfigError("init.weight_mean deve essere in [0, 1]")
+        if not 0.0 <= self.weight_spread <= 1.0:
+            raise ConfigError("init.weight_spread deve essere in [0, 1]")
+        if self.sign_mode not in ("neuron", "synapse"):
+            raise ConfigError("init.sign_mode deve essere 'neuron' o 'synapse'")
+        if self.theta0 < 0:
+            raise ConfigError("init.theta0 deve essere >= 0")
+
+
+@dataclass
+class NeuronConfig:
+    mode: str = "amplitude"
+    gain: float = 6.0
+    slope: float = 2.5
+    refractory: float = 3.0
+    threshold_rule: str = "multiplicative"
+    spike_level: float = 0.9
+    theta_min: float = 1e-3
+    threshold_step: float = 0.1
+    fm_active_level: float = 0.1
+
+    def validate(self) -> None:
+        if self.mode not in ("amplitude", "frequency"):
+            raise ConfigError("neuron.mode deve essere 'amplitude' o 'frequency'")
+        if self.slope <= 0:
+            raise ConfigError("neuron.slope deve essere > 0")
+        if self.refractory < 1:
+            raise ConfigError("neuron.refractory deve essere >= 1")
+        if self.threshold_rule not in ("multiplicative", "additive"):
+            raise ConfigError("neuron.threshold_rule deve essere 'multiplicative' o 'additive'")
+        if self.spike_level <= 0:
+            raise ConfigError("neuron.spike_level deve essere > 0")
+        if self.theta_min < 0:
+            raise ConfigError("neuron.theta_min deve essere >= 0")
+
+
+@dataclass
+class ApoptosisConfig:
+    cycles: int = 50
+    net_level: float = 1.0
+    theta_level: float = 0.02
+
+    def validate(self) -> None:
+        if self.cycles < 0:
+            raise ConfigError("apoptosis.cycles deve essere >= 0 (0 = disattivata)")
+
+
+@dataclass
+class HebbConfig:
+    enabled: bool = True
+    rate: float = 0.01
+    forget: float = 0.5
+    every: int = 1
+
+
+@dataclass
+class KandelConfig:
+    enabled: bool = False
+    rate: float = 0.01
+    every: int = 1
+
+
+@dataclass
+class RetroConfig:
+    enabled: bool = False
+    decay: float = 1.2
+    rate: float = 0.001
+    every: int = 1
+
+
+@dataclass
+class PlasticityConfig:
+    w_max: float = 1.0
+    preserve_sign: bool = True
+    hebb: HebbConfig = field(default_factory=HebbConfig)
+    kandel: KandelConfig = field(default_factory=KandelConfig)
+    retro: RetroConfig = field(default_factory=RetroConfig)
+
+    def validate(self) -> None:
+        if self.w_max <= 0:
+            raise ConfigError("plasticity.w_max deve essere > 0")
+        for name in ("hebb", "kandel", "retro"):
+            rule = getattr(self, name)
+            if rule.every < 1:
+                raise ConfigError(f"plasticity.{name}.every deve essere >= 1")
+            if rule.rate < 0:
+                raise ConfigError(f"plasticity.{name}.rate deve essere >= 0")
+        if self.hebb.forget < 0:
+            raise ConfigError("plasticity.hebb.forget deve essere >= 0")
+        if self.retro.decay <= 1:
+            raise ConfigError("plasticity.retro.decay deve essere > 1")
+
+
+@dataclass
+class RunConfig:
+    steps: int = 1000
+    histogram_every: int = 100
+    checkpoint_every_s: float = 600.0
+    electrodes: list[tuple[int, int, int]] = field(default_factory=list)
+    record_electrode_weights: bool = False
+
+    def validate(self, shape: tuple[int, int, int]) -> None:
+        if self.steps < 0:
+            raise ConfigError("run.steps deve essere >= 0")
+        if self.histogram_every < 0:
+            raise ConfigError("run.histogram_every deve essere >= 0 (0 = mai)")
+        electrodes = []
+        for e in self.electrodes:
+            if len(e) != 3:
+                raise ConfigError("ogni elettrodo deve essere [i, j, k]")
+            e = tuple(int(v) for v in e)
+            if any(not 0 <= v < n for v, n in zip(e, shape)):
+                raise ConfigError(f"elettrodo {list(e)} fuori dalla griglia {list(shape)}")
+            electrodes.append(e)
+        self.electrodes = electrodes
+
+
+@dataclass
+class Config:
+    grid: GridConfig = field(default_factory=GridConfig)
+    init: InitConfig = field(default_factory=InitConfig)
+    neuron: NeuronConfig = field(default_factory=NeuronConfig)
+    apoptosis: ApoptosisConfig = field(default_factory=ApoptosisConfig)
+    plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
+    run: RunConfig = field(default_factory=RunConfig)
+
+    def validate(self) -> "Config":
+        self.grid.validate()
+        self.init.validate()
+        self.neuron.validate()
+        self.apoptosis.validate()
+        self.plasticity.validate()
+        self.run.validate(self.grid.shape)
+        return self
+
+    def to_dict(self) -> dict[str, Any]:
+        return dataclasses.asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "Config":
+        return _build(cls, data, "").validate()
+
+    @classmethod
+    def load(cls, path: str | Path) -> "Config":
+        with open(path, "rb") as f:
+            return cls.from_dict(tomllib.load(f))
+
+
+def _build(cls, data: dict[str, Any], prefix: str):
+    """Costruisce ricorsivamente una dataclass, rifiutando chiavi sconosciute."""
+    if not isinstance(data, dict):
+        raise ConfigError(f"la sezione '{prefix or 'radice'}' deve essere una tabella")
+    fields = {f.name: f for f in dataclasses.fields(cls)}
+    unknown = set(data) - set(fields)
+    if unknown:
+        where = prefix or "radice"
+        raise ConfigError(f"parametri sconosciuti in '{where}': {', '.join(sorted(unknown))}")
+    kwargs = {}
+    for name, value in data.items():
+        f = fields[name]
+        default = f.default_factory() if f.default_factory is not dataclasses.MISSING else f.default
+        if dataclasses.is_dataclass(default):
+            kwargs[name] = _build(type(default), value, f"{prefix}.{name}".lstrip("."))
+        elif isinstance(default, bool):
+            if not isinstance(value, bool):
+                raise ConfigError(f"{prefix}.{name} deve essere true o false")
+            kwargs[name] = value
+        elif isinstance(default, int) and not isinstance(default, bool):
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ConfigError(f"{prefix}.{name} deve essere un intero")
+            kwargs[name] = value
+        elif isinstance(default, float):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ConfigError(f"{prefix}.{name} deve essere un numero")
+            kwargs[name] = float(value)
+        else:
+            kwargs[name] = value
+    return cls(**kwargs)

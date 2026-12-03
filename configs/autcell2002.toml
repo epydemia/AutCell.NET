@@ -1,0 +1,42 @@
+# Prima configurazione che la documentazione originale (INFO_AUTCELL2.TXT)
+# riporta come caotica: lato 6, intorno 1, pendenza 2.5, refrattario 3,
+# apoptosi 50, pesi 0.5 ± 50%, dimenticanza 0.5, guadagno 6, retrodiffusione 1.2,
+# rapporto eccitatorie/inibitorie 7/6, solo Hebb, 10000 cicli, seme 2,
+# modulazione d'ampiezza, neuroni solo eccitatori o solo inibitori.
+
+[grid]
+shape = [6, 6, 6]
+levels = 1
+boundary = "periodic"
+
+[init]
+seed = 2
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [7, 6]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 6.0
+slope = 2.5
+refractory = 3
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.5
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+decay = 1.2
+
+[run]
+steps = 10000
+histogram_every = 500
+electrodes = [[0, 0, 0], [3, 3, 3]]

@@ -194,3 +194,29 @@ FakesAssemblies/
 
 # Visual Studio 6 workspace options file
 *.opt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Output delle simulazioni
+runs/
+dist/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# File temporari dei checkpoint
+*.tmp.npz
+
+# Sistema ed editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
