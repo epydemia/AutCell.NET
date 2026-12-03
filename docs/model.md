@@ -153,6 +153,23 @@ afferenti restano congelate. `cla = 0` disattiva l'apoptosi.
 > ABS(s(0)) < 2`. Il neurone morto però non veniva azzerato e continuava a
 > "emettere" le sue ultime `lv+1` attività in modo periodico (difetto).
 
+### 3.5 Corrente esterna (stimoli)
+
+Un ingresso esterno è una corrente `I_ext(i, t)` sommata all'ingresso sinaptico, prima
+della membrana:
+
+```
+net(i, t) = g · Σ_a w[a, i] · u[a, i] + I_ext(i, t)
+```
+
+Nel codice è `Simulation.ext`: `None` (nessuno stimolo, default) oppure un array con la
+forma della griglia, usato al ciclo successivo e impostato da chi usa la simulazione,
+ciclo per ciclo. Non fa parte dello stato e non viene salvato nei checkpoint. Lo usa ad
+esempio la misura di memory capacity (`autcell/analysis/memory.py`).
+
+> Originale (.NET 2015): stimoli esterni su un layer, da file CSV, con pulsazione 5 ON /
+> 5 OFF e ampiezza 10.
+
 ---
 
 ## 4. Plasticità

@@ -27,6 +27,10 @@ class Simulation:
             from .numba_backend import NumbaStepper
 
             self._numba = NumbaStepper(self)
+        # corrente esterna per neurone (docs/model.md §3.5): None oppure array con la forma
+        # della griglia, sommato all'ingresso sinaptico nel ciclo successivo. Lo imposta chi
+        # usa la simulazione (es. analysis.memory), ciclo per ciclo; non fa parte dello stato.
+        self.ext: np.ndarray | None = None
         # buffer dei presinaptici, riusato a ogni ciclo
         self._p = np.empty((self.topo.K, *self.topo.shape), np.float32)
         r = config.run
@@ -53,7 +57,7 @@ class Simulation:
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v)
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext())
         y = np.where(s.alive, y, np.float32(0.0))
         s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
@@ -88,6 +92,14 @@ class Simulation:
         # 6. misure
         self.recorder.record(t, y, s.theta, s.alive, s.w)
         s.t = t + 1
+
+    def _ext(self) -> np.ndarray | None:
+        if self.ext is None:
+            return None
+        ext = np.asarray(self.ext, dtype=np.float32)
+        if ext.shape != self.topo.shape:
+            raise ValueError(f"Simulation.ext deve avere forma {self.topo.shape}, non {ext.shape}")
+        return ext
 
     def run(
         self,

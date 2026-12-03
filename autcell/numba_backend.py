@@ -61,7 +61,8 @@ if numba is not None:
     @njit(parallel=True, cache=True)
     def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
-              fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve):
+              fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
+              ext, has_ext):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -97,6 +98,8 @@ if numba is not None:
             for j in range(n1):
                 for k in range(n2):
                     V = net[j, k] * gain
+                    if has_ext:
+                        V += float(ext[i, j, k])
                     if alpha < 1.0:
                         V = (1.0 - alpha) * float(v[i, j, k]) + alpha * V
                     al = alive[i, j, k]
@@ -177,6 +180,7 @@ class NumbaStepper:
         self.periodic = bool(topo.periodic)
         self.freq = nc.mode == "frequency"
         self._ac_spare = None
+        self._no_ext = np.zeros((1, 1, 1), np.float32)  # segnaposto quando non c'è corrente esterna
 
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
@@ -188,6 +192,11 @@ class NumbaStepper:
         if self._ac_spare is None or self._ac_spare.shape != s.active_count.shape:
             self._ac_spare = np.empty_like(s.active_count)
         t = s.t
+        ext = sim._ext()
+        if ext is None:
+            ext = self._no_ext
+        else:
+            ext = np.ascontiguousarray(ext)
         hebb_on = pc.hebb.enabled and t % pc.hebb.every == 0
         _step(s.buf, t, s.w, s.theta, s.v, s.active_count, self._ac_spare, s.quiet_count, s.alive,
               self.off, self.lvl, self.level_phase, self.periodic, self.freq,
@@ -195,6 +204,7 @@ class NumbaStepper:
               float(nc.spike_level), float(nc.refractory), float(nc.theta_min), float(nc.threshold_step),
               float(cfg.init.theta0), float(nc.fm_active_level), int(ac.cycles), float(ac.net_level),
               float(ac.theta_level), hebb_on, float(pc.hebb.rate * pc.hebb.every),
-              float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign))
+              float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign),
+              ext, ext is not self._no_ext)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

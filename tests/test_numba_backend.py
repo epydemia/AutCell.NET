@@ -82,3 +82,14 @@ def test_unsupported_rules_are_rejected():
 def test_invalid_backend():
     with pytest.raises(ConfigError):
         _config({}, "gpu")
+
+
+def test_external_current_matches_numpy():
+    a, b = _pair(CASES["membrana"], warm=3)
+    ext = np.random.default_rng(7).normal(0, 2, a.topo.shape).astype(np.float32)
+    for _ in range(3):
+        a.ext = b.ext = ext
+        a.step()
+        b.step()
+    for k in ("buf", "theta", "w", "v"):
+        np.testing.assert_allclose(getattr(b.state, k), getattr(a.state, k), atol=2e-5, rtol=2e-5, err_msg=k)
