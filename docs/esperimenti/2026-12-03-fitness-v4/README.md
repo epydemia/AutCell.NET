@@ -2,6 +2,8 @@
 
 Versione: `812fc37` (branch `claude/membrana`), backend NumPy, Mac M1, fitness `eegscore4.py` (confronto con `eegscore3.py`). *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
 
+Hardware: Mac M1 (vedi "Macchine" in `CLAUDE.md`).
+
 Seguito del [giro evolutivo 4](../2026-12-03-evolutivo-membrana/README.md). Primo dei
 prossimi passi in `CLAUDE.md`: correggere la fitness prima di altri giri evolutivi.
 Fatto sul Mac M1.

@@ -77,9 +77,21 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `Versione: <commit> (branch <nome>)`, con l'hash del commit del pacchetto `autcell` da
   cui sono partiti i run (`git rev-parse --short HEAD` al lancio). Se al lancio c'erano
   modifiche non committate al pacchetto, committale prima di lanciare. Indica anche il
-  backend (`numpy`/`numba`), la macchina (es. Raspberry Pi 4, Mac M1) e la fitness
-  (es. `eegscore4.py`). Gli script degli esperimenti dovrebbero salvare queste
-  informazioni anche nei file di risultati (es. un campo `versione` nel JSON).
+  backend (`numpy`/`numba`) e la fitness (es. `eegscore4.py`).
+- **Ogni report indica anche l'hardware** su cui è stato eseguito: una riga
+  `Hardware: <macchina>` che rimanda a una delle macchine elencate sotto ("Macchine"),
+  più processi e thread usati (es. "4 processi × 1 thread Numba"). Se la macchina non è
+  in elenco, aggiungila (modello, CPU e core, RAM, sistema operativo, versioni di
+  Python, NumPy e Numba). Gli script degli esperimenti dovrebbero salvare versione e
+  hardware anche nei file di risultati (es. campi `versione` e `hardware` nel JSON).
+
+## Macchine
+
+- **Raspberry Pi 4** ("raspi"): Raspberry Pi 4 Model B rev 1.1, 4 core Cortex-A72 a
+  1,5 GHz, 4 GB di RAM (3,7 utilizzabili), Ubuntu 26.04 LTS (kernel 7.0 raspi),
+  Python 3.14.4, NumPy 2.5.5, Numba 0.68.1.
+- **Mac M1** (laptop del proprietario): Apple M1, 8 core (4 di prestazione e 4 di
+  efficienza), 16 GB, macOS, Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68.
 - Durante run lunghi il proprietario vuole aggiornamenti intermedi.
 - Merge in master e tag solo su richiesta esplicita del proprietario.
 - Commit su un branch, non direttamente su master.

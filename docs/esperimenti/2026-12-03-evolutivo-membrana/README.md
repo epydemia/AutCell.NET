@@ -2,6 +2,8 @@
 
 Versione: `812fc37` (branch `claude/membrana`), backend NumPy, Raspberry Pi 4, fitness `eegscore3.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
 
+Hardware: Raspberry Pi 4 (vedi "Macchine" in `CLAUDE.md`), 4 processi in parallelo da 1 thread.
+
 Seguito del [primo test della membrana](../2026-12-03-membrana-test/README.md). Primo
 giro evolutivo con il modello modificato ([`membrana.md`](../../membrana.md)).
 

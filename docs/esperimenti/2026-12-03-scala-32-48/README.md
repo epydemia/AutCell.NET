@@ -2,6 +2,8 @@
 
 Versione: `f92ff76` (branch `claude/keen-fermi-6c1ri5`), backend NumPy, Raspberry Pi 4, fitness `eegscore3.py` (nella cartella del giro 3). *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
 
+Hardware: Raspberry Pi 4 (vedi "Macchine" in `CLAUDE.md`), 4 processi in parallelo da 1 thread.
+
 Seguito di [`../2026-12-03-evolutivo-eeg-giro3`](../2026-12-03-evolutivo-eeg-giro3/README.md).
 Prima di cambiare il modello ([proposta](../../proposte/2026-12-03-processi-lenti.md)) le
 5 migliori reti del giro 3, trovate a lato 16 (4.096 neuroni), sono state rifatte a lato

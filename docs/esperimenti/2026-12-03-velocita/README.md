@@ -2,6 +2,8 @@
 
 Versione: `853a548` (passo 1) e `5f1ac65` (passo 2), branch `claude/velocita`; Raspberry Pi 4 e Mac M1 (`eb5f715`). *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
 
+Hardware: Raspberry Pi 4 e Mac M1 (vedi "Macchine" in `CLAUDE.md`); thread e processi indicati nelle tabelle di `docs/prestazioni.md`.
+
 Risultati e spiegazioni in [`../../prestazioni.md`](../../prestazioni.md).
 
 - `bench.py`: ms/ciclo per lato (`python bench.py numpy|numba 16 32 48`; `REPO=…` per

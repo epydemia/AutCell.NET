@@ -2,6 +2,8 @@
 
 Versione: `f92ff76` (branch `claude/keen-fermi-6c1ri5`), backend NumPy, Raspberry Pi 4, fitness `eegscore.py`. *(Indicata a posteriori: è l'ultimo commit che ha modificato il pacchetto `autcell` prima dei run.)*
 
+Hardware: Raspberry Pi 4 (vedi "Macchine" in `CLAUDE.md`), 4 processi in parallelo da 1 thread.
+
 Seguito di [`../2026-12-02-sweep-griglia`](../2026-12-02-sweep-griglia/README.md).
 Invece di una griglia fissa, un algoritmo genetico cerca le configurazioni la cui
 attività globale somiglia di più a un EEG umano a riposo.
