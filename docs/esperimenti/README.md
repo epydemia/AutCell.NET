@@ -22,6 +22,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 8 | 3 dic | [`2026-12-03-fitness-v4`](2026-12-03-fitness-v4/README.md) | Mac M1 | una fitness che non scambi una gobba per un 1/f |
 | 9 | 3 dic | [`2026-12-03-velocita`](2026-12-03-velocita/README.md) | Pi 4, Mac M1 | quanto si può accelerare la simulazione? |
 | 10 | 3 dic | [`2026-12-03-ga-robusta`](2026-12-03-ga-robusta/README.md) | Mac M1 | una ricetta robusta su 4 semi, a 32³? |
+| 11 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
 
 ## L'obiettivo
 
@@ -51,6 +52,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 8 (fitness v4) | la ricetta regge, ma è **fragile**: solo 5 run su 20 con semi diversi hanno uno spettro da EEG |
 | esperimento 9 (velocità) | backend Numba 5–7 volte più veloce; il Mac M1 è 8–9 volte più veloce del Pi 4 |
 | esperimento 10 (GA robusta a 32³) | **nessuna rete robusta**: a 32³ la ricetta è troppo caotica e perde gli stati up/down; il transitorio dura ~4.000 cicli e la fitness v4 premia rampe e derive (quarto imbroglio) |
+| esperimento 11 (memory capacity) | la memoria degli ingressi **cala con il caos**: massima nelle reti ordinate ma vive (MC ≈ 25), minima nella ricetta EEG (MC 3–5) |
 
 ## Prima parte: il modello originale
 
@@ -255,6 +257,28 @@ semi, fitness = minimo sui semi; 32³, 10.000 cicli, backend Numba, 8 processi.
   "1/f" dello spettro. Le reti stazionarie a 32³ non mostrano gli stati up/down del 16³;
 - finché tutti i minimi sono vicini a 0, la fitness = minimo non dà direzione al GA.
 
+## Quinta parte: la capacità di apprendere
+
+### 11. Memory capacity ([`2026-12-03-memoria`](2026-12-03-memoria/README.md))
+
+**Perché**: l'obiettivo non è solo un'attività da EEG ma una rete che sappia apprendere.
+Primo passo: quanta informazione sugli ingressi passati conserva la rete, e se le reti
+"da EEG" sono migliori delle altre.
+
+**Impostazione**: corrente esterna (`Simulation.ext`) su un 20% dei neuroni, segnale
+casuale indipendente a ogni ciclo; readout lineare (ridge) da 1.000 neuroni che
+ricostruisce l'ingresso di k cicli prima; MC = Σ r²(k), k = 1…50. 12 reti × 3 semi × 2
+ampiezze, 16³, Numba, Pi 4.
+
+**Risultati**:
+- la memoria **cala in modo netto con il caos**: MC ≈ 20–25 nelle reti ordinate ma vive
+  (A, guadagno 3–4, λ ≈ −0,01), 8–14 con caos debole, 2–7 con caos forte;
+- la **ricetta EEG** del giro 4 (guadagno 18, α 0,35) ha MC 3–5: ricorda bene solo gli
+  ultimi 1–3 cicli; a parità di λ la membrana non aiuta;
+- è il risultato classico del reservoir computing: la memoria lineare è massima appena
+  dal lato ordinato del bordo del caos. **Spettro da EEG e memoria sembrano in
+  tensione.** Da verificare con compiti non lineari (NARMA, XOR ritardato).
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
@@ -323,7 +347,9 @@ adattala se il percorso è diverso.
 2. Poi un nuovo GA robusto con fitness = media − deviazione standard sui semi,
    inibizione fino a 0,85, oppure prima a 16³ (transitorio breve, run 8 volte più
    economici) e poi riscalato.
-3. La vera prova: **capacità di apprendere** (memoria degli ingressi, reservoir
-   computing).
+3. Capacità di apprendere: la memory capacity è misurata (esperimento 11, cala con il
+   caos); restano i compiti non lineari (NARMA-10, XOR ritardato), una ricerca di reti
+   con spettro da EEG **e** memoria (es. fitness EEG × MC) e l'apprendimento nei pesi
+   con Hebb.
 4. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
    ([proposta](../proposte/2026-12-03-processi-lenti.md)).

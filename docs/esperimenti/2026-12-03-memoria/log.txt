@@ -1,0 +1,112 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/daniele/dev/AutCell.NET/.venv, got /home/daniele/dev/AutCell.NET/docs/esperimenti/2026-12-03-memoria/../../../.venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/daniele/dev/AutCell.NET/.venv, got /home/daniele/dev/AutCell.NET/docs/esperimenti/2026-12-03-memoria/../../../.venv
+{"versione": "920830f", "backend": "numba", "hardware": "RaspiClaw aarch64 4 core, 4 processi \u00d7 1 thread", "python": "3.14.4", "numpy": "2.5.5", "numba": "0.68.1"}
+LYA A_g3                         seme 1: λ=-0.012
+LYA A_g3                         seme 0: λ=-0.013
+MC  A_g3                         seme 0 c=0.3: MC=20.97 r²(1)=1.00 att=0.280 (43s)
+MC  A_g3                         seme 0 c=1.0: MC=18.18 r²(1)=1.00 att=0.281 (45s)
+LYA A_g3                         seme 2: λ=-0.013
+MC  A_g3                         seme 1 c=0.3: MC=18.15 r²(1)=1.00 att=0.274 (42s)
+MC  A_g3                         seme 1 c=1.0: MC=16.22 r²(1)=1.00 att=0.275 (43s)
+LYA A_g4                         seme 0: λ=-0.011
+MC  A_g3                         seme 2 c=0.3: MC=21.41 r²(1)=1.00 att=0.278 (42s)
+MC  A_g3                         seme 2 c=1.0: MC=18.45 r²(1)=1.00 att=0.279 (41s)
+LYA A_g4                         seme 1: λ=-0.013
+MC  A_g4                         seme 0 c=0.3: MC=26.91 r²(1)=1.00 att=0.263 (41s)
+MC  A_g4                         seme 0 c=1.0: MC=21.13 r²(1)=1.00 att=0.266 (41s)
+LYA A_g4                         seme 2: λ=-0.012
+MC  A_g4                         seme 1 c=0.3: MC=25.00 r²(1)=1.00 att=0.255 (41s)
+MC  A_g4                         seme 1 c=1.0: MC=19.23 r²(1)=1.00 att=0.258 (41s)
+LYA A_g6 (baseline)              seme 0: λ=+0.083
+MC  A_g4                         seme 2 c=0.3: MC=24.46 r²(1)=1.00 att=0.261 (40s)
+MC  A_g4                         seme 2 c=1.0: MC=22.17 r²(1)=1.00 att=0.264 (40s)
+LYA A_g6 (baseline)              seme 1: λ=+0.038
+MC  A_g6 (baseline)              seme 0 c=0.3: MC=10.31 r²(1)=1.00 att=0.250 (41s)
+MC  A_g6 (baseline)              seme 0 c=1.0: MC=14.27 r²(1)=1.00 att=0.259 (42s)
+MC  A_g6 (baseline)              seme 1 c=0.3: MC=16.57 r²(1)=1.00 att=0.234 (42s)
+LYA A_g6 (baseline)              seme 2: λ=+0.060
+MC  A_g6 (baseline)              seme 1 c=1.0: MC=14.61 r²(1)=1.00 att=0.241 (41s)
+LYA A_g8                         seme 0: λ=+0.191
+MC  A_g6 (baseline)              seme 2 c=0.3: MC=14.17 r²(1)=1.00 att=0.250 (41s)
+MC  A_g6 (baseline)              seme 2 c=1.0: MC=14.08 r²(1)=1.00 att=0.257 (41s)
+LYA A_g8                         seme 1: λ=+0.164
+MC  A_g8                         seme 0 c=0.3: MC=7.52 r²(1)=1.00 att=0.256 (41s)
+MC  A_g8                         seme 0 c=1.0: MC=10.15 r²(1)=1.00 att=0.267 (41s)
+LYA A_g8                         seme 2: λ=+0.199
+MC  A_g8                         seme 1 c=0.3: MC=11.30 r²(1)=1.00 att=0.224 (41s)
+MC  A_g8                         seme 1 c=1.0: MC=9.46 r²(1)=1.00 att=0.238 (42s)
+LYA A_g12                        seme 0: λ=+0.370
+MC  A_g8                         seme 2 c=0.3: MC=5.51 r²(1)=0.99 att=0.251 (42s)
+MC  A_g8                         seme 2 c=1.0: MC=10.01 r²(1)=1.00 att=0.261 (41s)
+LYA A_g12                        seme 1: λ=+0.364
+MC  A_g12                        seme 0 c=0.3: MC=4.42 r²(1)=0.97 att=0.276 (42s)
+MC  A_g12                        seme 0 c=1.0: MC=7.21 r²(1)=0.98 att=0.284 (42s)
+MC  A_g12                        seme 1 c=0.3: MC=6.14 r²(1)=1.00 att=0.229 (42s)
+LYA A_g12                        seme 2: λ=+0.365
+MC  A_g12                        seme 1 c=1.0: MC=7.97 r²(1)=0.99 att=0.246 (42s)
+LYA A_g6_a0.2 (congelata)        seme 0: λ=-0.012
+MC  A_g12                        seme 2 c=0.3: MC=3.81 r²(1)=0.95 att=0.263 (41s)
+MC  A_g12                        seme 2 c=1.0: MC=7.16 r²(1)=0.98 att=0.274 (41s)
+LYA A_g6_a0.2 (congelata)        seme 1: λ=-0.013
+MC  A_g6_a0.2 (congelata)        seme 0 c=0.3: MC=9.09 r²(1)=0.99 att=0.236 (42s)
+MC  A_g6_a0.2 (congelata)        seme 0 c=1.0: MC=7.98 r²(1)=0.98 att=0.236 (42s)
+LYA A_g6_a0.2 (congelata)        seme 2: λ=-0.011
+MC  A_g6_a0.2 (congelata)        seme 1 c=0.3: MC=7.71 r²(1)=0.95 att=0.228 (41s)
+MC  A_g6_a0.2 (congelata)        seme 1 c=1.0: MC=6.48 r²(1)=0.90 att=0.229 (41s)
+LYA A_g12_a0.5                   seme 0: λ=+0.117
+MC  A_g6_a0.2 (congelata)        seme 2 c=0.3: MC=8.02 r²(1)=0.99 att=0.236 (42s)
+MC  A_g6_a0.2 (congelata)        seme 2 c=1.0: MC=7.59 r²(1)=0.98 att=0.236 (42s)
+LYA A_g12_a0.5                   seme 1: λ=+0.124
+MC  A_g12_a0.5                   seme 0 c=0.3: MC=6.91 r²(1)=1.00 att=0.201 (42s)
+MC  A_g12_a0.5                   seme 0 c=1.0: MC=5.84 r²(1)=1.00 att=0.204 (41s)
+LYA A_g12_a0.5                   seme 2: λ=+0.092
+MC  A_g12_a0.5                   seme 1 c=0.3: MC=9.56 r²(1)=1.00 att=0.188 (42s)
+MC  A_g12_a0.5                   seme 1 c=1.0: MC=7.23 r²(1)=1.00 att=0.191 (42s)
+LYA A_g18_a0.35 (ricetta EEG)    seme 0: λ=+0.079
+MC  A_g12_a0.5                   seme 2 c=0.3: MC=7.38 r²(1)=1.00 att=0.199 (42s)
+MC  A_g12_a0.5                   seme 2 c=1.0: MC=6.31 r²(1)=1.00 att=0.202 (42s)
+LYA A_g18_a0.35 (ricetta EEG)    seme 1: λ=+0.258
+MC  A_g18_a0.35 (ricetta EEG)    seme 0 c=0.3: MC=3.21 r²(1)=0.84 att=0.169 (43s)
+MC  A_g18_a0.35 (ricetta EEG)    seme 0 c=1.0: MC=3.27 r²(1)=0.88 att=0.173 (42s)
+LYA A_g18_a0.35 (ricetta EEG)    seme 2: λ=+0.092
+MC  A_g18_a0.35 (ricetta EEG)    seme 1 c=0.3: MC=5.98 r²(1)=0.98 att=0.166 (41s)
+MC  A_g18_a0.35 (ricetta EEG)    seme 1 c=1.0: MC=4.15 r²(1)=0.95 att=0.168 (42s)
+LYA A_g24_a0.5                   seme 0: λ=+0.173
+MC  A_g18_a0.35 (ricetta EEG)    seme 2 c=0.3: MC=6.07 r²(1)=0.97 att=0.167 (42s)
+MC  A_g18_a0.35 (ricetta EEG)    seme 2 c=1.0: MC=2.73 r²(1)=0.88 att=0.173 (42s)
+LYA A_g24_a0.5                   seme 1: λ=+0.327
+MC  A_g24_a0.5                   seme 0 c=0.3: MC=6.40 r²(1)=1.00 att=0.157 (42s)
+MC  A_g24_a0.5                   seme 0 c=1.0: MC=4.53 r²(1)=0.98 att=0.173 (42s)
+LYA A_g24_a0.5                   seme 2: λ=+0.157
+MC  A_g24_a0.5                   seme 1 c=0.3: MC=6.94 r²(1)=1.00 att=0.154 (43s)
+MC  A_g24_a0.5                   seme 1 c=1.0: MC=5.19 r²(1)=0.99 att=0.160 (42s)
+LYA A_g30_a0.3                   seme 0: λ=+0.151
+MC  A_g24_a0.5                   seme 2 c=0.3: MC=6.45 r²(1)=1.00 att=0.159 (42s)
+MC  A_g24_a0.5                   seme 2 c=1.0: MC=3.51 r²(1)=0.95 att=0.169 (41s)
+LYA A_g30_a0.3                   seme 1: λ=+0.216
+MC  A_g30_a0.3                   seme 0 c=0.3: MC=2.51 r²(1)=0.76 att=0.143 (42s)
+MC  A_g30_a0.3                   seme 0 c=1.0: MC=2.21 r²(1)=0.67 att=0.147 (42s)
+LYA A_g30_a0.3                   seme 2: λ=+0.092
+MC  A_g30_a0.3                   seme 1 c=0.3: MC=3.52 r²(1)=0.86 att=0.141 (41s)
+MC  A_g30_a0.3                   seme 1 c=1.0: MC=2.32 r²(1)=0.71 att=0.144 (41s)
+LYA B_g3.6 (baseline)            seme 0: λ=-0.013
+MC  A_g30_a0.3                   seme 2 c=0.3: MC=3.45 r²(1)=0.85 att=0.141 (42s)
+MC  A_g30_a0.3                   seme 2 c=1.0: MC=2.15 r²(1)=0.65 att=0.147 (42s)
+LYA B_g3.6 (baseline)            seme 1: λ=-0.013
+MC  B_g3.6 (baseline)            seme 0 c=0.3: MC=11.07 r²(1)=0.99 att=0.183 (41s)
+MC  B_g3.6 (baseline)            seme 0 c=1.0: MC=10.03 r²(1)=0.98 att=0.185 (41s)
+LYA B_g3.6 (baseline)            seme 2: λ=-0.014
+MC  B_g3.6 (baseline)            seme 1 c=0.3: MC=11.27 r²(1)=0.99 att=0.183 (41s)
+MC  B_g3.6 (baseline)            seme 1 c=1.0: MC=10.16 r²(1)=0.98 att=0.185 (42s)
+LYA B_g14_a0.5 (caotica)         seme 0: λ=+0.354
+MC  B_g3.6 (baseline)            seme 2 c=0.3: MC=11.24 r²(1)=0.99 att=0.183 (42s)
+MC  B_g3.6 (baseline)            seme 2 c=1.0: MC=10.22 r²(1)=0.98 att=0.184 (42s)
+LYA B_g14_a0.5 (caotica)         seme 1: λ=+0.345
+MC  B_g14_a0.5 (caotica)         seme 0 c=0.3: MC=1.47 r²(1)=0.58 att=0.233 (42s)
+MC  B_g14_a0.5 (caotica)         seme 0 c=1.0: MC=2.99 r²(1)=0.83 att=0.233 (42s)
+LYA B_g14_a0.5 (caotica)         seme 2: λ=+0.347
+MC  B_g14_a0.5 (caotica)         seme 1 c=0.3: MC=1.93 r²(1)=0.67 att=0.231 (42s)
+MC  B_g14_a0.5 (caotica)         seme 1 c=1.0: MC=3.44 r²(1)=0.86 att=0.232 (40s)
+MC  B_g14_a0.5 (caotica)         seme 2 c=0.3: MC=1.90 r²(1)=0.67 att=0.227 (40s)
+MC  B_g14_a0.5 (caotica)         seme 2 c=1.0: MC=3.75 r²(1)=0.88 att=0.227 (39s)
+FINE

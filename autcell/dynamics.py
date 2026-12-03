@@ -54,14 +54,18 @@ def sigmoid(z: np.ndarray) -> np.ndarray:
 
 
 def activation(
-    w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None
+    w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None,
+    ext: np.ndarray | None = None,
 ):
     """Risposta del neurone (§3.2). Restituisce (V, y).
 
-    net = g · Σ_a w·u ;  V = (1 − α)·V_prec + α·net ;  y = σ((V − θ)/s).
+    net = g · Σ_a w·u (+ I_ext) ;  V = (1 − α)·V_prec + α·net ;  y = σ((V − θ)/s).
     Con ``membrane_alpha`` = 1 (default) V = net: membrana senza memoria, come l'originale.
+    ``ext`` è la corrente esterna per neurone (§3.5), sommata all'ingresso sinaptico.
     """
     net = (np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)).astype(np.float32)
+    if ext is not None:
+        net = (net + ext).astype(np.float32)
     if cfg.membrane_alpha < 1.0 and v_prev is not None:
         a = np.float32(cfg.membrane_alpha)
         net = ((np.float32(1.0) - a) * v_prev + a * net).astype(np.float32)

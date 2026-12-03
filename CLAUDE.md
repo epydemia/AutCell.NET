@@ -53,7 +53,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   azzera le gobbe e lascia invariati gli EEG sintetici. Con la v4 le reti del giro 4 a
   fitness ≥ 0,99 sono 13 su 24, tutte sulla ricetta. Usare la v4 da qui in avanti.
 
-- **Giro 5, "GA robusta"** (branch `claude/ga-robusta`, non in master;
+- **Giro 5, "GA robusta"** (in master, PR #4;
   `docs/esperimenti/2026-12-03-ga-robusta/`): 4 semi per individuo, fitness = minimo,
   32³, 10.000 cicli, Numba. **Risultato negativo**: nessuna rete robusta (miglior minimo
   0,31, nessuna con 3 semi buoni su 4). A 32³ la ricetta del giro 4 è troppo caotica
@@ -66,6 +66,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
 
+- **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
+  `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
+  Primo risultato (`docs/esperimenti/2026-12-03-memoria/`): la memoria lineare **cala con
+  il caos**; massima (MC ≈ 25) nelle reti ordinate ma vive (A, guadagno 3–4, λ ≈ −0,01),
+  minima nella ricetta EEG (MC 3–5). Spettro da EEG e memoria sembrano in tensione.
+
 ## Prossimi passi proposti
 
 1. **Fitness v5**: a 32³ scartare almeno 5.000 cicli (run da 15.000) e penalizzare rampe e
@@ -74,7 +80,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 2. Nuovo GA robusto con la v5: fitness = media − deviazione standard su 4 semi (il minimo
    non dà direzione finché vale quasi 0), inibizione fino a 0,85. In alternativa prima a
    16³, poi riscalare.
-3. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
+3. Apprendimento: memory capacity fatta (cala con il caos); restano compiti non lineari
+   (NARMA-10, XOR ritardato), reti con spettro da EEG **e** memoria, Hebb con pattern.
 4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`).
 
 ## Regole di lavoro
