@@ -71,7 +71,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev]' matplotlib`;
-  test con `.venv/bin/python -m pytest -q` (57 test).
+  test con `.venv/bin/python -m pytest -q` (57 test). Serve Python ≥ 3.11: sul Mac il
+  Python di sistema è 3.9, usa `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Gli script degli esperimenti si aspettano il repo in `~/dev/AutCell.NET` (variabile
   `REPO`) e cartelle di output relative: adattali se il percorso è diverso.
 - Sostituzioni di configurazione: `autcell.cli._load_config(path, ["neuron.gain=6", …])`.
@@ -93,3 +94,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - Prestazioni su Raspberry Pi 4 (modalità ampiezza): 16³ 10 ms/ciclo, 32³ 56 ms, 48³
   200 ms; modalità frequenza circa 4 volte più lenta; con 4 processi le reti grandi sono
   limitate dalla banda di memoria.
+- Prestazioni su Mac Apple M1 (8 core, 16 GB, Python 3.13 di Homebrew; 3 dicembre 2026),
+  modalità ampiezza: 16³ 0,84 ms/ciclo, 32³ 7,7 ms, 48³ 27,5 ms (circa 7–12 volte il Pi 4);
+  frequenza circa 2 volte più lenta; la membrana non costa nulla. In parallelo conviene
+  usare 4 processi: con 8 il throughput totale resta uguale a 32³ e 48³ (~360 e ~100
+  cicli/s), per la banda di memoria e i 4 core di efficienza.
