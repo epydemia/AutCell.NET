@@ -60,7 +60,9 @@ seme 0), che cambiano pesi e stato iniziali.
 Su 20 run distinti:
 
 - **13 hanno uno spettro da EEG** (punteggio EEG ≥ 0,8, β 1,0–1,8). L'1/f non è un
-  colpo di fortuna del seme 0;
+  colpo di fortuna del seme 0 (*correzione*: con la
+  [fitness v4](../2026-12-03-fitness-v4/README.md) 8 di questi 13 risultano gobbe; i
+  veri 1/f sono 5 su 20);
 - **il caos varia molto da seme a seme**: λ da 0,003 a 0,50 con gli stessi parametri.
   Per questo solo 9 su 20 hanno fitness ≥ 0,7: il punteggio 1,00 del GA era in parte
   fortunato;
@@ -78,7 +80,9 @@ guadagno 18 e α 0,35 prende EEG 1,00 ma il suo spettro **non è 1/f**: è una "
 larga intorno a 0,07 cicli⁻¹ con il fondo piatto alle frequenze basse. Il fit robusto
 del fondo, che ignora i picchi, la interpreta come pendenza. Il seme 2 invece mostra un
 vero 1/f, con lunghe pause quiete alternate a raffiche (stati up/down); il seme 3 un 1/f
-con un picco netto. Quindi la fitness v3 confonde ancora un ritmo a banda larga con un
+con un picco netto (*correzione*: a risoluzione più alta anche il seme 3 è una gobba, vedi
+[fitness v4](../2026-12-03-fitness-v4/README.md); lì i run da EEG vero risultano 5 su 20,
+non 13). Quindi la fitness v3 confonde ancora un ritmo a banda larga con un
 fondo 1/f: va migliorata (ad esempio misurando β solo sotto il picco, o controllando che
 la potenza alle frequenze più basse sia davvero la più alta).
 
@@ -86,13 +90,16 @@ la potenza alle frequenze più basse sia davvero la più alta).
 
 1. **La membrana con memoria risolve il problema della baseline**: con α ≈ 0,3 e un
    guadagno 3–5 volte più alto le reti hanno un fondo 1/f con β 1–2, ritmo a raffiche e
-   caos debole. Nella maggior parte dei semi è un vero spettro da EEG.
+   caos debole. ~~Nella maggior parte dei semi è un vero spettro da EEG.~~ Con la fitness
+   v4 lo è solo in 5 run su 20 con semi diversi; con il seme 0 del GA restano 13 reti
+   a fitness ≥ 0,99, tutte sulla ricetta.
 2. La ricetta però è **fragile**: zona stretta nei parametri, caos che varia molto con lo
    stato iniziale, ~1 rete su 4 che si spegne lentamente.
 3. Prossimi passi:
    - valutare ogni individuo del GA su **più semi** (fitness = media o minimo), per
      premiare le reti robuste e non quelle fortunate;
-   - correggere la fitness per non scambiare una gobba larga per un fondo 1/f;
+   - correggere la fitness per non scambiare una gobba larga per un fondo 1/f (fatto:
+     [fitness v4](../2026-12-03-fitness-v4/README.md));
    - adattamento lento ed eterogeneità ([proposte 2–3](../../proposte/2026-12-03-processi-lenti.md))
      potrebbero allargare la zona buona;
    - poi la vera prova: **capacità di apprendere** (memoria degli ingressi, reservoir).

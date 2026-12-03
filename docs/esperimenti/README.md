@@ -6,6 +6,9 @@ del modello e dei risultati *prima* di qualsiasi modifica alla dinamica. Il tag 
 `baseline-2026-12-03` punta a questo stato; `originale-2015` punta al codice VB.NET di
 partenza.
 
+Gli esperimenti successivi alla baseline (membrana con memoria, fitness v4) sono
+riassunti nella sezione [Dopo la baseline](#dopo-la-baseline-la-membrana-con-memoria).
+
 Ogni cartella contiene il README dettagliato, gli script, i dati grezzi e i grafici.
 
 | data | esperimento | domanda |
@@ -17,6 +20,7 @@ Ogni cartella contiene il README dettagliato, gli script, i dati grezzi e i graf
 | 3 dic | [`2026-12-03-scala-32-48`](2026-12-03-scala-32-48/README.md) | le reti migliori reggono su griglie più grandi? |
 | 3 dic | [`2026-12-03-membrana-test`](2026-12-03-membrana-test/README.md) | *dopo la baseline*: la membrana con memoria porta l'1/f? |
 | 3 dic | [`2026-12-03-evolutivo-membrana`](2026-12-03-evolutivo-membrana/README.md) | *dopo la baseline*: giro evolutivo con la membrana, e robustezza sui semi |
+| 3 dic | [`2026-12-03-fitness-v4`](2026-12-03-fitness-v4/README.md) | *dopo la baseline*: una fitness che non scambi una gobba per un 1/f |
 
 ## L'obiettivo
 
@@ -66,7 +70,8 @@ spettri vincenti erano quasi bianchi e le reti fortemente caotiche (λ ≈ +3: u
 perturbazione si moltiplica per 20 a ogni ciclo). Scoperta collaterale: il comando
 `autcell lyapunov` del pacchetto **non è valido** in modalità frequenza e con la
 retrodiffusione, perché non rinormalizza `conc` né riallinea i contatori. Negli script
-usiamo un metodo corretto.
+usiamo un metodo corretto (dopo la baseline è stato corretto anche il comando, vedi
+[`membrana.md`](../membrana.md)).
 
 ### 3. Algoritmo genetico, giro 2 (fitness v2 e vincolo sul caos)
 
@@ -135,30 +140,92 @@ ciclo, soglia con costante `refractory`, uscita istantanea del neurone). Non esi
 nessun processo lento, mentre nel cervello ci sono la costante di tempo della membrana,
 le correnti di adattamento e molte scale spaziali.
 
+## Dopo la baseline: la membrana con memoria
+
+Dal 3 dicembre il modello ha un processo lento opzionale: il potenziale di membrana è un
+integratore con perdita, `V = (1 − α)·V_prec + α·net` (`neuron.membrane_alpha`; con
+α = 1 il modello è identico alla baseline). Motivazione e paralleli biologici in
+[`membrana.md`](../membrana.md). Dagli esperimenti che seguono si lavora sul Mac M1,
+7–12 volte più veloce del Pi 4.
+
+### 6. Primo test della membrana
+
+**Perché**: verificare se un processo lento porta l'1/f che la baseline non trovava.
+
+**Risultati** ([README](2026-12-03-membrana-test/README.md)):
+- con i parametri della baseline la membrana **spegne la dinamica** (oscillazione pura
+  o rete congelata): il filtro riduce il guadagno effettivo dell'anello di retroazione;
+- con un **guadagno 2–4 volte più alto** α regola la pendenza dello spettro: α = 1 →
+  β ≈ −1,3; α = 0,5 → β 0,6–1,1; α = 0,2 → β 2,5–3 (troppo ripido);
+- il tetto di 0,55 della baseline è superato (0,74 con caos nel range).
+
+### 7. Algoritmo genetico, giro 4 (con la membrana)
+
+**Perché**: trovare il compromesso tra guadagno, α e caos, con α come gene.
+
+**Risultati** ([README](2026-12-03-evolutivo-membrana/README.md)):
+- 24 reti su 82 a fitness ≥ 0,99 (v3); **la ricetta**: guadagno 18–33, α 0,29–0,35
+  (`τ_m` ≈ 3 cicli), inibizione 65%, refrattario 2,6, solo Hebb, modalità ampiezza,
+  soglia moltiplicativa → β 1,3–2,0, λ 0,07–0,15;
+- le reti migliori mostrano **stati up/down**: raffiche alternate a lunghe pause quiete,
+  come la corteccia nel sonno a onde lente;
+- la zona buona è stretta, e con altri semi casuali λ varia da 0,003 a 0,50 e circa 1
+  rete su 4 si congela lentamente.
+
+### 8. Fitness v4
+
+**Perché**: guardando gli spettri del giro 4 è comparso il terzo imbroglio: una "gobba"
+larga con il fondo piatto alle basse frequenze veniva letta come 1/f.
+
+**Risultati** ([README](2026-12-03-fitness-v4/README.md)):
+- la v4 aggiunge **β_basso**, la pendenza sotto il picco (0,003–0,03 cicli⁻¹), come
+  fattore moltiplicativo. Sui segnali sintetici le gobbe passano da 0,99 a 0, gli EEG
+  sintetici restano invariati;
+- rivalutando il giro 4: reti a fitness ≥ 0,99 da 24 a **13**, tutte sulla ricetta, che
+  quindi regge; ma sui semi diversi i run con un vero spettro da EEG sono **5 su 20**
+  (la v3 ne contava 13): **la ricetta è fragile**.
+
 ## Lezioni di metodo
 
-1. **Ogni fitness viene aggirata.** È successo due volte (spettro bianco con caos forte;
-   alternanza di periodo 2 con deriva). Prima di annunciare un vincitore bisogna
-   **guardare la sua traccia e il suo spettro**.
+1. **Ogni fitness viene aggirata.** È successo tre volte (spettro bianco con caos forte;
+   alternanza di periodo 2 con deriva; gobba larga presa per 1/f). Prima di annunciare
+   un vincitore bisogna **guardare la sua traccia e il suo spettro**, a una risoluzione
+   sufficiente alle basse frequenze.
 2. **Calibrare la fitness su segnali sintetici noti** (EEG sintetico, rumore bianco,
-   oscillazione pura) prima di usarla.
+   oscillazione pura, gobba AR(2), ginocchio: vedi
+   [`sintetici.py`](2026-12-03-fitness-v4/sintetici.py)) prima di usarla.
 3. **λ va misurato con il metodo corretto** (gemello che rinormalizza anche `conc` e
    riallinea i contatori).
 4. **Il punteggio ha un rumore di qualche centesimo**: dinamica caotica e
    arrotondamenti dei parametri cambiano il risultato.
 5. **Il caos dipende dalla dimensione**: i parametri vanno tarati alla dimensione
    finale.
+6. **Un solo seme non basta**: con gli stessi parametri lo stato iniziale cambia λ di
+   due ordini di grandezza e decide se la rete vive. Una fitness valutata su un seme
+   premia le reti fortunate.
 
 ## Strumenti
 
-- `eegscore3.py` (in `2026-12-03-evolutivo-eeg-giro3/`): fitness EEG v3 e cancello sul
-  caos. È quella da usare.
-- `ga3.py`: algoritmo genetico con cache dei risultati, interruzione delle reti
-  congelate e λ corretto.
+- `eegscore4.py` (in `2026-12-03-fitness-v4/`): fitness EEG v4 e cancello sul caos.
+  **È quella da usare.** La v3 (`eegscore3.py` in `2026-12-03-evolutivo-eeg-giro3/`)
+  scambia le gobbe per 1/f.
+- `ga4.py` (in `2026-12-03-evolutivo-membrana/`): algoritmo genetico con il gene α,
+  transitorio di 1.500 cicli scartato e λ esteso al potenziale `V`; `ga3.py` è la
+  versione precedente.
+- `robust.py`: rifà configurazioni date con semi diversi.
+- `rigenera.py`, `rivaluta.py` (in `2026-12-03-fitness-v4/`): rigenerano le tracce di
+  un giro (il modello è deterministico) e le rivalutano con un'altra fitness.
 - `big.py`: valuta configurazioni date su più dimensioni, con segnali "a elettrodo".
+
+Gli script più vecchi si aspettano il repo in `~/dev/AutCell.NET` (variabile `REPO`):
+adattala se il percorso è diverso.
 
 ## Prossimo passo
 
-Introdurre processi lenti nel modello, partendo dalla **membrana con memoria**
-(integrazione con perdita). Vedi la
-[proposta](../proposte/2026-12-03-processi-lenti.md).
+1. Algoritmo genetico con la fitness v4 e **ogni individuo valutato su 3–4 semi**
+   (fitness = media o minimo), con run più lunghi (8.000–10.000 cicli) per stimare bene
+   le basse frequenze.
+2. Poi la vera prova: **capacità di apprendere** (memoria degli ingressi, reservoir
+   computing).
+3. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
+   ([proposta](../proposte/2026-12-03-processi-lenti.md), modifiche 2–3).

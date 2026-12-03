@@ -22,7 +22,10 @@ nel 1990–2002. Il porting .NET resta solo come riferimento.
 
 ## Avvio rapido
 
-Serve Python ≥ 3.11 (macOS, Linux o Windows); unica dipendenza: NumPy.
+Serve Python ≥ 3.11 (macOS, Linux o Windows); unica dipendenza: NumPy. Su macOS il
+Python di sistema è 3.9: installane uno recente (`brew install python@3.13`) e crea il
+venv con quello (`python3.13 -m venv .venv`). Gli script degli esperimenti usano anche
+matplotlib.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
@@ -394,7 +397,7 @@ docs/model.md
 
 - **Fase 0 completata**: [`docs/model.md`](docs/model.md).
 - **Fase 1 completata**: pacchetto `autcell` in NumPy, CLI, checkpoint/ripresa,
-  47 test.
+  57 test.
 - Prime verifiche del concept (CPU di un container cloud, 4 core):
   - configurazione storica `configs/autcell2002.toml` (6³, solo Hebb): attività
     globale irregolare per tutti i 10 000 cicli, nessun neurone morto, entropia
@@ -411,11 +414,29 @@ docs/model.md
   debolmente caotiche sì, spettro 1/f come un EEG no, probabilmente per l'assenza di
   processi lenti nel modello
   ([proposta](docs/proposte/2026-12-03-processi-lenti.md)).
-- **Membrana con memoria** (`neuron.membrane_alpha`, [`docs/membrana.md`](docs/membrana.md)):
-  con α ≈ 0,3 e più guadagno compare lo spettro 1/f da EEG.
+- **Membrana con memoria** (`neuron.membrane_alpha`, [`docs/membrana.md`](docs/membrana.md)),
+  il primo processo lento nel modello; con α = 1 il modello è identico alla baseline.
+  Corretto anche `autcell lyapunov`, che ora vale per tutto lo stato. Con α ≈ 0,3 e un
+  guadagno 3–5 volte più alto le reti hanno per la prima volta un **fondo 1/f** (β
+  1,3–1,8), caos debole e stati up/down; la zona buona è però stretta e fragile rispetto
+  al seme casuale (5 run su 20 con un vero spettro da EEG). Nel frattempo la fitness è
+  arrivata alla v4, che non scambia più una gobba spettrale per un 1/f
+  ([sintesi](docs/esperimenti/README.md#dopo-la-baseline-la-membrana-con-memoria)).
+- Prestazioni del modello NumPy (modalità ampiezza, un processo):
+
+  | rete | Raspberry Pi 4 | Mac M1 |
+  |---|---|---|
+  | 16³ | 10 ms/ciclo | 0,84 ms/ciclo |
+  | 32³ | 56 ms/ciclo | 7,7 ms/ciclo |
+  | 48³ | 200 ms/ciclo | 27,5 ms/ciclo |
+
+  La modalità frequenza costa 2–4 volte tanto, la membrana nulla. In parallelo
+  conviene usare 4 processi: oltre, le reti grandi sono limitate dalla banda di memoria.
 - **Backend Numba** (`run.backend = "numba"`, [`docs/prestazioni.md`](docs/prestazioni.md)):
-  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy sul Raspberry Pi 4.
-- Prossimo passo: robustezza della ricetta con la membrana e misura della capacità di
-  apprendere; poi backend MLX per la GPU del Mac.
+  portabile (Linux ARM/x86, macOS), 5–7× più veloce di NumPy sul Raspberry Pi 4 (32³:
+  10 ms/ciclo con 4 thread).
+- Prossimi passi: algoritmo genetico con fitness v4 valutato su più semi; misura della
+  **capacità di apprendere** (memoria degli ingressi, reservoir computing); poi backend
+  MLX per la GPU del Mac.
 
 Il codice VB.NET e QB originale è invariato.

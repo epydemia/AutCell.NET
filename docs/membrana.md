@@ -116,6 +116,24 @@ L'intervallo biologicamente plausibile è quindi **`α_m` ≈ 0,05–0,5**.
 - Rimane un modello a frequenza di scarica: niente spike singoli, niente dendriti, niente
   canali ionici espliciti.
 
+## Risultati (3 dicembre 2026)
+
+Sintesi in [`esperimenti/README.md`](esperimenti/README.md), dettagli nel
+[primo test](esperimenti/2026-12-03-membrana-test/README.md), nel
+[giro evolutivo 4](esperimenti/2026-12-03-evolutivo-membrana/README.md) e nella
+[fitness v4](esperimenti/2026-12-03-fitness-v4/README.md).
+
+- Con i parametri della baseline la membrana spegne la dinamica: serve un guadagno 3–5
+  volte più alto per compensare il filtro.
+- Con **α ≈ 0,3** (`τ_m` ≈ 3 cicli, dentro l'intervallo biologico stimato sopra) e
+  guadagno 18–36 le reti hanno un fondo 1/f con β 1,3–1,8 su quasi due decadi, caos
+  debole (λ 0,06–0,17) e **stati up/down**: raffiche alternate a lunghe pause quiete. Lo
+  spettro è più largo della Lorentziana attesa da una sola costante di tempo: le scale
+  lente vengono dalla dinamica collettiva (le pause durano centinaia di cicli).
+- La ricetta è **fragile**: con altri semi casuali solo 5 run su 20 hanno un vero
+  spettro da EEG, λ varia da 0,003 a 0,50 e circa 1 rete su 4 si spegne lentamente.
+  Adattamento lento ed eterogeneità (proposte 2–3) potrebbero allargare la zona buona.
+
 ## Altre modifiche nello stesso intervento
 
 - `State.v`: nuovo campo con il potenziale di membrana, salvato nei checkpoint. I

@@ -42,8 +42,13 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `2026-12-03-evolutivo-membrana/`):
   - ricetta: guadagno 18–33, **α 0,29–0,35**, inibizione 65%, refrattario 2,6, pendenza
     ~3,3, solo Hebb, modalità ampiezza, soglia moltiplicativa → β 1,3–2,0, λ 0,07–0,15;
-  - **fragile**: con altri semi casuali 13 run su 20 hanno uno spettro da EEG, ma λ varia
-    da 0,003 a 0,50 e circa 1 su 4 si congela lentamente (il seme 4 uccide tutte le reti).
+  - **fragile**: con altri semi casuali solo **5 run su 20** hanno un vero spettro da EEG
+    (con la fitness v4; la v3 ne contava 13, ma 8 erano gobbe), λ varia da 0,003 a 0,50 e
+    circa 1 su 4 si congela lentamente (il seme 4 uccide tutte le reti).
+- **Fitness v4** (`docs/esperimenti/2026-12-03-fitness-v4/eegscore4.py`): aggiunge
+  β_basso, la pendenza sotto il picco (0,003–0,03 cicli⁻¹), come fattore moltiplicativo;
+  azzera le gobbe e lascia invariati gli EEG sintetici. Con la v4 le reti del giro 4 a
+  fitness ≥ 0,99 sono 13 su 24, tutte sulla ricetta. Usare la v4 da qui in avanti.
 
 - Branch **`claude/velocita`** (da `claude/membrana`, non ancora in master): backend
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
@@ -51,20 +56,19 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-1. GA con ogni individuo valutato su 3–4 semi (fitness = media o minimo).
-2. Correggere la fitness: oggi scambia una "gobba" larga con fondo piatto per un 1/f
-   (vedi README di `2026-12-03-evolutivo-membrana`).
-3. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
-4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
-5. Merge di `claude/membrana` in master quando il proprietario lo chiede.
+1. GA con fitness v4 e ogni individuo valutato su 3–4 semi (fitness = media o minimo),
+   con run più lunghi (8.000–10.000 cicli: β_basso è rumoroso con 3.500 cicli utili).
+2. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
+3. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
+4. Merge di `claude/membrana` in master quando il proprietario lo chiede.
 
 ## Regole di lavoro
 
 - **Ogni fitness viene aggirata**: è successo tre volte (spettro bianco con caos forte;
-  alternanza di periodo 2 con deriva; gobba larga presa per 1/f). Prima di annunciare un
+  alternanza di periodo 2 con deriva; gobba larga presa per 1/f, corretta nella v4). Prima di annunciare un
   vincitore, **guarda la traccia e lo spettro**.
 - Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
-  oscillazione pura).
+  oscillazione pura, gobba AR(2), ginocchio: vedi `2026-12-03-fitness-v4/sintetici.py`).
 - Documenta ogni esperimento in `docs/esperimenti/AAAA-MM-GG-nome/` con README (perché,
   impostazione, risultati, limiti, prossimi passi), script, dati grezzi e grafici, e
   aggiungilo all'indice in `docs/esperimenti/README.md`.
@@ -76,7 +80,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`;
   test con `.venv/bin/python -m pytest -q` (69 test; quelli Numba si saltano se Numba
-  non è installato).
+  non è installato). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+  `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
   più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit
   per bit a NumPy (statistiche sì): non mescolare i due backend dentro lo stesso
@@ -103,4 +108,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - Non usare `pkill -f` con un pattern che compare nella tua stessa riga di comando.
 - Prestazioni su Raspberry Pi 4, NumPy: 16³ ~9 ms/ciclo, 32³ ~50 ms, 48³ ~170 ms;
   Numba con 4 thread: 1,6 / 10 / 33 ms (tabella in `docs/prestazioni.md`). NumPy è
-  limitato dalla banda di memoria: riscriverlo "in place" non aiuta.
+  limitato dalla banda di memoria: riscriverlo "in place" non aiuta. Modalità frequenza
+  circa 4 volte più lenta in NumPy.
+- Prestazioni su Mac Apple M1 (8 core, 16 GB, Python 3.13 di Homebrew; 3 dicembre 2026),
+  modalità ampiezza: 16³ 0,84 ms/ciclo, 32³ 7,7 ms, 48³ 27,5 ms (circa 7–12 volte il Pi 4);
+  frequenza circa 2 volte più lenta; la membrana non costa nulla. In parallelo conviene
+  usare 4 processi: con 8 il throughput totale resta uguale a 32³ e 48³ (~360 e ~100
+  cicli/s), per la banda di memoria e i 4 core di efficienza.
