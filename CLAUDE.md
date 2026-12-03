@@ -53,11 +53,20 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   azzera le gobbe e lascia invariati gli EEG sintetici. Con la v4 le reti del giro 4 a
   fitness ≥ 0,99 sono 13 su 24, tutte sulla ricetta. Usare la v4 da qui in avanti.
 
+- **Giro 5, "GA robusta"** (in master, PR #4;
+  `docs/esperimenti/2026-12-03-ga-robusta/`): 4 semi per individuo, fitness = minimo,
+  32³, 10.000 cicli, Numba. **Risultato negativo**: nessuna rete robusta (miglior minimo
+  0,31, nessuna con 3 semi buoni su 4). A 32³ la ricetta del giro 4 è troppo caotica
+  (λ mediana 0,36) e perde gli stati up/down; il GA alza l'inibizione fino al limite del
+  gene (0,75). Soprattutto: **a 32³ il transitorio dura ~4.000 cicli** e la fitness v4
+  **premia rampe e derive lente** (quarto imbroglio): il "migliore" era una rete quasi
+  ferma che deriva. La verifica con i semi 4–7 non è stata fatta.
+
 - **Velocità** (in master, PR #2): backend
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
 
-- Branch **`claude/stimoli`** (da master, non ancora in master): corrente esterna
+- **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
   Primo risultato (`docs/esperimenti/2026-12-03-memoria/`): la memoria lineare **cala con
   il caos**; massima (MC ≈ 25) nelle reti ordinate ma vive (A, guadagno 3–4, λ ≈ −0,01),
@@ -65,15 +74,21 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-1. GA con fitness v4 e ogni individuo valutato su 3–4 semi (fitness = media o minimo),
-   con run più lunghi (8.000–10.000 cicli: β_basso è rumoroso con 3.500 cicli utili).
-2. Misurare la capacità di apprendere (memory capacity con ingresso e readout lineare).
-3. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`), reti 32³.
+1. **Fitness v5**: a 32³ scartare almeno 5.000 cicli (run da 15.000) e penalizzare rampe e
+   derive lente, calibrando la penalità su segnali sintetici (un vero 1/f ha medie che
+   vagano e non deve perdere punti). Script di partenza: `ga5.py` e `analisi.py` del giro 5.
+2. Nuovo GA robusto con la v5: fitness = media − deviazione standard su 4 semi (il minimo
+   non dà direzione finché vale quasi 0), inibizione fino a 0,85. In alternativa prima a
+   16³, poi riscalare.
+3. Apprendimento: memory capacity fatta (cala con il caos); restano compiti non lineari
+   (NARMA-10, XOR ritardato), reti con spettro da EEG **e** memoria, Hebb con pattern.
+4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`).
 
 ## Regole di lavoro
 
-- **Ogni fitness viene aggirata**: è successo tre volte (spettro bianco con caos forte;
-  alternanza di periodo 2 con deriva; gobba larga presa per 1/f, corretta nella v4). Prima di annunciare un
+- **Ogni fitness viene aggirata**: è successo quattro volte (spettro bianco con caos forte;
+  alternanza di periodo 2 con deriva; gobba larga presa per 1/f, corretta nella v4; rampa
+  lenta o transitorio presi per 1/f, giro 5, da correggere nella v5). Prima di annunciare un
   vincitore, **guarda la traccia e lo spettro**.
 - Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
   oscillazione pura, gobba AR(2), ginocchio: vedi `2026-12-03-fitness-v4/sintetici.py`).
@@ -128,9 +143,13 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   la retrodiffusione.
 - Il caos **cresce con la dimensione della rete** (λ da 0,1 a 16³ a 0,3–0,7 a 48³): i
   parametri vanno tarati alla dimensione finale.
-- Con la membrana l'attività sale lentamente per ~1.000 cicli: scarta almeno 1.500 cicli
-  di transitorio; le pause quiete non sono morte (criterio di congelamento su finestre
-  lunghe).
+- Con la membrana l'attività sale lentamente: ~1.000 cicli a 16³ (scarta almeno 1.500),
+  ma **~4.000 a 32³** in mediana, a volte oltre 10.000: scarta almeno 5.000 cicli e
+  controlla le tracce. Le pause quiete non sono morte (criterio di congelamento su
+  finestre lunghe).
+- Run lunghi sul Mac: lanciali con `caffeinate -is` e rendili riprendibili (cache su disco,
+  opzione `--riprendi` come in `ga5.py`); il giro 5 si è interrotto per uno spegnimento.
+- `--set` della CLI con parentesi quadre: in zsh vanno tra virgolette (`'grid.shape=[32,32,32]'`).
 - Python 3.14: `multiprocessing` usa forkserver, serve la guardia
   `if __name__ == "__main__":`; imposta `OMP_NUM_THREADS=1` con più processi.
 - Non usare `pkill -f` con un pattern che compare nella tua stessa riga di comando.

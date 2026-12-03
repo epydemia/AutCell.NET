@@ -65,8 +65,10 @@ tutti uguali) invece che uguali per tutti.
 
 ## Come valutare
 
-- Algoritmo genetico con la fitness v4
-  (`../esperimenti/2026-12-03-fitness-v4/eegscore4.py`), i nuovi parametri come geni e
+- Algoritmo genetico con la fitness più recente (oggi la v4,
+  `../esperimenti/2026-12-03-fitness-v4/eegscore4.py`; a 32³ serve prima la v5, che non
+  premi rampe e transitori: vedi il [giro 5](../esperimenti/2026-12-03-ga-robusta/README.md)),
+  i nuovi parametri come geni e
   **ogni individuo valutato su 3–4 semi casuali** (fitness = media o minimo). La
   robustezza al seme è proprio quello che queste modifiche devono migliorare.
 - Run più lunghi (8.000–10.000 cicli dopo il transitorio): β_basso è rumoroso con

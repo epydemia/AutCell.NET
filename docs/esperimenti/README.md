@@ -21,7 +21,8 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 7 | 3 dic | [`2026-12-03-evolutivo-membrana`](2026-12-03-evolutivo-membrana/README.md) | Pi 4 | giro evolutivo con la membrana; robustezza sui semi |
 | 8 | 3 dic | [`2026-12-03-fitness-v4`](2026-12-03-fitness-v4/README.md) | Mac M1 | una fitness che non scambi una gobba per un 1/f |
 | 9 | 3 dic | [`2026-12-03-velocita`](2026-12-03-velocita/README.md) | Pi 4, Mac M1 | quanto si può accelerare la simulazione? |
-| 10 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
+| 10 | 3 dic | [`2026-12-03-ga-robusta`](2026-12-03-ga-robusta/README.md) | Mac M1 | una ricetta robusta su 4 semi, a 32³? |
+| 11 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
 
 ## L'obiettivo
 
@@ -50,6 +51,8 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimenti 6–7 (membrana con memoria) | con α ≈ 0,3 e un guadagno più alto compare un **vero fondo 1/f** con stati up/down |
 | esperimento 8 (fitness v4) | la ricetta regge, ma è **fragile**: solo 5 run su 20 con semi diversi hanno uno spettro da EEG |
 | esperimento 9 (velocità) | backend Numba 5–7 volte più veloce; il Mac M1 è 8–9 volte più veloce del Pi 4 |
+| esperimento 10 (GA robusta a 32³) | **nessuna rete robusta**: a 32³ la ricetta è troppo caotica e perde gli stati up/down; il transitorio dura ~4.000 cicli e la fitness v4 premia rampe e derive (quarto imbroglio) |
+| esperimento 11 (memory capacity) | la memoria degli ingressi **cala con il caos**: massima nelle reti ordinate ma vive (MC ≈ 25), minima nella ricetta EEG (MC 3–5) |
 
 ## Prima parte: il modello originale
 
@@ -232,6 +235,50 @@ già 1–2 ore.
   0,21 / 1,11 / 3,6 / 8,4 ms/ciclo da 16³ a 64³. Per l'algoritmo genetico conviene
   usare 8 processi da 1 thread (~1.150 cicli/s a 32³).
 
+## Quarta parte: robustezza a 32³
+
+### 10. Algoritmo genetico, giro 5 ("GA robusta")
+
+**Perché**: rendere robusta la ricetta del giro 4 (oggi 5 run su 20 con semi diversi
+hanno un vero spettro da EEG), già alla dimensione di 32³. Ogni individuo valutato su 4
+semi, fitness = minimo sui semi; 32³, 10.000 cicli, backend Numba, 8 processi.
+
+**Risultati**:
+- nessun individuo ha 3 semi buoni su 4; il miglior minimo è 0,31. Solo 8 run su 360
+  hanno fitness del seme ≥ 0,8;
+- **a 32³ la ricetta del giro 4 è troppo caotica**: λ ha mediana 0,36, e solo il 12% dei
+  run cade in 0,02–0,2. Il GA frena il caos alzando l'inibizione fino al limite del
+  gene (0,75);
+- guardando le tracce, il "migliore" è una rete quasi ferma che **deriva lentamente**
+  (una rampa da 0,04 a 0,08): la fitness toglie solo il trend lineare e la curvatura
+  della rampa passa per uno spettro ripido. È il **quarto imbroglio**;
+- **a 32³ il transitorio dura ~4.000 cicli** (mediana), non 1.500: in 19 dei 31 run con
+  punteggio EEG ≥ 0,8 la salita iniziale cade nella finestra di misura e fa la parte
+  "1/f" dello spettro. Le reti stazionarie a 32³ non mostrano gli stati up/down del 16³;
+- finché tutti i minimi sono vicini a 0, la fitness = minimo non dà direzione al GA.
+
+## Quinta parte: la capacità di apprendere
+
+### 11. Memory capacity ([`2026-12-03-memoria`](2026-12-03-memoria/README.md))
+
+**Perché**: l'obiettivo non è solo un'attività da EEG ma una rete che sappia apprendere.
+Primo passo: quanta informazione sugli ingressi passati conserva la rete, e se le reti
+"da EEG" sono migliori delle altre.
+
+**Impostazione**: corrente esterna (`Simulation.ext`) su un 20% dei neuroni, segnale
+casuale indipendente a ogni ciclo; readout lineare (ridge) da 1.000 neuroni che
+ricostruisce l'ingresso di k cicli prima; MC = Σ r²(k), k = 1…50. 12 reti × 3 semi × 2
+ampiezze, 16³, Numba, Pi 4.
+
+**Risultati**:
+- la memoria **cala in modo netto con il caos**: MC ≈ 20–25 nelle reti ordinate ma vive
+  (A, guadagno 3–4, λ ≈ −0,01), 8–14 con caos debole, 2–7 con caos forte;
+- la **ricetta EEG** del giro 4 (guadagno 18, α 0,35) ha MC 3–5: ricorda bene solo gli
+  ultimi 1–3 cicli; a parità di λ la membrana non aiuta;
+- è il risultato classico del reservoir computing: la memoria lineare è massima appena
+  dal lato ordinato del bordo del caos. **Spettro da EEG e memoria sembrano in
+  tensione.** Da verificare con compiti non lineari (NARMA, XOR ritardato).
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
@@ -240,11 +287,13 @@ già 1–2 ore.
 | v2 | giro 2 (`eegscore2.py`) | calibrata su EEG sintetici; cancello sul caos (λ 0–0,2) | la v1 premiava rumore bianco e caos forte |
 | v3 | giro 3 (`eegscore3.py`) | trend tolto, picco su tutta la banda, penalità sopra 0,3 cicli⁻¹, cancello più severo | la v2 premiava alternanze di periodo 2 con deriva |
 | v4 | esperimento 8 (`eegscore4.py`) | β_basso sotto il picco come fattore moltiplicativo | la v3 premiava gobbe larghe con fondo piatto |
+| (v5) | da fare | scarto più lungo, penalità per rampe e derive lente | la v4 premia le rampe e il transitorio a 32³ (esperimento 10) |
 
 ## Lezioni di metodo
 
-1. **Ogni fitness viene aggirata.** È successo tre volte (spettro bianco con caos forte;
-   alternanza di periodo 2 con deriva; gobba larga presa per 1/f). Prima di annunciare
+1. **Ogni fitness viene aggirata.** È successo quattro volte (spettro bianco con caos
+   forte; alternanza di periodo 2 con deriva; gobba larga presa per 1/f; rampa lenta o
+   transitorio presi per 1/f). Prima di annunciare
    un vincitore bisogna **guardare la sua traccia e il suo spettro**, a una risoluzione
    sufficiente alle basse frequenze.
 2. **Calibrare la fitness su segnali sintetici noti** (EEG sintetico, rumore bianco,
@@ -259,16 +308,24 @@ già 1–2 ore.
 6. **Un solo seme non basta**: con gli stessi parametri lo stato iniziale cambia λ di
    due ordini di grandezza e decide se la rete vive. Una fitness valutata su un seme
    premia le reti fortunate.
-7. **Con la membrana l'attività sale lentamente per ~1.000 cicli**: si scartano almeno
-   1.500 cicli di transitorio, e le pause quiete non vanno scambiate per morte
+7. **Con la membrana l'attività sale lentamente**: ~1.000 cicli a 16³, ma **~4.000 a
+   32³** (mediana; a volte non si stabilizza in 10.000). Lo scarto va tarato sulla
+   dimensione e verificato sulle tracce; le pause quiete non vanno scambiate per morte
    (criterio di congelamento su finestre lunghe).
 8. **Ogni report indica versione del programma, backend, fitness e hardware**, e non si
    mescolano i backend NumPy e Numba nello stesso confronto.
+9. **Fitness = minimo su più semi** premia la robustezza, ma finché tutti i minimi sono
+   vicini a 0 la classifica è rumore: meglio media − deviazione standard.
+10. **I run lunghi vanno resi riprendibili** (cache su disco, `--riprendi`) e lanciati con
+    `caffeinate -is` sul Mac: il giro 5 si è interrotto per uno spegnimento.
 
 ## Strumenti
 
 - `eegscore4.py` (in `2026-12-03-fitness-v4/`): fitness EEG v4 e cancello sul caos.
   **È quella da usare.**
+- `ga5.py` (in `2026-12-03-ga-robusta/`): algoritmo genetico su più semi per individuo,
+  backend Numba, 8 processi, cache per (individuo, seme) e ripresa con `--riprendi`;
+  `analisi.py` misura transitorio e deriva nella finestra di misura.
 - `ga4.py` (in `2026-12-03-evolutivo-membrana/`): algoritmo genetico con il gene α,
   transitorio di 1.500 cicli scartato e λ esteso al potenziale `V`; `ga3.py` è la
   versione precedente.
@@ -285,11 +342,14 @@ adattala se il percorso è diverso.
 
 ## Prossimi passi
 
-1. Algoritmo genetico con la fitness v4, il backend Numba e **ogni individuo valutato
-   su 3–4 semi** (fitness = media o minimo), con run più lunghi (8.000–10.000 cicli).
-2. Poi la vera prova: **capacità di apprendere** (memoria degli ingressi, reservoir
-   computing).
-3. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
+1. **Fitness v5**: scarto di almeno 5.000 cicli su 15.000 a 32³ e penalità per rampe e
+   derive lente, calibrata su segnali sintetici (un vero 1/f non deve perdere punti).
+2. Poi un nuovo GA robusto con fitness = media − deviazione standard sui semi,
+   inibizione fino a 0,85, oppure prima a 16³ (transitorio breve, run 8 volte più
+   economici) e poi riscalato.
+3. Capacità di apprendere: la memory capacity è misurata (esperimento 11, cala con il
+   caos); restano i compiti non lineari (NARMA-10, XOR ritardato), una ricerca di reti
+   con spettro da EEG **e** memoria (es. fitness EEG × MC) e l'apprendimento nei pesi
+   con Hebb.
+4. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
    ([proposta](../proposte/2026-12-03-processi-lenti.md)).
-4. Ritarare la ricetta su reti più grandi (32³ e oltre): il caos cresce con la
-   dimensione.
