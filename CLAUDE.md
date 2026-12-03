@@ -69,9 +69,17 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   vincitore, **guarda la traccia e lo spettro**.
 - Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
   oscillazione pura, gobba AR(2), ginocchio: vedi `2026-12-03-fitness-v4/sintetici.py`).
-- Documenta ogni esperimento in `docs/esperimenti/AAAA-MM-GG-nome/` con README (perché,
-  impostazione, risultati, limiti, prossimi passi), script, dati grezzi e grafici, e
-  aggiungilo all'indice in `docs/esperimenti/README.md`.
+- **Dopo ogni run di esperimenti scrivi un report**: il README della cartella
+  `docs/esperimenti/AAAA-MM-GG-nome/` (perché, impostazione, risultati, limiti, prossimi
+  passi), con script, dati grezzi e grafici, e aggiungilo all'indice in
+  `docs/esperimenti/README.md`.
+- **Ogni report indica la versione del programma usata**: in testa al README una riga
+  `Versione: <commit> (branch <nome>)`, con l'hash del commit del pacchetto `autcell` da
+  cui sono partiti i run (`git rev-parse --short HEAD` al lancio). Se al lancio c'erano
+  modifiche non committate al pacchetto, committale prima di lanciare. Indica anche il
+  backend (`numpy`/`numba`), la macchina (es. Raspberry Pi 4, Mac M1) e la fitness
+  (es. `eegscore4.py`). Gli script degli esperimenti dovrebbero salvare queste
+  informazioni anche nei file di risultati (es. un campo `versione` nel JSON).
 - Durante run lunghi il proprietario vuole aggiornamenti intermedi.
 - Merge in master e tag solo su richiesta esplicita del proprietario.
 - Commit su un branch, non direttamente su master.
