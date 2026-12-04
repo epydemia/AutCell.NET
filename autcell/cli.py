@@ -1,4 +1,4 @@
-"""Interfaccia a riga di comando: ``autcell run|resume|info|summary|lyapunov``."""
+"""Interfaccia a riga di comando: ``autcell run|resume|info|summary|lyapunov|view``."""
 
 from __future__ import annotations
 
@@ -128,6 +128,13 @@ def cmd_lyapunov(args) -> int:
     return 0
 
 
+def cmd_view(args) -> int:
+    from .viewer.server import serve
+    config = _load_config(args.config, args.set)
+    serve(config, host=args.host, port=args.port, task_amp=args.task_amp, thal_k=args.thal_k, thal_tau=args.thal_tau)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="autcell", description="Automa cellulare 3D di neuroni (AutCell)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -162,6 +169,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--steps", type=int, default=500)
     sp.add_argument("--transient", type=int, default=200)
     sp.set_defaults(func=cmd_lyapunov)
+
+    sp = sub.add_parser("view", help="visualizzatore 3D in tempo reale nel browser")
+    add_config(sp)
+    sp.add_argument("--host", default="0.0.0.0", help="indirizzo di ascolto (default tutte le interfacce)")
+    sp.add_argument("--port", type=int, default=8765)
+    sp.add_argument("--task-amp", type=float, default=0.3, help="ampiezza dell'ingresso del compito / guadagno")
+    sp.add_argument("--thal-k", type=float, default=0.05, help="ampiezza del talamo / guadagno")
+    sp.add_argument("--thal-tau", type=float, default=20.0, help="memoria del talamo in cicli")
+    sp.set_defaults(func=cmd_view)
     return p
 
 

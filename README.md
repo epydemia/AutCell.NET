@@ -42,6 +42,7 @@ autcell run configs/default.toml --set run.backend=numba --set run.steps=10000
 autcell resume runs/2002 --steps 20000              # riprende/prolunga dal checkpoint
 autcell summary runs/2002                           # riassunto della dinamica
 autcell lyapunov configs/autcell2002.toml           # esponente di Lyapunov (caos se > 0)
+autcell view configs/ga7-migliore.toml             # vista 3D in tempo reale: http://<indirizzo>:8765
 pytest                                              # test
 ```
 

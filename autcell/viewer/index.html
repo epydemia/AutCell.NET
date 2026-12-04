@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutCell · vista 3D</title>
+<style>
+  :root { --bg:#0b0e14; --panel:#121722; --line:#232b3a; --text:#d8dee9; --mute:#7f8aa3; --exc:#ffb347; --inh:#5ec8ff; --acc:#9be37a; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 Inter, system-ui, sans-serif; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:10px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  .chip { padding:3px 10px; border-radius:99px; background:#1a2130; color:var(--mute); font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .chip.live { color:var(--acc); } .chip.off { color:#ff8a80; }
+  main { display:grid; grid-template-columns: 1fr 380px; height:calc(100% - 53px); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height:auto; } #view { height:70vh; } }
+  #view { position:relative; border-right:1px solid var(--line); overflow:hidden; touch-action:none; }
+  canvas#c3d { width:100%; height:100%; display:block; cursor:grab; }
+  .legend { position:absolute; left:14px; bottom:14px; background:rgba(18,23,34,.85); border:1px solid var(--line); border-radius:10px; padding:9px 13px; font-size:12.5px; pointer-events:none; }
+  .legend div { display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .bar { width:110px; height:8px; border-radius:4px; display:inline-block; }
+  .hint { position:absolute; right:14px; top:12px; color:var(--mute); font-size:12px; pointer-events:none; }
+  .ctrl { position:absolute; left:14px; top:12px; display:flex; flex-wrap:wrap; gap:7px; }
+  button { background:#1a2130; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 11px; font:inherit; font-size:13px; cursor:pointer; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  aside { overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:11px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 13px; }
+  .card h3 { margin:0 0 8px; font-size:11.5px; font-weight:600; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tile b { display:block; font-size:17px; font-variant-numeric:tabular-nums; }
+  .tile span { color:var(--mute); font-size:11.5px; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:7px 0; font-size:13px; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg span { padding:4px 9px; font-size:12.5px; color:var(--mute); cursor:pointer; user-select:none; }
+  .seg span.on { background:#24304a; color:var(--text); }
+  input[type=range] { width:140px; accent-color:var(--acc); }
+  .chk { display:flex; gap:12px; font-size:13px; }
+  .chk label { display:flex; align-items:center; gap:5px; cursor:pointer; }
+  aside canvas { width:100%; display:block; }
+  #detail { position:absolute; right:14px; bottom:14px; width:250px; background:rgba(18,23,34,.95); border:1px solid var(--line); border-radius:10px; padding:10px 13px; font-size:12.5px; display:none; }
+  #detail table { width:100%; border-collapse:collapse; } #detail td { padding:1px 0; } #detail td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  #detail .x { float:right; cursor:pointer; color:var(--mute); }
+  .val { color:var(--mute); font-variant-numeric:tabular-nums; min-width:44px; text-align:right; }
+</style></head>
+<body>
+<header>
+  <h1>AutCell · vista 3D in tempo reale</h1>
+  <span class="chip" id="st">connessione…</span>
+  <span class="chip" id="cyc">ciclo —</span>
+  <span class="chip" id="size">—</span>
+  <span class="chip" id="par">—</span>
+</header>
+<main>
+  <section id="view">
+    <canvas id="c3d"></canvas>
+    <div class="ctrl">
+      <button id="pause">⏸ pausa</button>
+      <button data-speed="1">1×</button><button data-speed="10">10×</button><button data-speed="100">100×</button>
+      <button id="spin">⟲ ruota</button>
+    </div>
+    <div class="hint">trascina per ruotare · rotellina per zoom · clic su un neurone per i dettagli</div>
+    <div class="legend" id="legend"></div>
+    <div id="detail"></div>
+  </section>
+  <aside>
+    <div class="card"><h3>Stato</h3>
+      <div class="tiles">
+        <div class="tile"><b id="m">—</b><span>attività media</span></div>
+        <div class="tile"><b id="cv">—</b><span>CV elettrodo (ultimi 2000)</span></div>
+        <div class="tile"><b id="rate">—</b><span>cicli/s</span></div>
+        <div class="tile"><b id="alive">—</b><span>neuroni vivi</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>Visualizza</h3>
+      <div class="row">colore <div class="seg" id="field"><span data-v="activity" class="on">attività</span><span data-v="type">tipo</span><span data-v="theta">soglia</span><span data-v="v">membrana</span></div></div>
+      <div class="row">mostra <div class="seg" id="show"><span data-v="all">tutto</span><span data-v="slice" class="on">sezione</span><span data-v="top">più attivi</span></div></div>
+      <div class="row">sezione <div class="seg" id="axis"><span data-v="0">x</span><span data-v="1">y</span><span data-v="2" class="on">z</span></div>
+        <input type="range" id="sl" min="0" max="15" value="8"><span class="val" id="slv">8</span></div>
+      <div class="row">evidenzia <div class="chk"><label><input type="checkbox" id="hlTask" checked> ingresso</label><label><input type="checkbox" id="hlThal"> talamo</label></div></div>
+    </div>
+    <div class="card"><h3>Ingresso esterno</h3>
+      <div class="row">compito (20%, bianco) <div class="chk"><label><input type="checkbox" id="task"> attivo</label></div></div>
+      <div class="row">ampiezza <input type="range" id="taskAmp" min="0" max="1" step="0.05"><span class="val" id="taskAmpV"></span></div>
+      <div class="row">talamo (50%, lento) <div class="chk"><label><input type="checkbox" id="thal"> attivo</label></div></div>
+      <div class="row">ampiezza k <input type="range" id="thalK" min="0" max="0.3" step="0.01"><span class="val" id="thalKV"></span></div>
+      <div class="row">memoria τ <input type="range" id="thalTau" min="1" max="200" step="1"><span class="val" id="thalTauV"></span></div>
+    </div>
+    <div class="card"><h3 id="sliceTitle">Sezione</h3><canvas id="slice" width="346" height="150"></canvas></div>
+    <div class="card"><h3>"Elettrodo": attività media dei neuroni senza ingresso</h3><canvas id="trace" width="346" height="80"></canvas></div>
+    <div class="card"><h3>Spettro dell'elettrodo (log–log, ultimi 2048 cicli)</h3><canvas id="spec" width="346" height="80"></canvas></div>
+  </aside>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let INFO = null, SHAPE, N, FIELD = new Uint8Array(0), FLO = 0, FHI = 1, FNAME = 'activity';
+const UI = { color: 'activity', show: 'slice', axis: 2, slice: 8, hlTask: true, hlThal: false, spin: false };
+let rotY = 0.62, rotX = -0.42, zoom = 1.0, ORDER = null, PROJ = null, dirty = true;
+const TRACE = []; const TMAX = 4096;
+let lastSeq = 0, ctrl = null;
+
+// --- colori ------------------------------------------------------------------------------------
+const DIM = [26, 31, 42], EXC = [255, 179, 71], INH = [94, 200, 255], NEU = [190, 196, 210];
+function colOf(i, t) {          // t in [0, 1]: intensità del campo
+  const base = INFO.sign[i] > 0 ? EXC : (INFO.sign[i] < 0 ? INH : NEU);
+  const c = [0, 1, 2].map(k => DIM[k] + (base[k] - DIM[k]) * t);
+  if (t > 0.8) { const w = (t - .8) / .2 * .6; return c.map(x => x + (255 - x) * w); }
+  return c;
+}
+function intensity(i) {
+  if (UI.color === 'type') return 0.85;
+  const q = FIELD[i] / 255;
+  return UI.color === 'activity' ? Math.min(1, q / ACT_SCALE) : q;
+}
+let ACT_SCALE = 1;   // per l'attività: normalizza al 99° percentile dei valori correnti
+function updateScale() {
+  if (UI.color !== 'activity' || !FIELD.length) { ACT_SCALE = 1; return; }
+  const h = new Uint32Array(256); for (const v of FIELD) h[v]++;
+  let acc = 0, lim = 0.99 * FIELD.length, k = 255;
+  for (let v = 0; v < 256; v++) { acc += h[v]; if (acc >= lim) { k = v; break; } }
+  ACT_SCALE = Math.max(k / 255, 0.05);
+}
+function legend() {
+  const grad = UI.color === 'activity' ? 'linear-gradient(90deg,#1a1f2a,#ffb347,#fff3d6)' : 'linear-gradient(90deg,#1a1f2a,#9aa3b5,#ffffff)';
+  const lab = { activity: 'attività', theta: 'soglia', v: 'membrana', type: '' }[UI.color];
+  $('legend').innerHTML = `<div><span class="dot" style="background:var(--exc)"></span>eccitatorio</div>
+    <div><span class="dot" style="background:var(--inh)"></span>inibitorio</div>
+    ${UI.hlTask ? '<div><span class="dot" style="border:1.5px solid #fff"></span>riceve l\'ingresso del compito</div>' : ''}
+    ${UI.hlThal ? '<div><span class="dot" style="border:1.5px solid #9be37a"></span>riceve il talamo</div>' : ''}
+    ${lab ? `<div style="margin-top:5px">${lab} <span class="bar" style="background:${grad}"></span></div>` : ''}`;
+}
+
+// --- geometria ---------------------------------------------------------------------------------
+const cv = $('c3d'), cx = cv.getContext('2d');
+let W = 0, H = 0;
+function coords(i) { const [nx, ny, nz] = SHAPE; return [Math.floor(i / (ny * nz)), Math.floor(i / nz) % ny, i % nz]; }
+function project(x, y, z) {   // x, y, z in [-0.5, 0.5]; asse verticale della vista = z della griglia
+  let X = x * Math.cos(rotY) + y * Math.sin(rotY), Z = -x * Math.sin(rotY) + y * Math.cos(rotY);
+  let Y = -z * Math.cos(rotX) - Z * Math.sin(rotX); Z = -z * Math.sin(rotX) + Z * Math.cos(rotX);
+  const f = 2.6, k = f / (f + Z), sc = Math.min(W, H) * 0.95 * zoom;
+  return [W / 2 + X * k * sc * .5, H / 2 + Y * k * sc * .5, Z, k];
+}
+const nrm = (v, n) => v / (n - 1) - .5;
+function reproject() {
+  W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio;
+  PROJ = new Float32Array(N * 4);
+  for (let i = 0; i < N; i++) {
+    const [x, y, z] = coords(i), p = project(nrm(x, SHAPE[0]), nrm(y, SHAPE[1]), nrm(z, SHAPE[2]));
+    PROJ.set(p, i * 4);
+  }
+  ORDER = Array.from({ length: N }, (_, i) => i).sort((a, b) => PROJ[b * 4 + 2] - PROJ[a * 4 + 2]);
+  dirty = false;
+}
+function inSlice(i) { return coords(i)[UI.axis] === UI.slice; }
+
+// --- disegno 3D --------------------------------------------------------------------------------
+let topThr = 0;
+function draw3d() {
+  if (!INFO) return;
+  if (dirty) reproject();
+  cx.fillStyle = '#0b0e14'; cx.fillRect(0, 0, W, H);
+  const dpr = devicePixelRatio, big = N > 10000;
+  // spigoli del cubo
+  cx.strokeStyle = 'rgba(120,140,170,.35)'; cx.lineWidth = 1.2 * dpr;
+  for (const a of [-.5, .5]) for (const b of [-.5, .5]) for (const [p, q] of [[[a, b, -.5], [a, b, .5]], [[a, -.5, b], [a, .5, b]], [[-.5, a, b], [.5, a, b]]]) {
+    const u = project(...p), v = project(...q); cx.beginPath(); cx.moveTo(u[0], u[1]); cx.lineTo(v[0], v[1]); cx.stroke();
+  }
+  if (UI.show === 'top' && FIELD.length) {   // soglia per il 10% più attivo
+    const h = new Uint32Array(256); for (const v of FIELD) h[v]++;
+    let acc = 0; topThr = 255; for (let v = 255; v >= 0; v--) { acc += h[v]; if (acc >= 0.1 * N) { topThr = v; break; } }
+  }
+  const glow = [];
+  for (const i of ORDER) {
+    const X = PROJ[i * 4], Y = PROJ[i * 4 + 1], k = PROJ[i * 4 + 3];
+    const t = FIELD.length ? intensity(i) : 0.3;
+    let focus;
+    if (UI.show === 'slice') focus = inSlice(i);
+    else if (UI.show === 'top') focus = FIELD[i] >= topThr && FIELD[i] > 0;
+    else focus = true;
+    const c = colOf(i, t);
+    let alpha, r;
+    if (UI.show === 'all') { alpha = 0.10 + 0.85 * t * t; r = (big ? 2.2 : 3.6) * k * dpr; }
+    else if (focus) { alpha = 1; r = (big ? 3.5 : 6.0) * k * dpr; }
+    else { alpha = 0.10; r = (big ? 1.4 : 3.0) * k * dpr; }
+    cx.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${alpha})`;
+    if (big || r < 2.5) cx.fillRect(X - r, Y - r, 2 * r, 2 * r);
+    else { cx.beginPath(); cx.arc(X, Y, r, 0, 6.2832); cx.fill(); }
+    if (focus && UI.color !== 'type' && t > 0.75) glow.push([X, Y, r, c]);
+    if (focus && UI.show !== 'all') {
+      if (UI.hlTask && INFO.task[i]) { cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 1.3 * dpr; cx.beginPath(); cx.arc(X, Y, r + 2.5 * dpr, 0, 6.2832); cx.stroke(); }
+      if (UI.hlThal && INFO.thal[i]) { cx.strokeStyle = 'rgba(155,227,122,.8)'; cx.lineWidth = 1.1 * dpr; cx.beginPath(); cx.arc(X, Y, r + 4.5 * dpr, 0, 6.2832); cx.stroke(); }
+    }
+  }
+  cx.globalCompositeOperation = 'lighter';
+  for (const [X, Y, r, c] of glow) {
+    const g = cx.createRadialGradient(X, Y, 0, X, Y, r * 3);
+    g.addColorStop(0, `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},.35)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(X, Y, r * 3, 0, 6.2832); cx.fill();
+  }
+  cx.globalCompositeOperation = 'source-over';
+  if (UI.show === 'slice') {   // contorno del piano della sezione
+    const s = nrm(UI.slice, SHAPE[UI.axis]), C = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]];
+    const q = C.map(([a, b]) => { const p = [a, b]; p.splice(UI.axis, 0, s); return project(...p); });
+    cx.strokeStyle = 'rgba(155,227,122,.55)'; cx.lineWidth = 1.6 * dpr; cx.setLineDash([8 * dpr, 6 * dpr]);
+    cx.beginPath(); q.forEach((p, j) => j ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.stroke(); cx.setLineDash([]);
+  }
+  if (PICK != null) { const X = PROJ[PICK * 4], Y = PROJ[PICK * 4 + 1]; cx.strokeStyle = '#ff5c8a'; cx.lineWidth = 2 * dpr; cx.beginPath(); cx.arc(X, Y, 10 * dpr, 0, 6.2832); cx.stroke(); }
+}
+
+// --- sezione 2D --------------------------------------------------------------------------------
+function drawSlice() {
+  const c = $('slice'), g = c.getContext('2d'); g.fillStyle = '#121722'; g.fillRect(0, 0, c.width, c.height);
+  const ax = [0, 1, 2].filter(a => a !== UI.axis), na = SHAPE[ax[0]], nb = SHAPE[ax[1]];
+  const s = Math.min(c.width / na, c.height / nb), ox = (c.width - s * na) / 2, oy = (c.height - s * nb) / 2;
+  const [, ny, nz] = SHAPE;
+  for (let a = 0; a < na; a++) for (let b = 0; b < nb; b++) {
+    const p = [0, 0, 0]; p[UI.axis] = UI.slice; p[ax[0]] = a; p[ax[1]] = b;
+    const i = p[0] * ny * nz + p[1] * nz + p[2], k = colOf(i, FIELD.length ? intensity(i) : 0.3);
+    g.fillStyle = `rgb(${k[0] | 0},${k[1] | 0},${k[2] | 0})`; g.fillRect(ox + a * s, oy + b * s, Math.max(s - (s > 4 ? 1 : 0), 1), Math.max(s - (s > 4 ? 1 : 0), 1));
+    if (UI.hlTask && INFO.task[i] && s > 6) { g.strokeStyle = 'rgba(255,255,255,.75)'; g.strokeRect(ox + a * s + 1.5, oy + b * s + 1.5, s - 4, s - 4); }
+  }
+  $('sliceTitle').textContent = `Sezione ${'xyz'[UI.axis]} = ${UI.slice} (${'xyz'[ax[0]]} orizzontale, ${'xyz'[ax[1]]} verticale)`;
+}
+
+// --- traccia e spettro ---------------------------------------------------------------------------
+function drawTrace() {
+  const c = $('trace'), g = c.getContext('2d'); g.fillStyle = '#121722'; g.fillRect(0, 0, c.width, c.height);
+  const T = TRACE.slice(-1500); if (T.length < 2) return;
+  let lo = Infinity, hi = -Infinity; for (const v of T) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (hi - lo < 1e-9) hi = lo + 1e-9;
+  g.strokeStyle = '#9be37a'; g.lineWidth = 1; g.beginPath();
+  T.forEach((v, j) => { const X = j / (T.length - 1) * c.width, Y = c.height - 3 - (v - lo) / (hi - lo) * (c.height - 6); j ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+  g.stroke();
+  const L = TRACE.slice(-2000), m = L.reduce((a, b) => a + b, 0) / L.length;
+  const sd = Math.sqrt(L.reduce((a, b) => a + (b - m) ** 2, 0) / L.length);
+  $('cv').textContent = m > 0 ? (sd / m).toFixed(4).replace('.', ',') : '—';
+}
+function fft(re, im) {   // radix 2, in place
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+    for (let i = 0; i < n; i += len) { let cr = 1, ci = 0;
+      for (let j = 0; j < len / 2; j++) { const ur = re[i + j], ui = im[i + j], vr = re[i + j + len / 2] * cr - im[i + j + len / 2] * ci, vi = re[i + j + len / 2] * ci + im[i + j + len / 2] * cr;
+        re[i + j] = ur + vr; im[i + j] = ui + vi; re[i + j + len / 2] = ur - vr; im[i + j + len / 2] = ui - vi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } }
+  }
+}
+function drawSpec() {
+  const c = $('spec'), g = c.getContext('2d'); g.fillStyle = '#121722'; g.fillRect(0, 0, c.width, c.height);
+  const n = 256, T = TRACE.slice(-2048); if (T.length < n) { g.fillStyle = '#7f8aa3'; g.font = '12px sans-serif'; g.fillText('servono almeno 256 cicli…', 10, 40); return; }
+  const P = new Float64Array(n / 2);
+  for (let s = 0; s + n <= T.length; s += n / 2) {
+    const seg = T.slice(s, s + n), m = seg.reduce((a, b) => a + b, 0) / n;
+    const re = new Float64Array(n), im = new Float64Array(n);
+    for (let t = 0; t < n; t++) re[t] = (seg[t] - m) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / (n - 1)));
+    fft(re, im); for (let k = 1; k < n / 2; k++) P[k] += re[k] * re[k] + im[k] * im[k];
+  }
+  const L = Array.from(P.slice(1), v => Math.log10(v + 1e-30)); const l0 = Math.min(...L), l1 = Math.max(...L);
+  g.strokeStyle = '#ffb347'; g.lineWidth = 1.3; g.beginPath();
+  L.forEach((v, j) => { const X = Math.log10(j + 1) / Math.log10(L.length) * c.width, Y = c.height - 4 - (v - l0) / Math.max(l1 - l0, 1e-9) * (c.height - 8); j ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+  g.stroke();
+  g.fillStyle = '#7f8aa3'; g.font = '10.5px sans-serif'; g.fillText('1/256', 2, c.height - 2); g.fillText('0,5 cicli⁻¹', c.width - 58, c.height - 2);
+}
+
+// --- dettagli neurone ------------------------------------------------------------------------------
+let PICK = null;
+async function showNeuron(i) {
+  PICK = i; const d = await (await fetch('/api/neuron?i=' + i)).json();
+  const f = v => (typeof v === 'number' ? v.toFixed(3).replace('.', ',') : v);
+  $('detail').style.display = 'block';
+  $('detail').innerHTML = `<span class="x" onclick="PICK=null;this.parentNode.style.display='none'">✕</span>
+    <b>neurone (${d.xyz.join(', ')})</b><table>
+    <tr><td>tipo</td><td>${d.sign > 0 ? 'eccitatorio' : d.sign < 0 ? 'inibitorio' : '—'}${d.alive ? '' : ' (morto)'}</td></tr>
+    <tr><td>attività</td><td>${f(d.activity)}</td></tr><tr><td>soglia</td><td>${f(d.theta)}</td></tr>
+    <tr><td>membrana</td><td>${f(d.v)}</td></tr><tr><td>sinapsi in ingresso</td><td>${d.n_syn}</td></tr>
+    <tr><td>somma pesi eccitatori</td><td>${f(d.w_exc)}</td></tr><tr><td>somma pesi inibitori</td><td>${f(d.w_inh)}</td></tr>
+    <tr><td>ingresso del compito</td><td>${d.task ? (d.task > 0 ? '+1' : '−1') : 'no'}</td></tr><tr><td>talamo</td><td>${d.thal ? 'sì' : 'no'}</td></tr></table>`;
+}
+
+// --- interazione --------------------------------------------------------------------------------------
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+  rotY += dx * 0.008; rotX = Math.max(-1.5, Math.min(1.5, rotX + dy * 0.008)); drag.x = e.clientX; drag.y = e.clientY; dirty = true;
+});
+cv.addEventListener('pointerup', e => {
+  if (drag && !drag.moved && PROJ) {   // clic: neurone in primo piano più vicino
+    const r = cv.getBoundingClientRect(), X = (e.clientX - r.left) * devicePixelRatio, Y = (e.clientY - r.top) * devicePixelRatio;
+    let best = null, bd = (14 * devicePixelRatio) ** 2;
+    for (let j = ORDER.length - 1; j >= 0; j--) { const i = ORDER[j];
+      if (UI.show === 'slice' && !inSlice(i)) continue;
+      if (UI.show === 'top' && !(FIELD[i] >= topThr && FIELD[i] > 0)) continue;
+      const d = (PROJ[i * 4] - X) ** 2 + (PROJ[i * 4 + 1] - Y) ** 2; if (d < bd) { bd = d; best = i; } }
+    if (best != null) showNeuron(best);
+  }
+  drag = null;
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.4, Math.min(4, zoom * Math.exp(-e.deltaY * 0.001))); dirty = true; }, { passive: false });
+addEventListener('resize', () => dirty = true);
+
+function seg(id, key, cb) {
+  $(id).querySelectorAll('span').forEach(s => s.onclick = () => {
+    $(id).querySelectorAll('span').forEach(x => x.classList.remove('on')); s.classList.add('on');
+    UI[key] = isNaN(+s.dataset.v) ? s.dataset.v : +s.dataset.v; if (cb) cb(); legend(); drawSlice();
+  });
+}
+async function send(upd) { ctrl = await (await fetch('/api/control', { method: 'POST', body: JSON.stringify(upd) })).json(); syncCtrl(); }
+seg('field', 'color', () => { if (UI.color !== 'type') send({ field: UI.color }); });
+seg('show', 'show');
+seg('axis', 'axis', () => { $('sl').max = SHAPE[UI.axis] - 1; UI.slice = Math.min(UI.slice, SHAPE[UI.axis] - 1); $('sl').value = UI.slice; $('slv').textContent = UI.slice; });
+$('sl').oninput = e => { UI.slice = +e.target.value; $('slv').textContent = UI.slice; drawSlice(); };
+$('hlTask').onchange = e => { UI.hlTask = e.target.checked; legend(); };
+$('hlThal').onchange = e => { UI.hlThal = e.target.checked; legend(); };
+$('pause').onclick = () => send({ paused: !ctrl.paused });
+document.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => send({ speed: +b.dataset.speed }));
+$('spin').onclick = () => { UI.spin = !UI.spin; $('spin').classList.toggle('on', UI.spin); };
+$('task').onchange = e => send({ task: e.target.checked });
+$('thal').onchange = e => send({ thal: e.target.checked });
+for (const [id, key, dec] of [['taskAmp', 'task_amp', 2], ['thalK', 'thal_k', 2], ['thalTau', 'thal_tau', 0]]) {
+  $(id).oninput = e => { $(id + 'V').textContent = (+e.target.value).toFixed(dec).replace('.', ','); };
+  $(id).onchange = e => send({ [key]: +e.target.value });
+}
+function syncCtrl() {
+  if (!ctrl) return;
+  $('pause').textContent = ctrl.paused ? '▶ riprendi' : '⏸ pausa';
+  document.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === ctrl.speed));
+  $('task').checked = ctrl.task; $('thal').checked = ctrl.thal;
+  for (const [id, key, dec] of [['taskAmp', 'task_amp', 2], ['thalK', 'thal_k', 2], ['thalTau', 'thal_tau', 0]]) {
+    if (document.activeElement !== $(id)) $(id).value = ctrl[key];
+    $(id + 'V').textContent = (+ctrl[key]).toFixed(dec).replace('.', ',');
+  }
+}
+
+// --- dati dal server ------------------------------------------------------------------------------------
+function b64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+let pendingFrame = null;
+async function start() {
+  INFO = await (await fetch('/api/info')).json();
+  SHAPE = INFO.shape; N = SHAPE[0] * SHAPE[1] * SHAPE[2]; ctrl = INFO.ctrl; syncCtrl();
+  UI.slice = Math.floor(SHAPE[2] / 2); $('sl').max = SHAPE[2] - 1; $('sl').value = UI.slice; $('slv').textContent = UI.slice;
+  if (N > 10000) { UI.show = 'slice'; }
+  const p = INFO.params;
+  $('size').textContent = `${SHAPE.join('×')} = ${N.toLocaleString('it')} neuroni`;
+  $('par').textContent = `g ${String(+p.gain.toFixed(2)).replace('.', ',')} · inibizione ${String(+p.inh.toFixed(2)).replace('.', ',')} · α ${p.alpha_min > 0 && p.alpha_min < p.alpha ? p.alpha_min + '–' + p.alpha : p.alpha} · ${p.backend}`;
+  legend();
+  const es = new EventSource('/api/stream');
+  es.onopen = () => { $('st').textContent = '● collegato'; $('st').className = 'chip live'; };
+  es.onerror = () => { $('st').textContent = '● disconnesso'; $('st').className = 'chip off'; };
+  es.onmessage = ev => { pendingFrame = JSON.parse(ev.data); };
+  requestAnimationFrame(loop);
+}
+let lastSpec = 0;
+function loop(ts) {
+  const fr = pendingFrame;
+  if (fr && fr.seq !== lastSeq) {
+    pendingFrame = null; lastSeq = fr.seq;
+    FIELD = b64(fr.data); FLO = fr.lo; FHI = fr.hi; FNAME = fr.field; updateScale();
+    for (const v of fr.trace) TRACE.push(v); if (TRACE.length > TMAX) TRACE.splice(0, TRACE.length - TMAX);
+    ctrl = fr.ctrl; syncCtrl();
+    $('cyc').textContent = `ciclo ${fr.t.toLocaleString('it')}`; $('m').textContent = fr.mean.toFixed(3).replace('.', ',');
+    $('rate').textContent = Math.round(fr.rate).toLocaleString('it'); $('alive').textContent = (fr.alive * 100).toFixed(0) + '%';
+    $('st').textContent = ctrl.paused ? '❚❚ in pausa' : '● in esecuzione'; $('st').className = 'chip ' + (ctrl.paused ? '' : 'live');
+    drawSlice(); drawTrace();
+    if (ts - lastSpec > 500) { drawSpec(); lastSpec = ts; }
+    draw3d();
+  } else if (dirty || UI.spin) {
+    draw3d();
+  }
+  if (UI.spin) { rotY += 0.004; dirty = true; }
+  requestAnimationFrame(loop);
+}
+start();
+</script></body></html>
