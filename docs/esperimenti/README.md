@@ -31,6 +31,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 14 | 4 dic | [`2026-12-04-carico`](2026-12-04-carico/README.md) | Pi 4 | sotto carico, le reti che eseguono meglio i compiti hanno uno spettro più da EEG? |
 | 15 | 4 dic | [`2026-12-04-alfa-eterogeneo`](2026-12-04-alfa-eterogeneo/README.md) | Pi 4 | un α diverso per ogni neurone dà un fondo 1/f senza sincronia? |
 | 16 | 4 dic | [`2026-12-04-talamo`](2026-12-04-talamo/README.md) | Pi 4 | una corrente comune lenta ("talamo") riporta l'ampiezza senza perdere la memoria? |
+| 17 | 4 dic | [`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md) | Pi 4 | il talamo regge su 8 semi? costa meno su una parte dei neuroni? un anello talamo–corteccia genera il fondo? |
 
 ## L'obiettivo
 
@@ -352,6 +353,17 @@ tutti i neuroni, come quello del talamo (192 run).
 (MC 26, quasi come senza talamo): EEG alto e prestazioni alte nella stessa rete. Ma lo
 spettro è per lo più una copia dell'ingresso (r² 0,5–0,98); la rete aggiunge un ritmo.
 Sincronia e memoria convivono se la sincronia arriva da fuori ed è debole.
+
+### 17. Talamo 2 ([`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md))
+
+**Perché**: verificare il talamo esterno della prova 16 su 8 semi, provarlo su una parte
+dei neuroni e chiudere l'anello talamo–corteccia (280 run).
+
+**Risultati**: la ricetta regge (g 4 α 1, k 0,05, τ 20: EEG ≥ 0,7 in 8 semi su 8,
+prestazione 0,76, MC 22). Con il talamo su metà dei neuroni costa meno della metà
+(prestazione 0,81, MC 24, EEG ≥ 0,7 in 4 semi su 4). Il fondo resta copiato dal talamo.
+L'anello inibitorio spegne le fluttuazioni; quello eccitatorio diventa un oscillatore di
+rilassamento (artefatto della standardizzazione) e costa memoria.
 
 ## Come si è evoluta la fitness
 

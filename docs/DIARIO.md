@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–16 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–17 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -207,6 +207,29 @@ la somiglianza.
   stato. Per un risultato più forte la rete dovrebbe produrre da sola il fondo 1/f a
   partire da un ingresso senza struttura. Prossimo passo: un GA sulle prestazioni con α
   eterogeneo e un talamo quasi bianco, registrando EEG e "copia del talamo".
+
+### 17. Talamo 2: robustezza, talamo su una parte dei neuroni, anello chiuso
+- **Obiettivo**: finire i test con il talamo esterno prima di toccare il modello
+  (decisione di Daniele): il risultato della prova 16 regge su più semi? Costa meno se il
+  talamo arriva solo a una parte dei neuroni? Se il talamo ascolta la corteccia, il fondo
+  lo genera il sistema?
+- **Perché**: la prova 16 aveva 2 semi soli e uno spettro in gran parte copiato
+  dall'ingresso.
+- **Risultato** (280 run):
+  - La ricetta regge: la rete migliore nei compiti (g 4 α 1) con talamo k 0,05 e τ 20 ha
+    EEG ≥ 0,7 in 8 semi su 8, con prestazione 0,76 e MC 22 (senza talamo 0,85 e 25).
+  - Con il talamo su **metà dei neuroni** costa meno della metà: EEG ≥ 0,7 in 4 semi su
+    4, prestazione 0,81, MC 24. È il miglior compromesso finora. Più canali su fette
+    diverse invece costano di più.
+  - Il talamo quasi bianco non basta: su 8 semi nessuna rete eterogenea arriva a 0,7.
+  - Anello chiuso: inibitorio spegne le fluttuazioni (EEG 0, prestazioni intatte);
+    eccitatorio genera da solo fluttuazioni lente (copia del rumore 0,02–0,2), ma è
+    un'oscillazione regolare con periodo fissato dalla media mobile con cui
+    standardizzavo l'attività, cioè un artefatto dell'anello, e costa molta memoria.
+- **Conseguenza**: il talamo esterno su metà dei neuroni è la migliore "condizione
+  ambientale" trovata. Il fondo resta copiato dall'esterno. Prossimo passo proposto: il
+  GA sulle prestazioni con quel talamo fisso, oppure prima i ritardi di conduzione della
+  proposta [bRain](proposte/2017-bRain.md).
 
 ## Lezioni di metodo, in ordine di apparizione
 
