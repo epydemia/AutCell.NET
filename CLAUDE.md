@@ -87,6 +87,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   le predice |λ| sotto carico, non l'EEG. α eterogeneo dà un fondo quasi 1/f e porta le
   reti al bordo del caos, ma con fluttuazioni minuscole (manca la sincronia). Diario del
   ragionamento in `docs/DIARIO.md`.
+- **Talamo** (esp. 16–17, solo negli script degli esperimenti, non nel modello): una
+  corrente comune lenta e debole (OU, τ 20, k 0,05) sul 50% dei neuroni dà EEG ≥ 0,7 su
+  tutti i semi con prestazione 0,81 e MC 24 (g 4 inh 0,65 α 1), ma il fondo è copiato
+  dall'ingresso. Proposta bRain del 2017 in `docs/proposte/2017-bRain.md` (PR #9).
 
 ## Prossimi passi proposti
 
