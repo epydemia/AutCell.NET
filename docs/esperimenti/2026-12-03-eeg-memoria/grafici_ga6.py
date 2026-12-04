@@ -1,4 +1,4 @@
-"""Grafici e statistiche del giro 6 (legge ga6/semi.jsonl, ga6/individui.jsonl, ga6/tracce)."""
+"""Grafici e statistiche del giro 6 (legge ga6/semi.jsonl, ga6/individui.jsonl, ga6/tracce.npz)."""
 import os, sys, json
 import numpy as np
 import matplotlib
@@ -13,6 +13,7 @@ from eegscore4 import features  # noqa: E402
 rs = [json.loads(l) for l in open(os.path.join(G, "semi.jsonl"))]
 inds = [json.loads(l) for l in open(os.path.join(G, "individui.jsonl"))]
 ind_by_key = {i["key"]: i["ind"] for i in inds}
+TR = np.load(os.path.join(G, "tracce.npz"))  # tracce/*.npy impacchettate
 alive = [r for r in rs if r.get("motivo") != "congelata" and "lyap" in r and r["key"] in ind_by_key]
 
 # --- statistiche -----------------------------------------------------------------------
@@ -71,7 +72,7 @@ both = max(alive, key=lambda r: min(r["eeg"], r["mc"] / 20)); picks.append(("mig
 fig, axs = plt.subplots(len(picks), 2, figsize=(15, 3 * len(picks)), gridspec_kw=dict(width_ratios=[3, 1]))
 for (lab, k, s), (a0, a1) in zip(picks, axs):
     r = next(x for x in rs if x["key"] == k and x["seed"] == s); i = ind_by_key[k]
-    x = np.load(os.path.join(G, "tracce", f"{k}_s{s}.npy"))
+    x = TR[f"{k}_s{s}"]
     a0.plot(x, lw=.5); a0.axvline(3000, color="r", lw=.8)
     a0.set_title(f"{lab}: EEG {r['eeg']:.2f}, MC {r['mc']:.1f}, λ {r['lyap']:+.3f} — g {i['gain']:.1f} α {i['alpha']:.2f} "
                  f"inh {i['inh']:.2f}{' additiva' if i['additive'] else ''} (seme {s})", fontsize=9)

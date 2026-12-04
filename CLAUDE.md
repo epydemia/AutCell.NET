@@ -75,9 +75,13 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `docs/esperimenti/2026-12-03-nonlineare/`): capacità quadratica e incrociata, XOR
   ritardato, NARMA-10. Anche queste sono massime nelle reti ordinate ma vive (A guadagno
   4: NARMA-10 errore 0,25) e calano con il caos: il massimo non si sposta.
-- **Giro 6 "EEG + memoria"** (branch `claude/notte`, `docs/esperimenti/2026-12-03-eeg-memoria/ga6.py`,
-  Pi 4, lanciato la sera del 3 dicembre): fitness EEG v4 × cancello largo sul caos
-  (−0,02…0,2) × MC/20, 3 semi, media − deviazione standard, 16³.
+- **Giro 6 "EEG + memoria" e mappa** (branch `claude/notte`,
+  `docs/esperimenti/2026-12-03-eeg-memoria/`, Pi 4, notte 3–4 dicembre): GA con fitness
+  EEG v4 × cancello largo × MC/20 (18 generazioni) e mappa guadagno × α × inibizione
+  (728 run). **Nessuna rete con spettro da EEG e memoria**; il GA ritrova le rampe
+  (quinto imbroglio: serve la penalità per la deriva). La memoria convive con un ritmo
+  (guadagno 6, α 0,5, inibizione 0,5: MC 11–19, oscillazione a ~0,1 cicli⁻¹) ma non con
+  il fondo 1/f. Ipotesi: sincronia contro diversità.
 
 ## Prossimi passi proposti
 
@@ -88,7 +92,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
    non dà direzione finché vale quasi 0), inibizione fino a 0,85. In alternativa prima a
    16³, poi riscalare.
 3. Apprendimento: memoria lineare e compiti non lineari fatti (calano con il caos);
-   giro 6 in corso (reti con spettro da EEG **e** memoria); poi Hebb con pattern.
+   EEG e memoria insieme non esistono nello spazio esplorato (giro 6 e mappa). Prove
+   proposte: α eterogeneo per neurone partendo dal ritmo con memoria, spettro durante
+   l'ingresso, modularità; poi Hebb con pattern.
 4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`).
 
 ## Regole di lavoro
