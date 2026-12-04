@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–17 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–18 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -230,6 +230,22 @@ la somiglianza.
   ambientale" trovata. Il fondo resta copiato dall'esterno. Prossimo passo proposto: il
   GA sulle prestazioni con quel talamo fisso, oppure prima i ritardi di conduzione della
   proposta [bRain](proposte/2017-bRain.md).
+
+### 18. GA sulle prestazioni (giro 7)
+- **Obiettivo**: premiare solo le reti che eseguono meglio i compiti, nell'ambiente
+  migliore trovato (talamo esterno sul 50% dei neuroni), e guardare il loro EEG.
+- **Perché**: era la strada concordata dopo la prova 14 (prima le prestazioni, poi la
+  somiglianza); le prove 16–17 avevano fissato l'ambiente.
+- **Risultato** (15 generazioni, 882 run):
+  - Il GA converge sulla rete di riferimento leggermente ritoccata: la migliore è
+    g 3,88 inh 0,62 α 1, prestazione 0,85, MC 27, al bordo del caos (λ ≈ 0).
+  - L'α eterogeneo sparisce dalla popolazione: per i compiti l'α omogeneo vince.
+  - La maggior parte delle reti brave ha EEG ≥ 0,7 (163 run su 207), ma tra le reti buone
+    prestazione ed EEG sono in leggero conflitto (−0,29), e nella zona migliore l'EEG
+    varia molto tra vicini (0,55–0,85).
+- **Conseguenza**: la ricetta per i compiti è chiara e stretta; l'EEG alto viene
+  soprattutto dall'ambiente (il talamo). Prossimo passo: verificare se la ricetta regge a
+  32³ e 48³ (esperimento 19, lanciato per la notte).
 
 ## Lezioni di metodo, in ordine di apparizione
 
