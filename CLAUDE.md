@@ -82,6 +82,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (quinto imbroglio: serve la penalità per la deriva). La memoria convive con un ritmo
   (guadagno 6, α 0,5, inibizione 0,5: MC 11–19, oscillazione a ~0,1 cicli⁻¹) ma non con
   il fondo 1/f. Ipotesi: sincronia contro diversità.
+- **EEG sotto carico** (esp. 14, `claude/carico`) e **α eterogeneo** (esp. 15,
+  `claude/alfa-eterogeneo`, nuovo parametro `neuron.membrane_alpha_min`): le prestazioni
+  le predice |λ| sotto carico, non l'EEG. α eterogeneo dà un fondo quasi 1/f e porta le
+  reti al bordo del caos, ma con fluttuazioni minuscole (manca la sincronia). Diario del
+  ragionamento in `docs/DIARIO.md`.
 
 ## Prossimi passi proposti
 
@@ -109,6 +114,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `docs/esperimenti/AAAA-MM-GG-nome/` (perché, impostazione, risultati, limiti, prossimi
   passi), con script, dati grezzi e grafici, e aggiungilo all'indice in
   `docs/esperimenti/README.md`.
+- **Dopo ogni esperimento aggiorna il diario** `docs/DIARIO.md` (richiesta di Daniele, 4
+  dicembre): una voce con obiettivo, perché, risultato e conseguenza sugli esperimenti
+  successivi; se l'obiettivo cambia, aggiorna anche la tabella "Gli obiettivi e come sono
+  cambiati" spiegando perché.
 - **Ogni report indica la versione del programma usata**: in testa al README una riga
   `Versione: <commit> (branch <nome>)`, con l'hash del commit del pacchetto `autcell` da
   cui sono partiti i run (`git rev-parse --short HEAD` al lancio). Se al lancio c'erano

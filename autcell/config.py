@@ -74,6 +74,19 @@ class NeuronConfig:
     threshold_step: float = 0.1
     fm_active_level: float = 0.1
     membrane_alpha: float = 1.0
+    # α eterogeneo: se 0 < membrane_alpha_min < membrane_alpha, ogni neurone ha un suo α
+    # estratto log-uniforme in [membrane_alpha_min, membrane_alpha] (costanti di tempo
+    # 1/α distribuite su più scale). 0 = tutti i neuroni con membrane_alpha.
+    membrane_alpha_min: float = 0.0
+
+    @property
+    def heterogeneous_alpha(self) -> bool:
+        return 0.0 < self.membrane_alpha_min < self.membrane_alpha
+
+    @property
+    def has_membrane(self) -> bool:
+        """Vero se almeno un neurone ha α < 1 (serve il potenziale V nello stato)."""
+        return self.membrane_alpha < 1.0 or self.heterogeneous_alpha
 
     def validate(self) -> None:
         if self.mode not in ("amplitude", "frequency"):
@@ -90,6 +103,8 @@ class NeuronConfig:
             raise ConfigError("neuron.theta_min deve essere >= 0")
         if not 0 < self.membrane_alpha <= 1:
             raise ConfigError("neuron.membrane_alpha deve essere in (0, 1] (1 = membrana senza memoria)")
+        if not 0 <= self.membrane_alpha_min <= self.membrane_alpha:
+            raise ConfigError("neuron.membrane_alpha_min deve essere in [0, membrane_alpha] (0 = α uguale per tutti)")
 
 
 @dataclass

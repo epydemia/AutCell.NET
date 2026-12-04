@@ -83,7 +83,7 @@ def lyapunov_twin(config: Config, steps: int, eps: float = 1e-4, transient: int 
     # tutte le variabili continue dello stato; i contatori interi e i neuroni vivi di B
     # vengono riallineati ad A a ogni ciclo, altrimenti una differenza discreta resta
     # per sempre e la stima esplode (es. +12 per ciclo in modalità frequenza)
-    keys = ("buf", "theta", "w", "conc") + (("v",) if config.neuron.membrane_alpha < 1 else ())
+    keys = ("buf", "theta", "w", "conc") + (("v",) if config.neuron.has_membrane else ())
     log_sum = 0.0
     for _ in range(steps):
         a.step()
