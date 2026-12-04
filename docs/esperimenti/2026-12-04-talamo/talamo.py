@@ -7,14 +7,17 @@ caos, ma con fluttuazioni della media minuscole (nessuna sincronia). In un cerve
 la corteccia riceve dal talamo un ingresso condiviso da grandi popolazioni. Qui, oltre
 all'ingresso del compito (u bianco, 20% dei neuroni, ampiezza 0,3 · guadagno), ogni
 neurone riceve una corrente comune k · guadagno · s(t), con s un rumore di
-Ornstein-Uhlenbeck (deviazione standard 1, memoria τ cicli). Lo spettro di s **non** è
-1/f: piatto sotto 1/(2πτ), 1/f² sopra. Un fondo 1/f nell'uscita viene quindi dalla rete.
+Ornstein-Uhlenbeck (deviazione standard 1, memoria τ cicli): spettro piatto sotto
+1/(2πτ) e 1/f² sopra. Attenzione: con τ = 20 e 100 l'ingresso da solo prende già ~0,85
+di EEG (la parte 1/f² cade nella banda misurata), quindi lì conta quanto l'uscita
+differisce dall'ingresso. Con τ = 1 (quasi bianco) un fondo 1/f nell'uscita viene
+invece dalla rete: è il controllo.
 
 Reti (16³, rete A): le migliori dell'esperimento 15 e i loro controlli omogenei:
 g 8 inh 0,65 α 0,1–1 | g 8 inh 0,65 α 1 | g 6 inh 0,65 α 0,03–1 | g 6 inh 0,65 α 1 |
 g 4 inh 0,65 α 1 (la migliore della prova 14) | g 4 inh 0,5 α 0,03–0,5.
-k: 0, 0,02, 0,05, 0,1, 0,2, 0,5; τ: 20, 100; semi 0, 1 → 6 × 11 × 2 = 132 run (k = 0 una
-volta sola). Misure come nella prova 14, solo con l'ingresso bianco: compiti, EEG v4 ed EEG
+k: 0, 0,02, 0,05, 0,1, 0,2, 0,5; τ: 1, 20, 100; semi 0, 1 → 6 × 16 × 2 = 192 run (k = 0
+una volta sola). Misure come nella prova 14, solo con l'ingresso bianco: compiti, EEG v4 ed EEG
 "forma" dei neuroni senza ingresso del compito, CV, λ sotto carico.
 """
 import os, sys, json, time, random
@@ -31,7 +34,7 @@ from alfa import mappa, eeg, lyap_driven, C_IN, FRAC, W_STEPS, W_TASK, EEG_N, TW
 NETS = [(8, 0.65, 0.1, 1.0), (8, 0.65, 1.0, 1.0), (6, 0.65, 0.03, 1.0), (6, 0.65, 1.0, 1.0),
         (4, 0.65, 1.0, 1.0), (4, 0.5, 0.03, 0.5)]
 KS = (0.02, 0.05, 0.1, 0.2, 0.5)
-TAUS = (20, 100)
+TAUS = (1, 20, 100)
 SEEDS = (0, 1)
 
 
