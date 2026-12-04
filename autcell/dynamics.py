@@ -53,20 +53,36 @@ def sigmoid(z: np.ndarray) -> np.ndarray:
     return 0.5 * (1.0 + np.tanh(0.5 * z))
 
 
+def alpha_map(cfg: NeuronConfig, shape, seed: int) -> np.ndarray | None:
+    """α per neurone, log-uniforme in [membrane_alpha_min, membrane_alpha]; None se omogeneo.
+
+    Deterministico dato ``seed`` (``init.seed``), con un generatore separato da quello
+    dello stato iniziale: attivare l'eterogeneità non cambia pesi e soglie iniziali.
+    """
+    if not cfg.heterogeneous_alpha:
+        return None
+    rng = np.random.default_rng([int(seed), 0xA1FA])
+    lo, hi = np.log(cfg.membrane_alpha_min), np.log(cfg.membrane_alpha)
+    return np.exp(rng.uniform(lo, hi, size=tuple(shape))).astype(np.float32)
+
+
 def activation(
     w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None,
-    ext: np.ndarray | None = None,
+    ext: np.ndarray | None = None, alpha: np.ndarray | None = None,
 ):
     """Risposta del neurone (§3.2). Restituisce (V, y).
 
     net = g · Σ_a w·u (+ I_ext) ;  V = (1 − α)·V_prec + α·net ;  y = σ((V − θ)/s).
     Con ``membrane_alpha`` = 1 (default) V = net: membrana senza memoria, come l'originale.
     ``ext`` è la corrente esterna per neurone (§3.5), sommata all'ingresso sinaptico.
+    ``alpha``: α per neurone (vedi :func:`alpha_map`); se dato sostituisce ``membrane_alpha``.
     """
     net = (np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)).astype(np.float32)
     if ext is not None:
         net = (net + ext).astype(np.float32)
-    if cfg.membrane_alpha < 1.0 and v_prev is not None:
+    if alpha is not None and v_prev is not None:
+        net = ((np.float32(1.0) - alpha) * v_prev + alpha * net).astype(np.float32)
+    elif cfg.membrane_alpha < 1.0 and v_prev is not None:
         a = np.float32(cfg.membrane_alpha)
         net = ((np.float32(1.0) - a) * v_prev + a * net).astype(np.float32)
     y = sigmoid((net - theta) / np.float32(cfg.slope)).astype(np.float32)

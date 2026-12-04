@@ -62,7 +62,7 @@ if numba is not None:
     def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
-              ext, has_ext):
+              ext, has_ext, alpha_arr, het):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -100,7 +100,10 @@ if numba is not None:
                     V = net[j, k] * gain
                     if has_ext:
                         V += float(ext[i, j, k])
-                    if alpha < 1.0:
+                    if het:
+                        ak = float(alpha_arr[i, j, k])
+                        V = (1.0 - ak) * float(v[i, j, k]) + ak * V
+                    elif alpha < 1.0:
                         V = (1.0 - alpha) * float(v[i, j, k]) + alpha * V
                     al = alive[i, j, k]
                     th = float(theta[i, j, k])
@@ -181,6 +184,8 @@ class NumbaStepper:
         self.freq = nc.mode == "frequency"
         self._ac_spare = None
         self._no_ext = np.zeros((1, 1, 1), np.float32)  # segnaposto quando non c'è corrente esterna
+        self.alpha = (np.ascontiguousarray(sim.alpha, dtype=np.float32) if sim.alpha is not None
+                      else np.ones((1, 1, 1), np.float32))  # α per neurone, o segnaposto
 
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
@@ -205,6 +210,6 @@ class NumbaStepper:
               float(cfg.init.theta0), float(nc.fm_active_level), int(ac.cycles), float(ac.net_level),
               float(ac.theta_level), hebb_on, float(pc.hebb.rate * pc.hebb.every),
               float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign),
-              ext, ext is not self._no_ext)
+              ext, ext is not self._no_ext, self.alpha, sim.alpha is not None)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

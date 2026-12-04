@@ -22,6 +22,8 @@ class Simulation:
         self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
         self.state = state if state is not None else init_state(config, self.topo)
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
+        # α per neurone (None = uguale per tutti); dipende solo dalla configurazione
+        self.alpha = dynamics.alpha_map(config.neuron, g.shape, config.init.seed)
         self._numba = None
         if config.run.backend == "numba":
             from .numba_backend import NumbaStepper
@@ -57,7 +59,7 @@ class Simulation:
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext())
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext(), self.alpha)
         y = np.where(s.alive, y, np.float32(0.0))
         s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 

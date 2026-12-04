@@ -16,6 +16,7 @@ CASES = {
     "apoptosi": {"neuron": {"gain": 1.0}, "apoptosis": {"cycles": 3, "net_level": 50.0, "theta_level": 5.0}},
     "senza_preserve_sign": {"plasticity": {"preserve_sign": False}},
     "senza_hebb": {"plasticity": {"hebb": {"enabled": False}}},
+    "alfa_eterogeneo": {"neuron": {"gain": 6.0, "membrane_alpha": 0.9, "membrane_alpha_min": 0.05}},
 }
 
 
