@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14– | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–15 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -166,19 +166,28 @@ la somiglianza.
   imbrogli), ma con i geni attuali un GA troverebbe solo reti dallo spettro piatto.
   Servono geni che possano dare un fondo 1/f senza sincronia: la strada (b).
 
-### 15. α eterogeneo (in corso)
+### 15. α eterogeneo
 - **Obiettivo**: dare alle reti che lavorano bene un fondo 1/f senza sincronia.
 - **Perché**: l'ipotesi dell'esperimento 13 e la conclusione del 14. Una somma di filtri
   con costanti di tempo distribuite su più scale dà 1/f (McWhorter 1957); nel modello è
   un nuovo parametro, `neuron.membrane_alpha_min`: ogni neurone ha un suo α
   log-uniforme tra α_min e α_max.
-- **Risultato provvisorio** (metà dei 240 run): lo spettro sotto carico si inclina
-  davvero verso 1/f, e le reti restano al bordo del caos. Ma le fluttuazioni della media
-  sono minuscole (CV ~0,0005, sotto la soglia della fitness che scarta le reti ferme):
-  forma da EEG, ampiezza da rete silenziosa. È esattamente l'effetto previsto: fondo
-  1/f senza sincronia, quindi senza grandi fluttuazioni collettive.
-- **Conseguenza**: da decidere a fine esperimento. Domanda aperta: quanto conta
-  l'ampiezza delle fluttuazioni per dire che un segnale "somiglia a un EEG"?
+- **Risultato** (240 run): l'idea funziona a metà.
+  - Lo spettro sotto carico si inclina davvero verso 1/f (β da −1,25 a ≈ +1).
+  - In più l'eterogeneità **porta le reti al bordo del caos**: reti a guadagno alto, caotiche
+    con α omogeneo, diventano ordinate ma vive e rendono meglio.
+  - Ma le fluttuazioni della media diventano minuscole (CV 0,0002–0,001): forma da EEG,
+    ampiezza da rete silenziosa. È il prezzo dell'assenza di sincronia, perché la media
+    cancella fluttuazioni indipendenti.
+  - Forma da EEG e prestazioni restano in leggero conflitto (−0,31), e il miglior
+    compromesso (forma 0,79, MC 17) vale per un seme solo.
+- **Conseguenza**: la tensione "sincronia contro diversità" si sposta: ora la forma c'è,
+  manca l'ampiezza. Un EEG vero è grande proprio perché grandi popolazioni sono un po'
+  sincronizzate. Prossimi passi possibili:
+  - aggiungere una sincronia **lenta e debole** sopra la dinamica asincrona (moduli
+    accoppiati debolmente, o un ingresso comune lento come il talamo);
+  - un GA sulle prestazioni con α_min e α_max come geni, che registri la forma dello
+    spettro.
 
 ## Lezioni di metodo, in ordine di apparizione
 

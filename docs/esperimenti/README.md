@@ -29,6 +29,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 12 | 3 dic | [`2026-12-03-nonlineare`](2026-12-03-nonlineare/README.md) | Pi 4 | con compiti non lineari (NARMA-10, XOR ritardato) il massimo si sposta verso il caos? |
 | 13 | 3 dic | [`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md) | Pi 4 | esiste una rete con spettro da EEG **e** memoria? (giro 6 e mappa) |
 | 14 | 4 dic | [`2026-12-04-carico`](2026-12-04-carico/README.md) | Pi 4 | sotto carico, le reti che eseguono meglio i compiti hanno uno spettro più da EEG? |
+| 15 | 4 dic | [`2026-12-04-alfa-eterogeneo`](2026-12-04-alfa-eterogeneo/README.md) | Pi 4 | un α diverso per ogni neurone dà un fondo 1/f senza sincronia? |
 
 ## L'obiettivo
 
@@ -327,6 +328,19 @@ le reti migliori (MC fino a 28) sono al bordo del caos con l'ingresso acceso, sp
 congelate a riposo, e hanno uno spettro piatto. Sotto carico compaiono fondi 1/f anche in
 reti ferme a riposo, ma con poca memoria. Per un GA sulle prestazioni servono geni nuovi
 (α eterogeneo, moduli) perché la verifica dell'EEG dica qualcosa.
+
+### 15. α eterogeneo ([`2026-12-04-alfa-eterogeneo`](2026-12-04-alfa-eterogeneo/README.md))
+
+**Perché**: un fondo 1/f senza sincronia (McWhorter): ogni neurone con il suo α,
+log-uniforme tra α_min e α_max (nuovo parametro `neuron.membrane_alpha_min`), sulle reti
+migliori della prova 14 (240 run).
+
+**Risultati**: lo spettro sotto carico si inclina verso 1/f (β da −1,25 a ≈ +1) e le reti
+vanno al bordo del caos (le reti a guadagno alto smettono di essere caotiche e rendono
+di più). Ma le fluttuazioni della media diventano minuscole (CV 0,0002–0,001, sotto la
+soglia della v4): forma da EEG senza ampiezza, perché senza sincronia la media cancella
+tutto. Forma e prestazioni restano in leggero conflitto (−0,31); il miglior compromesso
+(guadagno 8, inibizione 0,65, α 0,1–1: forma 0,79, MC 17) vale per un seme solo.
 
 ## Come si è evoluta la fitness
 
