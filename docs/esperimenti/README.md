@@ -30,6 +30,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 13 | 3 dic | [`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md) | Pi 4 | esiste una rete con spettro da EEG **e** memoria? (giro 6 e mappa) |
 | 14 | 4 dic | [`2026-12-04-carico`](2026-12-04-carico/README.md) | Pi 4 | sotto carico, le reti che eseguono meglio i compiti hanno uno spettro più da EEG? |
 | 15 | 4 dic | [`2026-12-04-alfa-eterogeneo`](2026-12-04-alfa-eterogeneo/README.md) | Pi 4 | un α diverso per ogni neurone dà un fondo 1/f senza sincronia? |
+| 16 | 4 dic | [`2026-12-04-talamo`](2026-12-04-talamo/README.md) | Pi 4 | una corrente comune lenta ("talamo") riporta l'ampiezza senza perdere la memoria? |
 
 ## L'obiettivo
 
@@ -341,6 +342,16 @@ di più). Ma le fluttuazioni della media diventano minuscole (CV 0,0002–0,001,
 soglia della v4): forma da EEG senza ampiezza, perché senza sincronia la media cancella
 tutto. Forma e prestazioni restano in leggero conflitto (−0,31); il miglior compromesso
 (guadagno 8, inibizione 0,65, α 0,1–1: forma 0,79, MC 17) vale per un seme solo.
+
+### 16. Talamo ([`2026-12-04-talamo`](2026-12-04-talamo/README.md))
+
+**Perché**: riportare l'ampiezza persa con l'α eterogeneo con un ingresso comune lento a
+tutti i neuroni, come quello del talamo (192 run).
+
+**Risultati**: con un talamo debole e lento la rete migliore ha EEG 0,87 e prestazione 0,86
+(MC 26, quasi come senza talamo): EEG alto e prestazioni alte nella stessa rete. Ma lo
+spettro è per lo più una copia dell'ingresso (r² 0,5–0,98); la rete aggiunge un ritmo.
+Sincronia e memoria convivono se la sincronia arriva da fuori ed è debole.
 
 ## Come si è evoluta la fitness
 
