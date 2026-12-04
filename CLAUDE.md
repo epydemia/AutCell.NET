@@ -97,6 +97,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
+- **Da fare più avanti (richiesta di Daniele, 4 dicembre)**: visualizzazione 3D della rete
+  in tempo reale, con ogni neurone più o meno luminoso secondo la sua attività. Nel progetto
+  originale c'era qualcosa di simile: `ViewPortOpenGL/ViewPortWindow.cs` (C#, OpenTK, neuroni
+  come punti colorati). Idea: pagina web (three.js) servita dal Pi, con lo stato inviato
+  dalla simulazione in streaming; oppure registrazione di fotogrammi e riproduzione.
+
 1. **Fitness v5**: a 32³ scartare almeno 5.000 cicli (run da 15.000) e penalizzare rampe e
    derive lente, calibrando la penalità su segnali sintetici (un vero 1/f ha medie che
    vagano e non deve perdere punti). Script di partenza: `ga5.py` e `analisi.py` del giro 5.
