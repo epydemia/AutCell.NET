@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–15 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–16 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -188,6 +188,25 @@ la somiglianza.
     accoppiati debolmente, o un ingresso comune lento come il talamo);
   - un GA sulle prestazioni con α_min e α_max come geni, che registri la forma dello
     spettro.
+
+### 16. Talamo: una corrente comune lenta
+- **Obiettivo**: riportare l'ampiezza delle fluttuazioni (persa con l'α eterogeneo) senza
+  perdere la memoria.
+- **Perché**: nel cervello la corteccia riceve dal talamo un ingresso condiviso, una delle
+  sorgenti principali dell'EEG. Era l'opzione più "biologica" (scelta con Daniele).
+- **Risultato** (192 run):
+  - Un talamo debole e lento riporta l'ampiezza. Sulla rete migliore nei compiti dà EEG
+    0,87 con prestazione 0,86 e MC 26 (senza talamo 0,87 e 27): per la prima volta EEG
+    alto e prestazioni alte nella stessa rete. Il costo cresce con l'intensità del talamo.
+  - Però lo spettro da EEG è soprattutto quello dell'ingresso: la "copia del talamo" è
+    0,5–0,98. La rete aggiunge un ritmo (il suo picco di risonanza) sopra il fondo.
+  - Con un talamo quasi bianco, solo le reti con α eterogeneo danno al segnale uno spettro
+    che scende (β 0,5–0,9), e non abbastanza.
+- **Conseguenza**: sincronia e memoria convivono **se la sincronia arriva da fuori ed è
+  debole**. Il problema era la sincronia generata dalla rete stessa, che sovrascrive lo
+  stato. Per un risultato più forte la rete dovrebbe produrre da sola il fondo 1/f a
+  partire da un ingresso senza struttura. Prossimo passo: un GA sulle prestazioni con α
+  eterogeneo e un talamo quasi bianco, registrando EEG e "copia del talamo".
 
 ## Lezioni di metodo, in ordine di apparizione
 
