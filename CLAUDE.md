@@ -71,6 +71,17 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Primo risultato (`docs/esperimenti/2026-12-03-memoria/`): la memoria lineare **cala con
   il caos**; massima (MC ≈ 25) nelle reti ordinate ma vive (A, guadagno 3–4, λ ≈ −0,01),
   minima nella ricetta EEG (MC 3–5). Spettro da EEG e memoria sembrano in tensione.
+- **Compiti non lineari** (branch `claude/notte`, `autcell/analysis/tasks.py`,
+  `docs/esperimenti/2026-12-03-nonlineare/`): capacità quadratica e incrociata, XOR
+  ritardato, NARMA-10. Anche queste sono massime nelle reti ordinate ma vive (A guadagno
+  4: NARMA-10 errore 0,25) e calano con il caos: il massimo non si sposta.
+- **Giro 6 "EEG + memoria" e mappa** (branch `claude/notte`,
+  `docs/esperimenti/2026-12-03-eeg-memoria/`, Pi 4, notte 3–4 dicembre): GA con fitness
+  EEG v4 × cancello largo × MC/20 (18 generazioni) e mappa guadagno × α × inibizione
+  (728 run). **Nessuna rete con spettro da EEG e memoria**; il GA ritrova le rampe
+  (quinto imbroglio: serve la penalità per la deriva). La memoria convive con un ritmo
+  (guadagno 6, α 0,5, inibizione 0,5: MC 11–19, oscillazione a ~0,1 cicli⁻¹) ma non con
+  il fondo 1/f. Ipotesi: sincronia contro diversità.
 
 ## Prossimi passi proposti
 
@@ -80,8 +91,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 2. Nuovo GA robusto con la v5: fitness = media − deviazione standard su 4 semi (il minimo
    non dà direzione finché vale quasi 0), inibizione fino a 0,85. In alternativa prima a
    16³, poi riscalare.
-3. Apprendimento: memory capacity fatta (cala con il caos); restano compiti non lineari
-   (NARMA-10, XOR ritardato), reti con spettro da EEG **e** memoria, Hebb con pattern.
+3. Apprendimento: memoria lineare e compiti non lineari fatti (calano con il caos);
+   EEG e memoria insieme non esistono nello spazio esplorato (giro 6 e mappa). Prove
+   proposte: α eterogeneo per neurone partendo dal ritmo con memoria, spettro durante
+   l'ingresso, modularità; poi Hebb con pattern.
 4. Eventuali: adattamento lento, eterogeneità tra neuroni (`docs/proposte/`).
 
 ## Regole di lavoro

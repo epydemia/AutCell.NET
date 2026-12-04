@@ -23,6 +23,8 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 9 | 3 dic | [`2026-12-03-velocita`](2026-12-03-velocita/README.md) | Pi 4, Mac M1 | quanto si può accelerare la simulazione? |
 | 10 | 3 dic | [`2026-12-03-ga-robusta`](2026-12-03-ga-robusta/README.md) | Mac M1 | una ricetta robusta su 4 semi, a 32³? |
 | 11 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
+| 12 | 3 dic | [`2026-12-03-nonlineare`](2026-12-03-nonlineare/README.md) | Pi 4 | con compiti non lineari (NARMA-10, XOR ritardato) il massimo si sposta verso il caos? |
+| 13 | 3 dic | [`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md) | Pi 4 | esiste una rete con spettro da EEG **e** memoria? (giro 6 e mappa) |
 
 ## L'obiettivo
 
@@ -53,6 +55,8 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 9 (velocità) | backend Numba 5–7 volte più veloce; il Mac M1 è 8–9 volte più veloce del Pi 4 |
 | esperimento 10 (GA robusta a 32³) | **nessuna rete robusta**: a 32³ la ricetta è troppo caotica e perde gli stati up/down; il transitorio dura ~4.000 cicli e la fitness v4 premia rampe e derive (quarto imbroglio) |
 | esperimento 11 (memory capacity) | la memoria degli ingressi **cala con il caos**: massima nelle reti ordinate ma vive (MC ≈ 25), minima nella ricetta EEG (MC 3–5) |
+| esperimento 12 (compiti non lineari) | anche capacità quadratica, XOR ritardato e NARMA-10 sono **massimi nelle reti ordinate ma vive** e calano con il caos: il massimo non si sposta |
+| esperimento 13 (giro 6 e mappa, EEG × memoria) | **nessuna rete con entrambe**: le reti da EEG hanno MC ≤ 6,5, quelle con MC ≥ 10 non hanno un fondo 1/f; il "migliore" del GA è di nuovo una rampa (quinto imbroglio). La mappa (728 run) trova che la memoria convive con un **ritmo** (oscillazione a ~0,1 cicli⁻¹, MC 11–19) ma non con il fondo 1/f. Ipotesi: sincronia (EEG) contro diversità (memoria) |
 
 ## Prima parte: il modello originale
 
@@ -277,7 +281,35 @@ ampiezze, 16³, Numba, Pi 4.
   ultimi 1–3 cicli; a parità di λ la membrana non aiuta;
 - è il risultato classico del reservoir computing: la memoria lineare è massima appena
   dal lato ordinato del bordo del caos. **Spettro da EEG e memoria sembrano in
-  tensione.** Da verificare con compiti non lineari (NARMA, XOR ritardato).
+  tensione.**
+
+### 12. Compiti non lineari ([`2026-12-03-nonlineare`](2026-12-03-nonlineare/README.md))
+
+**Perché**: nel reservoir computing i compiti non lineari spesso spostano il massimo
+verso il bordo del caos; le reti "da EEG" potrebbero avere un vantaggio che la memoria
+lineare non vede.
+
+**Risultati** (stesse reti e impostazione dell'esperimento 11): capacità quadratica e
+incrociata, XOR ritardato e NARMA-10 sono tutti **massimi nelle reti A ordinate ma
+vive** (guadagno 4: QC 12,5, XOR 10, NARMA-10 con errore 0,25) e calano con il caos;
+la ricetta EEG è tra le peggiori (QC 2–3, NARMA 0,77). Le reti ordinate sono anche le
+più non lineari: basta la parte curva della sigmoide, non serve il caos. **Il massimo
+non si sposta**: la tensione tra spettro da EEG e capacità di calcolo vale anche qui.
+
+### 13. EEG e memoria insieme ([`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md))
+
+**Perché**: cercare una rete con spettro da EEG **e** memoria, prima con un GA (fitness
+EEG v4 × cancello largo sul caos × MC/20), poi con una mappa regolare guadagno × α ×
+inibizione (728 run) senza fitness da aggirare.
+
+**Risultati**: le due proprietà occupano **zone disgiunte**. Le reti da EEG (EEG ≥ 0,8)
+hanno MC al massimo 6,5; nessuna rete con MC alta ha un fondo 1/f. Il GA, senza
+gradiente, ha perfezionato di nuovo le rampe lisce (quinto imbroglio: la v5 deve
+penalizzare la deriva). La mappa trova che la memoria **convive con un ritmo** (guadagno
+6, α 0,5, inibizione 0,5: oscillazione a ~0,1 cicli⁻¹, MC 11–19) ma non con il fondo
+aperiodico, che qui nasce solo da grandi fluttuazioni collettive. Ipotesi: **sincronia
+(EEG) contro diversità (memoria)** in una rete omogenea; idee da provare: costanti di
+tempo eterogenee, spettro durante l'ingresso, modularità.
 
 ## Come si è evoluta la fitness
 
@@ -287,7 +319,7 @@ ampiezze, 16³, Numba, Pi 4.
 | v2 | giro 2 (`eegscore2.py`) | calibrata su EEG sintetici; cancello sul caos (λ 0–0,2) | la v1 premiava rumore bianco e caos forte |
 | v3 | giro 3 (`eegscore3.py`) | trend tolto, picco su tutta la banda, penalità sopra 0,3 cicli⁻¹, cancello più severo | la v2 premiava alternanze di periodo 2 con deriva |
 | v4 | esperimento 8 (`eegscore4.py`) | β_basso sotto il picco come fattore moltiplicativo | la v3 premiava gobbe larghe con fondo piatto |
-| (v5) | da fare | scarto più lungo, penalità per rampe e derive lente | la v4 premia le rampe e il transitorio a 32³ (esperimento 10) |
+| (v5) | da fare | scarto più lungo, penalità per rampe e derive lente | la v4 premia le rampe e il transitorio a 32³ (esperimenti 10 e 13) |
 
 ## Lezioni di metodo
 
@@ -347,9 +379,11 @@ adattala se il percorso è diverso.
 2. Poi un nuovo GA robusto con fitness = media − deviazione standard sui semi,
    inibizione fino a 0,85, oppure prima a 16³ (transitorio breve, run 8 volte più
    economici) e poi riscalato.
-3. Capacità di apprendere: la memory capacity è misurata (esperimento 11, cala con il
-   caos); restano i compiti non lineari (NARMA-10, XOR ritardato), una ricerca di reti
-   con spettro da EEG **e** memoria (es. fitness EEG × MC) e l'apprendimento nei pesi
-   con Hebb.
+3. Capacità di apprendere: memoria lineare e compiti non lineari sono misurati
+   (esperimenti 11–12, calano con il caos); reti con spettro da EEG **e** memoria non
+   esistono nello spazio esplorato (esperimento 13). Prossime prove: α diverso per ogni
+   neurone (fondo 1/f senza sincronia) partendo dal ritmo con memoria della mappa
+   (guadagno 6, α 0,5, inibizione 0,5), e lo spettro misurato **durante** l'ingresso;
+   poi l'apprendimento nei pesi con Hebb.
 4. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
    ([proposta](../proposte/2026-12-03-processi-lenti.md)).

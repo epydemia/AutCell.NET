@@ -1,0 +1,11 @@
+{
+ "versione": "1038ef5 (branch claude/notte)",
+ "hardware": "Raspberry Pi 4 (aarch64, 4 core), 4 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1",
+ "fitness_fn": "eegscore4.py × cancello largo × MC/20",
+ "backend": "numba",
+ "lato": 16,
+ "cicli": 8000,
+ "scarto": 3000,
+ "mc_cicli": 5000,
+ "c_in": 0.3
+}
