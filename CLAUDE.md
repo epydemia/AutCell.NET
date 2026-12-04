@@ -91,6 +91,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   corrente comune lenta e debole (OU, τ 20, k 0,05) sul 50% dei neuroni dà EEG ≥ 0,7 su
   tutti i semi con prestazione 0,81 e MC 24 (g 4 inh 0,65 α 1), ma il fondo è copiato
   dall'ingresso. Proposta bRain del 2017 in `docs/proposte/2017-bRain.md` (PR #9).
+- **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
+  `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
+  standard (Server-Sent Events + POST per i comandi), neuroni luminosi secondo l'attività.
 
 ## Prossimi passi proposti
 
