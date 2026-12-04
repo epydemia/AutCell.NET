@@ -25,6 +25,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 11 | 3 dic | [`2026-12-03-memoria`](2026-12-03-memoria/README.md) | Pi 4 | le reti "da EEG" ricordano meglio gli ingressi? (memory capacity) |
 | 12 | 3 dic | [`2026-12-03-nonlineare`](2026-12-03-nonlineare/README.md) | Pi 4 | con compiti non lineari (NARMA-10, XOR ritardato) il massimo si sposta verso il caos? |
 | 13 | 3 dic | [`2026-12-03-eeg-memoria`](2026-12-03-eeg-memoria/README.md) | Pi 4 | esiste una rete con spettro da EEG **e** memoria? (giro 6 e mappa) |
+| 14 | 4 dic | [`2026-12-04-carico`](2026-12-04-carico/README.md) | Pi 4 | sotto carico, le reti che eseguono meglio i compiti hanno uno spettro più da EEG? |
 
 ## L'obiettivo
 
@@ -310,6 +311,19 @@ penalizzare la deriva). La mappa trova che la memoria **convive con un ritmo** (
 aperiodico, che qui nasce solo da grandi fluttuazioni collettive. Ipotesi: **sincronia
 (EEG) contro diversità (memoria)** in una rete omogenea; idee da provare: costanti di
 tempo eterogenee, spettro durante l'ingresso, modularità.
+
+### 14. EEG sotto carico ([`2026-12-04-carico`](2026-12-04-carico/README.md))
+
+**Perché**: cambio di approccio, premiare le prestazioni nei compiti (difficili da
+imbrogliare) e verificare l'EEG durante l'ingresso. Prova pilota senza GA sulla griglia
+della mappa (364 run).
+
+**Risultati**: **nessuna correlazione** tra prestazioni ed EEG (Spearman −0,10 sotto
+carico, −0,09 a riposo). Il predittore delle prestazioni è **|λ| sotto carico** (−0,76):
+le reti migliori (MC fino a 28) sono al bordo del caos con l'ingresso acceso, spesso
+congelate a riposo, e hanno uno spettro piatto. Sotto carico compaiono fondi 1/f anche in
+reti ferme a riposo, ma con poca memoria. Per un GA sulle prestazioni servono geni nuovi
+(α eterogeneo, moduli) perché la verifica dell'EEG dica qualcosa.
 
 ## Come si è evoluta la fitness
 
