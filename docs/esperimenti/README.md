@@ -6,6 +6,9 @@ modello o il metodo. Ogni cartella contiene il report dettagliato (README con ve
 del programma e hardware), gli script, i dati grezzi e i grafici. Le macchine sono
 descritte in `CLAUDE.md` ("Macchine").
 
+Il racconto del perché di ogni esperimento, e di come sono cambiati gli obiettivi, è nel
+[diario](../DIARIO.md).
+
 Tag git: `originale-2015` (codice VB.NET di partenza), `baseline-2026-12-03` (modello ed
 esperimenti prima di qualsiasi modifica alla dinamica).
 
