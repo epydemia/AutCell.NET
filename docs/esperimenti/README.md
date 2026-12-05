@@ -492,5 +492,7 @@ adattala se il percorso è diverso.
    cerca un fondo lento generato dalla rete (non copiato) senza perdere memoria.
 2. In alternativa o in seguito: un anello talamo–corteccia con un punto di lavoro fisso al
    posto della media mobile.
-3. Poi l'apprendimento nei pesi (Hebb) con pattern, e se serve i processi lenti della
+3. Apprendimento nei pesi per tentativi ed errori, senza back-propagation: regola a tre
+   fattori (Hebb × premio globale), [proposta](../proposte/2026-12-05-tre-fattori.md).
+   Indipendente dalla strada dell'EEG. Poi l'apprendimento nei pesi (Hebb) con pattern, e se serve i processi lenti della
    [proposta](../proposte/2026-12-03-processi-lenti.md) (adattamento, eterogeneità).

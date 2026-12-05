@@ -403,9 +403,33 @@ docs/               # model.md, membrana.md, prestazioni.md, esperimenti/, propo
 
 ## 6. Domande aperte
 
-- Le modalità A e F vanno mantenute entrambe?
-- Ha senso estendere il concept con connessioni a lungo raggio (piccolo mondo) o
-  con più popolazioni (strati) oltre al cubo omogeneo?
+Le due domande iniziali hanno avuto risposta da Daniele il 5 dicembre 2026.
+
+- **Le modalità A e F vanno mantenute entrambe? Sì.** I neuroni reali codificano
+  l'informazione soprattutto nella frequenza di scarica, ma anche l'ampiezza (e la forma)
+  degli spike può cambiare e modificare il rilascio alla sinapsi: le due modalità
+  rappresentano due aspetti dello stesso neurone.
+  - Nota: in modalità A l'uscita `y` è già una frequenza media di scarica (la sigmoide fa
+    da curva frequenza–corrente, §3.2 di `docs/model.md`); la modalità F aggiunge un segnale
+    oscillante la cui frequenza cresce con l'attività.
+  - Tutti gli esperimenti 1–19 usano la modalità A; la F non è ancora stata esplorata con
+    la membrana. Poiché genera oscillazioni proprie, è una candidata da provare anche per
+    la sincronia che manca (baseline 2).
+- **Ha senso estendere il cubo omogeneo (connessioni a lungo raggio, più popolazioni o
+  strati)? Sì, è fisiologico.** Esempio: la retina pre-elabora (estrae i margini degli
+  oggetti) e poi invia al cervello un segnale compresso, in parallelo. Il cubo omogeneo è
+  una semplificazione grezza, da superare con le idee di [bRain](docs/proposte/2017-bRain.md)
+  (crescita asimmetrica, embriologia, ritardi di conduzione).
+  - Il cubo può anche **scolpirsi da sé** man mano che le cellule vanno in apoptosi, come
+    nello sviluppo del cervello, dove muore circa metà dei neuroni prodotti.
+  - Nota: nella rete di riferimento l'apoptosi oggi non scolpisce nulla (nel
+    visualizzatore il 100% dei neuroni resta vivo). Per farla diventare uno strumento di
+    forma serve una morte che dipenda da qualcosa di utile. Un'idea fisiologica è il
+    fattore trofico (la teoria neurotrofica, NGF di Levi-Montalcini): muore il neurone che
+    riceve troppo poco fattore. Nel modello c'è già un fattore che si diffonde, la
+    retrodiffusione (§4.3): potrebbe fare da fattore trofico, e con la
+    [regola a tre fattori](docs/proposte/2026-12-05-tre-fattori.md) il fattore potrebbe
+    dipendere anche dal premio.
 
 ---
 
