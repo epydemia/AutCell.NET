@@ -93,16 +93,6 @@ autcell view configs/ga7-migliore.toml --host 127.0.0.1     # visibile solo da q
 autcell view configs/default.toml --set 'grid.shape=[16,16,16]' --thal-k 0   # altra rete, senza talamo
 ```
 
-Se da un altro dispositivo la pagina non si carica (resta "in caricamento"), di solito è il
-firewall del computer che fa girare il visualizzatore:
-
-- Linux con ufw: `sudo ufw allow from 192.168.0.0/24 to any port 8765 proto tcp`
-  (adattare la rete di casa); con NordVPN Meshnet anche
-  `sudo ufw allow in on nordlynx from 100.64.0.0/10 to any port 8765 proto tcp`;
-- macOS: alla prima esecuzione accettare la richiesta "consentire connessioni in entrata";
-- in alternativa, senza toccare il firewall, un tunnel SSH dal dispositivo che guarda:
-  `ssh -L 8765:localhost:8765 utente@indirizzo` e poi http://localhost:8765.
-
 Il visualizzatore non ha password: chi è sulla stessa rete può vederlo e cambiarne i
 parametri. Dettagli in [`docs/visualizzatore.md`](docs/visualizzatore.md).
 
