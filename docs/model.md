@@ -1,7 +1,7 @@
 # AutCell — specifica del modello
 
 Questo documento definisce il modello implementato dal pacchetto `autcell`.
-Riprende il **concept** di `OriginalQB/AUTC6.BAS` (QuickBASIC 4.5, 1990–2002) ma non
+Riprende il **concept** di `Legacy/OriginalQB/AUTC6.BAS` (QuickBASIC 4.5, 1990–2002) ma non
 ne è un port fedele: le formule sono riscritte in unità reali, i difetti trovati
 nel listato sono corretti e ogni scelta è un parametro di configurazione.
 
