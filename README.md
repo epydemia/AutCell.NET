@@ -422,8 +422,8 @@ Le due domande iniziali hanno avuto risposta da Daniele il 5 dicembre 2026.
   (crescita asimmetrica, embriologia, ritardi di conduzione).
   - Il cubo può anche **scolpirsi da sé** man mano che le cellule vanno in apoptosi, come
     nello sviluppo del cervello, dove muore circa metà dei neuroni prodotti.
-  - Nota: negli esperimenti finora l'apoptosi non scolpisce quasi nulla (nel
-    visualizzatore il 100% dei neuroni è vivo). Per farla diventare uno strumento di
+  - Nota: nella rete di riferimento l'apoptosi oggi non scolpisce nulla (nel
+    visualizzatore il 100% dei neuroni resta vivo). Per farla diventare uno strumento di
     forma serve una morte che dipenda da qualcosa di utile. Un'idea fisiologica è il
     fattore trofico (la teoria neurotrofica, NGF di Levi-Montalcini): muore il neurone che
     riceve troppo poco fattore. Nel modello c'è già un fattore che si diffonde, la
