@@ -32,6 +32,8 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 15 | 4 dic | [`2026-12-04-alfa-eterogeneo`](2026-12-04-alfa-eterogeneo/README.md) | Pi 4 | un α diverso per ogni neurone dà un fondo 1/f senza sincronia? |
 | 16 | 4 dic | [`2026-12-04-talamo`](2026-12-04-talamo/README.md) | Pi 4 | una corrente comune lenta ("talamo") riporta l'ampiezza senza perdere la memoria? |
 | 17 | 4 dic | [`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md) | Pi 4 | il talamo regge su 8 semi? costa meno su una parte dei neuroni? un anello talamo–corteccia genera il fondo? |
+| 18 | 4 dic | [`2026-12-04-ga-prestazioni`](2026-12-04-ga-prestazioni/README.md) | Pi 4 | un GA che premia solo i compiti, con talamo sul 50%: che reti trova e che EEG hanno? |
+| 19 | 4–5 dic | [`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md) | Pi 4 | la ricetta del GA e l'EEG sotto talamo reggono a 32³ e 48³? |
 
 ## L'obiettivo
 
@@ -364,6 +366,15 @@ prestazione 0,76, MC 22). Con il talamo su metà dei neuroni costa meno della me
 (prestazione 0,81, MC 24, EEG ≥ 0,7 in 4 semi su 4). Il fondo resta copiato dal talamo.
 L'anello inibitorio spegne le fluttuazioni; quello eccitatorio diventa un oscillatore di
 rilassamento (artefatto della standardizzazione) e costa memoria.
+
+### 18. GA sulle prestazioni ([`2026-12-04-ga-prestazioni`](2026-12-04-ga-prestazioni/README.md))
+
+**Perché**: premiare solo i compiti, con il talamo sul 50% dei neuroni come ambiente, e
+guardare l'EEG delle reti migliori (15 generazioni, 882 run).
+
+**Risultati**: il GA converge su g 3,9 inh 0,62 α 1 (prestazione 0,85, MC 27, λ ≈ 0),
+vicina alla rete di riferimento; l'α eterogeneo sparisce. La maggior parte delle reti brave
+ha EEG ≥ 0,7, ma tra le reti buone prestazione ed EEG sono in leggero conflitto (−0,29).
 
 ## Come si è evoluta la fitness
 
