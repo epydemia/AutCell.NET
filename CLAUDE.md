@@ -15,7 +15,7 @@ plasticità sinaptica. Il pacchetto Python `autcell/` è la riscrittura di rifer
 NumPy. Il codice VB.NET e QB originale (in `Legacy/`: `AutCell_*`, `OriginalQB`, `ViewPortOpenGL`) è
 storico: **non modificarlo**.
 
-- Piano generale e fasi: `README.md`
+- Presentazione, stato e installazione: `README.md`; piano di riscrittura iniziale e modello originale: `Legacy/README.md`
 - Specifica del modello, con le motivazioni di ogni modifica e la cronologia (§10):
   `docs/model.md`. Quando cambi il modello aggiornala, scrivendo sempre il perché.
 - Esperimenti (sintesi di tutti, in ordine cronologico, e indice): `docs/esperimenti/README.md`
