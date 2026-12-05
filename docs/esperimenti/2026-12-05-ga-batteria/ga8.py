@@ -86,11 +86,13 @@ if __name__ == "__main__":
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     NGEN = int(sys.argv[3]) if len(sys.argv) > 3 else 6
     meta = dict(versione=versione(), hardware=hardware(nproc), backend="numba", lato=16, talamo="nessuno",
-                cicli=LEN, fitness="media − dev. std su 2 semi di (S + L)/2", eeg="eegscore4.py (solo misura)")
+                cicli=LEN, fitness="media − dev. std su 2 semi di (S + L)/2", eeg_fn="eegscore4.py (solo misura)")
     cpath, gpath = os.path.join(OUT, "run.jsonl"), os.path.join(OUT, "generazioni.jsonl")
     cache = {}
     if os.path.exists(cpath):
-        for r in map(json.loads, open(cpath)): cache[(r["gk"], r["seed"], r["task"])] = r
+        for r in map(json.loads, open(cpath)):
+            r["eeg"] = r["bianco"]["eeg"]  # i primi run di db21221 avevano "eeg" coperto dai metadati
+            cache[(r["gk"], r["seed"], r["task"])] = r
     gens = [json.loads(l) for l in open(gpath)] if os.path.exists(gpath) else []
     print("META", json.dumps(meta, ensure_ascii=False, default=str), f"| run in cache {len(cache)}, generazioni fatte {len(gens)}", flush=True)
 
