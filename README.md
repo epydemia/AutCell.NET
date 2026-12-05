@@ -26,15 +26,43 @@ nel 1990–2002. Il porting .NET resta solo come riferimento.
 
 ## Avvio rapido
 
-Serve Python ≥ 3.11 (macOS, Linux o Windows); unica dipendenza: NumPy. Su macOS il
-Python di sistema è 3.9: installane uno recente (`brew install python@3.13`) e crea il
-venv con quello (`python3.13 -m venv .venv`). Gli script degli esperimenti usano anche
-matplotlib; il backend veloce richiede Numba (`.[fast]`).
+### Prerequisiti
+
+Serve **Python ≥ 3.11** (provato con 3.13 su Mac M1 e 3.14 su Raspberry Pi 4) e git.
+
+| sistema | come avere Python |
+|---|---|
+| macOS | il Python di sistema è 3.9: `brew install python@3.13` (con [Homebrew](https://brew.sh)) |
+| Linux (Debian, Ubuntu, Raspberry Pi OS) | `sudo apt install python3 python3-venv python3-pip git` |
+| Windows | installer da [python.org](https://www.python.org/downloads/) (spuntare "Add python.exe to PATH") |
+
+### Installazione
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev,fast]"                         # fast = backend Numba (opzionale)
+git clone https://github.com/epydemia/AutCell.NET.git
+cd AutCell.NET
+python3 -m venv .venv                 # su macOS: python3.13 -m venv .venv
+source .venv/bin/activate             # Windows: .venv\Scripts\activate
+pip install -r requirements.txt       # NumPy, Numba, matplotlib, pytest e il pacchetto autcell
+```
 
+Le dipendenze sono in [`requirements.txt`](requirements.txt): NumPy è l'unica
+obbligatoria; Numba è il backend veloce (5–7 volte), matplotlib serve agli script degli
+esperimenti, pytest ai test. In alternativa, solo quello che serve:
+`pip install -e .` (solo NumPy) oppure `pip install -e ".[fast,plots,dev]"`.
+
+Ogni volta che si apre un terminale nuovo va riattivato il venv (`source .venv/bin/activate`).
+
+### Verifica
+
+```bash
+autcell --help                        # elenco dei comandi
+pytest                                # test (qualche minuto; sul Pi 4 circa 10)
+```
+
+### Primi run
+
+```bash
 autcell info configs/default.toml                   # dimensioni e memoria stimata
 autcell run configs/autcell2002.toml -o runs/2002   # configurazione storica (6³, 10 000 cicli)
 autcell run configs/default.toml --set 'grid.shape=[48,48,48]' --set run.steps=500
@@ -42,8 +70,42 @@ autcell run configs/default.toml --set run.backend=numba --set run.steps=10000
 autcell resume runs/2002 --steps 20000              # riprende/prolunga dal checkpoint
 autcell summary runs/2002                           # riassunto della dinamica
 autcell lyapunov configs/autcell2002.toml           # esponente di Lyapunov (caos se > 0)
-autcell view configs/ga7-migliore.toml             # vista 3D in tempo reale: http://<indirizzo>:8765
-pytest                                              # test
+```
+
+Con il backend Numba il primo run impiega qualche secondo in più: compila le funzioni (poi
+restano in cache).
+
+### Visualizzatore 3D in tempo reale
+
+```bash
+autcell view configs/ga7-migliore.toml
+```
+
+Poi aprire nel browser **http://localhost:8765** (dallo stesso computer) oppure
+`http://<indirizzo del computer>:8765` da un altro dispositivo della rete di casa. Ctrl-C
+ferma il server. Si vede la rete migliore del GA (16³) con l'ingresso del compito sul 20%
+dei neuroni e il talamo sul 50%, come negli esperimenti; ingressi, velocità e vista si
+regolano dalla pagina. Opzioni utili:
+
+```bash
+autcell view configs/ga7-migliore.toml --port 9000          # altra porta
+autcell view configs/ga7-migliore.toml --host 127.0.0.1     # visibile solo da questo computer
+autcell view configs/default.toml --set 'grid.shape=[16,16,16]' --thal-k 0   # altra rete, senza talamo
+```
+
+Il visualizzatore non ha password: chi è sulla stessa rete può vederlo e cambiarne i
+parametri. Dettagli in [`docs/visualizzatore.md`](docs/visualizzatore.md).
+
+### Esperimenti
+
+Ogni cartella di `docs/esperimenti/` ha il suo `README.md` con la sezione "Riproduzione"
+(script, argomenti, durata sul Pi 4). Gli script si lanciano dalla loro cartella con il
+venv attivo, per esempio:
+
+```bash
+cd docs/esperimenti/2026-12-04-scala-talamo
+python scala.py scala 4               # cartella dei risultati, numero di processi
+python grafici.py > risultati.txt
 ```
 
 Con zsh (la shell di macOS) le sostituzioni con parentesi quadre vanno tra virgolette.
