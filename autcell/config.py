@@ -22,6 +22,9 @@ class GridConfig:
     shape: tuple[int, int, int] = (32, 32, 32)
     levels: int = 1
     boundary: str = "periodic"
+    # Ritardi assonali (docs/model.md §2): "level" = un ciclo per livello (l'originale);
+    # "unit" = un ciclo per tutte le sinapsi, per confrontare a parità di intorno.
+    delays: str = "level"
 
     def validate(self) -> None:
         if len(self.shape) != 3 or any(int(n) < 1 for n in self.shape):
@@ -31,6 +34,8 @@ class GridConfig:
             raise ConfigError("grid.levels deve essere >= 1")
         if self.boundary not in ("periodic", "open"):
             raise ConfigError("grid.boundary deve essere 'periodic' o 'open'")
+        if self.delays not in ("level", "unit"):
+            raise ConfigError("grid.delays deve essere 'level' o 'unit'")
 
 
 @dataclass

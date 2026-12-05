@@ -178,7 +178,7 @@ class NumbaStepper:
             raise ValueError("il backend numba non supporta: " + ", ".join(missing) + " (usa run.backend = 'numpy')")
         topo, nc = sim.topo, sim.config.neuron
         self.off = np.ascontiguousarray(topo.offsets, dtype=np.int64)
-        self.lvl = np.ascontiguousarray(topo.level_of, dtype=np.int64)
+        self.lvl = np.ascontiguousarray(topo.delay_of, dtype=np.int64)     # ritardo di ogni sinapsi
         self.level_phase = (topo.level_of * (2.0 * np.pi / topo.levels)).astype(np.float64)
         self.periodic = bool(topo.periodic)
         self.freq = nc.mode == "frequency"
