@@ -265,6 +265,12 @@ la somiglianza.
   correlate. Le candidate: i ritardi di conduzione (proposta bRain) o un anello
   talamo–corteccia con un punto di lavoro fisso.
 
+**Baseline 2 (5 dicembre).** Abbiamo fissato lo stato con il tag `baseline-2026-12-05`
+(sintesi in [`esperimenti/README.md`](esperimenti/README.md#la-baseline-2-5-dicembre-2026)).
+Il modello calcola bene al bordo del caos (MC fino a ~35 a 48³) ma non genera da solo un
+EEG mentre calcola: senza ingresso comune l'attività media è piatta, con il talamo è
+l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzione.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
