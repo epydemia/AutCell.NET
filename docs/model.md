@@ -150,6 +150,11 @@ le fa dimenticare il passato in circa `1/λ` cicli. Con i default il risultato �
 identico bit per bit alla regola originale; valgono solo con la regola moltiplicativa,
 e λ > 0 richiede `θ₀ > 0`.
 
+L'esperimento 22 ha mostrato che la soglia è **uno dei due** magazzini della memoria lunga:
+se la si fa dimenticare (λ 1/20) la memoria la tengono i pesi di Hebb (§4), e solo
+togliendo entrambi la memoria su centinaia di cicli sparisce. η 2 porta le reti al caos;
+η 0,5 tiene la memoria breve e allunga quella lunga.
+
 Alternativa **additiva** (`threshold_rule = "additive"`):
 `θ ← θ + α·y − (θ − θ₀) / pr`, che rilassa verso `θ₀` invece di imporre
 un'attività media. È stata aggiunta perché la regola moltiplicativa è un termostato

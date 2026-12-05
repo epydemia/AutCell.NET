@@ -108,6 +108,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   fitness (brevi + lunghi)/2): il GA non supera la α 0,1–1 della prova 20 (conferma su 4
   semi, run lunghi: 0,766); conflitto breve/lungo duro con i 4 geni attuali. Ricetta
   utile: prestazioni con **α 0,91** (MC 28, memoria di lavoro 0,86 a 400–700 cicli).
+- **Soglia come causa** (esp. 22, `docs/esperimenti/2026-12-06-soglia/`, parametri
+  `neuron.threshold_rate` η e `neuron.threshold_leak` λ, default identici all'originale):
+  la memoria lunga ha **due magazzini ridondanti**, la soglia adattiva e i pesi di Hebb.
+  Con la soglia che dimentica (λ 1/20) la tengono i pesi (0,89 a 400–700 cicli nella rete
+  del GA); togliendo soglia e Hebb va al caso. Corregge "non nei pesi" della prova 20.
+  η 2 → caos; η 0,5 → MC 29 e memoria lunga 0,61 nella rete delle prestazioni.
 - **Lettore** dei compiti spiegato in `docs/model.md` §7.2. Compiti brevi: 1.000 neuroni
   fra tutti (~20% riceve l'ingresso); compiti lunghi: 500 senza ingresso.
 - **Ritardi assonali**: esistono già (`docs/model.md` §2, un ciclo per livello) ma tutti
