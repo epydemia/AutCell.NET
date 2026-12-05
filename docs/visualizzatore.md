@@ -1,7 +1,7 @@
 # Visualizzatore 3D in tempo reale
 
 Richiesto da Daniele il 4 dicembre 2026, sul modello del visualizzatore OpenGL del progetto
-originale (`ViewPortOpenGL/ViewPortWindow.cs`).
+originale (`Legacy/ViewPortOpenGL/ViewPortWindow.cs`).
 
 ```
 autcell view configs/ga7-migliore.toml                # porta 8765, tutte le interfacce
