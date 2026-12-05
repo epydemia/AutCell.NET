@@ -132,6 +132,29 @@ quel valore (0,3 con `pr = 3`).
 `θ_min` (default 10⁻³) corregge un difetto dell'originale: con l'arrotondamento a
 interi la soglia poteva arrivare a 0 e restarci per sempre.
 
+**La soglia come memoria.** In logaritmo la regola è
+`log θ ← log θ + log(1 + y / y_spike − 1 / pr)`: a ogni ciclo `log θ` somma di quanto
+l'attività è stata sopra o sotto il riferimento `y_spike / pr`. Non c'è una perdita
+propria (il richiamo viene solo dal fatto che una θ più alta abbassa y), quindi è quasi
+un **integratore** dell'attività passata del neurone. Nella prova 20 un lettore lineare
+sulle sole soglie decodifica la memoria lunga (centinaia di cicli) quanto un lettore
+sull'attività. Due parametri (dicembre 2026, esperimento 22) permettono di manipolarla:
+
+```
+θ ← θ · (1 + η · (y / y_spike − 1 / pr))                 threshold_rate η (default 1)
+log θ ← log θ − λ · (log θ − log θ₀)                      threshold_leak λ (default 0)
+```
+
+η è la velocità dell'integratore; λ è una perdita che riporta la soglia verso `θ₀` e
+le fa dimenticare il passato in circa `1/λ` cicli. Con i default il risultato è
+identico bit per bit alla regola originale; valgono solo con la regola moltiplicativa,
+e λ > 0 richiede `θ₀ > 0`.
+
+L'esperimento 22 ha mostrato che la soglia è **uno dei due** magazzini della memoria lunga:
+se la si fa dimenticare (λ 1/20) la memoria la tengono i pesi di Hebb (§4), e solo
+togliendo entrambi la memoria su centinaia di cicli sparisce. η 2 porta le reti al caos;
+η 0,5 tiene la memoria breve e allunga quella lunga.
+
 Alternativa **additiva** (`threshold_rule = "additive"`):
 `θ ← θ + α·y − (θ − θ₀) / pr`, che rilassa verso `θ₀` invece di imporre
 un'attività media. È stata aggiunta perché la regola moltiplicativa è un termostato
@@ -451,6 +474,8 @@ r² ≤ 0,02, accuratezze 0,24–0,26 con 4 classi e 0,48–0,53 con 2.
 | | `spike_level` | 0,9 | 0,9 | |
 | | `theta_min` | — | 0,001 | |
 | | `threshold_step` | — | 0,1 | `α`, solo regola additiva |
+| | `threshold_rate` | — | 1 | η, velocità della soglia moltiplicativa (§3.3) |
+| | `threshold_leak` | — | 0 | λ, perdita della soglia verso θ₀ (§3.3) |
 | | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
 | | `membrane_alpha` | — | 1,0 | `α_m` in (0, 1], 1 = senza memoria |
 | `apoptosis` | `cycles` | `cla` | 50 | 0 = disattivata |
