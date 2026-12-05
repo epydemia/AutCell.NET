@@ -82,7 +82,8 @@ def riposo(ind, seed):
     x = act[SKIP:].astype(float); w = act[-500:]
     frozen = bool(w.mean() < 1e-3 or w.std() / max(w.mean(), 1e-9) < 1e-4)
     e = dict(eeg=0.0, motivo="congelata") if frozen else eeg(x)
-    return dict(riposo=e, chi2_riposo=chi2(X), act_riposo=float(x.mean()), congelata=frozen), x
+    # in una rete congelata le varianze sono rumore numerico e χ² non ha senso
+    return dict(riposo=e, chi2_riposo=None if frozen else chi2(X), act_riposo=float(x.mean()), congelata=frozen), x
 
 
 def evaluate(j):
@@ -129,6 +130,6 @@ if __name__ == "__main__":
             r.update(meta); f.write(json.dumps(r, default=str, ensure_ascii=False) + "\n"); f.flush()
             rp = r["riposo"]
             print(f"[{i}/{len(jobs)} {(time.time() - t_start) / 60:.0f} min] {r['nome']} {r['struct']} c{r['c']} s{r['seed']}: "
-                  f"riposo EEG {rp['eeg']:.2f} picco {rp.get('fpeak') or 0:.3f} χ² {r['chi2_riposo']:.3f} | MC {r['mc']:.1f} "
+                  f"riposo EEG {rp['eeg']:.2f} picco {rp.get('fpeak') or 0:.3f} χ² {r['chi2_riposo'] if r['chi2_riposo'] is None else round(r['chi2_riposo'], 3)} | MC {r['mc']:.1f} "
                   f"λ {r['lyap_carico']:+.3f} EEG carico {r['eeg']:.2f} [{r['secs'] / 60:.1f} min]", flush=True)
     print("FINE", flush=True)
