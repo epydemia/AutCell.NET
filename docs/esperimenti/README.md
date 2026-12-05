@@ -72,6 +72,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimenti 16–17 (talamo) | una corrente comune lenta e debole sul 50% dei neuroni dà **EEG ≥ 0,7 su tutti i semi** con poca perdita di memoria, ma il fondo è **copiato dall'ingresso**; l'anello talamo–corteccia semplice crea un'oscillazione artificiale |
 | esperimenti 18–19 (GA sulle prestazioni, scala) | ricetta stretta e robusta per i compiti: **g ≈ 3,9, inh ≈ 0,62, α 1, λ ≈ 0**; regge a 32³ e 48³ e la memoria cresce (MC 27 → 35). Senza talamo l'EEG è 0, con il talamo è l'ingresso copiato (88–98%) |
 | esperimento 20 (compiti lunghi) | su centinaia di cicli la classifica **si ribalta**: vincono le reti con α eterogeneo (memoria di lavoro ~1 a 700 cicli), la ricetta della baseline 2 è a metà. La memoria lunga sta nella **soglia adattiva** e nella membrana dei singoli neuroni, non nei pesi; l'EEG non compare |
+| esperimento 21 (GA sulla batteria completa) | premiando insieme brevi e lunghi il GA **non supera** la rete α 0,1–1 della prova 20: il conflitto breve/lungo è duro con questi geni. Scoperta: la ricetta delle prestazioni con **α 0,91** tiene quasi tutta la memoria breve (MC 28) e porta la memoria di lavoro a 700 cicli da 0,59 a 0,86. L'EEG non compare |
 
 ## Prima parte: il modello originale
 
@@ -404,6 +405,18 @@ brevi vince la ricetta della baseline 2 (MC 29). Due controlli: la memoria lunga
 nei pesi (Hebb congelato) ma nella soglia adattiva e nella membrana. L'EEG non compare (le
 reti migliori sui tempi lunghi hanno EEG 0–0,26).
 
+### 21. GA sulla batteria completa ([`2026-12-05-ga-batteria`](2026-12-05-ga-batteria/README.md))
+
+**Perché**: il GA della prova 18 guardava solo i compiti brevi e aveva eliminato l'α
+eterogeneo, il migliore sui lunghi (prova 20). Qui la fitness è (brevi + lunghi) / 2 e
+l'EEG si misura soltanto.
+
+**Risultati**: 6 generazioni, 64 reti. La rete tipica migliora (0,41 → 0,70), la migliore
+quasi no (0,768 → 0,771), e su 4 semi con i run lunghi il vincitore del GA non si conferma:
+resta prima la α 0,1–1 della prova 20 (0,766). Nessuna rete ha insieme brevi e lunghi
+sopra 0,8. La sorpresa è la ricetta delle prestazioni con α 0,91 (0,757): MC 27,9 e memoria
+di lavoro 0,86 a 400–700 cicli (contro 0,59 con α 1). EEG medio ≤ 0,14 nelle reti migliori.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -501,12 +514,16 @@ adattala se il percorso è diverso.
 
 ## Prossimi passi
 
-1. **Ritardi di conduzione** dipendenti dalla distanza (proposta bRain del 2017): modifica
-   del modello. Test: la ricetta della baseline 2 più i ritardi, senza talamo, a 32³. Si
-   cerca un fondo lento generato dalla rete (non copiato) senza perdere memoria.
-2. In alternativa o in seguito: un anello talamo–corteccia con un punto di lavoro fisso al
-   posto della media mobile.
-3. Apprendimento nei pesi per tentativi ed errori, senza back-propagation: regola a tre
-   fattori (Hebb × premio globale), [proposta](../proposte/2026-12-05-tre-fattori.md).
-   Indipendente dalla strada dell'EEG. Poi l'apprendimento nei pesi (Hebb) con pattern, e se serve i processi lenti della
-   [proposta](../proposte/2026-12-03-processi-lenti.md) (adattamento, eterogeneità).
+Il piano completo, deciso con Daniele il 5 dicembre, è in
+[`proposte/2026-12-05-piano.md`](../proposte/2026-12-05-piano.md). In breve:
+
+1. **Prova 22, la soglia come causa della memoria lunga**: due parametri nuovi
+   (`neuron.threshold_rate` η e `neuron.threshold_leak` λ) per far dimenticare la soglia
+   in ~1/λ cicli e vedere se la memoria lunga crolla.
+2. **Baseline 3** con la batteria completa dei compiti.
+3. **bRain, i ritardi di conduzione** (prova 23 in poi). I ritardi per livello esistono
+   già nel modello (`docs/model.md` §2) ma con 1 livello valgono tutti 1 ciclo: si alzano i
+   livelli a 2–3 e si confronta con lo stesso intorno senza ritardi (`grid.delays`).
+4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
+   ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
+   canto), ecologia prede/predatori, multiverso.
