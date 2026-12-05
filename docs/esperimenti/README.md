@@ -33,6 +33,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 16 | 4 dic | [`2026-12-04-talamo`](2026-12-04-talamo/README.md) | Pi 4 | una corrente comune lenta ("talamo") riporta l'ampiezza senza perdere la memoria? |
 | 17 | 4 dic | [`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md) | Pi 4 | il talamo regge su 8 semi? costa meno su una parte dei neuroni? un anello talamo–corteccia genera il fondo? |
 | 18 | 4 dic | [`2026-12-04-ga-prestazioni`](2026-12-04-ga-prestazioni/README.md) | Pi 4 | un GA che premia solo i compiti, con talamo sul 50%: che reti trova e che EEG hanno? |
+| 19 | 4–5 dic | [`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md) | Pi 4 | la ricetta del GA e l'EEG sotto talamo reggono a 32³ e 48³? |
 
 ## L'obiettivo
 

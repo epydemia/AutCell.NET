@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–18 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–19 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -246,6 +246,24 @@ la somiglianza.
 - **Conseguenza**: la ricetta per i compiti è chiara e stretta; l'EEG alto viene
   soprattutto dall'ambiente (il talamo). Prossimo passo: verificare se la ricetta regge a
   32³ e 48³ (esperimento 19, lanciato per la notte).
+
+### 19. Scala: la ricetta del GA a 32³ e 48³
+- **Obiettivo**: verificare se la ricetta delle prestazioni (prova 18) e l'EEG sotto
+  talamo reggono su reti più grandi.
+- **Perché**: nella prova 10 una ricetta trovata a 16³ cambiava regime a 32³; prima di
+  costruire altro sulla ricetta bisognava sapere se dipende dalla dimensione.
+- **Risultato** (76 run, 5 reti, 4 semi, 15.000 cicli):
+  - La ricetta regge e la memoria cresce con la rete: MC 24–27 a 16³, 30–35 a 32³,
+    33–36 a 48³. L'ordine tra le reti resta, ma il vantaggio della migliore del GA sul
+    riferimento si riduce (+3,2 di MC a 16³, +1,0 a 48³).
+  - Il talamo sul 50% costa sempre 2–2,5 di MC.
+  - Senza talamo l'EEG è sempre 0: nelle reti grandi l'attività media è quasi piatta.
+  - Con il talamo l'EEG è 0,95–1,00, ma il talamo spiega l'88–98% dell'attività: più la
+    rete è grande, più l'EEG misura l'ingresso e non la rete.
+- **Conseguenza**: con un ingresso esterno comune l'EEG v4 non dice più niente della
+  rete. Per un fondo generato dalla rete serve una sorgente interna di fluttuazioni lente
+  correlate. Le candidate: i ritardi di conduzione (proposta bRain) o un anello
+  talamo–corteccia con un punto di lavoro fisso.
 
 ## Lezioni di metodo, in ordine di apparizione
 

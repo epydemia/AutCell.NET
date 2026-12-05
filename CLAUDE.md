@@ -93,7 +93,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   dall'ingresso. Proposta bRain del 2017 in `docs/proposte/2017-bRain.md` (PR #9).
 - **GA sulle prestazioni** (esp. 18, `claude/ga-prestazioni`): con il talamo sul 50% il
   massimo è g 3,9 inh 0,62 α 1 (prestazione 0,85, MC 27, λ ≈ 0); l'α eterogeneo non aiuta i
-  compiti. Esp. 19 (scala a 32³/48³) in corso.
+  compiti. Esp. 19 (`claude/ga-prestazioni`): la ricetta regge a 32³ e 48³ e la memoria
+  cresce (MC 33–36 a 48³), ma con il talamo l'attività media è per l'88–98% il talamo
+  copiato: l'EEG alto misura l'ingresso, non la rete. Senza talamo EEG 0 a ogni dimensione.
 
 ## Prossimi passi proposti
 
