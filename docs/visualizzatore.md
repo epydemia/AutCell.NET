@@ -11,6 +11,11 @@ autcell view configs/default.toml --set 'grid.shape=[16,16,16]' --port 9000
 Poi aprire `http://<indirizzo del computer>:8765` nel browser, anche da un altro dispositivo
 della rete locale (Mac, telefono). Ctrl-C ferma il server.
 
+Se da un altro dispositivo la pagina resta in caricamento, è quasi sempre il firewall del
+computer che fa girare il server (sul Pi: ufw con ingresso DROP e solo SSH permesso). Le
+regole da aggiungere, o il tunnel SSH in alternativa, sono nel README ("Visualizzatore 3D in
+tempo reale").
+
 ## Cosa mostra
 
 - **Cubo 3D**: ogni neurone è un punto, arancione se eccitatorio e azzurro se inibitorio, più

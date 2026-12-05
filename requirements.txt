@@ -1,0 +1,11 @@
+# Dipendenze di AutCell (Python ≥ 3.11).
+# Installazione: pip install -r requirements.txt  (dentro un venv, vedi README "Avvio rapido")
+# Provate con Python 3.14.4, NumPy 2.5.5, Numba 0.68.1, matplotlib 3.11.2, pytest 9.2.0
+# (Raspberry Pi 4, dicembre 2026).
+
+numpy>=1.26        # unica dipendenza obbligatoria del modello
+numba>=0.60        # backend veloce (run.backend = "numba"), 5–7 volte più veloce; usato da esperimenti e visualizzatore
+matplotlib>=3.8    # grafici degli script in docs/esperimenti/
+pytest>=8          # test
+
+-e .               # il pacchetto autcell stesso, in modalità modificabile (comando `autcell`)
