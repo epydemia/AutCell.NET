@@ -110,6 +110,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Candidate: ritardi di conduzione dipendenti dalla distanza (proposta bRain, modifica del
   modello) oppure un anello talamo–corteccia con un punto di lavoro fisso al posto della
   media mobile (quella della prova 17 creava un'oscillazione artificiale).
+- **Apprendimento** (strada parallela, proposta del 5 dicembre): regola a tre fattori, cioè
+  traccia di eleggibilità hebbiana × premio globale (ruolo della dopamina), per imparare
+  per tentativi ed errori senza back-propagation; il GA ottimizza la regola, non i pesi.
+  `docs/proposte/2026-12-05-tre-fattori.md`.
 
 1. **Fitness v5**: a 32³ scartare almeno 5.000 cicli (run da 15.000) e penalizzare rampe e
    derive lente, calibrando la penalità su segnali sintetici (un vero 1/f ha medie che
