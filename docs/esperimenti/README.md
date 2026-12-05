@@ -34,6 +34,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 17 | 4 dic | [`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md) | Pi 4 | il talamo regge su 8 semi? costa meno su una parte dei neuroni? un anello talamo–corteccia genera il fondo? |
 | 18 | 4 dic | [`2026-12-04-ga-prestazioni`](2026-12-04-ga-prestazioni/README.md) | Pi 4 | un GA che premia solo i compiti, con talamo sul 50%: che reti trova e che EEG hanno? |
 | 19 | 4–5 dic | [`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md) | Pi 4 | la ricetta del GA e l'EEG sotto talamo reggono a 32³ e 48³? |
+| 20 | 5 dic | [`2026-12-05-compiti-lunghi`](2026-12-05-compiti-lunghi/README.md) | Pi 4 | sui compiti di tempi lunghi (centinaia di cicli) vincono reti diverse? e l'EEG compare come conseguenza? |
 | — | 5 dic | [**baseline 2**](#la-baseline-2-5-dicembre-2026) | | cosa sa fare il modello con la membrana, prima di aggiungere i ritardi |
 
 ## L'obiettivo
@@ -70,6 +71,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimenti 14–15 (EEG sotto carico, α eterogeneo) | le prestazioni le predice **\|λ\| sotto carico**, non lo spettro; α eterogeneo dà un fondo quasi 1/f ma con fluttuazioni minuscole (manca la sincronia) |
 | esperimenti 16–17 (talamo) | una corrente comune lenta e debole sul 50% dei neuroni dà **EEG ≥ 0,7 su tutti i semi** con poca perdita di memoria, ma il fondo è **copiato dall'ingresso**; l'anello talamo–corteccia semplice crea un'oscillazione artificiale |
 | esperimenti 18–19 (GA sulle prestazioni, scala) | ricetta stretta e robusta per i compiti: **g ≈ 3,9, inh ≈ 0,62, α 1, λ ≈ 0**; regge a 32³ e 48³ e la memoria cresce (MC 27 → 35). Senza talamo l'EEG è 0, con il talamo è l'ingresso copiato (88–98%) |
+| esperimento 20 (compiti lunghi) | su centinaia di cicli la classifica **si ribalta**: vincono le reti con α eterogeneo (memoria di lavoro ~1 a 700 cicli), la ricetta della baseline 2 è a metà. La memoria lunga sta nella **soglia adattiva** e nella membrana dei singoli neuroni, non nei pesi; l'EEG non compare |
 
 ## Prima parte: il modello originale
 
@@ -389,6 +391,18 @@ ha EEG ≥ 0,7, ma tra le reti buone prestazione ed EEG sono in leggero conflitt
 vantaggio della migliore del GA sul riferimento si riduce (+3,2 di MC a 16³, +1,0 a 48³).
 Il talamo costa sempre 2–2,5 di MC. Senza talamo l'EEG è 0; con il talamo è 0,95–1,00 ma il
 talamo spiega l'88–98% dell'attività.
+
+### 20. Compiti lunghi ([`2026-12-05-compiti-lunghi`](2026-12-05-compiti-lunghi/README.md))
+
+**Perché**: l'EEG come conseguenza; i compiti di prima guardavano indietro al massimo ~50
+cicli. Quattro compiti nuovi su centinaia di cicli (`autcell/analysis/long_tasks.py`), più
+quelli di sempre, su 5 reti × 4 semi.
+
+**Risultati**: tutte le reti ricordano gli eventi per centinaia di cicli; vincono le
+reti con α eterogeneo (memoria di lavoro 0,92–0,97 a 400–700 cicli), mentre sui compiti
+brevi vince la ricetta della baseline 2 (MC 29). Due controlli: la memoria lunga non sta
+nei pesi (Hebb congelato) ma nella soglia adattiva e nella membrana. L'EEG non compare (le
+reti migliori sui tempi lunghi hanno EEG 0–0,26).
 
 ## La baseline 2 (5 dicembre 2026)
 

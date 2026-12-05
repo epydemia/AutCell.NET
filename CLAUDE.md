@@ -99,6 +99,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   compiti. Esp. 19 (`claude/ga-prestazioni`): la ricetta regge a 32³ e 48³ e la memoria
   cresce (MC 33–36 a 48³), ma con il talamo l'attività media è per l'88–98% il talamo
   copiato: l'EEG alto misura l'ingresso, non la rete. Senza talamo EEG 0 a ogni dimensione.
+- **Compiti lunghi** (esp. 20, `autcell/analysis/long_tasks.py`: accumulo, memoria di lavoro,
+  ritmo, contesto): su centinaia di cicli vincono le reti con α eterogeneo (MC 12–18), non la
+  ricetta della baseline 2 (MC 29). La memoria lunga sta nella soglia adattiva (regola
+  moltiplicativa = quasi un integratore) e nella membrana, non nei pesi. L'EEG non compare.
+  I prossimi GA dovrebbero premiare insieme compiti brevi e lunghi.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
   standard (Server-Sent Events + POST per i comandi), neuroni luminosi secondo l'attività.

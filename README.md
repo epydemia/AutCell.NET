@@ -20,8 +20,10 @@ conseguenza da controllare, non l'obiettivo da ottimizzare.
 - **Non genera da sola un EEG mentre calcola**: senza un ingresso comune l'attività media è
   piatta; con un "talamo" esterno lento l'EEG è realistico ma è l'ingresso copiato. Manca un
   meccanismo interno di sincronia.
-- **In corso**: compiti su tempi lunghi (centinaia di cicli: accumulo di evidenze, memoria di
-  lavoro, ritmo, contesto), dove le dinamiche lente potrebbero servire.
+- **Sui tempi lunghi** (centinaia di cicli: accumulo di evidenze, memoria di lavoro, ritmo,
+  contesto) vincono invece le reti con α diverso per ogni neurone: la memoria lunga sta
+  nelle variabili lente dei singoli neuroni (soglia adattiva, membrana), non nei pesi.
+  Neanche qui l'EEG compare come conseguenza.
 - **Prossimi passi proposti**: ritardi di conduzione ([bRain](docs/proposte/2017-bRain.md)) e
   apprendimento per tentativi ed errori senza back-propagation
   ([regola a tre fattori](docs/proposte/2026-12-05-tre-fattori.md)).
@@ -161,7 +163,7 @@ autcell/
   probes.py         # attività globale, istogrammi, elettrodi
   io.py             # checkpoint e risultati
   cli.py            # comando `autcell`
-  analysis/         # dinamica e Lyapunov, memory capacity, compiti non lineari
+  analysis/         # dinamica e Lyapunov, memory capacity, compiti non lineari e di tempi lunghi
   viewer/           # visualizzatore 3D (server HTTP + pagina web)
 ```
 
