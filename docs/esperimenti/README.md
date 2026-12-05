@@ -34,6 +34,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 17 | 4 dic | [`2026-12-04-talamo-2`](2026-12-04-talamo-2/README.md) | Pi 4 | il talamo regge su 8 semi? costa meno su una parte dei neuroni? un anello talamo–corteccia genera il fondo? |
 | 18 | 4 dic | [`2026-12-04-ga-prestazioni`](2026-12-04-ga-prestazioni/README.md) | Pi 4 | un GA che premia solo i compiti, con talamo sul 50%: che reti trova e che EEG hanno? |
 | 19 | 4–5 dic | [`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md) | Pi 4 | la ricetta del GA e l'EEG sotto talamo reggono a 32³ e 48³? |
+| — | 5 dic | [**baseline 2**](#la-baseline-2-5-dicembre-2026) | | cosa sa fare il modello con la membrana, prima di aggiungere i ritardi |
 
 ## L'obiettivo
 
@@ -66,6 +67,9 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 11 (memory capacity) | la memoria degli ingressi **cala con il caos**: massima nelle reti ordinate ma vive (MC ≈ 25), minima nella ricetta EEG (MC 3–5) |
 | esperimento 12 (compiti non lineari) | anche capacità quadratica, XOR ritardato e NARMA-10 sono **massimi nelle reti ordinate ma vive** e calano con il caos: il massimo non si sposta |
 | esperimento 13 (giro 6 e mappa, EEG × memoria) | **nessuna rete con entrambe**: le reti da EEG hanno MC ≤ 6,5, quelle con MC ≥ 10 non hanno un fondo 1/f; il "migliore" del GA è di nuovo una rampa (quinto imbroglio). La mappa (728 run) trova che la memoria convive con un **ritmo** (oscillazione a ~0,1 cicli⁻¹, MC 11–19) ma non con il fondo 1/f. Ipotesi: sincronia (EEG) contro diversità (memoria) |
+| esperimenti 14–15 (EEG sotto carico, α eterogeneo) | le prestazioni le predice **\|λ\| sotto carico**, non lo spettro; α eterogeneo dà un fondo quasi 1/f ma con fluttuazioni minuscole (manca la sincronia) |
+| esperimenti 16–17 (talamo) | una corrente comune lenta e debole sul 50% dei neuroni dà **EEG ≥ 0,7 su tutti i semi** con poca perdita di memoria, ma il fondo è **copiato dall'ingresso**; l'anello talamo–corteccia semplice crea un'oscillazione artificiale |
+| esperimenti 18–19 (GA sulle prestazioni, scala) | ricetta stretta e robusta per i compiti: **g ≈ 3,9, inh ≈ 0,62, α 1, λ ≈ 0**; regge a 32³ e 48³ e la memoria cresce (MC 27 → 35). Senza talamo l'EEG è 0, con il talamo è l'ingresso copiato (88–98%) |
 
 ## Prima parte: il modello originale
 
@@ -376,6 +380,50 @@ guardare l'EEG delle reti migliori (15 generazioni, 882 run).
 vicina alla rete di riferimento; l'α eterogeneo sparisce. La maggior parte delle reti brave
 ha EEG ≥ 0,7, ma tra le reti buone prestazione ed EEG sono in leggero conflitto (−0,29).
 
+### 19. Scala ([`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md))
+
+**Perché**: verificare se la ricetta della prova 18 e l'EEG sotto talamo reggono a 32³ e
+48³ (76 run, 4 semi, 15.000 cicli).
+
+**Risultati**: la ricetta regge e la memoria cresce con la rete (MC 33–36 a 48³); il
+vantaggio della migliore del GA sul riferimento si riduce (+3,2 di MC a 16³, +1,0 a 48³).
+Il talamo costa sempre 2–2,5 di MC. Senza talamo l'EEG è 0; con il talamo è 0,95–1,00 ma il
+talamo spiega l'88–98% dell'attività.
+
+## La baseline 2 (5 dicembre 2026)
+
+Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
+prima di aggiungere i ritardi di conduzione.
+
+**Il modello**: quello della baseline 1 più la membrana con memoria
+(`neuron.membrane_alpha`, e `membrane_alpha_min` per un α diverso per ogni neurone) e il
+backend Numba. Ingresso del compito e talamo esistono solo negli script degli esperimenti e
+nel visualizzatore (`autcell view`), non nel modello.
+
+**La configurazione di riferimento**: [`configs/ga7-migliore.toml`](../../configs/ga7-migliore.toml),
+guadagno 3,88, inibizione 0,62, α 1 (vicina alla rete di riferimento g 4 inh 0,65 α 1).
+Con ingresso del compito sul 20% dei neuroni (medie su 3–4 semi):
+
+| lato | talamo | prestazione | MC | QC | XC | NARMA-10 | λ sotto carico | EEG v4 | copia del talamo |
+|---|---|---|---|---|---|---|---|---|---|
+| 16³ | sul 50% (k 0,05, τ 20) | 0,85 | 27,3 | 9,8 | 9,9 | 0,25 | ≈ 0 | 0,65 | 0,60 |
+| 32³ | nessuno | 0,89 | 34,8 | 10,6 | 10,6 | 0,22 | +0,01 | 0 | — |
+| 32³ | sul 50% | 0,86 | 32,8 | 10,2 | 10,2 | 0,26 | +0,02 | 0,99 | 0,88 |
+| 48³ | nessuno | 0,88 | 35,8 | 10,5 | 10,5 | 0,24 | +0,08 | 0 | — |
+| 48³ | sul 50% | 0,85 | 33,7 | 10,0 | 10,0 | 0,27 | +0,08 | 0,99 | 0,95 |
+
+**Cosa sa fare**: calcolare al bordo del caos. Memoria lineare (MC fino a ~35 a 48³) e
+compiti non lineari, con una ricetta robusta sui semi e sulle dimensioni. Con la membrana
+(α ≈ 0,3, guadagno alto) può anche avere un fondo 1/f a riposo, ma fragile e con poca
+memoria (esp. 7–13).
+
+**Cosa non sa fare**: generare da sola un'attività globale da EEG mentre calcola. Senza
+ingresso comune le fluttuazioni dei neuroni si annullano nella media (attività quasi
+piatta, tanto più quanto la rete è grande); con un talamo esterno l'EEG è buono ma è
+l'ingresso copiato. Causa probabile: manca un meccanismo interno di **sincronia** (ritardi
+di conduzione, anelli, moduli). Da qui i ritardi di conduzione della
+[proposta bRain](../proposte/2017-bRain.md).
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
@@ -439,16 +487,10 @@ adattala se il percorso è diverso.
 
 ## Prossimi passi
 
-1. **Fitness v5**: scarto di almeno 5.000 cicli su 15.000 a 32³ e penalità per rampe e
-   derive lente, calibrata su segnali sintetici (un vero 1/f non deve perdere punti).
-2. Poi un nuovo GA robusto con fitness = media − deviazione standard sui semi,
-   inibizione fino a 0,85, oppure prima a 16³ (transitorio breve, run 8 volte più
-   economici) e poi riscalato.
-3. Capacità di apprendere: memoria lineare e compiti non lineari sono misurati
-   (esperimenti 11–12, calano con il caos); reti con spettro da EEG **e** memoria non
-   esistono nello spazio esplorato (esperimento 13). Prossime prove: α diverso per ogni
-   neurone (fondo 1/f senza sincronia) partendo dal ritmo con memoria della mappa
-   (guadagno 6, α 0,5, inibizione 0,5), e lo spettro misurato **durante** l'ingresso;
-   poi l'apprendimento nei pesi con Hebb.
-4. Se la fragilità resta: adattamento lento ed eterogeneità tra neuroni
-   ([proposta](../proposte/2026-12-03-processi-lenti.md)).
+1. **Ritardi di conduzione** dipendenti dalla distanza (proposta bRain del 2017): modifica
+   del modello. Test: la ricetta della baseline 2 più i ritardi, senza talamo, a 32³. Si
+   cerca un fondo lento generato dalla rete (non copiato) senza perdere memoria.
+2. In alternativa o in seguito: un anello talamo–corteccia con un punto di lavoro fisso al
+   posto della media mobile.
+3. Poi l'apprendimento nei pesi (Hebb) con pattern, e se serve i processi lenti della
+   [proposta](../proposte/2026-12-03-processi-lenti.md) (adattamento, eterogeneità).

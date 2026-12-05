@@ -31,10 +31,13 @@ ciclo), così da poter apprendere; con un'attività globale **simile a un EEG um
 riposo** (fondo 1/f^β con β 1–2, ritmo con ampiezza che va e viene). Poi verificare che
 sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
-## Stato (aggiornato al 3 dicembre 2026)
+## Stato (aggiornato al 5 dicembre 2026)
 
 - Tag `originale-2015`: codice VB.NET di partenza. Tag `baseline-2026-12-03`: master con
   modello NumPy ed esperimenti prima delle modifiche alla dinamica.
+- Tag `baseline-2026-12-05` (**baseline 2**): master dopo gli esperimenti 6–19, con membrana,
+  Numba, visualizzatore; prima dei ritardi di conduzione. Riferimento `configs/ga7-migliore.toml`;
+  sintesi in `docs/esperimenti/README.md` ("La baseline 2").
 - **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
   negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
 - **Membrana** (in master dal 3 dicembre, PR #2): `neuron.membrane_alpha`,
