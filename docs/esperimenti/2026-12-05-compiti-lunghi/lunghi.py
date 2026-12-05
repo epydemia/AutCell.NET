@@ -66,8 +66,12 @@ def length(task):
     return 10_800
 
 
-def run_task(task, ind, seed):
+def run_task(task, ind, seed, warmup=0, freeze_hebb=False):
+    """``warmup`` cicli senza ingresso prima del compito; con ``freeze_hebb`` i pesi restano
+    poi fermi (Hebb spento dopo il riscaldamento: controllo dell'esperimento 20)."""
     sim = Simulation(alfa.config(ind, seed)); shape = sim.topo.shape; g = ind["gain"]
+    for _ in range(warmup): sim.step()
+    if freeze_hebb: sim.config.plasticity.hebb.enabled = False
     T = length(task); rng = np.random.default_rng(seed + 1000 + TASKS.index(task))
     white = lambda: rng.uniform(-1, 1, (T, 1)).astype(np.float32)
     if task == "accumulo":

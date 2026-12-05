@@ -1,0 +1,103 @@
+Reti (16³, 4 semi, nessun talamo):
+  prestazioni (g 3.88, inh 0.62, α 1.00)
+  ritmo (g 6.00, inh 0.50, α 0.50)
+  EEG sotto carico (g 22.00, inh 0.65, α 0.35)
+  α 0,1–1 (g 8.00, inh 0.65, α 0.1–1)
+  α 0,03–1 (g 6.00, inh 0.65, α 0.03–1)
+
+## Compiti di sempre (run "base", 10.000 cicli)
+
+| rete | MC | QC | XC | NARMA-10 | λ sotto carico | EEG v4 |
+|---|---|---|---|---|---|---|
+| prestazioni | 29.05 ± 1.42 | 10.36 ± 0.13 | 10.33 ± 0.19 | 0.22 ± 0.03 | -0.001 | 0.01 ± 0.01 |
+| ritmo | 16.27 ± 2.49 | 3.65 ± 1.78 | 4.14 ± 1.93 | 0.47 ± 0.06 | +0.055 | 0.24 ± 0.24 |
+| EEG sotto carico | 5.78 ± 0.28 | 2.97 ± 0.34 | 2.39 ± 0.27 | 0.65 ± 0.04 | +0.180 | 0.47 ± 0.34 |
+| α 0,1–1 | 17.99 ± 1.28 | 7.17 ± 0.48 | 7.09 ± 0.67 | 0.38 ± 0.04 | +0.014 | 0.00 ± 0.00 |
+| α 0,03–1 | 11.97 ± 4.40 | 5.40 ± 1.75 | 4.92 ± 1.86 | 1.14 ± 1.20 | -0.008 | 0.00 ± 0.00 |
+
+## Accumulo: r² della differenza di clic negli ultimi W cicli (controllo tra parentesi)
+
+| rete | W 25 | W 50 | W 100 | W 200 | W 400 | W 800 |
+|---|---|---|---|---|---|---|
+| prestazioni | 0.94 (0.00) | 0.93 (0.00) | 0.92 (0.00) | 0.87 (0.02) | 0.83 (0.02) | 0.66 (0.02) |
+| ritmo | 0.92 (0.00) | 0.88 (0.00) | 0.76 (0.00) | 0.61 (0.01) | 0.40 (0.01) | 0.16 (0.02) |
+| EEG sotto carico | 0.91 (0.00) | 0.93 (0.00) | 0.90 (0.00) | 0.85 (0.01) | 0.70 (0.01) | 0.40 (0.01) |
+| α 0,1–1 | 0.94 (0.00) | 0.96 (0.00) | 0.96 (0.00) | 0.91 (0.01) | 0.89 (0.01) | 0.80 (0.01) |
+| α 0,03–1 | 0.93 (0.00) | 0.95 (0.00) | 0.96 (0.01) | 0.95 (0.01) | 0.92 (0.02) | 0.87 (0.02) |
+
+Accuratezza bilanciata del segno (caso 0,5):
+  prestazioni: W 25 0.98, W 50 0.98, W 100 0.97, W 200 0.93, W 400 0.90, W 800 0.81
+  ritmo: W 25 0.98, W 50 0.96, W 100 0.90, W 200 0.83, W 400 0.74, W 800 0.62
+  EEG sotto carico: W 25 0.98, W 50 0.98, W 100 0.96, W 200 0.92, W 400 0.86, W 800 0.74
+  α 0,1–1: W 25 0.98, W 50 0.99, W 100 0.99, W 200 0.95, W 400 0.92, W 800 0.84
+  α 0,03–1: W 25 0.98, W 50 0.99, W 100 0.99, W 200 0.97, W 400 0.94, W 800 0.89
+
+## Memoria di lavoro: accuratezza bilanciata per cicli dal simbolo (caso 0,25; controllo tra parentesi)
+
+| rete | totale | 5-50 | 50-100 | 100-200 | 200-400 | 400-700 |
+|---|---|---|---|---|---|---|
+| prestazioni | 0.85 ± 0.07 (0.24) | 0.97 | 1.00 | 0.98 | 0.86 | 0.59 |
+| ritmo | 0.40 ± 0.07 (0.25) | 0.85 | 0.61 | 0.39 | 0.29 | 0.29 |
+| EEG sotto carico | 0.87 ± 0.05 (0.25) | 0.88 | 0.97 | 0.97 | 0.90 | 0.68 |
+| α 0,1–1 | 0.98 ± 0.01 (0.26) | 0.97 | 1.00 | 1.00 | 1.00 | 0.92 |
+| α 0,03–1 | 0.99 ± 0.01 (0.26) | 0.98 | 1.00 | 1.00 | 1.00 | 0.97 |
+
+## Ritmo: aggancio di fase R con il battito / nel silenzio (controllo nel silenzio tra parentesi)
+
+| rete | P 20 | P 60 | P 200 |
+|---|---|---|---|
+| prestazioni | 0.99 / **0.40** ± 0.10 (0.23) | 0.99 / **0.18** ± 0.10 (0.04) | 0.97 / **0.05** ± 0.04 (0.04) |
+| ritmo | 0.96 / **0.84** ± 0.13 (0.13) | 0.95 / **0.17** ± 0.15 (0.10) | 0.63 / **0.07** ± 0.01 (0.20) |
+| EEG sotto carico | 0.96 / **0.46** ± 0.22 (0.17) | 0.94 / **0.57** ± 0.17 (0.10) | 0.96 / **0.11** ± 0.02 (0.09) |
+| α 0,1–1 | 0.99 / **0.84** ± 0.22 (0.22) | 0.99 / **0.86** ± 0.10 (0.10) | 0.99 / **0.40** ± 0.38 (0.12) |
+| α 0,03–1 | 0.99 / **0.39** ± 0.09 (0.24) | 1.00 / **0.46** ± 0.16 (0.09) | 1.00 / **0.34** ± 0.08 (0.06) |
+
+## Contesto nascosto: accuratezza bilanciata per cicli dal cambio (caso 0,5; controllo tra parentesi)
+
+| rete | totale | 0-50 | 50-150 | 150-300 | 300-800 |
+|---|---|---|---|---|---|
+| prestazioni | 0.75 ± 0.02 (0.52) | 0.39 | 0.73 | 0.79 | 0.81 |
+| ritmo | 0.70 ± 0.04 (0.52) | 0.44 | 0.70 | 0.73 | 0.75 |
+| EEG sotto carico | 0.70 ± 0.04 (0.51) | 0.45 | 0.66 | 0.77 | 0.74 |
+| α 0,1–1 | 0.75 ± 0.02 (0.52) | 0.42 | 0.71 | 0.84 | 0.79 |
+| α 0,03–1 | 0.74 ± 0.03 (0.51) | 0.39 | 0.67 | 0.84 | 0.79 |
+
+## EEG v4 durante ogni compito (media sui 4 semi; tra parentesi i semi con EEG ≥ 0,7)
+
+| rete | base | accumulo | memoria | ritmo20 | ritmo60 | ritmo200 | contesto |
+|---|---|---|---|---|---|---|---|
+| prestazioni | 0.01 (0) | 0.00 (0) | 0.00 (0) | 0.13 (0) | 0.00 (0) | 0.00 (0) | 0.00 (0) |
+| ritmo | 0.24 (0) | 0.13 (0) | 0.07 (0) | 0.29 (0) | 0.22 (0) | 0.31 (0) | 0.01 (0) |
+| EEG sotto carico | 0.47 (1) | 0.21 (0) | 0.23 (1) | 0.85 (3) | 0.28 (0) | 0.29 (1) | 0.41 (1) |
+| α 0,1–1 | 0.00 (0) | 0.20 (1) | 0.00 (0) | 0.70 (3) | 0.00 (0) | 0.04 (0) | 0.01 (0) |
+| α 0,03–1 | 0.00 (0) | 0.10 (0) | 0.05 (0) | 0.00 (0) | 0.00 (0) | 0.00 (0) | 0.08 (0) |
+
+Punteggio dei compiti lunghi (0 = caso, 1 = perfetto; media di accumulo W 400, memoria a 200–700 cicli,
+ritmo nel silenzio, contesto) contro la memoria lineare MC:
+  prestazioni: lunghi 0.54, MC 29.1
+  ritmo: lunghi 0.31, MC 16.3
+  EEG sotto carico: lunghi 0.55, MC 5.8
+  α 0,1–1: lunghi 0.76, MC 18.0
+  α 0,03–1: lunghi 0.70, MC 12.0
+
+## Controllo: pesi congelati dopo 5.000 cicli di riscaldamento (seme 0)
+
+| rete | compito | Hebb acceso | pesi congelati |
+|---|---|---|---|
+| prestazioni | memoria | acc. 5-50 0.98, 50-100 1.00, 100-200 0.95, 200-400 0.72, 400-700 0.47 | acc. 5-50 0.99, 50-100 1.00, 100-200 0.92, 200-400 0.63, 400-700 0.42 |
+| prestazioni | accumulo | r² W 25 0.94, W 100 0.91, W 400 0.81, W 800 0.57 | r² W 25 0.94, W 100 0.92, W 400 0.82, W 800 0.63 |
+| prestazioni | ritmo60 | R con battito 0.99, nel silenzio 0.29 | R con battito 0.99, nel silenzio 0.29 |
+| α 0,1–1 | memoria | acc. 5-50 0.97, 50-100 1.00, 100-200 1.00, 200-400 1.00, 400-700 0.96 | acc. 5-50 0.96, 50-100 1.00, 100-200 1.00, 200-400 0.99, 400-700 0.85 |
+| α 0,1–1 | accumulo | r² W 25 0.94, W 100 0.96, W 400 0.89, W 800 0.79 | r² W 25 0.94, W 100 0.96, W 400 0.89, W 800 0.75 |
+| α 0,1–1 | ritmo60 | R con battito 0.99, nel silenzio 0.94 | R con battito 0.99, nel silenzio 0.93 |
+
+## Secondo controllo: la soglia adattiva (memoria di lavoro, seme 0, 30.000 cicli)
+
+| rete | condizione | decodifica da | totale | 5-50 | 50-100 | 100-200 | 200-400 | 400-700 |
+|---|---|---|---|---|---|---|---|---|
+| prestazioni | normale | attività | 0.68 | 0.94 | 0.95 | 0.77 | 0.63 | 0.42 |
+| prestazioni | normale | soglia θ | 0.70 | 0.94 | 0.96 | 0.85 | 0.65 | 0.45 |
+| α 0,1–1 | normale | attività | 0.97 | 0.93 | 0.97 | 1.00 | 1.00 | 0.91 |
+| α 0,1–1 | normale | soglia θ | 0.72 | 0.97 | 0.95 | 0.79 | 0.68 | 0.52 |
+| prestazioni | soglia bloccata | attività | 0.39 | 0.51 | 0.49 | 0.43 | 0.40 | 0.22 |
+| α 0,1–1 | soglia bloccata | attività | 0.43 | 0.44 | 0.61 | 0.56 | 0.40 | 0.27 |

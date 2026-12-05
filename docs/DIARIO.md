@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–19 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–20 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -270,6 +270,29 @@ la somiglianza.
 Il modello calcola bene al bordo del caos (MC fino a ~35 a 48³) ma non genera da solo un
 EEG mentre calcola: senza ingresso comune l'attività media è piatta, con il talamo è
 l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzione.
+
+### 20. Compiti lunghi
+- **Obiettivo**: la baseline di tutti i compiti, vecchi e nuovi. I nuovi durano centinaia
+  di cicli: accumulo di evidenze, memoria di lavoro con distrattori, ritmo con
+  continuazione, contesto nascosto. Reti di tipo diverso, l'EEG misurato come conseguenza.
+- **Perché**: Daniele ha chiesto di tenere l'EEG come conseguenza e non come obiettivo; i
+  compiti di prima guardavano indietro al massimo ~50 cicli (0,1–0,2 s), mentre i ritmi del
+  cervello servono su tempi più lunghi.
+- **Risultato** (140 run, 5 reti, 4 semi, più due controlli):
+  - Tutte le reti ricordano gli eventi per centinaia di cicli, molto oltre la loro MC; il
+    controllo del caso è pulito.
+  - Sui tempi lunghi la classifica si ribalta: vincono le reti con α eterogeneo (memoria di
+    lavoro 0,92–0,97 a 400–700 cicli, accumulo r² 0,80–0,87 su 800 cicli), che sui compiti
+    brevi perdevano. Memoria breve e lunga sono in conflitto.
+  - La memoria lunga non sta nei pesi (con Hebb congelato resta quasi uguale: la mia prima
+    ipotesi era sbagliata) ma nelle variabili lente dei singoli neuroni. Nella rete delle
+    prestazioni la sola soglia adattiva porta tutta l'informazione: la regola moltiplicativa
+    dell'originale è quasi un integratore. Nelle reti eterogenee contribuisce anche la
+    membrana lenta.
+  - EEG come conseguenza: ancora no. Le reti migliori sui tempi lunghi hanno EEG 0–0,26.
+- **Conseguenza**: i prossimi GA devono premiare insieme compiti brevi e lunghi; la soglia
+  adattiva è un meccanismo di memoria da documentare nel modello. Per l'EEG servono
+  coordinazione tra parti lontane o una struttura che la permetta (ritardi, moduli).
 
 ## Lezioni di metodo, in ordine di apparizione
 
