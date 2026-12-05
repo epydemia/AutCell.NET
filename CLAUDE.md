@@ -12,7 +12,7 @@ messaggi di commit in italiano.
 AutCell nasce nel 2002 (QuickBASIC, poi VB.NET nel 2015) come simulazione di un
 cervello: automa cellulare 3D di neuroni con soglia adattiva, ritardi assonali e
 plasticità sinaptica. Il pacchetto Python `autcell/` è la riscrittura di riferimento in
-NumPy. Il codice VB.NET e QB originale (`AutCell_*`, `OriginalQB`, `ViewPortOpenGL`) è
+NumPy. Il codice VB.NET e QB originale (in `Legacy/`: `AutCell_*`, `OriginalQB`, `ViewPortOpenGL`) è
 storico: **non modificarlo**.
 
 - Piano generale e fasi: `README.md`

@@ -4,10 +4,11 @@ Questo repository contiene:
 
 | Cartella | Contenuto |
 |---|---|
-| `OriginalQB/AUTC6.BAS` | **Sorgente originale** in QuickBASIC 4.5 (≈1400 righe, codepage CP437) |
-| `OriginalQB/INFO_AUTCELL2.TXT/.DOC` | Documentazione originale (2002): descrizione del modello, commento al listato, configurazioni "caotiche" note |
-| `AutCell_Lib`, `AutCell_CLI`, `AutCell_GUI` | Porting VB.NET (libreria, console, WinForms) |
-| `ViewPortOpenGL` | Visualizzatore 3D C# (OpenTK) usato dalla GUI |
+| `Legacy/` | **Codice storico**, solo come riferimento (non serve per usare il modello Python): |
+| `Legacy/OriginalQB/AUTC6.BAS` | sorgente originale in QuickBASIC 4.5 (≈1400 righe, codepage CP437) |
+| `Legacy/OriginalQB/INFO_AUTCELL2.TXT/.DOC` | documentazione originale (2002): descrizione del modello, commento al listato, configurazioni "caotiche" note |
+| `Legacy/AutCell_Lib`, `AutCell_CLI`, `AutCell_GUI`, `AutCell.sln` | porting VB.NET (libreria, console, WinForms) |
+| `Legacy/ViewPortOpenGL` | visualizzatore 3D C# (OpenTK) usato dalla GUI |
 | `autcell/` | **Nuova implementazione** in Python (NumPy, backend Numba opzionale) |
 | `docs/model.md` | Specifica del nuovo modello: equazioni, parametri, motivazioni delle modifiche, differenze dall'originale |
 | `docs/membrana.md` | La membrana con memoria: perché, paralleli biologici, risultati |
