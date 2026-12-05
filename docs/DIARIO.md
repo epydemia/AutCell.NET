@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–20 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–21 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -56,7 +56,8 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
    eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
    cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
-   utili.
+   utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
+   parametri attuali il conflitto è duro.
 8. **La memoria lunga sta nei singoli neuroni, non nei pesi né nella sincronia** (esp. 20).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -352,6 +353,24 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
 - **Conseguenza**: i prossimi GA devono premiare insieme compiti brevi e lunghi; la soglia
   adattiva è un meccanismo di memoria da documentare nel modello. Per l'EEG servono
   coordinazione tra parti lontane o una struttura che la permetta (ritardi, moduli).
+
+### 21. GA sulla batteria completa
+- **Obiettivo**: una rete brava insieme nei compiti brevi e in quelli lunghi, con l'EEG
+  misurato come conseguenza.
+- **Perché**: la prova 20 aveva mostrato che il GA della prova 18, guardando solo i compiti
+  brevi, aveva scartato l'α eterogeneo, il migliore sui lunghi.
+- **Risultato** (6 generazioni, 64 reti, più una conferma su 4 semi con i run lunghi):
+  - il GA migliora la rete tipica (0,41 → 0,70) ma non la migliore: il suo vincitore, su 4
+    semi, è dietro alla α 0,1–1 della prova 20 (0,748 contro 0,766). Il vantaggio su 2 semi
+    era rumore;
+  - nessuna rete ha insieme brevi e lunghi sopra 0,8: con questi 4 geni il conflitto è duro;
+  - sorpresa: la ricetta delle prestazioni con α 0,91 invece di 1 tiene la memoria breve
+    (MC 28) e porta la memoria di lavoro a 400–700 cicli da 0,59 a 0,86;
+  - EEG ancora assente (≤ 0,14 nelle migliori; correlazione con il punteggio −0,09).
+- **Conseguenza**: il bordo breve/lungo non si sposta cercando meglio, servono ingredienti
+  nuovi. Prima la prova causale sulla soglia (22), poi i ritardi di bRain (23). Lezione di
+  metodo confermata: un vincitore su 2 semi va sempre ricontrollato su più semi e run
+  lunghi prima di adottarlo.
 
 ## Lezioni di metodo, in ordine di apparizione
 
