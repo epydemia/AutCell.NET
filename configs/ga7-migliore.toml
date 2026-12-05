@@ -1,0 +1,49 @@
+# La rete migliore del GA sulle prestazioni (esperimento 18, docs/esperimenti/2026-12-04-ga-prestazioni):
+# guadagno 3,88, inibizione 0,62, α omogeneo 1; prestazione composta 0,85, MC 27, λ sotto carico ≈ 0.
+# Stessi parametri dei run del GA (default.toml + gli override di ga5/ga7), griglia 16³.
+# Nel GA girava con un ingresso esterno: compito bianco sul 20% dei neuroni (ampiezza 0,3 · guadagno)
+# e talamo OU (τ 20, ampiezza 0,05 · guadagno) sul 50%. Il visualizzatore (`autcell view`) li riproduce.
+
+[grid]
+shape = [16, 16, 16]
+levels = 1
+boundary = "periodic"
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [0.38, 0.62]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 3.88
+slope = 3.2690923794719184
+refractory = 2.609070212686757
+threshold_rule = "multiplicative"
+threshold_step = 0.1
+membrane_alpha = 1.0
+membrane_alpha_min = 0.0
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.4169995573277647
+rate = 0.01
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = []
+backend = "numba"
+weight_stats_every = 1000

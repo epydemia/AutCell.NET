@@ -96,14 +96,17 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   compiti. Esp. 19 (`claude/ga-prestazioni`): la ricetta regge a 32³ e 48³ e la memoria
   cresce (MC 33–36 a 48³), ma con il talamo l'attività media è per l'88–98% il talamo
   copiato: l'EEG alto misura l'ingresso, non la rete. Senza talamo EEG 0 a ogni dimensione.
+- **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
+  `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
+  standard (Server-Sent Events + POST per i comandi), neuroni luminosi secondo l'attività.
 
 ## Prossimi passi proposti
 
-- **Da fare più avanti (richiesta di Daniele, 4 dicembre)**: visualizzazione 3D della rete
-  in tempo reale, con ogni neurone più o meno luminoso secondo la sua attività. Nel progetto
-  originale c'era qualcosa di simile: `ViewPortOpenGL/ViewPortWindow.cs` (C#, OpenTK, neuroni
-  come punti colorati). Idea: pagina web (three.js) servita dal Pi, con lo stato inviato
-  dalla simulazione in streaming; oppure registrazione di fotogrammi e riproduzione.
+- **Dopo l'esp. 19 (più attuale della lista sotto)**: serve una sorgente **interna** di
+  fluttuazioni lente correlate, perché con un talamo esterno l'EEG copia l'ingresso.
+  Candidate: ritardi di conduzione dipendenti dalla distanza (proposta bRain, modifica del
+  modello) oppure un anello talamo–corteccia con un punto di lavoro fisso al posto della
+  media mobile (quella della prova 17 creava un'oscillazione artificiale).
 
 1. **Fitness v5**: a 32³ scartare almeno 5.000 cicli (run da 15.000) e penalizzare rampe e
    derive lente, calibrando la penalità su segnali sintetici (un vero 1/f ha medie che

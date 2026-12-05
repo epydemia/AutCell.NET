@@ -21,5 +21,8 @@ autcell = "autcell.cli:main"
 [tool.setuptools.packages.find]
 include = ["autcell*"]
 
+[tool.setuptools.package-data]
+"autcell.viewer" = ["index.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
