@@ -23,6 +23,65 @@ L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e
 poi verificavamo l'apprendimento; ora partiamo dalla capacità di calcolo e verifichiamo
 la somiglianza.
 
+## Cosa abbiamo scoperto finora (5 dicembre, dopo l'esperimento 20)
+
+Una sintesi delle scoperte, dalle più solide alle più nuove. Ogni punto rimanda agli
+esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
+
+1. **Il modello originale non ha nessun processo lento** (esp. 1–5). Tutto avviene su 1–5
+   cicli, quindi nessuna combinazione di parametri dà un fondo 1/f. Il limite era
+   strutturale. L'inibizione è la manopola del caos. Una membrana che integra nel tempo
+   (α) basta a regolare la pendenza dello spettro (esp. 6–7).
+2. **Un GA che insegue uno spettro lo imbroglia sempre** (esp. 2–13: cinque imbrogli in sei
+   giri). Ha trovato rumore bianco, alternanze, gobbe e rampe lente. I compiti misurati su
+   dati mai visti invece danno un gradiente vero e finora non sono stati imbrogliati
+   (esp. 14–20).
+3. **Si calcola meglio al bordo del caos, ma sotto carico** (esp. 11–14). Memoria e calcolo
+   non lineare sono massimi nelle reti ordinate ma vive. Le prestazioni le predice la
+   distanza dal bordo del caos misurata mentre la rete riceve l'ingresso (correlazione
+   −0,76). Molte delle reti migliori a riposo sono ferme e si "accendono" solo con
+   l'ingresso.
+4. **Sincronia contro diversità** (esp. 13–19). Un EEG è una media e fluttua solo se molti
+   neuroni si muovono insieme. La memoria invece vuole neuroni diversi che tengano tracce
+   distinte, e una grande fluttuazione collettiva le cancella. È il risultato che torna in
+   tutte le prove. Una sincronia **debole e venuta da fuori** (il talamo) convive con la
+   memoria, ma allora l'EEG misura l'ingresso e non la rete (fino al 98% a 48³).
+5. **La diversità tra neuroni dà la forma di un EEG senza sincronia** (esp. 15). Con
+   costanti di tempo diverse per ogni neurone lo spettro si inclina verso 1/f (effetto
+   McWhorter) e le reti si portano da sole al bordo del caos. Ma l'ampiezza è minuscola,
+   perché fluttuazioni indipendenti si cancellano nella media.
+6. **La memoria cresce con la rete** (esp. 19): MC 24–27 a 16³, 30–35 a 32³, 33–36 a 48³,
+   con la stessa ricetta.
+7. **Memoria breve e memoria lunga sono in conflitto** (esp. 20). La rete migliore sui
+   compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
+   eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
+   cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
+   utili.
+8. **La memoria lunga sta nei singoli neuroni, non nei pesi né nella sincronia** (esp. 20).
+   Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
+   dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
+   eterogenee contribuisce anche la membrana lenta. Era un ingrediente del modello
+   originale di cui non conoscevamo il ruolo, e nel cervello ha analoghi (adattamento
+   della frequenza di scarica, plasticità intrinseca).
+9. **La risposta alla domanda di fondo, per ora, è no** (esp. 14, 18–20). Le reti più brave
+   nei compiti, brevi o lunghi, non hanno un EEG da cervello reale, e spingere verso l'EEG
+   peggiora i compiti. L'EEG compare solo quando l'ingresso è già sincrono: un talamo
+   comune, un ritmo imposto.
+
+**Che cosa ne segue.** I punti 4, 8 e 9 dicono la stessa cosa: finché ogni neurone lavora
+per conto suo, la rete calcola e ricorda ma non produce un segnale collettivo. Nel
+cervello l'EEG nasce da popolazioni **coordinate** su grandi distanze. Per vederlo emergere
+servono probabilmente due cose che oggi mancano:
+- una struttura che renda possibile la coordinazione: i ritardi di conduzione o i moduli
+  della proposta [bRain](proposte/2017-bRain.md);
+- compiti che la richiedano, cioè che mettano in relazione parti lontane della rete.
+
+In più, nei controlli della prova 20 l'apprendimento Hebb locale conta poco: la proposta
+[a tre fattori](proposte/2026-12-05-tre-fattori.md) è la strada per un apprendimento
+guidato da un segnale globale.
+
+Questa sezione si riscrive quando una scoperta cambia.
+
 ## Prima parte: il modello originale (2–3 dicembre)
 
 ### 1. Sweep a griglia
