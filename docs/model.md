@@ -74,6 +74,14 @@ L'implementazione tiene un buffer circolare `buf[lv+1, n0, n1, n2]` delle ultime
 Poiché `ℓ_a ≥ 1`, nessun neurone legge un valore calcolato nello stesso ciclo:
 l'aggiornamento è **sincrono** e completamente parallelo.
 
+**Ritardi eterogenei** (`grid.delay_jitter = J`, 6 dicembre 2026): ogni sinapsi di ogni
+neurone ha un ritardo proprio, `ritardo di base + δ[a, i]` con `δ` intero a caso in
+`[0, J]`, fisso per tutto il run (`grid.delay_seed`). Così i ritardi non sono più uguali
+per tutte le sinapsi dello stesso livello: un modo di rompere la regolarità "a orologio"
+dei ritmi della prova 23 e di dare alla rete linee di ritardo di lunghezze diverse. Con
+`J = 0` (default) il modello è identico all'originale. Supportato da NumPy, Numba e MLX
+(non da `BatchSimulation`).
+
 > Originale: `sp(t(li), …)` con i puntatori `t()` ruotati da `sequenza`. Le regole
 > di plasticità leggevano invece gli slot fisici `sp(li, …)`, quindi con un ritardo
 > che cambiava ciclicamente (difetto). Qui **tutte** le regole usano `p[a, i](t)`.
@@ -577,6 +585,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
+| 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

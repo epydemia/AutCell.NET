@@ -34,6 +34,11 @@ class GridConfig:
     long_max: int = 7
     long_delays: str = "distance"
     long_seed: int = 0
+    # Ritardi eterogenei (docs/model.md §2): ogni sinapsi di ogni neurone ha ritardo
+    # = ritardo di base + un intero a caso in [0, delay_jitter] (fisso, da ``delay_seed``).
+    # 0 = nessuna variazione, come l'originale.
+    delay_jitter: int = 0
+    delay_seed: int = 0
 
     def validate(self) -> None:
         if len(self.shape) != 3 or any(int(n) < 1 for n in self.shape):
@@ -45,6 +50,8 @@ class GridConfig:
             raise ConfigError("grid.boundary deve essere 'periodic' o 'open'")
         if self.delays not in ("level", "unit"):
             raise ConfigError("grid.delays deve essere 'level' o 'unit'")
+        if self.delay_jitter < 0:
+            raise ConfigError("grid.delay_jitter deve essere >= 0")
         if self.long_range < 0:
             raise ConfigError("grid.long_range deve essere >= 0")
         if self.long_range > 0:

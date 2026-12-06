@@ -26,9 +26,17 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
         lvl = int(lvl)
         if lvl not in padded:
             padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)
-        g = padded[lvl]
         x, y, z = (lv + int(c) for c in d)
-        np.copyto(out[a], g[x:x + n0, y:y + n1, z:z + n2])
+        if topo.delay_map is None:
+            g = padded[lvl]
+            np.copyto(out[a], g[x:x + n0, y:y + n1, z:z + n2])
+            continue
+        # ritardi eterogenei: ogni neurone legge lo slot del suo ritardo per questa sinapsi
+        dm = topo.delay_map[a]
+        for dv in range(lvl, lvl + topo.delay_jitter + 1):
+            if dv not in padded:
+                padded[dv] = np.pad(buf[(t - dv) % L], lv, mode=mode)
+            np.copyto(out[a], padded[dv][x:x + n0, y:y + n1, z:z + n2], where=dm == dv)
     return out
 
 
