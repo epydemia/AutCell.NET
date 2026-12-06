@@ -73,6 +73,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - **Velocità** (in master, PR #2): backend
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
+  Backend MLX per la GPU del Mac (`run.backend = "mlx"`, `autcell/mlx_backend.py`,
+  branch `claude/mlx`, 6 dicembre): testato contro NumPy sulla CPU del Pi (`mlx[cpu]`,
+  ~2× più lento di Numba lì). Sulla GPU dell'M1 (6 dicembre): da solo più lento di Numba
+  a 16³ (0,48 contro 0,22 ms/ciclo), pari a 32³, ~20% più veloce da 48³; in parallelo a
+  32³ 4 processi MLX ≈ 8 Numba (~1.300 cicli/s), **3 MLX + 5 Numba ~1.930 cicli/s**
+  (+50%). Tabelle in `docs/prestazioni.md`.
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
@@ -205,13 +211,14 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   1,5 GHz, 4 GB di RAM (3,7 utilizzabili), Ubuntu 26.04 LTS (kernel 7.0 raspi),
   Python 3.14.4, NumPy 2.5.5, Numba 0.68.1.
 - **Mac M1** (laptop del proprietario): Apple M1, 8 core (4 di prestazione e 4 di
-  efficienza), 16 GB, macOS, Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68.
+  efficienza), GPU a 8 core, 16 GB, macOS, Python 3.13 di Homebrew, NumPy 2.5, Numba 0.68,
+  MLX 0.32.5.
 
 ## Ambiente e trappole note
 
-- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`;
-  test con `.venv/bin/python -m pytest -q` (69 test; quelli Numba si saltano se Numba
-  non è installato). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+- Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (132
+  test sul branch `claude/mlx`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
   più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit
@@ -252,4 +259,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   thread non si guadagna nulla. Per il GA: **8 processi × `NUMBA_NUM_THREADS=1`** danno
   ~1.150 cicli/s totali a 32³, contro ~960 con 4 processi e ~900 con 1 processo × 4
   thread. In NumPy la modalità frequenza è circa 2 volte più lenta, la membrana non
-  costa nulla, e oltre 4 processi il throughput non cresce.
+  costa nulla, e oltre 4 processi il throughput non cresce. Con MLX (6 dicembre,
+  branch `claude/mlx`): **3 processi MLX + 5 Numba × 1 thread ~1.930 cicli/s** a 32³,
+  GPU e CPU insieme; MLX e Numba non sono identici bit per bit, non mescolarli dentro lo
+  stesso confronto.

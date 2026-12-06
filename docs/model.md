@@ -318,7 +318,7 @@ Per ogni ciclo `t`:
 
 ### 6.1 Backend
 
-Lo stesso ciclo ha due implementazioni (`run.backend`):
+Lo stesso ciclo ha tre implementazioni (`run.backend`):
 
 - **`"numpy"`** (default, `simulation.py`): implementazione di riferimento,
   vettoriale, vicina alle formule, deterministica bit per bit, supporta tutte le leggi.
@@ -335,6 +335,16 @@ Lo stesso ciclo ha due implementazioni (`run.backend`):
   2·10⁻⁵, poi in una dinamica caotica le traiettorie divergono, ma le statistiche
   coincidono. Supporta solo la legge di Hebb. Il numero di thread si regola con
   `NUMBA_NUM_THREADS`.
+- **`"mlx"`** (`mlx_backend.py`, `pip install -e '.[gpu]'`): il ciclo sulla GPU dei Mac
+  Apple Silicon con [MLX](https://github.com/ml-explore/mlx). Le stesse operazioni
+  vettoriali del backend NumPy, tutto in `float32`, compilate con `mx.compile`; i
+  presinaptici si leggono con un'unica lettura indicizzata del buffer dei ritardi
+  (indice del vicino per sinapsi e neurone, più una cella nulla per i bordi aperti).
+  Lo stato resta un insieme di array NumPy: grazie alla memoria unificata sono viste
+  senza copia degli array MLX, e un campo sostituito (λ con i gemelli, checkpoint)
+  viene ricaricato al ciclo dopo. Come Numba non è identico bit per bit e supporta solo
+  Hebb. Gira anche sulla CPU di Linux (`mlx[cpu]`), dove però è circa due volte più
+  lento di Numba: serve per i test. Dispositivo: `AUTCELL_MLX_DEVICE=gpu|cpu`.
 
 Nel backend NumPy la lettura dei presinaptici allarga una volta per livello la griglia
 con un "alone" di `lv` celle (copie periodiche o zeri con bordi aperti): ogni sinapsi è
@@ -500,7 +510,7 @@ r² ≤ 0,02, accuratezze 0,24–0,26 con 4 classi e 0,48–0,53 con 2.
 | | `electrodes` | `el` | `[]` | lista di `[i, j, k]` |
 | | `record_electrode_weights` | — | `false` | |
 | | `weight_stats_every` | — | 1 | ogni quanti cicli misurare \|w\| medio (§7) |
-| | `backend` | — | `"numpy"` | o `"numba"` (§6.1) |
+| | `backend` | — | `"numpy"` | o `"numba"`, `"mlx"` (§6.1) |
 
 I default di `init`, `neuron` e `apoptosis` sono quelli della prima configurazione
 che la documentazione originale riporta come caotica (lato 6, `lv` 1, pendenza 2,5,
@@ -541,6 +551,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 3 dic 2026 | Lyapunov su tutto lo stato (§7.1) | la stima esplodeva in modalità frequenza e con la retrodiffusione | stime coerenti in tutte le modalità |
 | 3 dic 2026 | presinaptici con alone, `weight_stats_every` (§6.1, §7) | il backend NumPy è limitato dalla banda di memoria | risultati identici bit per bit, 4–16% più veloce sul Pi 4, misure dei pesi più leggere |
 | 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
+| 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); velocità sulla GPU da misurare |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

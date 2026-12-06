@@ -21,6 +21,8 @@ guadagno ed è stato scartato.
 
 - `"numpy"` (default): implementazione di riferimento, deterministica bit per bit tra
   versioni, supporta tutte le leggi.
+- `"mlx"`: il ciclo sulla GPU dei Mac Apple Silicon (`autcell/mlx_backend.py`,
+  `pip install -e '.[gpu]'`); vedi "Backend MLX" sotto.
 - `"numba"`: un ciclo completo in un kernel compilato (`autcell/numba_backend.py`). Per
   ogni piano di neuroni legge i presinaptici, calcola ingresso, membrana, attivazione,
   soglia, contatori, apoptosi e aggiorna i pesi con Hebb: i pesi si leggono due volte e
@@ -91,8 +93,68 @@ sopra.
 
   Per il GA sull'M1 conviene quindi usare 8 processi con `NUMBA_NUM_THREADS=1`.
 
+## Backend MLX (GPU del Mac)
+
+Aggiunto il 6 dicembre 2026 (`autcell/mlx_backend.py`). Il ciclo è scritto come
+operazioni vettoriali su tutta la rete e compilato con `mx.compile`, che le fonde in
+pochi kernel Metal; i presinaptici si leggono con un'unica `take` indicizzata sul buffer
+dei ritardi. Tutto in `float32` (Metal non ha `float64`).
+
+- **Stato condiviso senza copie**: dopo ogni ciclo i campi di `sim.state` sono viste
+  NumPy degli array MLX (memoria unificata). Leggerli non costa nulla, le modifiche sul
+  posto arrivano al ciclo successivo, un campo sostituito viene ricaricato.
+- **Correttezza**: `tests/test_mlx_backend.py` (gli stessi casi del backend Numba, più
+  modifiche dello stato e λ con i gemelli), più i ritardi e la soglia con η e λ. Sulla
+  CPU del Pi tutti passano: un ciclo coincide con NumPy entro 2·10⁻⁵.
+- **Sulla CPU del Pi** (`mlx[cpu]`, 1 thread, con il Pi già occupato da un esperimento):
+  16³ 10,3 ms/ciclo contro 4,9 di Numba e 13,4 di NumPy; 32³ 62 contro 33 e 104. Più
+  veloce di NumPy, circa due volte più lento di Numba (che fa tutto in un solo
+  passaggio sulla memoria). Sul Pi resta Numba.
+- **Sulla GPU dell'M1** (misurato il 6 dicembre 2026, commit `13c9afa`, branch
+  `claude/mlx`; Mac M1 dell'elenco in `CLAUDE.md`, MLX 0,32.5; tutti i 132 test passano
+  anche sulla GPU). Una simulazione alla volta, ricetta della membrana,
+  `weight_stats_every = 100`, ms/ciclo:
+
+  | lato | NumPy | Numba 4 thread | MLX (GPU) |
+  |---|---|---|---|
+  | 16³ | 0,71 | **0,22** | 0,48 |
+  | 32³ | 6,46 | **1,11** | 1,22 |
+  | 48³ | 23,0 | 3,84 | **3,08** |
+  | 64³ | 55,2 | 8,48 | **6,77** |
+
+  A 16³ pesa il costo fisso di ogni ciclo (lancio dei kernel, sincronizzazione): MLX è
+  due volte più lento di Numba. A 32³ sono pari, da 48³ MLX guadagna circa il 20%.
+
+  **Più processi in parallelo** a 32³ (`parallelo.py`, 3.000 cicli per processo;
+  throughput = somma di 1000/ms dei processi):
+
+  | configurazione | cicli/s totali |
+  |---|---|
+  | Numba, 1 processo × 4 thread | ~800 |
+  | MLX, 2 processi | ~1.160 |
+  | Numba, 8 processi × 1 thread | ~1.270 |
+  | MLX, 4 processi | ~1.320 |
+  | **3 processi MLX + 5 processi Numba × 1 thread** | **~1.930** |
+
+  Da sola la GPU vale circa quanto gli 8 core con Numba; il guadagno vero viene dall'usarle
+  **insieme** (+50% rispetto al miglior GA finora). Per sfruttarlo i lavoratori del GA
+  devono poter usare backend diversi. Attenzione: MLX (float32) e Numba non sono identici
+  bit per bit, solo statisticamente: valutare ogni individuo sempre con lo stesso backend,
+  o accettare la differenza esplicitamente.
+
+Misura sul Mac:
+
+```
+pip install -e '.[gpu]'
+python -m pytest -q tests/test_mlx_backend.py     # correttezza sulla GPU
+cd docs/esperimenti/2026-12-03-velocita
+REPO=$PWD/../../.. BENCH=stats python bench.py mlx 16 32 48 64 96
+REPO=$PWD/../../.. BENCH=stats NUMBA_NUM_THREADS=4 python bench.py numba 16 32 48 64 96
+```
+
 ## Ottimizzazioni ancora possibili
 
 - Calcolare |w| medio dentro il kernel (gratis, i pesi sono già in cache).
-- Backend MLX sulla GPU del Mac (solo Apple Silicon, previsto dal piano originale).
+- Backend MLX: kernel Metal scritto a mano (`mx.fast.metal_kernel`) che faccia tutto il
+  ciclo in un passaggio come Numba, se la versione compilata risulta limitata dalla banda.
 - Kandel e retrodiffusione nel kernel Numba.
