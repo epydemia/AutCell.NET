@@ -92,7 +92,13 @@ def activation(
 def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0: float) -> np.ndarray:
     """Soglia adattativa (§3.3)."""
     if cfg.threshold_rule == "multiplicative":
-        new = theta * (1.0 + y / cfg.spike_level - 1.0 / cfg.refractory)
+        if cfg.threshold_rate == 1.0:
+            new = theta * (1.0 + y / cfg.spike_level - 1.0 / cfg.refractory)
+        else:
+            new = theta * (1.0 + cfg.threshold_rate * (y / cfg.spike_level - 1.0 / cfg.refractory))
+        if cfg.threshold_leak > 0.0:
+            lt = np.log(np.maximum(new, cfg.theta_min, dtype=np.float32).astype(np.float64))
+            new = np.exp(lt - cfg.threshold_leak * (lt - np.log(theta0)))
     else:
         new = theta + cfg.threshold_step * y - (theta - theta0) / cfg.refractory
     return np.maximum(new, cfg.theta_min).astype(np.float32)

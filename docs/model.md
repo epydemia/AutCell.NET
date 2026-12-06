@@ -132,6 +132,29 @@ quel valore (0,3 con `pr = 3`).
 `θ_min` (default 10⁻³) corregge un difetto dell'originale: con l'arrotondamento a
 interi la soglia poteva arrivare a 0 e restarci per sempre.
 
+**La soglia come memoria.** In logaritmo la regola è
+`log θ ← log θ + log(1 + y / y_spike − 1 / pr)`: a ogni ciclo `log θ` somma di quanto
+l'attività è stata sopra o sotto il riferimento `y_spike / pr`. Non c'è una perdita
+propria (il richiamo viene solo dal fatto che una θ più alta abbassa y), quindi è quasi
+un **integratore** dell'attività passata del neurone. Nella prova 20 un lettore lineare
+sulle sole soglie decodifica la memoria lunga (centinaia di cicli) quanto un lettore
+sull'attività. Due parametri (dicembre 2026, esperimento 22) permettono di manipolarla:
+
+```
+θ ← θ · (1 + η · (y / y_spike − 1 / pr))                 threshold_rate η (default 1)
+log θ ← log θ − λ · (log θ − log θ₀)                      threshold_leak λ (default 0)
+```
+
+η è la velocità dell'integratore; λ è una perdita che riporta la soglia verso `θ₀` e
+le fa dimenticare il passato in circa `1/λ` cicli. Con i default il risultato è
+identico bit per bit alla regola originale; valgono solo con la regola moltiplicativa,
+e λ > 0 richiede `θ₀ > 0`.
+
+L'esperimento 22 ha mostrato che la soglia è **uno dei due** magazzini della memoria lunga:
+se la si fa dimenticare (λ 1/20) la memoria la tengono i pesi di Hebb (§4), e solo
+togliendo entrambi la memoria su centinaia di cicli sparisce. η 2 porta le reti al caos;
+η 0,5 tiene la memoria breve e allunga quella lunga.
+
 Alternativa **additiva** (`threshold_rule = "additive"`):
 `θ ← θ + α·y − (θ − θ₀) / pr`, che rilassa verso `θ₀` invece di imporre
 un'attività media. È stata aggiunta perché la regola moltiplicativa è un termostato
@@ -352,6 +375,82 @@ non riallineati) una differenza discreta restava per sempre: la stima esplodeva 
 modalità frequenza e con la retrodiffusione (circa +12 per ciclo invece di +3). La
 versione corretta è del 3 dicembre 2026.
 
+### 7.2 Compiti e lettore lineare
+
+Tutti i punteggi dei compiti (memory capacity, compiti non lineari, compiti lunghi; codice
+in `autcell/analysis/memory.py`, `tasks.py` e `long_tasks.py`) usano lo stesso schema,
+quello del *reservoir computing*. La rete non viene addestrata a fare il compito: si
+misura quanta informazione utile c'è nel suo stato, con il decodificatore più semplice
+possibile.
+
+**1. Ingresso.** Il segnale del compito (rumore bianco, clic, simboli, battiti) entra
+come corrente esterna (§3.5) in uno o più gruppi di neuroni scelti a caso e disgiunti:
+il 20% per il rumore bianco, il 5–10% per ogni canale di eventi.
+
+**2. Cosa legge il lettore.** Solo l'**attività** `y(t)` (§3.2) di un insieme fisso di
+neuroni scelti a caso. Non legge soglie, pesi, membrane né il segnale d'ingresso.
+- Compiti lunghi (prova 20 in poi): 500 neuroni **che non ricevono nessun ingresso**.
+  Il lettore non può "vedere" lo stimolo arrivare: tutto quello che sa si è propagato
+  attraverso la rete.
+- Compiti brevi (memory capacity, QC, XC, NARMA-10; prove 11–21): 1.000 neuroni scelti
+  fra **tutti**, quindi circa il 20% riceve direttamente l'ingresso. È la scelta più
+  comune nel reservoir computing, ma va tenuta presente: quei neuroni portano
+  l'ingresso del ciclo corrente e, con la membrana lenta (α < 1), un po' del suo
+  passato recente, senza bisogno della rete.
+
+**3. Cosa calcola.** Una combinazione lineare dello stato al ciclo `t`:
+
+```
+stima_k(t) = Σ_j  w_kj · ŷ_j(t)  +  b_k
+```
+
+dove `ŷ_j` è l'attività del neurone j standardizzata (media 0 e deviazione 1, calcolate
+sul tratto di allenamento; i neuroni costanti sono scartati). C'è un'uscita `k` per
+ogni bersaglio:
+- memory capacity: `u(t − k)` per ogni ritardo k;
+- memoria di lavoro: un'uscita per simbolo, e la risposta è il simbolo con la stima più
+  alta;
+- ritmo: seno e coseno della fase, e la fase stimata è `atan2(seno, coseno)`;
+- accumulo: la differenza destra − sinistra dei clic negli ultimi W cicli;
+- contesto: 0 o 1 secondo il regime.
+
+Il lettore **non ha memoria propria**: usa solo lo stato di adesso. Se a 500 cicli da un
+simbolo indovina il simbolo, l'informazione è nello stato attuale della rete.
+
+**4. Come si trovano i pesi.** Con la regressione ridge (minimi quadrati con un piccolo
+freno sui pesi grandi):
+
+```
+w = (Xᵀ X + λ·N·I)⁻¹ Xᵀ (Y − Ȳ),     λ = 10⁻⁴
+```
+
+con X gli stati standardizzati e Y i bersagli nel tratto di **allenamento**: il primo
+70% del run, scartato il transitorio iniziale (500–2.000 cicli). Il freno evita che i
+pesi si adattino al rumore quando i neuroni sono molti e correlati.
+
+**5. Come si misura.** I pesi restano fissi e il lettore si prova sul restante **30%**,
+che non ha mai visto:
+- r² per i bersagli continui (memory capacity, accumulo; MC = somma degli r² sui
+  ritardi);
+- accuratezza bilanciata per le classi (memoria di lavoro, contesto): la media delle
+  accuratezze delle singole classi, così il caso vale 1/K anche con classi sbilanciate;
+- aggancio di fase `R = |media(e^{iΔφ})|` per il ritmo (1 perfetto, 0 nessuna
+  informazione).
+
+**6. Il controllo del caso.** Per i compiti lunghi lo stesso lettore è allenato e
+provato sugli stati spostati di mezzo run rispetto ai bersagli. Con la stessa
+struttura statistica ma nessun legame causale, deve dare il livello del caso, e lo dà:
+r² ≤ 0,02, accuratezze 0,24–0,26 con 4 classi e 0,48–0,53 con 2.
+
+**Cosa dimostra e cosa no.**
+- Un punteggio alto dimostra che lo stato attuale della rete **contiene**
+  un'informazione sul passato, leggibile linearmente. Dove sta fisicamente si scopre
+  con altri lettori: nella prova 20 un lettore uguale sulle sole soglie θ (§3.3) trova
+  la stessa memoria lunga dell'attività.
+- **Non** dimostra che la rete usi quell'informazione: il lettore è esterno e allenato
+  da noi. Una rete che usa da sé ciò che ricorda richiede un apprendimento interno (la
+  proposta [a tre fattori](proposte/2026-12-05-tre-fattori.md)).
+
 ---
 
 ## 8. Parametri
@@ -375,6 +474,8 @@ versione corretta è del 3 dicembre 2026.
 | | `spike_level` | 0,9 | 0,9 | |
 | | `theta_min` | — | 0,001 | |
 | | `threshold_step` | — | 0,1 | `α`, solo regola additiva |
+| | `threshold_rate` | — | 1 | η, velocità della soglia moltiplicativa (§3.3) |
+| | `threshold_leak` | — | 0 | λ, perdita della soglia verso θ₀ (§3.3) |
 | | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
 | | `membrane_alpha` | — | 1,0 | `α_m` in (0, 1], 1 = senza memoria |
 | `apoptosis` | `cycles` | `cla` | 50 | 0 = disattivata |

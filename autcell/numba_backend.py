@@ -62,7 +62,7 @@ if numba is not None:
     def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
-              ext, has_ext, alpha_arr, het):
+              ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -112,7 +112,13 @@ if numba is not None:
                         y = 0.5 * (1.0 + math.tanh(0.5 * (V - th) / slope))
                         v[i, j, k] = V
                         if mult:
-                            th = th * (1.0 + y / spike - 1.0 / refr)
+                            if th_rate == 1.0:
+                                th = th * (1.0 + y / spike - 1.0 / refr)
+                            else:
+                                th = th * (1.0 + th_rate * (y / spike - 1.0 / refr))
+                            if th_leak > 0.0:
+                                lt = math.log(max(th, theta_min))
+                                th = math.exp(lt - th_leak * (lt - log_theta0))
                         else:
                             th = th + th_step * y - (th - theta0) / refr
                         if th < theta_min:
@@ -210,6 +216,8 @@ class NumbaStepper:
               float(cfg.init.theta0), float(nc.fm_active_level), int(ac.cycles), float(ac.net_level),
               float(ac.theta_level), hebb_on, float(pc.hebb.rate * pc.hebb.every),
               float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign),
-              ext, ext is not self._no_ext, self.alpha, sim.alpha is not None)
+              ext, ext is not self._no_ext, self.alpha, sim.alpha is not None,
+              float(nc.threshold_rate), float(nc.threshold_leak),
+              math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

@@ -77,6 +77,10 @@ class NeuronConfig:
     spike_level: float = 0.9
     theta_min: float = 1e-3
     threshold_step: float = 0.1
+    # Soglia moltiplicativa: velocità η dell'integratore (1 = originale) e perdita λ verso
+    # init.theta0 in scala logaritmica (0 = nessuna perdita; la soglia dimentica in ~1/λ cicli).
+    threshold_rate: float = 1.0
+    threshold_leak: float = 0.0
     fm_active_level: float = 0.1
     membrane_alpha: float = 1.0
     # α eterogeneo: se 0 < membrane_alpha_min < membrane_alpha, ogni neurone ha un suo α
@@ -106,6 +110,12 @@ class NeuronConfig:
             raise ConfigError("neuron.spike_level deve essere > 0")
         if self.theta_min < 0:
             raise ConfigError("neuron.theta_min deve essere >= 0")
+        if self.threshold_rate <= 0:
+            raise ConfigError("neuron.threshold_rate deve essere > 0")
+        if not 0 <= self.threshold_leak < 1:
+            raise ConfigError("neuron.threshold_leak deve essere in [0, 1)")
+        if self.threshold_rule != "multiplicative" and (self.threshold_rate != 1.0 or self.threshold_leak != 0.0):
+            raise ConfigError("neuron.threshold_rate e threshold_leak valgono solo con threshold_rule = 'multiplicative'")
         if not 0 < self.membrane_alpha <= 1:
             raise ConfigError("neuron.membrane_alpha deve essere in (0, 1] (1 = membrana senza memoria)")
         if not 0 <= self.membrane_alpha_min <= self.membrane_alpha:
@@ -212,6 +222,8 @@ class Config:
         self.grid.validate()
         self.init.validate()
         self.neuron.validate()
+        if self.neuron.threshold_leak > 0 and self.init.theta0 <= 0:
+            raise ConfigError("neuron.threshold_leak > 0 richiede init.theta0 > 0 (la perdita tira log θ verso log θ0)")
         self.apoptosis.validate()
         self.plasticity.validate()
         self.run.validate(self.grid.shape)

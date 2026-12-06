@@ -16,7 +16,7 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–20 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–21 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
@@ -56,13 +56,17 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
    eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
    cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
-   utili.
-8. **La memoria lunga sta nei singoli neuroni, non nei pesi né nella sincronia** (esp. 20).
+   utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
+   parametri attuali il conflitto è duro.
+8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
    eterogenee contribuisce anche la membrana lenta. Era un ingrediente del modello
    originale di cui non conoscevamo il ruolo, e nel cervello ha analoghi (adattamento
    della frequenza di scarica, plasticità intrinseca).
+   **Corretto dalla prova 22**: la soglia non è l'unico magazzino. Se la si fa dimenticare,
+   la memoria la tengono i pesi di Hebb; togliendo entrambi va al caso. Sono due magazzini
+   ridondanti, e il controllo della prova 20 (pesi fermi, soglia intatta) non poteva vederlo.
 9. **La risposta alla domanda di fondo, per ora, è no** (esp. 14, 18–20). Le reti più brave
    nei compiti, brevi o lunghi, non hanno un EEG da cervello reale, e spingere verso l'EEG
    peggiora i compiti. L'EEG compare solo quando l'ingresso è già sincrono: un talamo
@@ -353,6 +357,50 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
   adattiva è un meccanismo di memoria da documentare nel modello. Per l'EEG servono
   coordinazione tra parti lontane o una struttura che la permetta (ritardi, moduli).
 
+### 21. GA sulla batteria completa
+- **Obiettivo**: una rete brava insieme nei compiti brevi e in quelli lunghi, con l'EEG
+  misurato come conseguenza.
+- **Perché**: la prova 20 aveva mostrato che il GA della prova 18, guardando solo i compiti
+  brevi, aveva scartato l'α eterogeneo, il migliore sui lunghi.
+- **Risultato** (6 generazioni, 64 reti, più una conferma su 4 semi con i run lunghi):
+  - il GA migliora la rete tipica (0,41 → 0,70) ma non la migliore: il suo vincitore, su 4
+    semi, è dietro alla α 0,1–1 della prova 20 (0,748 contro 0,766). Il vantaggio su 2 semi
+    era rumore;
+  - nessuna rete ha insieme brevi e lunghi sopra 0,8: con questi 4 geni il conflitto è duro;
+  - sorpresa: la ricetta delle prestazioni con α 0,91 invece di 1 tiene la memoria breve
+    (MC 28) e porta la memoria di lavoro a 400–700 cicli da 0,59 a 0,86;
+  - EEG ancora assente (≤ 0,14 nelle migliori; correlazione con il punteggio −0,09).
+- **Conseguenza**: il bordo breve/lungo non si sposta cercando meglio, servono ingredienti
+  nuovi. Prima la prova causale sulla soglia (22), poi i ritardi di bRain (23). Lezione di
+  metodo confermata: un vincitore su 2 semi va sempre ricontrollato su più semi e run
+  lunghi prima di adottarlo.
+
+### 22. La soglia come causa della memoria lunga
+- **Obiettivo**: capire se la soglia adattiva è la causa della memoria lunga, e non solo un
+  posto dove la si legge.
+- **Perché**: la prova 20 aveva visto la memoria nella soglia; la prova 21 aveva mostrato
+  che con i 4 geni attuali il bordo breve/lungo non si sposta, quindi servono ingredienti
+  nuovi.
+- **Come**: due parametri nuovi del modello, la velocità η e la perdita λ della soglia
+  (default identici all'originale); 2 reti × 7 condizioni × 4 semi × 3 compiti, più un
+  controllo con Hebb spento.
+- **Risultato**:
+  - la perdita fa calare la memoria a 400–700 cicli fino a λ 1/100 (0,54 → 0,32 nella rete
+    delle prestazioni), ma con λ 1/20 (soglia che dimentica in 20 cicli) la memoria torna, e
+    nella rete del GA sale a 0,89;
+  - il controllo spiega perché: con la soglia che dimentica la memoria la tengono i **pesi
+    di Hebb**. Togliendo soglia **e** Hebb va esattamente al caso (8 prove su 8). Con la
+    soglia intatta i pesi non servono. Due magazzini ridondanti;
+  - η 2 rende le reti caotiche e toglie tutta la memoria; η 0,5 tiene MC 29 e porta la
+    memoria lunga a 0,61;
+  - EEG invariato (0–0,24).
+- **Conseguenza**: la scoperta 8 va corretta (fatto sopra). η e λ diventano geni per i GA;
+  due ricette da provare sulla batteria completa (prestazioni con η 0,5, rete del GA con
+  λ 1/20). Per bRain conta che i pesi di Hebb siano un magazzino della memoria: è una
+  memoria distribuita sulla rete. Lezione di metodo: un controllo che toglie un solo
+  meccanismo non esclude un meccanismo ridondante; quando un risultato contraddice la
+  previsione, cercare il secondo magazzino prima di concludere.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -365,3 +413,5 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
    (esp. 10, 13).
 7. Prima di un GA, una mappa regolare: senza fitness da aggirare mostra com'è fatto lo
    spazio (esp. 13–14).
+8. Un controllo che toglie un solo meccanismo non esclude un secondo meccanismo ridondante:
+   quando un risultato contraddice la previsione, cercare l'altro magazzino (esp. 20, 22).
