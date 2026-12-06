@@ -392,7 +392,8 @@ versione corretta è del 3 dicembre 2026.
 
 Tutti i punteggi dei compiti (memory capacity, compiti non lineari, compiti lunghi; codice
 in `autcell/analysis/memory.py`, `tasks.py` e `long_tasks.py`) usano lo stesso schema,
-quello del *reservoir computing*. La rete non viene addestrata a fare il compito: si
+quello del *reservoir computing* (Jaeger 2001; Maass, Natschläger e Markram 2002; vedi
+§11). La rete non viene addestrata a fare il compito: si
 misura quanta informazione utile c'è nel suo stato, con il decodificatore più semplice
 possibile.
 
@@ -558,3 +559,46 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
+
+## 11. Riferimenti
+
+Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale AutCell
+(§9); le proposte hanno i loro riferimenti nei rispettivi file in `proposte/`.
+
+**Reservoir computing: rete fissa, solo il lettore lineare allenato (§7.2)**
+- H. Jaeger (2001), *The "echo state" approach to analysing and training recurrent
+  neural networks*, GMD Report 148, German National Research Center for Information
+  Technology. Le echo state network.
+- W. Maass, T. Natschläger, H. Markram (2002), *Real-time computing without stable
+  states: a new framework for neural computation based on perturbations*, Neural
+  Computation 14(11): 2531–2560. La liquid state machine: la stessa idea con neuroni a
+  impulsi, come modello di circuito corticale; è la più vicina ad AutCell.
+- M. Lukoševičius, H. Jaeger (2009), *Reservoir computing approaches to recurrent neural
+  network training*, Computer Science Review 3(3): 127–149. Rassegna.
+- M. Lukoševičius (2012), *A practical guide to applying echo state networks*, in
+  G. Montavon, G. B. Orr, K.-R. Müller (a cura di), Neural Networks: Tricks of the Trade,
+  2ª ed., LNCS 7700, Springer, pp. 659–686. La ricetta che seguiamo: stati normalizzati,
+  regressione ridge, test su un tratto di tempo successivo a quello di allenamento.
+
+**Misure**
+- H. Jaeger (2002), *Short term memory in echo state networks*, GMD Report 152.
+  Definizione della memory capacity (MC, §7.2).
+- A. F. Atiya, A. G. Parlos (2000), *New results on recurrent network training: unifying
+  the algorithms and accelerating convergence*, IEEE Transactions on Neural Networks
+  11(3): 697–709. Il compito NARMA.
+- N. Bertschinger, T. Natschläger (2004), *Real-time computation at the edge of chaos in
+  recurrent neural networks*, Neural Computation 16(7): 1413–1436. Il calcolo migliore
+  al bordo del caos (scoperta 3 del diario).
+- A. E. Hoerl, R. W. Kennard (1970), *Ridge regression: biased estimation for
+  nonorthogonal problems*, Technometrics 12(1): 55–67. La regressione ridge del lettore.
+
+**Uscita che rientra nella rete (idee per lo showcase, `showcase/IDEE.md`)**
+- H. Jaeger, H. Haas (2004), *Harnessing nonlinearity: predicting chaotic systems and
+  saving energy in wireless communication*, Science 304(5667): 78–80. Generazione di
+  segnali in anello chiuso.
+- D. Sussillo, L. F. Abbott (2009), *Generating coherent patterns of activity from
+  chaotic neural networks*, Neuron 63(4): 544–557. FORCE: lettore allenato in tempo
+  reale ad anello chiuso.
+
+Riferimenti scritti a memoria il 6 dicembre 2026: autori, titoli e riviste sono sicuri;
+volumi e pagine vanno ricontrollati prima di citarli in una pubblicazione.
