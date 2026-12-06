@@ -76,6 +76,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 22 (soglia come causa) | la memoria lunga ha **due magazzini ridondanti**: la soglia adattiva e i pesi di Hebb. Se la soglia dimentica (perdita λ 1/20) la tengono i pesi (fino a 0,89 a 400–700 cicli); togliendo entrambi va al caso. η 2 rende le reti caotiche; η 0,5 tiene MC 29 e alza la memoria lunga. L'EEG non compare |
 | esperimento 23 (bRain, ritardi) | con i ritardi di conduzione la rete genera da sola un **ritmo collettivo** (periodo 4–5 cicli, a 3 livelli χ² 0,94, MC 15); senza ritardi lo stesso intorno dà solo l'alternanza a periodo 2. È un orologio regolare, non un EEG. Indizio: a 2 livelli un fondo a raffiche sotto carico (EEG 0,52, MC 24) senza talamo |
 | esperimento 24 (bRain, ritardi e compiti) | a parità di vicini i ritardi **aiutano** (MC più alta, niente periodo 2), ma l'intorno denso di 2 livelli **peggiora tutto** rispetto a 1 livello ((S+L)/2 0,61 contro 0,71 e 0,78), soprattutto il ritmo nel silenzio e la memoria lunga. Per bRain: intorno piccolo più poche connessioni lontane con ritardo |
+| esperimento 25 (bRain, sequenze) | le reti a 1 livello ricordano l'**ordine** di 4 simboli sopra il caso (0,44–0,59 contro 0,25) ma solo agli estremi: curva a U della posizione seriale (primo e ultimo 0,55–0,90, quelli in mezzo 0,26–0,40), svanisce in 150–300 cicli. Il secondo ordine (A B A C) è troppo facile (~1 per tutte). EEG alto solo per il ritmo dei simboli. Banco di prova delle connessioni lontane con ritardo |
 
 ## Prima parte: il modello originale
 
@@ -459,6 +460,20 @@ Ma 1 livello vince sempre: (S+L)/2 0,71 contro al massimo 0,61 nella rete delle 
 0,78 contro 0,61 nella rete α, che a 2 livelli perde il ritmo nel silenzio (0,93 → 0,07) e
 parte della memoria lunga. Il fondo a raffiche sotto carico si riproduce (EEG 0,52–0,54 in
 4 run su 6) con β ≈ −2 e ampiezza dell'1%, insieme a una perdita sui compiti.
+
+### 25. bRain, le sequenze ([`2026-12-06-sequenze`](2026-12-06-sequenze/README.md))
+
+**Perché**: il punto 5 della proposta bRain chiedeva sequenze, e la batteria misurava solo
+quale simbolo è arrivato, non in che ordine; serve il riferimento delle reti a 1 livello
+prima delle connessioni lontane con ritardo.
+
+**Risultati**: due compiti nuovi (ordine di A B C D casuale; secondo ordine A B A C), le 5
+reti della baseline 3 a 16³ e α 0,1–1 a 32³, 88 run. L'ordine si ricorda sopra il caso
+(0,44–0,59 contro 0,25) con la curva a U della posizione seriale: primo e ultimo simbolo
+0,55–0,90, quelli in mezzo 0,26–0,40; il ricordo svanisce in 150–300 cicli. Classifica
+come la memoria lunga (α 0,1–1 davanti, prestazioni ultima), 32³ non migliora. Il secondo
+ordine è a ~1 per tutte: troppo facile. EEG alto solo nei run in cui lo impone il ritmo
+dei simboli.
 
 ## La baseline 2 (5 dicembre 2026)
 
