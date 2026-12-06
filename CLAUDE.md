@@ -81,7 +81,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py`: `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
-  `tests/test_mlx_batch.py`, misura sul Mac con `velocita/batch.py` (da fare).
+  `tests/test_batch.py`, misura sul Mac con `velocita/batch.py` (da fare).
+  `autcell/jax_batch.py` (branch `claude/jax`, 6 dicembre): la stessa `BatchSimulation`
+  con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
+  stessi test, parametrizzati su mlx e jax. Sulla CPU del Pi una rete 16³ fa 3,0 ms/ciclo
+  (Numba 4,9). Prova su GPU con `velocita/colab_jax.ipynb` (Colab, T4 gratuita).
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
@@ -214,8 +218,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (143
-  test sul branch `claude/mlx`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (154
+  test sul branch `claude/jax`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
   più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit

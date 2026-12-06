@@ -169,6 +169,8 @@ autcell/
   numba_backend.py  # ciclo completo in un kernel Numba (run.backend = "numba")
   mlx_backend.py    # ciclo sulla GPU dei Mac con MLX (run.backend = "mlx")
   mlx_batch.py      # più reti insieme sulla GPU (BatchSimulation)
+  jax_batch.py      # la stessa BatchSimulation con JAX (GPU Nvidia)
+  batch_common.py   # parti comuni ai backend a batch
   probes.py         # attività globale, istogrammi, elettrodi
   io.py             # checkpoint e risultati
   cli.py            # comando `autcell`

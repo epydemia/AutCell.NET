@@ -184,6 +184,41 @@ REPO=$PWD/../../.. python batch.py 32 1 2 4 8
 for i in 1 2 3 4 5 6 7 8; do NUMBA_NUM_THREADS=1 python parallelo.py numba 16 20000 & done; wait
 ```
 
+## Backend JAX (GPU Nvidia): `autcell/jax_batch.py`
+
+La stessa `BatchSimulation` di MLX, scritta con [JAX](https://github.com/jax-ml/jax) per
+le GPU Nvidia (gira anche sulla CPU, così i test si fanno sul Pi). Stessa interfaccia
+(`step`, `run`, `state`), stessi test (`tests/test_batch.py`, parametrizzati su `mlx` e
+`jax`). Differenze:
+
+- un blocco di `chunk` cicli è un `jax.lax.scan`, cioè **un'unica chiamata compilata**
+  sulla GPU (con MLX i cicli si accodano senza sincronizzare, ma restano chiamate
+  separate);
+- la GPU Nvidia ha la sua memoria, separata dalla RAM: lo stato resta sempre sulla GPU
+  (la memoria dello stato vecchio si riusa, `donate_argnums`) e torna alla CPU solo con
+  `state(b)`; per questo non c'è un backend a una rete come `MLXStepper`, che ogni ciclo
+  dà lo stato a NumPy;
+- la corrente d'ingresso si calcola con `precision=HIGHEST`, per evitare il TF32 delle
+  GPU recenti.
+
+Sulla CPU del Pi (`jax` 0.12.1, con l'esperimento 25 in corso), 16³: una rete con
+64 cicli per chiamata fa **3,0 ms/ciclo**, contro 4,9 di Numba a 1 thread e 9,1 di MLX:
+XLA fonde il ciclo meglio di MLX. Con il batch (B 4: 263 reti·cicli/s; B 16: 122) la CPU
+resta limitata dalla banda.
+
+Prova su GPU Nvidia senza averne una: il notebook
+[`colab_jax.ipynb`](esperimenti/2026-12-03-velocita/colab_jax.ipynb) (Google Colab, T4
+gratuita) scarica il branch, esegue i test sulla GPU e misura il throughput a 16³, 32³
+e 64³. Su una macchina in affitto (RunPod, Vast.ai...) basta:
+
+```
+git clone -b claude/jax https://github.com/epydemia/AutCell.NET.git && cd AutCell.NET
+pip install -e '.[dev]' 'jax[cuda12]'
+python -m pytest -q tests/test_batch.py
+cd docs/esperimenti/2026-12-03-velocita
+REPO=$PWD/../../.. python batch.py jax 16 1 4 16 64 256
+```
+
 ## Ottimizzazioni ancora possibili
 
 - Calcolare |w| medio dentro il kernel (gratis, i pesi sono già in cache).

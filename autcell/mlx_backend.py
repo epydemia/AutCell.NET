@@ -43,37 +43,7 @@ def available() -> bool:
     return mx is not None
 
 
-def unsupported(config) -> list[str]:
-    """Funzioni della configurazione che questo backend non implementa."""
-    pc = config.plasticity
-    out = []
-    if pc.kandel.enabled:
-        out.append("plasticity.kandel")
-    if pc.retro.enabled:
-        out.append("plasticity.retro")
-    return out
-
-
-def neighbor_index(topo) -> np.ndarray:
-    """G[a, n]: indice piatto del presinaptico della sinapsi a del neurone n.
-
-    Con bordi aperti le sinapsi che escono dalla griglia puntano a una cella in più,
-    sempre nulla (indice ``N`` o oltre: vedi ``_build``).
-    """
-    shape = np.array(topo.shape)
-    N = int(np.prod(shape))
-    coords = np.stack(np.unravel_index(np.arange(N), topo.shape), axis=1)   # (N, 3)
-    G = np.empty((topo.K, N), np.int64)
-    for a, d in enumerate(topo.offsets):
-        c = coords + d
-        if topo.periodic:
-            c %= shape
-            G[a] = np.ravel_multi_index(c.T, topo.shape)
-        else:
-            ok = ((c >= 0) & (c < shape)).all(axis=1)
-            c = np.where(ok[:, None], c, 0)
-            G[a] = np.where(ok, np.ravel_multi_index(c.T, topo.shape), 1 << 30)
-    return G
+from .batch_common import neighbor_index, unsupported  # noqa: E402,F401  (comuni ai backend GPU)
 
 
 def _build(P: dict, hebb_on: bool, has_ext: bool):
