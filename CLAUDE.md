@@ -84,8 +84,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `tests/test_batch.py`, misura sul Mac con `velocita/batch.py` (da fare).
   `autcell/jax_batch.py` (branch `claude/jax`, 6 dicembre): la stessa `BatchSimulation`
   con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
-  stessi test, parametrizzati su mlx e jax. Sulla CPU del Pi una rete 16³ fa 3,0 ms/ciclo
-  (Numba 4,9). Prova su GPU con `velocita/colab_jax.ipynb` (Colab, T4 gratuita).
+  stessi test, parametrizzati su mlx e jax. Sul Pi resta Numba: JAX è più veloce su un core
+  solo (16³ 3,1 contro 4,8 ms/ciclo) ma con 4 processi rende meno (600 contro 740 cicli/s).
+  Prova su GPU con `velocita/colab_jax.ipynb` (Colab, T4 gratuita).
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).

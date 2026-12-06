@@ -201,10 +201,29 @@ le GPU Nvidia (gira anche sulla CPU, così i test si fanno sul Pi). Stessa inter
 - la corrente d'ingresso si calcola con `precision=HIGHEST`, per evitare il TF32 delle
   GPU recenti.
 
-Sulla CPU del Pi (`jax` 0.12.1, con l'esperimento 25 in corso), 16³: una rete con
-64 cicli per chiamata fa **3,0 ms/ciclo**, contro 4,9 di Numba a 1 thread e 9,1 di MLX:
-XLA fonde il ciclo meglio di MLX. Con il batch (B 4: 263 reti·cicli/s; B 16: 122) la CPU
-resta limitata dalla banda.
+**Sulla CPU del Pi** (6 dicembre 2026, commit `1cde5be`, Pi libero; `jax` 0.12.1,
+`mlx[cpu]` 0.32.5, Numba 0.68.1). Script `confronto_cpu.py`, nelle condizioni di un
+compito vero: ingresso a 2 canali, 500 neuroni letti, media dei neuroni senza ingresso.
+Numba con `Simulation` + `drive_channels`, come negli esperimenti; JAX e MLX con
+`BatchSimulation.run`, 64 cicli per chiamata. ms per ciclo di rete:
+
+| configurazione | 16³ | 32³ |
+|---|---|---|
+| 1 core (`taskset -c 0`), Numba | 4,80 | 32,1 |
+| 1 core, JAX | **3,12** | **17,6** |
+| 1 core, MLX | 8,07 | 51,5 |
+| tutto il Pi, Numba 4 thread | **1,84** | **10,2** |
+| tutto il Pi, JAX (XLA usa da solo i 4 core) | 2,22 | 13,7 |
+| 4 processi Numba, uno per core | 5,2–5,9 (**~740 cicli/s**) | 34 (**~117 cicli/s**) |
+| 4 processi JAX, uno per core | 6,6–6,8 (~600 cicli/s) | 63–65 (~63 cicli/s) |
+
+Su un core solo JAX è 1,5–1,8 volte più veloce di Numba: fa tutto il blocco di cicli in
+codice compilato, mentre con Numba ogni ciclo passa da Python (corrente d'ingresso in
+NumPy, `Recorder`). Ma con tutti i core occupati, il caso degli esperimenti, il vantaggio
+sparisce: la banda di memoria condivisa limita tutti, e JAX muove più dati per ciclo
+(buffer intermedi). **Sul Pi resta Numba** (più processi × 1 thread). Una prima misura
+fatta con l'esperimento 25 in corso (JAX 11,8 ms su un core già occupato, e 3,0 ms
+lasciando a XLA tutti i core) era falsata dal carico.
 
 Prova su GPU Nvidia senza averne una: il notebook
 [`colab_jax.ipynb`](esperimenti/2026-12-03-velocita/colab_jax.ipynb) (Google Colab, T4
