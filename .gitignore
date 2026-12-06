@@ -220,3 +220,4 @@ htmlcov/
 .idea/
 .vscode/
 *.swp
+.lettori.lock
