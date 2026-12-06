@@ -78,7 +78,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   ~2× più lento di Numba lì). Sulla GPU dell'M1 (6 dicembre): da solo più lento di Numba
   a 16³ (0,48 contro 0,22 ms/ciclo), pari a 32³, ~20% più veloce da 48³; in parallelo a
   32³ 4 processi MLX ≈ 8 Numba (~1.300 cicli/s), **3 MLX + 5 Numba ~1.930 cicli/s**
-  (+50%). Tabelle in `docs/prestazioni.md`.
+  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py`: `BatchSimulation`, B reti con
+  la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
+  sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
+  `tests/test_mlx_batch.py`, misura sul Mac con `velocita/batch.py` (da fare).
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
@@ -211,7 +214,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (132
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (143
   test sul branch `claude/mlx`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
