@@ -17,9 +17,10 @@ sinapsi, quindi separa l'effetto del ritardo da quello delle sinapsi in più.
 Compiti:
 - "ordine10" (60.000 cicli): come nella prova 25, più un lettore sulla sola log θ degli
   stessi 500 neuroni (ipotesi: la posizione 1 si ricorda perché arriva su soglie riposate);
-- "terzo30" (60.000 cicli): A B C A B D ripetuta, un simbolo ogni 30 ± 10 cicli; dopo B
-  il successivo (C o D) dipende dal simbolo di **due** passi prima (caso 0,5). Il secondo
-  ordine A B A C della prova 25 era risolto dalla sola memoria di lavoro;
+- "terzo100" (60.000 cicli): A B C A B D ripetuta, un simbolo ogni 100 ± 33 cicli; dopo B
+  il successivo (C o D) dipende dal simbolo di **due** passi prima, 130–270 cicli indietro
+  (caso 0,5). Il secondo ordine A B A C della prova 25 era risolto dalla sola memoria di
+  lavoro (e in una prova rapida anche questo a passo 30);
 - la batteria della prova 24 (base 10.800, accumulo 20.000, memoria 40.000, ritmo P 60
   13.200): per vedere che cosa costano le connessioni lontane. EEG v4 solo misura.
 """
@@ -60,10 +61,13 @@ NETS = {"α 0,1–1": dict(gain=8.0, inh=0.65, alpha=1.0, ratio=0.1),
 CONDS = {"M0": (0, "distance"), "M4": (4, "distance"), "M8": (8, "distance"), "M16": (16, "distance"),
          "M8 rit. 1": (8, "unit"), "M16 rit. 1": (16, "unit")}
 SEEDS = (0, 1, 2)
-TASKS = ("ordine10", "terzo30", "base", "accumulo", "memoria", "ritmo60")
-LEN = {"ordine10": 60_000, "terzo30": 60_000, "base": 10_800, "accumulo": 20_000, "memoria": 40_000, "ritmo60": 13_200}
+TASKS = ("ordine10", "terzo100", "base", "accumulo", "memoria", "ritmo60")
+LEN = {"ordine10": 60_000, "terzo100": 60_000, "base": 10_800, "accumulo": 20_000, "memoria": 40_000, "ritmo60": 13_200}
 lunghi.length = lambda task: LEN[task]
 T0, N_READ, EEG_N, EV = 5000, 500, 5000, 0.5
+if os.environ.get("LONT_T"):   # prova rapida (a livello di modulo: con Python 3.14 i processi reimportano il modulo)
+    for _k in LEN: LEN[_k] = min(LEN[_k], int(os.environ["LONT_T"]))
+    T0 = min(T0, LEN["ordine10"] // 3)
 
 
 def make_ind(nome, cond):
@@ -79,7 +83,7 @@ def run_sequence(task, ind, seed):
     if task == "ordine10":
         Us, order, part, since = LT.sequence_order(T, rng, step=10); n_sym = 4
     else:
-        Us, nxt, cur, since, amb = LT.second_order(T, rng, pattern=(0, 1, 2, 0, 1, 3), step=30, jitter=10); n_sym = 4
+        Us, nxt, cur, since, amb = LT.second_order(T, rng, pattern=(0, 1, 2, 0, 1, 3), step=100, jitter=33); n_sym = 4
     U = np.concatenate([rng.uniform(-1, 1, (T, 1)).astype(np.float32), Us], axis=1)
     masks = LT.channel_masks(shape, (0.2,) + (0.05,) * n_sym, 0, signed=(True,) + (False,) * n_sym)
     amps = np.array((C_IN * gain,) + (EV * gain,) * n_sym, np.float32)
@@ -116,7 +120,7 @@ def run_job(j):
         b = talamo2.evaluate(dict(part="base", ind=ind, k=0.0, tau=20, mode="tutti", fb=0.0, sigma=1.0, seed=s, out=od))
         r.update({k: b[k] for k in ("mc", "qc", "xc", "narma", "lyap_carico", "bianco", "cv", "act")}, eeg=b["bianco"]["eeg"])
     else:
-        if task in ("ordine10", "terzo30"):
+        if task in ("ordine10", "terzo100"):
             sc, x, extra = run_sequence(task, ind, s)
         else:
             ga5.SIDE = 16
@@ -152,9 +156,6 @@ def line(r):
 if __name__ == "__main__":
     OUT = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    if os.environ.get("LONT_T"):   # prova rapida
-        for k in LEN: LEN[k] = min(LEN[k], int(os.environ["LONT_T"]))
-        T0 = min(T0, LEN["ordine10"] // 3)
     meta = dict(versione=versione(), hardware=hardware(nproc), backend="numba", fitness_fn="nessuna; eegscore4.py solo misura")
     path = os.path.join(OUT, "lontane.jsonl")
     done = {json.loads(l)["key"] for l in open(path)} if os.path.exists(path) else set()
