@@ -22,7 +22,7 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
     n0, n1, n2 = buf.shape[1:]
     mode = "wrap" if topo.periodic else "constant"
     padded = {}
-    for a, (d, lvl) in enumerate(zip(topo.offsets, topo.level_of)):
+    for a, (d, lvl) in enumerate(zip(topo.offsets, topo.delay_of)):
         lvl = int(lvl)
         if lvl not in padded:
             padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)

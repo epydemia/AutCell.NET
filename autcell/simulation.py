@@ -19,7 +19,7 @@ class Simulation:
     def __init__(self, config: Config, state: State | None = None):
         self.config = config.validate()
         g = config.grid
-        self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic")
+        self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic", g.delays)
         self.state = state if state is not None else init_state(config, self.topo)
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
         # α per neurone (None = uguale per tutti); dipende solo dalla configurazione

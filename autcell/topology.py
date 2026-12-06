@@ -22,13 +22,16 @@ class Topology:
     periodic: bool
     offsets: np.ndarray  # (K, 3) int
     level_of: np.ndarray  # (K,) int, distanza di Chebyshev 1..levels
+    delay_of: np.ndarray  # (K,) int, ritardo assonale in cicli (= level_of, oppure 1)
 
     @classmethod
-    def build(cls, shape: tuple[int, int, int], levels: int, periodic: bool = True) -> "Topology":
+    def build(cls, shape: tuple[int, int, int], levels: int, periodic: bool = True,
+              delays: str = "level") -> "Topology":
         r = range(-levels, levels + 1)
         offsets = np.array([d for d in itertools.product(r, r, r) if d != (0, 0, 0)], dtype=np.int64)
         level_of = np.abs(offsets).max(axis=1)
-        return cls(tuple(int(n) for n in shape), int(levels), bool(periodic), offsets, level_of)
+        delay_of = level_of.copy() if delays == "level" else np.ones_like(level_of)
+        return cls(tuple(int(n) for n in shape), int(levels), bool(periodic), offsets, level_of, delay_of)
 
     @property
     def K(self) -> int:

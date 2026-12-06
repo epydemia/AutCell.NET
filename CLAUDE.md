@@ -121,9 +121,13 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   η 2 → caos; η 0,5 → MC 29 e memoria lunga 0,61 nella rete delle prestazioni.
 - **Lettore** dei compiti spiegato in `docs/model.md` §7.2. Compiti brevi: 1.000 neuroni
   fra tutti (~20% riceve l'ingresso); compiti lunghi: 500 senza ingresso.
-- **Ritardi assonali**: esistono già (`docs/model.md` §2, un ciclo per livello) ma tutti
-  gli esperimenti fino al 21 usano `grid.levels = 1`, quindi ritardo 1 ovunque. bRain =
-  alzare i livelli (branch `claude/brain-ritardi`, opzione `grid.delays`).
+- **Ritardi assonali** (esp. 23, `docs/esperimenti/2026-12-06-ritardi/`): esistono da
+  sempre (`docs/model.md` §2, un ciclo per livello); fino al 21 tutti con `grid.levels = 1`.
+  Opzione `grid.delays` ('level' o 'unit' = ritardo 1 per tutti). Guadagno da ricalibrare
+  g·√(26/K)·c. Senza ritardi un intorno grande dà l'alternanza a periodo 2; con i ritardi
+  un ritmo collettivo proprio di periodo 4–5 cicli (χ² 0,94 a 3 livelli, MC 15), regolare,
+  non un EEG. Indizio: 2 livelli con ritardi c 2, fondo a raffiche sotto carico (EEG 0,52,
+  MC 24) senza talamo. Velocità: 7 / 25 / 73 ms/ciclo a 1 / 2 / 3 livelli (Pi carico).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi; poi moduli, apoptosi, tre fattori, apprendimento motorio,
