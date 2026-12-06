@@ -32,9 +32,9 @@ def _sim(backend, levels, delays, n=40):
     return sim.state.theta.copy(), sim.state.last_activity.copy()
 
 
-@pytest.mark.parametrize("backend", ["numpy", "numba"])
+@pytest.mark.parametrize("backend", ["numpy", "numba", "mlx"])
 def test_one_level_unit_equals_level(backend):
-    if backend == "numba": pytest.importorskip("numba")
+    if backend != "numpy": pytest.importorskip(backend)
     a, b = _sim(backend, 1, "level"), _sim(backend, 1, "unit")
     assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
 
@@ -45,6 +45,13 @@ def test_two_levels_unit_differs_and_backends_agree():
     assert not np.allclose(lv[1], un[1])
     nb = _sim("numba", 2, "unit")
     assert np.allclose(un[1], nb[1], atol=1e-4) and np.allclose(un[0], nb[0], rtol=1e-3, atol=1e-5)
+
+
+def test_mlx_agrees_with_numpy_two_levels():
+    pytest.importorskip("mlx")
+    for delays in ("level", "unit"):
+        a, b = _sim("numpy", 2, delays), _sim("mlx", 2, delays)
+        assert np.allclose(a[1], b[1], atol=1e-4) and np.allclose(a[0], b[0], rtol=1e-3, atol=1e-5)
 
 
 def test_validation():

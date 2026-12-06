@@ -106,6 +106,9 @@ autcell lyapunov configs/autcell2002.toml           # esponente di Lyapunov (cao
 Con il backend Numba il primo run impiega qualche secondo in più: compila le funzioni (poi
 restano in cache).
 
+Sui Mac Apple Silicon c'è anche il backend `mlx`, sulla GPU (`pip install -e '.[gpu]'`,
+poi `--set run.backend=mlx`): conviene per le reti grandi, vedi `docs/prestazioni.md`.
+
 ### Visualizzatore 3D in tempo reale
 
 ```bash
@@ -164,6 +167,7 @@ autcell/
   plasticity/       # hebb.py, kandel.py, retro.py, apply.py
   simulation.py     # ciclo principale (riferimento NumPy)
   numba_backend.py  # ciclo completo in un kernel Numba (run.backend = "numba")
+  mlx_backend.py    # ciclo sulla GPU dei Mac con MLX (run.backend = "mlx")
   probes.py         # attività globale, istogrammi, elettrodi
   io.py             # checkpoint e risultati
   cli.py            # comando `autcell`

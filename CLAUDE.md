@@ -73,6 +73,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - **Velocità** (in master, PR #2): backend
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
+  Backend MLX per la GPU del Mac (`run.backend = "mlx"`, `autcell/mlx_backend.py`,
+  branch `claude/mlx`, 6 dicembre): testato contro NumPy sulla CPU del Pi (`mlx[cpu]`,
+  ~2× più lento di Numba lì); velocità sulla GPU dell'M1 ancora da misurare con
+  `docs/esperimenti/2026-12-03-velocita/bench.py mlx`.
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).

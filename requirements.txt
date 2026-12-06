@@ -5,6 +5,7 @@
 
 numpy>=1.26        # unica dipendenza obbligatoria del modello
 numba>=0.60        # backend veloce (run.backend = "numba"), 5–7 volte più veloce; usato da esperimenti e visualizzatore
+mlx>=0.20; sys_platform == "darwin" and platform_machine == "arm64"   # backend sulla GPU dei Mac Apple Silicon (run.backend = "mlx")
 matplotlib>=3.8    # grafici degli script in docs/esperimenti/
 pytest>=8          # test
 

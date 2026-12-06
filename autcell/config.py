@@ -196,8 +196,8 @@ class RunConfig:
             raise ConfigError("run.histogram_every deve essere >= 0 (0 = mai)")
         if self.weight_stats_every < 1:
             raise ConfigError("run.weight_stats_every deve essere >= 1")
-        if self.backend not in ("numpy", "numba"):
-            raise ConfigError("run.backend deve essere 'numpy' o 'numba'")
+        if self.backend not in ("numpy", "numba", "mlx"):
+            raise ConfigError("run.backend deve essere 'numpy', 'numba' o 'mlx'")
         electrodes = []
         for e in self.electrodes:
             if len(e) != 3:
