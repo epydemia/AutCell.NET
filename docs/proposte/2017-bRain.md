@@ -28,9 +28,12 @@ Qui sotto un riassunto delle idee e di cosa c'entrano con AutCell.NET (dicembre 
 
 ## Rapporto con AutCell.NET (dicembre 2026)
 
-- Punto 5: AutCell.NET ha `grid.levels` (raggio dell'intorno) ma nessun ritardo: tutti i
-  contributi arrivano nel ciclo successivo. È il candidato più diretto da provare, perché
-  è un meccanismo di memoria (capacità di memoria, compiti) e potrebbe dare ritmi propri.
+- Punto 5: i ritardi per livello c'erano già (`docs/model.md` §2), ma tutti gli
+  esperimenti fino al 22 usavano 1 livello, quindi ritardo 1 ovunque (correzione del
+  6 dicembre: prima qui era scritto che i ritardi mancavano). Con 2–3 livelli la rete genera
+  ritmi propri, regolari come un orologio ([esperimento 23](../esperimenti/2026-12-06-ritardi/README.md));
+  l'effetto sui compiti è l'esperimento 24. Lo scopo originale, memorizzare sequenze, non
+  è ancora stato misurato con un compito apposta.
 - Punto 1: la svolta dell'[esperimento 14](../esperimenti/2026-12-04-carico/README.md)
   (premiare le reti che eseguono meglio i compiti) va in questa direzione; mancano il costo
   per sinapsi/neurone e l'esaurimento delle prede (un curriculum automatico).
