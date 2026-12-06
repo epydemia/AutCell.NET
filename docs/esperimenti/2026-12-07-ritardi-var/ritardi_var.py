@@ -34,7 +34,7 @@ Compiti:
 - la batteria della prova 24 (base 10.800, accumulo 20.000, memoria 40.000, ritmo P 60
   13.200): per vedere che cosa costano le connessioni lontane. EEG v4 solo misura.
 """
-import os, sys, json, time
+import os, sys, json, time, fcntl
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("NUMBA_NUM_THREADS", "1")
 import numpy as np
 from multiprocessing import Pool
@@ -118,10 +118,16 @@ def run_sequence(task, ind, seed):
         if task == "ordine10":
             return LT.score_sequence_order(S, order, part, since, T0)
         return LT.score_second_order(S, nxt, since, amb, T0)
-    sc = score(states)
-    sc["controllo"] = score(np.roll(states, T // 2, axis=0))
-    sc["soglia"] = score(np.log(np.maximum(th, 1e-12)))
     extra = dict(alive=float(sim.state.alive.mean()), frozen=float((states[T0:].std(axis=0) < 1e-6).mean()))
+    # i lettori ridge su 60.000 × 500 stati usano ~0,7 GB: uno alla volta tra i processi
+    # (il Pi ha 3,7 GB e nessuno swap), con un lucchetto su file; risultati identici
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".lettori.lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        sc = score(states)
+        sc["controllo"] = score(np.roll(states, T // 2, axis=0))
+        del states
+        np.log(np.maximum(th, 1e-12, out=th), out=th)
+        sc["soglia"] = score(th)
     return sc, mq[-EEG_N:].astype(float), extra
 
 
