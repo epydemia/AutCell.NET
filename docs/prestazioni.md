@@ -110,11 +110,37 @@ dei ritardi. Tutto in `float32` (Metal non ha `float64`).
   16³ 10,3 ms/ciclo contro 4,9 di Numba e 13,4 di NumPy; 32³ 62 contro 33 e 104. Più
   veloce di NumPy, circa due volte più lento di Numba (che fa tutto in un solo
   passaggio sulla memoria). Sul Pi resta Numba.
-- **Sulla GPU dell'M1**: da misurare. Atteso: guadagno sulle reti grandi (48³ e oltre);
-  a 16³ il costo fisso di ogni ciclo (lancio dei kernel, sincronizzazione per leggere
-  l'attività) è dello stesso ordine del ciclo Numba (0,21 ms). Con più simulazioni in
-  parallelo i processi si dividono la stessa GPU: per il GA a 16³ resta probabilmente
-  meglio Numba con 8 processi.
+- **Sulla GPU dell'M1** (misurato il 6 dicembre 2026, commit `13c9afa`, branch
+  `claude/mlx`; Mac M1 dell'elenco in `CLAUDE.md`, MLX 0,32.5; tutti i 132 test passano
+  anche sulla GPU). Una simulazione alla volta, ricetta della membrana,
+  `weight_stats_every = 100`, ms/ciclo:
+
+  | lato | NumPy | Numba 4 thread | MLX (GPU) |
+  |---|---|---|---|
+  | 16³ | 0,71 | **0,22** | 0,48 |
+  | 32³ | 6,46 | **1,11** | 1,22 |
+  | 48³ | 23,0 | 3,84 | **3,08** |
+  | 64³ | 55,2 | 8,48 | **6,77** |
+
+  A 16³ pesa il costo fisso di ogni ciclo (lancio dei kernel, sincronizzazione): MLX è
+  due volte più lento di Numba. A 32³ sono pari, da 48³ MLX guadagna circa il 20%.
+
+  **Più processi in parallelo** a 32³ (`parallelo.py`, 3.000 cicli per processo;
+  throughput = somma di 1000/ms dei processi):
+
+  | configurazione | cicli/s totali |
+  |---|---|
+  | Numba, 1 processo × 4 thread | ~800 |
+  | MLX, 2 processi | ~1.160 |
+  | Numba, 8 processi × 1 thread | ~1.270 |
+  | MLX, 4 processi | ~1.320 |
+  | **3 processi MLX + 5 processi Numba × 1 thread** | **~1.930** |
+
+  Da sola la GPU vale circa quanto gli 8 core con Numba; il guadagno vero viene dall'usarle
+  **insieme** (+50% rispetto al miglior GA finora). Per sfruttarlo i lavoratori del GA
+  devono poter usare backend diversi. Attenzione: MLX (float32) e Numba non sono identici
+  bit per bit, solo statisticamente: valutare ogni individuo sempre con lo stesso backend,
+  o accettare la differenza esplicitamente.
 
 Misura sul Mac:
 
