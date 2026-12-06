@@ -24,9 +24,13 @@ conseguenza da controllare, non l'obiettivo da ottimizzare.
   contesto) vincono invece le reti con α diverso per ogni neurone: la memoria lunga sta
   nelle variabili lente dei singoli neuroni (soglia adattiva, membrana), non nei pesi.
   Neanche qui l'EEG compare come conseguenza.
-- **Prossimi passi proposti**: ritardi di conduzione ([bRain](docs/proposte/2017-bRain.md)) e
-  apprendimento per tentativi ed errori senza back-propagation
-  ([regola a tre fattori](docs/proposte/2026-12-05-tre-fattori.md)).
+- **Breve e lungo insieme non si ottengono** con i parametri attuali: un algoritmo genetico
+  che premia entrambi non trova niente di meglio delle reti già note. Un buon compromesso è
+  la ricetta del primo punto con una membrana appena più lenta (α 0,91).
+- **Prossimi passi** ([piano](docs/proposte/2026-12-05-piano.md)): verificare che la soglia
+  sia la causa della memoria lunga, poi i ritardi di conduzione
+  ([bRain](docs/proposte/2017-bRain.md)) e l'apprendimento per tentativi ed errori senza
+  back-propagation ([regola a tre fattori](docs/proposte/2026-12-05-tre-fattori.md)).
 
 Tutti gli esperimenti, con dati, script e grafici, sono in
 [`docs/esperimenti/`](docs/esperimenti/README.md) (sintesi e "baseline 2"); il filo del

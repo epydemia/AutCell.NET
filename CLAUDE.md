@@ -104,13 +104,28 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   ricetta della baseline 2 (MC 29). La memoria lunga sta nella soglia adattiva (regola
   moltiplicativa = quasi un integratore) e nella membrana, non nei pesi. L'EEG non compare.
   I prossimi GA dovrebbero premiare insieme compiti brevi e lunghi.
+- **GA sulla batteria completa** (esp. 21, `docs/esperimenti/2026-12-05-ga-batteria/`,
+  fitness (brevi + lunghi)/2): il GA non supera la α 0,1–1 della prova 20 (conferma su 4
+  semi, run lunghi: 0,766); conflitto breve/lungo duro con i 4 geni attuali. Ricetta
+  utile: prestazioni con **α 0,91** (MC 28, memoria di lavoro 0,86 a 400–700 cicli).
+- **Lettore** dei compiti spiegato in `docs/model.md` §7.2. Compiti brevi: 1.000 neuroni
+  fra tutti (~20% riceve l'ingresso); compiti lunghi: 500 senza ingresso.
+- **Ritardi assonali**: esistono già (`docs/model.md` §2, un ciclo per livello) ma tutti
+  gli esperimenti fino al 21 usano `grid.levels = 1`, quindi ritardo 1 ovunque. bRain =
+  alzare i livelli (branch `claude/brain-ritardi`, opzione `grid.delays`).
+- **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
+  (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
+  esp. 23 bRain ritardi; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
   standard (Server-Sent Events + POST per i comandi), neuroni luminosi secondo l'attività.
 
 ## Prossimi passi proposti
 
-- **Dopo l'esp. 19 (più attuale della lista sotto)**: serve una sorgente **interna** di
+- **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
+  segue).
+- **Dopo l'esp. 19**: serve una sorgente **interna** di
   fluttuazioni lente correlate, perché con un talamo esterno l'EEG copia l'ingresso.
   Candidate: ritardi di conduzione dipendenti dalla distanza (proposta bRain, modifica del
   modello) oppure un anello talamo–corteccia con un punto di lavoro fisso al posto della
