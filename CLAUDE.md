@@ -78,7 +78,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   ~2× più lento di Numba lì). Sulla GPU dell'M1 (6 dicembre): da solo più lento di Numba
   a 16³ (0,48 contro 0,22 ms/ciclo), pari a 32³, ~20% più veloce da 48³; in parallelo a
   32³ 4 processi MLX ≈ 8 Numba (~1.300 cicli/s), **3 MLX + 5 Numba ~1.930 cicli/s**
-  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (branch `claude/mlx`): `BatchSimulation`, B reti con
+  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (in master, PR #26): `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
   `tests/test_mlx_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
