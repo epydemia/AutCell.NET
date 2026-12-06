@@ -440,6 +440,26 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
   metodo: la scala di un parametro va controllata sui primi run e allargata subito se non
   arriva alla zona interessante, prima di spendere ore sulle strutture più costose.
 
+### 24. bRain, secondo passo: i ritardi e i compiti
+- **Obiettivo**: capire se i ritardi di conduzione aiutano o danneggiano i compiti brevi e
+  lunghi. Dal 6 dicembre le capacità sono l'obiettivo, l'EEG un obiettivo secondario.
+- **Perché**: la prova 23 aveva misurato ritmi e memoria breve, non la batteria completa;
+  prima di costruire bRain sui ritardi bisogna sapere che cosa costano.
+- **Come**: le due reti di riferimento della baseline 3 (prestazioni e α 0,1–1), 1 livello
+  contro 2 livelli con e senza ritardi, c = 1–3, 2 semi, batteria della prova 21 (144 run).
+- **Risultato**:
+  - a parità di vicini i ritardi **aiutano**: più memoria breve (MC 21–25 contro 9–14) e
+    nessuna alternanza a periodo 2, che senza ritardi azzera i compiti (punteggio 0,19);
+  - ma **1 livello vince sempre**: il migliore dei 2 livelli fa 0,61 contro 0,71
+    (prestazioni) e 0,61 contro 0,78 (α 0,1–1);
+  - il danno più grande è il ritmo nel silenzio (0,93 → 0,05–0,08 nella rete α) e la
+    memoria lunga: con 124 vicini le differenze tra neuroni si diluiscono;
+  - il fondo a raffiche sotto carico si riproduce (EEG 0,52–0,54, 4 run su 6), con la
+    stessa firma (β ≈ −2, ampiezza 1%) e con una perdita sui compiti.
+- **Conseguenza**: i ritardi non sono un costo, l'intorno denso grande sì. Per bRain:
+  intorno locale piccolo più **poche connessioni lontane con ritardo** (anticipare la
+  fase B del piano), con il compito di sequenze come banco di prova.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

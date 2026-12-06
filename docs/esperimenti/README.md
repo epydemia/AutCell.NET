@@ -75,6 +75,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 21 (GA sulla batteria completa) | premiando insieme brevi e lunghi il GA **non supera** la rete α 0,1–1 della prova 20: il conflitto breve/lungo è duro con questi geni. Scoperta: la ricetta delle prestazioni con **α 0,91** tiene quasi tutta la memoria breve (MC 28) e porta la memoria di lavoro a 700 cicli da 0,59 a 0,86. L'EEG non compare |
 | esperimento 22 (soglia come causa) | la memoria lunga ha **due magazzini ridondanti**: la soglia adattiva e i pesi di Hebb. Se la soglia dimentica (perdita λ 1/20) la tengono i pesi (fino a 0,89 a 400–700 cicli); togliendo entrambi va al caso. η 2 rende le reti caotiche; η 0,5 tiene MC 29 e alza la memoria lunga. L'EEG non compare |
 | esperimento 23 (bRain, ritardi) | con i ritardi di conduzione la rete genera da sola un **ritmo collettivo** (periodo 4–5 cicli, a 3 livelli χ² 0,94, MC 15); senza ritardi lo stesso intorno dà solo l'alternanza a periodo 2. È un orologio regolare, non un EEG. Indizio: a 2 livelli un fondo a raffiche sotto carico (EEG 0,52, MC 24) senza talamo |
+| esperimento 24 (bRain, ritardi e compiti) | a parità di vicini i ritardi **aiutano** (MC più alta, niente periodo 2), ma l'intorno denso di 2 livelli **peggiora tutto** rispetto a 1 livello ((S+L)/2 0,61 contro 0,71 e 0,78), soprattutto il ritmo nel silenzio e la memoria lunga. Per bRain: intorno piccolo più poche connessioni lontane con ritardo |
 
 ## Prima parte: il modello originale
 
@@ -446,6 +447,19 @@ stesso intorno senza ritardi (MC 22–24 contro 3–14), ma nessuna struttura su
 (MC 29). Indizio da verificare: a 2 livelli, appena sotto l'accensione, un fondo a raffiche
 sotto carico, EEG 0,52 su 3 semi con MC 24, senza talamo.
 
+### 24. bRain, i ritardi e i compiti ([`2026-12-06-ritardi-compiti`](2026-12-06-ritardi-compiti/README.md))
+
+**Perché**: dopo la baseline 3 le capacità sono l'obiettivo e l'EEG un obiettivo
+secondario; la prova 23 non aveva misurato la batteria completa con i ritardi.
+
+**Risultati**: le reti prestazioni e α 0,1–1, 1 livello contro 2 livelli con e senza
+ritardi, c 1–3, 2 semi, 144 run. A parità di vicini i ritardi aiutano: MC 21–25 contro 9–14
+e nessuna alternanza a periodo 2 (che senza ritardi, da c 1,5, porta il punteggio a 0,19).
+Ma 1 livello vince sempre: (S+L)/2 0,71 contro al massimo 0,61 nella rete delle prestazioni,
+0,78 contro 0,61 nella rete α, che a 2 livelli perde il ritmo nel silenzio (0,93 → 0,07) e
+parte della memoria lunga. Il fondo a raffiche sotto carico si riproduce (EEG 0,52–0,54 in
+4 run su 6) con β ≈ −2 e ampiezza dell'1%, insieme a una perdita sui compiti.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -584,9 +598,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    magazzini ridondanti (soglia e pesi di Hebb). η e λ sono geni nuovi da provare sulla
    batteria completa (prestazioni con η 0,5; rete del GA con λ 1/20).
 2. ~~Baseline 3~~: fatta (tag `baseline-2026-12-06`, sezione "La baseline 3").
-3. **bRain, i ritardi di conduzione**: prova 23 fatta (ritmi propri sì, EEG no). Seguono:
-   mappa fine del fondo a raffiche a 2 livelli (anche 32³), ritardi eterogenei, compiti
-   lunghi con i ritardi.
+3. **bRain, i ritardi di conduzione**: prova 23 fatta (ritmi propri sì, EEG no); prova 24
+   fatta (i ritardi aiutano a parità di vicini, ma l'intorno denso grande peggiora i
+   compiti: resta 1 livello). Seguono: compito di sequenze a 1 livello; poche connessioni
+   lontane con ritardo sopra l'intorno locale; ritardi eterogenei e GA solo se servono.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

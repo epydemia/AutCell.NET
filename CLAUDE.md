@@ -128,9 +128,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   un ritmo collettivo proprio di periodo 4–5 cicli (χ² 0,94 a 3 livelli, MC 15), regolare,
   non un EEG. Indizio: 2 livelli con ritardi c 2, fondo a raffiche sotto carico (EEG 0,52,
   MC 24) senza talamo. Velocità: 7 / 25 / 73 ms/ciclo a 1 / 2 / 3 livelli (Pi carico).
+- **Ritardi e compiti** (esp. 24, `docs/esperimenti/2026-12-06-ritardi-compiti/`): a parità
+  di vicini (2 livelli) i ritardi aiutano (MC 21–25 contro 9–14, niente periodo 2), ma
+  **1 livello vince sempre** sulla batteria ((S+L)/2 0,71 e 0,78 contro ≤ 0,61): con 124
+  vicini si perdono il ritmo nel silenzio e la memoria lunga. Il fondo a raffiche si
+  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Prossimo: sequenze a 1 livello,
+  poi poche connessioni lontane con ritardo sopra l'intorno locale.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
