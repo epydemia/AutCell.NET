@@ -22,9 +22,9 @@ def _run(cfg, n=60):
     return sim.state.theta.copy(), sim.state.last_activity.copy()
 
 
-@pytest.mark.parametrize("backend", ["numpy", "numba"])
+@pytest.mark.parametrize("backend", ["numpy", "numba", "mlx"])
 def test_defaults_are_bit_identical(backend):
-    pytest.importorskip("numba") if backend == "numba" else None
+    pytest.importorskip(backend) if backend != "numpy" else None
     a = _run(_cfg(backend)); b = _run(_cfg(backend, threshold_rate=1.0, threshold_leak=0.0))
     assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
 
@@ -54,3 +54,11 @@ def test_validation():
         _cfg(threshold_leak=1.0)
     with pytest.raises(ConfigError):
         Config.from_dict({**BASE, "neuron": {"threshold_rule": "additive", "threshold_leak": 0.1}})
+
+
+def test_mlx_matches_numpy_with_rate_and_leak():
+    pytest.importorskip("mlx")
+    for kw in ({"threshold_rate": 0.5}, {"threshold_leak": 0.05}):
+        a, b = _run(_cfg("numpy", **kw)), _run(_cfg("mlx", **kw))
+        # 60 cicli: gli arrotondamenti crescono fino a ~1e-4, come con Numba
+        assert np.allclose(np.log(a[0]), np.log(b[0]), atol=1e-3) and np.allclose(a[1], b[1], atol=1e-3)

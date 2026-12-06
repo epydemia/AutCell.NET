@@ -24,11 +24,15 @@ class Simulation:
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
         # α per neurone (None = uguale per tutti); dipende solo dalla configurazione
         self.alpha = dynamics.alpha_map(config.neuron, g.shape, config.init.seed)
-        self._numba = None
+        self._stepper = None
         if config.run.backend == "numba":
             from .numba_backend import NumbaStepper
 
-            self._numba = NumbaStepper(self)
+            self._stepper = NumbaStepper(self)
+        elif config.run.backend == "mlx":
+            from .mlx_backend import MLXStepper
+
+            self._stepper = MLXStepper(self)  # stessa interfaccia: step(sim) -> attività del ciclo
         # corrente esterna per neurone (docs/model.md §3.5): None oppure array con la forma
         # della griglia, sommato all'ingresso sinaptico nel ciclo successivo. Lo imposta chi
         # usa la simulazione (es. analysis.memory), ciclo per ciclo; non fa parte dello stato.
@@ -47,8 +51,8 @@ class Simulation:
         nc, pc = cfg.neuron, cfg.plasticity
         t = s.t
 
-        if self._numba is not None:  # ciclo completo in un kernel compilato (numba_backend.py)
-            y = self._numba.step(self)
+        if self._stepper is not None:  # ciclo completo compilato (numba_backend.py o mlx_backend.py)
+            y = self._stepper.step(self)
             self.recorder.record(t, y, s.theta, s.alive, s.w)
             s.t = t + 1
             return
