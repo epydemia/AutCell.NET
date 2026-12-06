@@ -74,14 +74,17 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Numba (`run.backend = "numba"`, `autcell/numba_backend.py`), 5–7× più veloce di NumPy
   con 4 thread, solo Hebb; `run.weight_stats_every`. Dettagli: `docs/prestazioni.md`.
   Backend MLX per la GPU del Mac (`run.backend = "mlx"`, `autcell/mlx_backend.py`,
-  branch `claude/mlx`, 6 dicembre): testato contro NumPy sulla CPU del Pi (`mlx[cpu]`,
+  in master, PR #24, 6 dicembre): testato contro NumPy sulla CPU del Pi (`mlx[cpu]`,
   ~2× più lento di Numba lì). Sulla GPU dell'M1 (6 dicembre): da solo più lento di Numba
   a 16³ (0,48 contro 0,22 ms/ciclo), pari a 32³, ~20% più veloce da 48³; in parallelo a
   32³ 4 processi MLX ≈ 8 Numba (~1.300 cicli/s), **3 MLX + 5 Numba ~1.930 cicli/s**
-  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py`: `BatchSimulation`, B reti con
+  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (branch `claude/mlx`): `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
-  `tests/test_batch.py`, misura sul Mac con `velocita/batch.py` (da fare).
+  `tests/test_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
+  rete sola batte Numba anche a 16³ (0,14 contro 0,22 ms/ciclo) e 32³ (0,86 contro 1,11);
+  il batch satura a B ≈ 8 (~11.000 reti·cicli/s a 16³, ~1.550 a 32³, +20% su 8 Numba);
+  **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
   `autcell/jax_batch.py` (branch `claude/jax`, 6 dicembre): la stessa `BatchSimulation`
   con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
   stessi test, parametrizzati su mlx e jax. Sul Pi resta Numba: JAX è più veloce su un core
@@ -142,9 +145,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   un ritmo collettivo proprio di periodo 4–5 cicli (χ² 0,94 a 3 livelli, MC 15), regolare,
   non un EEG. Indizio: 2 livelli con ritardi c 2, fondo a raffiche sotto carico (EEG 0,52,
   MC 24) senza talamo. Velocità: 7 / 25 / 73 ms/ciclo a 1 / 2 / 3 livelli (Pi carico).
+- **Ritardi e compiti** (esp. 24, `docs/esperimenti/2026-12-06-ritardi-compiti/`): a parità
+  di vicini (2 livelli) i ritardi aiutano (MC 21–25 contro 9–14, niente periodo 2), ma
+  **1 livello vince sempre** sulla batteria ((S+L)/2 0,71 e 0,78 contro ≤ 0,61): con 124
+  vicini si perdono il ritmo nel silenzio e la memoria lunga. Il fondo a raffiche si
+  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Prossimo: sequenze a 1 livello,
+  poi poche connessioni lontane con ritardo sopra l'intorno locale.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
@@ -261,7 +270,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   thread non si guadagna nulla. Per il GA: **8 processi × `NUMBA_NUM_THREADS=1`** danno
   ~1.150 cicli/s totali a 32³, contro ~960 con 4 processi e ~900 con 1 processo × 4
   thread. In NumPy la modalità frequenza è circa 2 volte più lenta, la membrana non
-  costa nulla, e oltre 4 processi il throughput non cresce. Con MLX (6 dicembre,
-  branch `claude/mlx`): **3 processi MLX + 5 Numba × 1 thread ~1.930 cicli/s** a 32³,
-  GPU e CPU insieme; MLX e Numba non sono identici bit per bit, non mescolarli dentro lo
-  stesso confronto.
+  costa nulla, e oltre 4 processi il throughput non cresce. Con MLX (6 dicembre): la
+  ricetta migliore per GA e batterie è **una `BatchSimulation` (B 4–8, chunk 64) + 5
+  processi Numba × 1 thread**: ~17.200 reti·cicli/s a 16³, ~2.240 a 32³ (×1,75–1,9 sugli
+  8 Numba). MLX e Numba non sono identici bit per bit: tieni ogni individuo sullo stesso
+  backend, non mescolarli dentro lo stesso confronto.
