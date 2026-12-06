@@ -144,11 +144,17 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   di vicini (2 livelli) i ritardi aiutano (MC 21–25 contro 9–14, niente periodo 2), ma
   **1 livello vince sempre** sulla batteria ((S+L)/2 0,71 e 0,78 contro ≤ 0,61): con 124
   vicini si perdono il ritmo nel silenzio e la memoria lunga. Il fondo a raffiche si
-  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Prossimo: sequenze a 1 livello,
-  poi poche connessioni lontane con ritardo sopra l'intorno locale.
+  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Poi le sequenze (esp. 25), poi poche connessioni lontane con ritardo sopra l'intorno locale.
+- **Sequenze** (esp. 25, `docs/esperimenti/2026-12-06-sequenze/`, compiti
+  `sequence_order` e `second_order` in `autcell/analysis/long_tasks.py`): le reti a 1
+  livello ricordano l'ordine di 4 simboli sopra il caso (0,44–0,59 contro 0,25) ma con la
+  curva a U della posizione seriale (primo e ultimo 0,55–0,90, in mezzo 0,26–0,40), per
+  150–300 cicli; classifica come la memoria lunga (α 0,1–1 davanti). Secondo ordine
+  A B A C troppo facile (~1). EEG alto solo dal ritmo dei simboli. Prossimo: poche
+  connessioni lontane con ritardo, criterio posizioni 2–3 sopra 0,4.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
