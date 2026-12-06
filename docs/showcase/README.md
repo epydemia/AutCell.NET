@@ -4,6 +4,8 @@ Una pagina (`index.html`) e un video narrato di 2'37" che mostrano cosa fa una r
 i tre regimi (spenta, caotica, al bordo del caos), il gioco della memoria (ricordare un colore
 per centinaia di cicli) e il metronomo (continuare un ritmo nel silenzio).
 
+Idee per demo interattive future: [`IDEE.md`](IDEE.md).
+
 Versione: branch `claude/showcase`, dalla `614a017`. Hardware: Raspberry Pi 4, Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1; voce Piper `it_IT-paola-medium`, montaggio con PIL e ffmpeg.
 
