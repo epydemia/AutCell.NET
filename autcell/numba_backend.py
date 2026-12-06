@@ -42,8 +42,9 @@ def unsupported(config) -> list[str]:
         out.append("plasticity.kandel")
     if pc.retro.enabled:
         out.append("plasticity.retro")
-    if min(config.grid.shape) <= config.grid.levels:
-        out.append("griglie con lato <= grid.levels")
+    g = config.grid
+    if min(g.shape) <= max(g.levels, g.long_max if g.long_range else 0):
+        out.append("griglie con lato <= grid.levels (o grid.long_max)")
     return out
 
 
