@@ -58,12 +58,15 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
    utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
    parametri attuali il conflitto è duro.
-8. **La memoria lunga sta nei singoli neuroni, non nei pesi né nella sincronia** (esp. 20).
+8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
    eterogenee contribuisce anche la membrana lenta. Era un ingrediente del modello
    originale di cui non conoscevamo il ruolo, e nel cervello ha analoghi (adattamento
    della frequenza di scarica, plasticità intrinseca).
+   **Corretto dalla prova 22**: la soglia non è l'unico magazzino. Se la si fa dimenticare,
+   la memoria la tengono i pesi di Hebb; togliendo entrambi va al caso. Sono due magazzini
+   ridondanti, e il controllo della prova 20 (pesi fermi, soglia intatta) non poteva vederlo.
 9. **La risposta alla domanda di fondo, per ora, è no** (esp. 14, 18–20). Le reti più brave
    nei compiti, brevi o lunghi, non hanno un EEG da cervello reale, e spingere verso l'EEG
    peggiora i compiti. L'EEG compare solo quando l'ingresso è già sincrono: un talamo
@@ -372,6 +375,32 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
   metodo confermata: un vincitore su 2 semi va sempre ricontrollato su più semi e run
   lunghi prima di adottarlo.
 
+### 22. La soglia come causa della memoria lunga
+- **Obiettivo**: capire se la soglia adattiva è la causa della memoria lunga, e non solo un
+  posto dove la si legge.
+- **Perché**: la prova 20 aveva visto la memoria nella soglia; la prova 21 aveva mostrato
+  che con i 4 geni attuali il bordo breve/lungo non si sposta, quindi servono ingredienti
+  nuovi.
+- **Come**: due parametri nuovi del modello, la velocità η e la perdita λ della soglia
+  (default identici all'originale); 2 reti × 7 condizioni × 4 semi × 3 compiti, più un
+  controllo con Hebb spento.
+- **Risultato**:
+  - la perdita fa calare la memoria a 400–700 cicli fino a λ 1/100 (0,54 → 0,32 nella rete
+    delle prestazioni), ma con λ 1/20 (soglia che dimentica in 20 cicli) la memoria torna, e
+    nella rete del GA sale a 0,89;
+  - il controllo spiega perché: con la soglia che dimentica la memoria la tengono i **pesi
+    di Hebb**. Togliendo soglia **e** Hebb va esattamente al caso (8 prove su 8). Con la
+    soglia intatta i pesi non servono. Due magazzini ridondanti;
+  - η 2 rende le reti caotiche e toglie tutta la memoria; η 0,5 tiene MC 29 e porta la
+    memoria lunga a 0,61;
+  - EEG invariato (0–0,24).
+- **Conseguenza**: la scoperta 8 va corretta (fatto sopra). η e λ diventano geni per i GA;
+  due ricette da provare sulla batteria completa (prestazioni con η 0,5, rete del GA con
+  λ 1/20). Per bRain conta che i pesi di Hebb siano un magazzino della memoria: è una
+  memoria distribuita sulla rete. Lezione di metodo: un controllo che toglie un solo
+  meccanismo non esclude un meccanismo ridondante; quando un risultato contraddice la
+  previsione, cercare il secondo magazzino prima di concludere.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -384,3 +413,5 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
    (esp. 10, 13).
 7. Prima di un GA, una mappa regolare: senza fitness da aggirare mostra com'è fatto lo
    spazio (esp. 13–14).
+8. Un controllo che toglie un solo meccanismo non esclude un secondo meccanismo ridondante:
+   quando un risultato contraddice la previsione, cercare l'altro magazzino (esp. 20, 22).

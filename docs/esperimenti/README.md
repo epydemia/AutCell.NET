@@ -73,6 +73,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimenti 18–19 (GA sulle prestazioni, scala) | ricetta stretta e robusta per i compiti: **g ≈ 3,9, inh ≈ 0,62, α 1, λ ≈ 0**; regge a 32³ e 48³ e la memoria cresce (MC 27 → 35). Senza talamo l'EEG è 0, con il talamo è l'ingresso copiato (88–98%) |
 | esperimento 20 (compiti lunghi) | su centinaia di cicli la classifica **si ribalta**: vincono le reti con α eterogeneo (memoria di lavoro ~1 a 700 cicli), la ricetta della baseline 2 è a metà. La memoria lunga sta nella **soglia adattiva** e nella membrana dei singoli neuroni, non nei pesi; l'EEG non compare |
 | esperimento 21 (GA sulla batteria completa) | premiando insieme brevi e lunghi il GA **non supera** la rete α 0,1–1 della prova 20: il conflitto breve/lungo è duro con questi geni. Scoperta: la ricetta delle prestazioni con **α 0,91** tiene quasi tutta la memoria breve (MC 28) e porta la memoria di lavoro a 700 cicli da 0,59 a 0,86. L'EEG non compare |
+| esperimento 22 (soglia come causa) | la memoria lunga ha **due magazzini ridondanti**: la soglia adattiva e i pesi di Hebb. Se la soglia dimentica (perdita λ 1/20) la tengono i pesi (fino a 0,89 a 400–700 cicli); togliendo entrambi va al caso. η 2 rende le reti caotiche; η 0,5 tiene MC 29 e alza la memoria lunga. L'EEG non compare |
 
 ## Prima parte: il modello originale
 
@@ -417,6 +418,19 @@ resta prima la α 0,1–1 della prova 20 (0,766). Nessuna rete ha insieme brevi 
 sopra 0,8. La sorpresa è la ricetta delle prestazioni con α 0,91 (0,757): MC 27,9 e memoria
 di lavoro 0,86 a 400–700 cicli (contro 0,59 con α 1). EEG medio ≤ 0,14 nelle reti migliori.
 
+### 22. La soglia come causa della memoria lunga ([`2026-12-06-soglia`](2026-12-06-soglia/README.md))
+
+**Perché**: la prova 20 aveva visto la memoria lunga nella soglia, senza provare che ne
+fosse la causa. Due parametri nuovi del modello, la velocità η e la perdita λ della soglia
+(`docs/model.md` §3.3), permettono di manipolarla.
+
+**Risultati**: con la perdita la memoria a 400–700 cicli cala fino a λ 1/100 (0,54 → 0,32
+nella rete delle prestazioni), ma con λ 1/20 torna, e nella rete del GA sale a 0,89. Il
+controllo con Hebb spento mostra perché: la memoria ha due magazzini ridondanti, la soglia e
+i pesi; togliendo entrambi va al caso (8 prove su 8). η 2 rende le reti caotiche (memoria al
+caso, MC dimezzata nella rete del GA); η 0,5 tiene MC 29 e porta la memoria lunga a 0,61.
+EEG invariato.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -517,9 +531,9 @@ adattala se il percorso è diverso.
 Il piano completo, deciso con Daniele il 5 dicembre, è in
 [`proposte/2026-12-05-piano.md`](../proposte/2026-12-05-piano.md). In breve:
 
-1. **Prova 22, la soglia come causa della memoria lunga**: due parametri nuovi
-   (`neuron.threshold_rate` η e `neuron.threshold_leak` λ) per far dimenticare la soglia
-   in ~1/λ cicli e vedere se la memoria lunga crolla.
+1. ~~Prova 22, la soglia come causa della memoria lunga~~: fatta. La memoria lunga ha due
+   magazzini ridondanti (soglia e pesi di Hebb). η e λ sono geni nuovi da provare sulla
+   batteria completa (prestazioni con η 0,5; rete del GA con λ 1/20).
 2. **Baseline 3** con la batteria completa dei compiti.
 3. **bRain, i ritardi di conduzione** (prova 23 in poi). I ritardi per livello esistono
    già nel modello (`docs/model.md` §2) ma con 1 livello valgono tutti 1 ciclo: si alzano i
