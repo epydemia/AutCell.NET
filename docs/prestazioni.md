@@ -152,9 +152,82 @@ REPO=$PWD/../../.. BENCH=stats python bench.py mlx 16 32 48 64 96
 REPO=$PWD/../../.. BENCH=stats NUMBA_NUM_THREADS=4 python bench.py numba 16 32 48 64 96
 ```
 
+### Più reti insieme: `BatchSimulation` (`autcell/mlx_batch.py`)
+
+A 16³ sulla GPU il costo fisso di ogni ciclo pesa quanto il calcolo. Due rimedi, nella
+classe `BatchSimulation`:
+
+1. **batch**: B reti con la stessa griglia avanzano insieme, un'unica chiamata per ciclo.
+   Ogni rete ha la sua configurazione (seme, guadagno, pendenza, α anche eterogeneo, η,
+   λ, Hebb, apoptosi...): i parametri numerici sono vettori di lunghezza B, quindi una
+   sola funzione compilata serve a un'intera generazione del GA. Devono coincidere solo
+   le scelte strutturali: griglia, livelli, bordi, ritardi, modalità, regola della
+   soglia, Hebb acceso e `every`, `preserve_sign`, apoptosi accesa.
+2. **più cicli per chiamata**: `run(T, U, masks, amps, pick=..., quiet=..., chunk=64)`
+   esegue i cicli a blocchi senza sincronizzare. L'ingresso `Σ_c amps·U[t,c]·maschera_c`
+   (come `drive_channels`) si calcola sulla GPU e tornano a NumPy solo le attività dei
+   neuroni letti (B × T × n), la media dei neuroni senza ingresso (il segnale EEG) e
+   l'attività media di ogni rete. Ingressi e maschere possono essere uguali per tutte le
+   reti o diversi per rete.
+
+`tests/test_mlx_batch.py` confronta ogni rete del batch con la sua simulazione NumPy:
+batch con parametri misti, tutte le strutture, ingresso a canali contro `drive_channels`.
+Sulla CPU del Pi (`mlx[cpu]`, con l'esperimento 25 in corso) il batch non guadagna
+(16³: 105 reti·cicli/s con B 1, 141 con B 4, 92 con B 16): la CPU resta limitata dalla
+banda. Il guadagno atteso è sulla GPU. Misura sul Mac (reti·cicli/s = cicli/s di tutte le
+reti sommate, da confrontare con i cicli/s totali di `parallelo.py`):
+
+```
+cd docs/esperimenti/2026-12-03-velocita
+REPO=$PWD/../../.. python batch.py 16           # B = 1 2 4 8 16 32 64, chunk 1 e 64
+REPO=$PWD/../../.. python batch.py 32 1 2 4 8
+for i in 1 2 3 4 5 6 7 8; do NUMBA_NUM_THREADS=1 python parallelo.py numba 16 20000 & done; wait
+```
+
+**Misure sul Mac M1** (6 dicembre 2026, commit `efe5d6a`, branch `claude/mlx`; Mac M1
+dell'elenco in `CLAUDE.md`, MLX 0.32.5; 143 test passati sulla GPU). `batch.py`,
+640 cicli per misura, reti·cicli/s:
+
+| B | 16³ chunk 1 | 16³ chunk 64 | 32³ chunk 1 | 32³ chunk 64 |
+|---|---|---|---|---|
+| 1 | 1.736 | 7.219 | 636 | 1.166 |
+| 2 | 2.627 | 9.556 | 750 | 1.343 |
+| 4 | 4.482 | 10.191 | 894 | 1.508 |
+| 8 | 5.285 | 11.101 | 1.140 | 1.546 |
+| 16 | 5.541 | 10.582 | 1.279 | 1.399 |
+| 32 | 6.475 | 10.954 | | |
+| 64 | 8.413 | 11.209 | | |
+
+- **Conta più il chunk del batch.** Con una rete sola e chunk 64 MLX ora batte Numba con
+  4 thread anche sulle reti piccole: 16³ 0,14 ms/ciclo contro 0,22; 32³ 0,86 contro 1,11.
+- **Il batch satura presto**: oltre B ≈ 8 (16³) o B 4–8 (32³) la GPU è piena. Massimo
+  ~11.000 reti·cicli/s a 16³ e ~1.550 a 32³, circa +20% rispetto a 8 processi Numba ×
+  1 thread (9.100 a 16³ con `parallelo.py`, 20.000 cicli; 1.270 a 32³).
+- **GPU e CPU insieme** (un processo `batch.py` con chunk 64 più 5 processi Numba × 1
+  thread nello stesso momento):
+
+  | lato | batch MLX | 5 Numba | totale | contro 8 Numba |
+  |---|---|---|---|---|
+  | 16³ (B 8) | 9.856 | 7.375 | **~17.200** | ×1,9 |
+  | 32³ (B 4) | 1.384 | 857 | **~2.240** | ×1,75 |
+
+  Limiti della misura: le due parti non si sovrappongono del tutto (`batch.py` misura
+  prima chunk 1 e poi chunk 64, Numba gira per tutto il tempo), quindi il totale reale
+  può essere un po' più basso; `batch.py` simula un compito vero (2 canali, 500 neuroni
+  letti), `parallelo.py` una rete senza ingresso, a sfavore di MLX.
+- **Per i GA e le batterie**: una generazione (o i semi di una rete) dentro una
+  `BatchSimulation` con chunk 64, più 4–5 processi Numba × 1 thread per gli altri
+  individui. MLX e Numba non sono identici bit per bit: tenere ogni individuo sullo
+  stesso backend per tutta la valutazione.
+
 ## Ottimizzazioni ancora possibili
 
 - Calcolare |w| medio dentro il kernel (gratis, i pesi sono già in cache).
 - Backend MLX: kernel Metal scritto a mano (`mx.fast.metal_kernel`) che faccia tutto il
   ciclo in un passaggio come Numba, se la versione compilata risulta limitata dalla banda.
+- Usare `BatchSimulation` nei GA e nelle batterie (una generazione, o i semi di una rete,
+  in un solo processo), affiancata da processi Numba: le misure sul Mac lo confermano
+  (×1,75–1,9, vedi sopra).
+- Pesi in float16: il modello è limitato dalla banda e i pesi sono la parte più grande
+  dello stato; da verificare che la memoria nei pesi di Hebb non ne soffra.
 - Kandel e retrodiffusione nel kernel Numba.

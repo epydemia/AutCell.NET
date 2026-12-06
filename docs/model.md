@@ -345,6 +345,9 @@ Lo stesso ciclo ha tre implementazioni (`run.backend`):
   viene ricaricato al ciclo dopo. Come Numba non è identico bit per bit e supporta solo
   Hebb. Gira anche sulla CPU di Linux (`mlx[cpu]`), dove però è circa due volte più
   lento di Numba: serve per i test. Dispositivo: `AUTCELL_MLX_DEVICE=gpu|cpu`.
+  `mlx_batch.BatchSimulation` fa avanzare insieme B reti con la stessa griglia e
+  parametri diversi (un'intera generazione di un GA), con l'ingresso calcolato sulla
+  GPU e più cicli per sincronizzazione; stesso modello, rete per rete.
 
 Nel backend NumPy la lettura dei presinaptici allarga una volta per livello la griglia
 con un "alone" di `lv` celle (copie periodiche o zeri con bordi aperti): ogni sinapsi è
@@ -551,7 +554,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 3 dic 2026 | Lyapunov su tutto lo stato (§7.1) | la stima esplodeva in modalità frequenza e con la retrodiffusione | stime coerenti in tutte le modalità |
 | 3 dic 2026 | presinaptici con alone, `weight_stats_every` (§6.1, §7) | il backend NumPy è limitato dalla banda di memoria | risultati identici bit per bit, 4–16% più veloce sul Pi 4, misure dei pesi più leggere |
 | 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
-| 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); velocità sulla GPU da misurare |
+| 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
