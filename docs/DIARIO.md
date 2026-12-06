@@ -460,6 +460,28 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
   intorno locale piccolo più **poche connessioni lontane con ritardo** (anticipare la
   fase B del piano), con il compito di sequenze come banco di prova.
 
+### 25. bRain, terzo passo: le sequenze
+- **Obiettivo**: il riferimento sulle sequenze delle reti a 1 livello, prima delle
+  connessioni lontane con ritardo.
+- **Perché**: il punto 5 della proposta bRain chiedeva sequenze; la batteria misurava
+  solo **quale** simbolo è arrivato, mai **in che ordine**.
+- **Come**: due compiti nuovi. Ordine: A B C D in ordine casuale, uno ogni 10 o 40 cicli,
+  il lettore dice chi era in ogni posizione (caso 0,25). Secondo ordine: A B A C, dopo A
+  dire B o C (caso 0,5). Le 5 reti di riferimento della baseline 3 a 16³ (4 semi) e α 0,1–1
+  a 32³ (2 semi), 88 run da 60.000 cicli.
+- **Risultato**:
+  - tutte ricordano l'ordine sopra il caso (0,44–0,59), con la curva a U della
+    **posizione seriale**: primo e ultimo simbolo bene (0,55–0,90), quelli in mezzo poco
+    (0,26–0,40);
+  - il ricordo dell'ordine svanisce in 150–300 cicli; simboli più distanziati aiutano;
+  - classifica come la memoria lunga: α 0,1–1, η 0,5 e α 0,91 davanti, prestazioni
+    ultima; 32³ non migliora;
+  - il secondo ordine è a ~1 per tutte: troppo facile, basta la memoria di lavoro;
+  - EEG alto solo dove lo impone il ritmo dei simboli (picco a 1/10 cicli⁻¹, ampiezza 1%).
+- **Conseguenza**: la memoria a tracce dei singoli neuroni tiene i simboli ma non l'ordine
+  tra di essi. Le posizioni centrali dell'ordine sono il banco di prova delle connessioni
+  lontane con ritardo (prossimo passo); il secondo ordine va reso più difficile.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

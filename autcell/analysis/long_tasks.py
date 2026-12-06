@@ -23,6 +23,19 @@ ricevono ingressi, allenamento sul primo 70% del tempo e prova sul restante 30%)
   bassa o alta che cambia ogni 200–800 cicli; il lettore deve dire in quale regime si è.
   Accuratezza bilanciata per tempo trascorso dal cambio (0,5 = caso).
 
+E due compiti di **sequenze** (esperimento 25, bRain):
+
+- **ordine** (:func:`sequence_order`, :func:`score_sequence_order`): i 4 simboli arrivano
+  ogni volta tutti, in un ordine casuale, a passo fisso; dopo la sequenza il lettore deve
+  dire quale simbolo era in ogni posizione. Poiché i simboli sono sempre gli stessi, sapere
+  quali sono arrivati non serve: conta solo l'ordine. Accuratezza bilanciata per posizione
+  (0,25 = caso);
+- **secondo ordine** (:func:`second_order`, :func:`score_second_order`): la sequenza
+  A B A C ripetuta con intervalli irregolari; il lettore deve prevedere il simbolo
+  successivo. Dopo una A il successivo dipende da che cosa c'era prima della A: per
+  quei cicli l'accuratezza bilanciata (0,5 = caso) misura la memoria dell'ordine oltre
+  l'ultimo simbolo.
+
 Le funzioni generano gli ingressi come matrici ``U`` (T × canali) e valutano gli stati;
 :func:`channel_masks` e :func:`drive_channels` collegano i canali alla rete.
 """
@@ -223,3 +236,100 @@ def score_context(states: np.ndarray, regime: np.ndarray, since: np.ndarray, t0:
     pl, tl = (pred[:, 0] > 0.5).astype(int), (Yte[:, 0] > 0.5).astype(int)
     s = since[_test_index(len(regime), t0)]
     return {"ctx_acc": balanced_acc(pl, tl), "ctx_acc_bins": _bin_acc(pl, tl, s, bins)}
+
+
+# --- 5. sequenze: ordine ----------------------------------------------------------------------------
+
+def sequence_order(T: int, rng, n_sym: int = 4, step: int = 10, dur: int = 5, pause=(150, 300)):
+    """Ogni prova: i ``n_sym`` simboli in un ordine casuale, uno ogni ``step`` cicli (``dur``
+    cicli ciascuno), poi una pausa casuale in ``pause`` prima della prova successiva.
+
+    Restituisce (U T × n_sym; ordine dell'ultima sequenza completa per ciclo, T × n_sym;
+    parte valida per ciclo, 1 dalla fine dell'ultimo simbolo all'inizio della prova dopo;
+    cicli trascorsi dalla fine della sequenza).
+    """
+    U = np.zeros((T, n_sym), np.float32)
+    order = np.full((T, n_sym), -1, np.int64)
+    part = np.zeros(T, np.int8)
+    since = np.full(T, -1, np.int64)
+    t = int(rng.integers(pause[0] // 2, pause[1] // 2))
+    while t < T:
+        perm = rng.permutation(n_sym)
+        for k, c in enumerate(perm):
+            U[t + k * step:t + k * step + dur, c] = 1.0
+        end = t + (n_sym - 1) * step + dur
+        nxt = end + int(rng.integers(pause[0], pause[1] + 1))
+        if end < T:
+            e = min(nxt, T)
+            order[end:e] = perm
+            part[end:e] = 1
+            since[end:e] = np.arange(e - end)
+        t = nxt
+    return U, order, part, since
+
+
+def score_sequence_order(states: np.ndarray, order: np.ndarray, part: np.ndarray, since: np.ndarray, t0: int,
+                         bins=((0, 50), (50, 150), (150, 300)), ridge: float = 1e-4) -> dict:
+    """Un lettore (one-hot) per posizione, allenato sui soli cicli validi dopo le sequenze."""
+    n = order.shape[1]
+    keep = np.flatnonzero(part[t0:] > 0) + t0
+    Y = np.concatenate([np.eye(n)[order[keep, k]] for k in range(n)], axis=1)
+    _, pred, _ = ridge_r2(states[keep], Y, 0, TRAIN_FRAC, ridge)
+    te = keep[_test_index(len(keep), 0)]
+    s = since[te]
+    pos, pos_bins = [], []
+    for k in range(n):
+        pl, tl = pred[:, k * n:(k + 1) * n].argmax(axis=1), order[te, k]
+        pos.append(balanced_acc(pl, tl))
+        pos_bins.append(_bin_acc(pl, tl, s, bins))
+    return {"ord_acc": float(np.mean(pos)), "ord_acc_pos": pos,
+            "ord_acc_bins": {b: float(np.nanmean([pb[b] for pb in pos_bins])) for b in pos_bins[0]}}
+
+
+# --- 6. sequenze: secondo ordine --------------------------------------------------------------------
+
+def second_order(T: int, rng, pattern=(0, 1, 0, 2), step: int = 30, jitter: int = 10, dur: int = 5):
+    """La sequenza ``pattern`` ripetuta, un simbolo ogni ``step`` ± ``jitter`` cicli (casuale,
+    così il successivo non si ricava contando i cicli).
+
+    Restituisce (U T × simboli; simbolo successivo per ciclo; simbolo corrente; cicli dal
+    suo inizio; ambiguo per ciclo: vero se dopo il simbolo corrente ``pattern`` prevede più
+    di un successivo, cioè se per prevedere serve ricordare anche il simbolo prima).
+    """
+    n_sym = max(pattern) + 1
+    succ = {}
+    for i, c in enumerate(pattern):
+        succ.setdefault(c, set()).add(pattern[(i + 1) % len(pattern)])
+    U = np.zeros((T, n_sym), np.float32)
+    nxt_sym = np.zeros(T, np.int64)
+    cur = np.zeros(T, np.int64)
+    since = np.zeros(T, np.int64)
+    t, i = 0, int(rng.integers(len(pattern)))
+    while t < T:
+        c = pattern[i]
+        U[t:t + dur, c] = 1.0
+        e = min(t + step + int(rng.integers(-jitter, jitter + 1)), T)
+        nxt_sym[t:e] = pattern[(i + 1) % len(pattern)]
+        cur[t:e] = c
+        since[t:e] = np.arange(e - t)
+        t, i = e, (i + 1) % len(pattern)
+    amb = np.array([len(succ[c]) > 1 for c in cur])
+    return U, nxt_sym, cur, since, amb
+
+
+def score_second_order(states: np.ndarray, nxt_sym: np.ndarray, since: np.ndarray, amb: np.ndarray, t0: int,
+                       dur: int = 5, ridge: float = 1e-4) -> dict:
+    """Lettore del simbolo successivo, sui cicli dopo la fine del simbolo corrente.
+    ``seq2_acc``: solo i cicli ambigui (0,5 = caso con due successivi possibili);
+    ``seq_next_acc``: tutti i cicli (1/numero di simboli = caso)."""
+    n = int(nxt_sym.max()) + 1
+    keep = np.flatnonzero(since[t0:] >= dur) + t0
+    _, pred, _ = ridge_r2(states[keep], np.eye(n)[nxt_sym[keep]], 0, TRAIN_FRAC, ridge)
+    te = keep[_test_index(len(keep), 0)]
+    pl, tl = pred.argmax(axis=1), nxt_sym[te]
+    # nei cicli ambigui la scelta è fra i soli successivi possibili (B o C): così il caso è
+    # 0,5 anche per un lettore che non sa nulla e direbbe sempre "A" (il più frequente)
+    a = amb[te]
+    cand = np.unique(nxt_sym[keep][amb[keep]])
+    pa = cand[pred[a][:, cand].argmax(axis=1)] if a.any() else pl[a]
+    return {"seq2_acc": balanced_acc(pa, tl[a]), "seq_next_acc": balanced_acc(pl, tl)}
