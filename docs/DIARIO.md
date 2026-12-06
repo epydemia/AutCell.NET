@@ -401,6 +401,13 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
   meccanismo non esclude un meccanismo ridondante; quando un risultato contraddice la
   previsione, cercare il secondo magazzino prima di concludere.
 
+**Baseline 3 (6 dicembre).** Abbiamo fissato lo stato prima di bRain con il tag
+`baseline-2026-12-06` (sintesi in [`esperimenti/README.md`](esperimenti/README.md#la-baseline-3-6-dicembre-2026)).
+La rete α 0,1–1 a 32³ è la migliore mai misurata sulla batteria completa (0,810: memoria di
+lavoro ~1 a 700 cicli, ritmo nel silenzio 0,99, MC 22). Le ricette nuove della prova 22:
+η 0,5 vale quanto α 0,91 (0,756), λ 1/20 perde il ritmo (0,643). Il conflitto breve/lungo e
+l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

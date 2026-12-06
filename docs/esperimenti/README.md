@@ -465,6 +465,40 @@ l'ingresso copiato. Causa probabile: manca un meccanismo interno di **sincronia*
 di conduzione, anelli, moduli). Da qui i ritardi di conduzione della
 [proposta bRain](../proposte/2017-bRain.md).
 
+## La baseline 3 (6 dicembre 2026)
+
+Lo stato del modello dopo gli esperimenti 20–22, fissato dal tag `baseline-2026-12-06`,
+prima dei ritardi di conduzione di bRain (esperimento 23). Dettagli e tabella completa in
+[`2026-12-06-baseline-3`](2026-12-06-baseline-3/README.md).
+
+**Il modello**: quello della baseline 2 più i parametri della soglia
+(`neuron.threshold_rate` η e `neuron.threshold_leak` λ, default identici all'originale) e
+la batteria completa dei compiti (`autcell/analysis/long_tasks.py`: accumulo, memoria di
+lavoro, ritmo, contesto). Tutte le reti con 1 livello di vicini, quindi ritardo 1 ovunque.
+
+**Le configurazioni di riferimento**: [`configs/baseline3-alfa-eterogeneo.toml`](../../configs/baseline3-alfa-eterogeneo.toml)
+(α 0,1–1, la migliore sulla batteria completa) e
+[`configs/baseline3-prestazioni-a091.toml`](../../configs/baseline3-prestazioni-a091.toml)
+(compiti brevi con memoria lunga). Batteria completa, run lunghi:
+
+| rete | lato | semi | S brevi | MC | L lunghi | memoria 400–700 | ritmo P 60 | (S+L)/2 | EEG |
+|---|---|---|---|---|---|---|---|---|---|
+| prestazioni (α 1) | 16³ | 4 | 0,88 | 29,1 | 0,55 | 0,59 | 0,18 | 0,711 | 0 |
+| prestazioni α 0,91 | 16³ | 4 | 0,86 | 27,9 | 0,65 | 0,86 | 0,19 | 0,757 | 0 |
+| prestazioni η 0,5 | 16³ | 4 | 0,88 | 28,9 | 0,63 | 0,72 | 0,26 | 0,756 | 0 |
+| α 0,1–1 | 16³ | 4 | 0,63 | 18,0 | 0,90 | 0,92 | 0,86 | 0,766 | 0,05 |
+| **α 0,1–1** | **32³** | 2 | 0,68 | 21,6 | **0,94** | 0,90 | **0,99** | **0,810** | 0,07 |
+
+**Cosa sa fare**: calcolare al bordo del caos e ricordare su tempi molto diversi: memoria
+breve (MC fino a 29 a 16³, ~35 a 48³ dalla baseline 2), memoria di lavoro ~1 a 700 cicli,
+accumulo, ritmo nel silenzio. La memoria lunga sta nella soglia adattiva, nella membrana
+lenta e nei pesi di Hebb, ridondanti (prova 22). La rete eterogenea migliora con la
+dimensione.
+
+**Cosa non sa fare**: avere insieme il meglio dei compiti brevi e di quelli lunghi (nessuna
+rete con S e L sopra 0,8), e produrre un segnale collettivo da EEG: ogni neurone ricorda per
+conto suo e la media resta piatta. Da qui i ritardi di bRain.
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
@@ -534,7 +568,7 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
 1. ~~Prova 22, la soglia come causa della memoria lunga~~: fatta. La memoria lunga ha due
    magazzini ridondanti (soglia e pesi di Hebb). η e λ sono geni nuovi da provare sulla
    batteria completa (prestazioni con η 0,5; rete del GA con λ 1/20).
-2. **Baseline 3** con la batteria completa dei compiti.
+2. ~~Baseline 3~~: fatta (tag `baseline-2026-12-06`, sezione "La baseline 3").
 3. **bRain, i ritardi di conduzione** (prova 23 in poi). I ritardi per livello esistono
    già nel modello (`docs/model.md` §2) ma con 1 livello valgono tutti 1 ciclo: si alzano i
    livelli a 2–3 e si confronta con lo stesso intorno senza ritardi (`grid.delays`).
