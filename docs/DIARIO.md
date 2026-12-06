@@ -46,6 +46,9 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    distinte, e una grande fluttuazione collettiva le cancella. È il risultato che torna in
    tutte le prove. Una sincronia **debole e venuta da fuori** (il talamo) convive con la
    memoria, ma allora l'EEG misura l'ingresso e non la rete (fino al 98% a 48³).
+   **Sfumato dalla prova 23**: con i ritardi di conduzione la rete produce da sola un ritmo
+   sincrono (χ² 0,94) e tiene comunque una memoria discreta (MC 15). Il ritmo però è un
+   orologio regolare, non un EEG.
 5. **La diversità tra neuroni dà la forma di un EEG senza sincronia** (esp. 15). Con
    costanti di tempo diverse per ogni neurone lo spettro si inclina verso 1/f (effetto
    McWhorter) e le reti si portano da sole al bordo del caos. Ma l'ampiezza è minuscola,
@@ -401,6 +404,35 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
   meccanismo non esclude un meccanismo ridondante; quando un risultato contraddice la
   previsione, cercare il secondo magazzino prima di concludere.
 
+### 23. bRain, primo passo: i ritardi di conduzione
+- **Obiettivo**: vedere se i ritardi di conduzione fanno nascere ritmi collettivi propri,
+  cioè un segnale prodotto dalla rete e non copiato da un ingresso.
+- **Perché**: le scoperte 4, 8 e 9 dicono che neuroni che lavorano ciascuno per conto suo
+  non producono un segnale collettivo. I ritardi con l'inibizione sono il meccanismo
+  classico delle oscillazioni di rete (proposta bRain, punto 5). Il modello li aveva già,
+  ma tutti gli esperimenti usavano 1 livello (ritardo 1 ovunque).
+- **Come**: 1, 2 e 3 livelli (26, 124, 342 vicini), con i ritardi veri e senza (stessi vicini,
+  ritardo 1: opzione nuova `grid.delays`); guadagno ricalibrato g·√(26/K)·c con c fino a 8
+  (4 e 8 aggiunti a metà notte, perché fino a c 2 le reti a 2 livelli erano tutte ferme a
+  riposo); 2 reti, 144 run. Misure a riposo (ritmo, sincronia χ²) e sotto carico.
+- **Risultato**:
+  - senza ritardi un intorno grande dà solo l'alternanza a periodo 2 di tutti i neuroni
+    (χ² 0,86–1) e la memoria crolla;
+  - **con i ritardi la rete genera da sola un ritmo collettivo** di periodo 4–5 cicli, che si
+    allunga con i ritardi; a 3 livelli quasi tutto sincrono (χ² 0,94), con MC 15;
+  - è un orologio regolare (righe strette con armoniche), non un fondo da EEG: EEG v4 0;
+  - i ritardi aiutano la memoria rispetto allo stesso intorno senza ritardi (MC 22 contro
+    14, 24 contro 3), ma nessuna struttura supera 1 livello (MC 29);
+  - indizio: a 2 livelli con ritardi, appena sotto l'accensione, un fondo "a raffiche" sotto
+    carico, con EEG 0,52 su 3 semi e MC 24, senza talamo, senza derive nelle tracce;
+    ampiezza piccola (1%);
+  - la rete con α eterogeneo non oscilla mai: la membrana lenta smorza.
+- **Conseguenza**: bRain funziona nel senso previsto (ritmi propri), ma per un EEG manca la
+  variabilità. Prossimi passi: mappa fine attorno al fondo a raffiche a 2 livelli, anche a
+  32³; ritardi eterogenei per rompere l'orologio; compiti lunghi con i ritardi. Lezione di
+  metodo: la scala di un parametro va controllata sui primi run e allargata subito se non
+  arriva alla zona interessante, prima di spendere ore sulle strutture più costose.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -415,3 +447,5 @@ l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzio
    spazio (esp. 13–14).
 8. Un controllo che toglie un solo meccanismo non esclude un secondo meccanismo ridondante:
    quando un risultato contraddice la previsione, cercare l'altro magazzino (esp. 20, 22).
+9. Controllare la scala di un parametro sui primi run e allargarla subito se non arriva
+   alla zona interessante, prima di spendere ore sulle condizioni più costose (esp. 23).

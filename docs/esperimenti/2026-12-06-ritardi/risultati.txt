@@ -1,0 +1,65 @@
+Esperimento 23. riposo = 8.000 cicli senza ingresso; car = sotto carico (compito base). χ² = sincronia (0 asincrona,
+1 tutti insieme), solo per reti non congelate. fpk = frequenza del picco (cicli⁻¹). S = prestazione composta.
+rete / struttura / c                 n  congel     att  EEGrip  fpkrip      χ²       S      MC   λLyap  EEGcar  fpkcar      cv
+prestazioni L1 c0.5                  4   1.000   0.311   0.000     nan     nan   0.649  16.113  -0.011   0.000   0.101   0.001
+prestazioni L1 c1                    4   0.750   0.271   0.003   0.223   0.017   0.876  29.054  -0.001   0.006   0.130   0.011
+prestazioni L1 c2                    4   0.000   0.276   0.000   0.176   0.007   0.173   6.801   0.261   0.000   0.187   0.059
+prestazioni L1 c4                    4   0.000   0.313   0.000   0.141   0.006   0.045   2.672   0.582   0.001   0.095   0.074
+prestazioni L1 c8                    4   0.000   0.333   0.001   0.006   0.006   0.021   1.542   0.848   0.001   0.007   0.079
+prestazioni L2 ritardi c0.5          4   1.000   0.272   0.000     nan     nan   0.636  17.728  -0.012   0.000   0.072   0.001
+prestazioni L2 ritardi c1            4   1.000   0.229   0.000     nan     nan   0.776  22.275  -0.011   0.000   0.072   0.003
+prestazioni L2 ritardi c2            4   0.750   0.192   0.000   0.199   0.014   0.752  21.207   0.011   0.394   0.054   0.020
+prestazioni L2 ritardi c4            4   0.000   0.168   0.069   0.265   0.362   0.633  17.912   0.067   0.078   0.264   0.181
+prestazioni L2 ritardi c8            4   0.000   0.179   0.049   0.264   0.107   0.143   4.616   0.335   0.045   0.220   0.218
+prestazioni L2 senza c0.5            4   1.000   0.272   0.000     nan     nan   0.447  11.629  -0.012   0.000   0.374   0.001
+prestazioni L2 senza c1              4   1.000   0.229   0.000     nan     nan   0.545  14.175  -0.010   0.000   0.497   0.005
+prestazioni L2 senza c2              4   0.000   0.213   0.000   0.500   0.859   0.334   8.889   0.004   0.000   0.500   0.483
+prestazioni L2 senza c4              4   0.000   0.219   0.000   0.500   0.859   0.312   7.452   0.079   0.000   0.500   0.734
+prestazioni L2 senza c8              4   0.000   0.220   0.000   0.500   0.754   0.252   5.550   0.158   0.000   0.500   0.720
+prestazioni L3 ritardi c2            2   1.000   0.169   0.000     nan     nan   0.816  23.882  -0.008   0.000   0.188   0.004
+prestazioni L3 ritardi c4            2   0.000   0.153   0.000   0.191   0.938   0.498  15.134  -0.004   0.001   0.191   0.517
+prestazioni L3 ritardi c8            2   0.000   0.141   0.006   0.191   0.562   0.188   7.446   0.058   0.142   0.191   0.614
+prestazioni L3 senza c2              2   0.000   0.226   0.000   0.500   0.998   0.131   3.188  -0.010   0.000   0.500   0.749
+prestazioni L3 senza c4              2   0.000   0.233   0.000   0.500   0.999   0.136   2.894  -0.012   0.000   0.500   0.875
+prestazioni L3 senza c8              2   0.000   0.239   0.000   0.500   1.000   0.142   2.710  -0.013   0.000   0.500   0.935
+GA8 migliore L1 c0.5                 4   1.000   0.278   0.000     nan     nan   0.567  15.419  -0.011   0.000   0.037   0.001
+GA8 migliore L1 c1                   4   0.000   0.236   0.057   0.199   0.005   0.654  20.494   0.031   0.106   0.196   0.011
+GA8 migliore L1 c2                   4   0.000   0.200   0.192   0.294   0.006   0.205   5.264   0.318   0.227   0.395   0.041
+GA8 migliore L1 c4                   4   0.000   0.165   0.189   0.284   0.007   0.207   4.319   0.585   0.228   0.284   0.070
+GA8 migliore L1 c8                   4   0.000   0.140   0.311   0.095   0.009   0.186   3.704   0.737   0.172   0.094   0.108
+GA8 migliore L2 ritardi c0.5         4   1.000   0.237   0.000     nan     nan   0.582  15.419  -0.011   0.000   0.143   0.000
+GA8 migliore L2 ritardi c1           4   1.000   0.196   0.000     nan     nan   0.677  18.229  -0.010   0.000   0.068   0.001
+GA8 migliore L2 ritardi c2           4   0.500   0.162   0.154   0.096   0.021   0.577  13.665   0.047   0.034   0.078   0.026
+GA8 migliore L2 ritardi c4           4   1.000   0.130   0.000     nan     nan   0.725  16.803  -0.007   0.100   0.127   0.007
+GA8 migliore L2 ritardi c8           4   0.500   0.106   0.000   0.284   0.003   0.207   5.185   0.231   0.000   0.091   0.110
+GA8 migliore L2 senza c0.5           4   1.000   0.237   0.000     nan     nan   0.437  10.893  -0.012   0.000   0.162   0.000
+GA8 migliore L2 senza c1             4   1.000   0.196   0.000     nan     nan   0.497  12.231  -0.012   0.000   0.162   0.001
+GA8 migliore L2 senza c2             4   0.500   0.160   0.008   0.496   0.014   0.443   9.788   0.010   0.235   0.208   0.011
+GA8 migliore L2 senza c4             4   1.000   0.130   0.000     nan     nan   0.538  11.536  -0.009   0.115   0.300   0.007
+GA8 migliore L2 senza c8             4   0.500   0.106   0.000   0.284   0.003   0.462   8.710   0.017   0.034   0.131   0.031
+GA8 migliore L3 ritardi c2           2   1.000   0.147   0.000     nan     nan   0.733  18.112  -0.011   0.000   0.161   0.001
+GA8 migliore L3 ritardi c4           2   1.000   0.121   0.000     nan     nan   0.776  18.678  -0.011   0.000   0.161   0.004
+GA8 migliore L3 ritardi c8           2   1.000   0.099   0.000     nan     nan   0.787  18.241  -0.009   0.021   0.150   0.012
+GA8 migliore L3 senza c2             2   1.000   0.147   0.000     nan     nan   0.454   9.909  -0.013   0.000   0.216   0.001
+GA8 migliore L3 senza c4             2   1.000   0.121   0.000     nan     nan   0.478   9.930  -0.012   0.000   0.488   0.004
+GA8 migliore L3 senza c8             2   1.000   0.099   0.000     nan     nan   0.490   9.535  -0.010   0.000   0.488   0.012
+
+== Spettri a riposo (media sui semi), struttura → c scelta, picco
+  prestazioni L1 c2: picco a 0.195 cicli⁻¹
+  prestazioni L2 ritardi c4: picco a 0.263 cicli⁻¹
+  prestazioni L2 senza c2: picco a 0.500 cicli⁻¹
+  prestazioni L3 ritardi c4: picco a 0.191 cicli⁻¹
+  prestazioni L3 senza c2: picco a 0.500 cicli⁻¹
+  GA8 migliore L1 c1: picco a 0.110 cicli⁻¹
+
+== Tracce a riposo: ampiezza (dev. std dell'attività media) e autocorrelazione al periodo del picco
+  prestazioni L1 c2 seme 0: media 0.290, dev. std 0.0170, autocorr. a 5 cicli +0.28, a 50 cicli +0.02
+  prestazioni L2 senza c2 seme 0: media 0.211, dev. std 0.1034, autocorr. a 5 cicli -1.00, a 50 cicli +0.98
+  prestazioni L2 ritardi c4 seme 0: media 0.161, dev. std 0.0404, autocorr. a 5 cicli -0.41, a 50 cicli +0.47
+  prestazioni L3 senza c4 seme 0: media 0.234, dev. std 0.2062, autocorr. a 5 cicli -1.00, a 50 cicli +0.98
+  prestazioni L3 ritardi c4 seme 0: media 0.153, dev. std 0.0851, autocorr. a 5 cicli +0.96, a 50 cicli -0.83
+  GA8 migliore L1 c1 seme 0: media 0.242, dev. std 0.0008, autocorr. a 5 cicli -1.00, a 50 cicli +0.97
+
+== Sotto carico: attività media durante il compito base (seme 0)
+  L1 c1: 5000 cicli, media per quarti [0.2774, 0.2774, 0.2774, 0.2774], dev. std 0.0054, EEG 0.00, β -1.42
+  L2 ritardi c2: 5000 cicli, media per quarti [0.1897, 0.1897, 0.1897, 0.1897], dev. std 0.0018, EEG 0.54, β -1.98

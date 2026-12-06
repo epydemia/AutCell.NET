@@ -14,8 +14,9 @@ intorno più grande.
 Reti (16³, nessun talamo): le due ricette di riferimento, "prestazioni" (g 3,88, inh 0,62,
 α 1) e la migliore della prova 21 (g 8,17, inh 0,59, α 0,074–1). Il guadagno va
 ricalibrato perché l'ingresso netto somma su tutti i vicini: g · √(26/K) · c, con
-c = 0,5, 1, 2 (anche a 1 livello, come controllo). 4 semi; 2 a 3 livelli, che costano
-10 volte di più (73 ms/ciclo contro 7, misurati sul Pi carico).
+c = 0,5, 1, 2, 4, 8 (anche a 1 livello, come controllo; 4 e 8 aggiunti durante la notte
+perché a 2 livelli fino a c 2 le reti erano tutte congelate a riposo). 4 semi; a 3 livelli
+2 semi e solo c 2, 4, 8, perché costano 10 volte di più (73 ms/ciclo contro 7).
 
 Per ogni rete:
 - "riposo": 8.000 cicli senza ingresso (3.000 scartati): EEG v4 dell'attività media,
@@ -56,7 +57,8 @@ NETS = {"prestazioni": dict(gain=3.8820829500620544, inh=0.6190713964137047, alp
         "GA8 migliore": dict(gain=8.167209339163858, inh=0.5946371827003588, alpha=1.0, ratio=0.07400828044922853)}
 STRUCT = {"L1": (1, "level"), "L2 ritardi": (2, "level"), "L2 senza": (2, "unit"),
           "L3 ritardi": (3, "level"), "L3 senza": (3, "unit")}
-CS = (0.5, 1.0, 2.0)
+CS = (0.5, 1.0, 2.0, 4.0, 8.0)
+CS_L3 = (2.0, 4.0, 8.0)          # a 2 livelli c ≤ 1 è sempre congelata a riposo: a 3 si salta
 SEEDS = (0, 1, 2, 3)
 REST, SKIP, N_SYNC = 8000, 3000, 500
 
@@ -101,7 +103,8 @@ def evaluate(j):
 
 def jobs_all(out):
     J = [dict(nome=n, struct=s, c=c, seed=sd, out=out, key=f"{n}_{s}_c{c}_s{sd}".replace(" ", "_"))
-         for s in STRUCT for n in NETS for c in CS for sd in (SEEDS if not s.startswith("L3") else SEEDS[:2])]
+         for s in STRUCT for n in NETS for c in (CS_L3 if s.startswith("L3") else CS)
+         for sd in (SEEDS if not s.startswith("L3") else SEEDS[:2])]
     order = {s: i for i, s in enumerate(STRUCT)}
     return sorted(J, key=lambda j: (order[j["struct"]], j["seed"]))     # prima 1 e 2 livelli, poi 3
 
