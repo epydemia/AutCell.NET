@@ -1,0 +1,50 @@
+# Baseline 3 (6 dicembre 2026, docs/esperimenti/2026-12-06-baseline-3): "α 0,1–1".
+# Rete α 0,1–1 (esperimenti 15, 20, 21): la migliore in media sulla batteria completa, l'unica che tiene il ritmo nel silenzio.
+# Stessi parametri dei run degli esperimenti (default.toml + gli override di ga5/ga7/alfa), griglia 16³.
+# Negli esperimenti l'ingresso del compito è sul 20% dei neuroni (vedi docs/model.md §7.2); nessun talamo.
+
+[grid]
+shape = [16, 16, 16]
+levels = 1
+boundary = "periodic"
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [0.35, 0.65]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 8.0
+slope = 3.2690923794719184
+refractory = 2.609070212686757
+threshold_rule = "multiplicative"
+threshold_step = 0.1
+threshold_rate = 1.0
+threshold_leak = 0.0
+membrane_alpha = 1.0
+membrane_alpha_min = 0.1
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.4169995573277647
+rate = 0.01
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = []
+backend = "numba"
+weight_stats_every = 1000
