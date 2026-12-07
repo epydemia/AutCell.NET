@@ -77,7 +77,7 @@ for n in ("α J2", "α M4 J2", "prestazioni J2"):
 ax[0].set_xlabel("generazione"); ax[0].set_ylabel("fitness"); ax[0].legend(fontsize=8); ax[0].set_title("andamento del GA", fontsize=10)
 S = [np.mean(x["S"]) for x in ALL.values()]; L = [np.mean(x["L"]) for x in ALL.values()]
 sc = ax[1].scatter(S, L, c=[x["fitness"] for x in ALL.values()], cmap="viridis", vmin=0.3, vmax=0.8, s=22)
-for x in ranked[:3]:
+for x in ranked[:1]:
     ax[1].annotate(f"{x['fitness']:.3f}", (np.mean(x["S"]), np.mean(x["L"])), fontsize=7, xytext=(4, 4), textcoords="offset points")
 for x in GENS[0]["pop"]:
     if refname(x["genes"]):

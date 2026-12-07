@@ -41,3 +41,34 @@ EEG: ≥ 0,5 in 10 run, ≥ 0,7 in 4; massimo 0.85
    EEG 0.69 ritmo60   s0 g 22.31 inh 0.80 α 0.016–0.414 η 0.48 J 0 M 5 
 
 correlazione fra S2 e L (reti con fitness > 0,3, n = 51): -0.33
+
+
+Esperimento 30: conferma su semi nuovi (16³ semi 2–5, 32³ semi 0–1)
+
+rete                 lato semi (S+L)/2    min    S2     L   acc    wm ritmo  MC300    C2 NARMA EEGmax   per seme
+
+run con più di metà dei neuroni letti fermi o morti: 0
+Traceback (most recent call last):
+  File "/home/daniele/dev/AutCell-mc/docs/esperimenti/2026-12-07-ga-ritardi/grafici.py", line 152, in <module>
+    fig, ax = plt.subplots(len(ks), 2, figsize=(16, 1.6 * len(ks)), gridspec_kw=dict(width_ratios=[3, 1]))
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/pyplot.py", line 1887, in subplots
+    axs = fig.subplots(nrows=nrows, ncols=ncols, sharex=sharex, sharey=sharey,
+                       squeeze=squeeze, subplot_kw=subplot_kw,
+                       gridspec_kw=gridspec_kw, height_ratios=height_ratios,
+                       width_ratios=width_ratios)
+  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/figure.py", line 925, in subplots
+    gs = self.add_gridspec(nrows, ncols, figure=self, **gridspec_kw)
+  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/figure.py", line 1608, in add_gridspec
+    gs = GridSpec(nrows=nrows, ncols=ncols, figure=self, **kwargs)
+  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/gridspec.py", line 364, in __init__
+    super().__init__(nrows, ncols,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+                     width_ratios=width_ratios,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     height_ratios=height_ratios)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/gridspec.py", line 49, in __init__
+    raise ValueError(
+        f"Number of rows must be a positive integer, not {nrows!r}")
+ValueError: Number of rows must be a positive integer, not 0
