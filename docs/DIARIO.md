@@ -416,6 +416,12 @@ lavoro ~1 a 700 cicli, ritmo nel silenzio 0,99, MC 22). Le ricette nuove della p
 η 0,5 vale quanto α 0,91 (0,756), λ 1/20 perde il ritmo (0,643). Il conflitto breve/lungo e
 l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
 
+**Baseline 4 (7 dicembre).** Dopo la conferma della prova 27 abbiamo fissato la nuova
+ricetta con il tag `baseline-2026-12-07` e `configs/baseline4-alfa-j2.toml`: la α 0,1–1
+con ritardi eterogenei di 1–3 cicli per sinapsi. Batteria completa 0,84 a 16³ (6 semi) e
+**0,86 a 32³**, contro 0,75 e 0,79 senza. Per la prima volta S e L stanno insieme sopra 0,8:
+il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
+
 ### 23. bRain, primo passo: i ritardi di conduzione
 - **Obiettivo**: vedere se i ritardi di conduzione fanno nascere ritmi collettivi propri,
   cioè un segnale prodotto dalla rete e non copiato da un ingresso.
