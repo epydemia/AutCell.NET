@@ -531,11 +531,16 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
   - nella rete delle prestazioni la MC va al tetto della misura ma la memoria lunga
     crolla: (S+L)/2 scende. I ritardi aiutano le reti con memoria lunga e breve scarsa;
   - l'ordine non migliora (posizioni 2–3 0,36–0,39);
-  - con J 4 la rete α, che senza ritardi eterogenei non oscillava mai, produce un ritmo
-    collettivo di periodo ~16 cicli (riga stretta): non è un EEG, EEG medio 0,10–0,14.
+  - con J 4 la rete α produce un ritmo collettivo di periodo ~16 cicli (riga stretta): non
+    è un EEG, EEG medio 0,10–0,14;
+  - **conferma** (52 run, sola batteria): sui semi nuovi 3–5 J 2 dà 0,84 contro 0,74, meglio
+    su tutti e 3 (6 semi su 6 in totale); a **32³** J 2 dà **0,86** contro 0,79 su entrambi i
+    semi, il nuovo record. M 4 J 2 invece crolla sul seme 3 (0,65) per un'oscillazione
+    collettiva lenta che cancella la memoria lunga: le connessioni lontane rendono la rete
+    fragile. Anche M0 oscilla (periodo 10) sui semi 3 e 5, e J 2 spegne quell'oscillazione.
 - **Conseguenza**: il conflitto breve/lungo (scoperta 7) non è duro: un ingrediente
-  strutturale sposta il bordo. Ricetta candidata α 0,1–1 con `delay_jitter` 2, da
-  confermare su 4–6 semi e a 32³ prima di adottarla; `delay_jitter` e M diventano geni per
+  strutturale sposta il bordo. Ricetta **adottata** dopo la conferma: α 0,1–1 con
+  `delay_jitter` 2, senza connessioni lontane; `delay_jitter` e M diventano geni per
   un GA. Prova 28 (MC con ritardi lunghi) necessaria: troppe reti sono al tetto della misura.
 
 ## Lezioni di metodo, in ordine di apparizione

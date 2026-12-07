@@ -86,7 +86,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 24 (bRain, ritardi e compiti) | a parità di vicini i ritardi **aiutano** (MC più alta, niente periodo 2), ma l'intorno denso di 2 livelli **peggiora tutto** rispetto a 1 livello ((S+L)/2 0,61 contro 0,71 e 0,78), soprattutto il ritmo nel silenzio e la memoria lunga. Per bRain: intorno piccolo più poche connessioni lontane con ritardo |
 | esperimento 25 (bRain, sequenze) | le reti a 1 livello ricordano l'**ordine** di 4 simboli sopra il caso (0,44–0,59 contro 0,25) ma solo agli estremi: curva a U della posizione seriale (primo e ultimo 0,55–0,90, quelli in mezzo 0,26–0,40), svanisce in 150–300 cicli. Il secondo ordine (A B A C) è troppo facile (~1 per tutte). EEG alto solo per il ritmo dei simboli. Banco di prova delle connessioni lontane con ritardo |
 | esperimento 26 (bRain, connessioni lontane) | poche connessioni lontane (M 4–16 per neurone, distanza 4–7) **peggiorano l'ordine** (posizioni 2–3 da 0,40 a 0,32–0,37, terzo ordine da 0,98 a 0,75–0,85) ma, con il ritardo vero, **alzano molto la memoria breve** (MC 29 → 49 nella rete delle prestazioni, quasi il tetto della misura; con ritardo 1 nessun guadagno). Il prezzo è la memoria lunga (0,93 → 0,46–0,59): di nuovo il conflitto breve/lungo, (S+L)/2 non migliora |
-| esperimento 27 (bRain, ritardi eterogenei) | con un ritardo diverso per sinapsi (1–3 cicli) la rete α 0,1–1 alza la memoria breve (MC 17,6 → 27) **tenendo quasi tutta quella lunga** (0,93 → 0,87): (S+L)/2 da 0,76 a **0,84**, con M 4 lontane **0,85**, su tutti i 3 semi; record della batteria, sopra la α 0,1–1 a 32³ (0,81). Il conflitto breve/lungo non è duro. La rete delle prestazioni invece perde la memoria lunga. L'ordine non migliora; compare un ritmo collettivo di periodo ~16 cicli, non un EEG |
+| esperimento 27 (bRain, ritardi eterogenei) | con un ritardo diverso per sinapsi (1–3 cicli) la rete α 0,1–1 alza la memoria breve (MC 17,6 → 27) **tenendo quasi tutta quella lunga** (0,93 → 0,87): (S+L)/2 da 0,76 a **0,84**, con M 4 lontane **0,85**, su tutti i 3 semi; record della batteria, sopra la α 0,1–1 a 32³ (0,81). Il conflitto breve/lungo non è duro. La rete delle prestazioni invece perde la memoria lunga. L'ordine non migliora; compare un ritmo collettivo di periodo ~16 cicli, non un EEG. **Confermato** su 3 semi nuovi (0,84 contro 0,74) e a 32³ (**0,86** contro 0,79, nuovo record); M 4 J 2 invece è fragile (crolla su un seme). Ricetta adottata: α 0,1–1 J 2 |
 
 ## Prima parte: il modello originale
 
@@ -516,7 +516,9 @@ memoria di lavoro a 400–700 cicli a 0,87 (0,93) e il ritmo nel silenzio a 0,93
 sulla batteria. Migliorano anche QC, XC e NARMA. Nella rete delle prestazioni la MC va al
 tetto (47–50) ma la memoria lunga crolla: (S+L)/2 scende. L'ordine non migliora (0,36–0,39).
 Nella rete α con J 4 compare un ritmo collettivo di periodo ~16 cicli (riga stretta, non
-EEG). Da confermare su più semi e a 32³.
+EEG). **Conferma** (52 run): sui semi nuovi 3–5 J 2 dà 0,84 contro 0,74 (6 semi su 6), a
+32³ **0,86** contro 0,79 su 2 semi, il nuovo record; M 4 J 2 crolla sul seme 3 (0,65) per
+un'oscillazione collettiva lenta. Ricetta adottata: α 0,1–1 J 2, senza connessioni lontane.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -661,8 +663,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    compiti: resta 1 livello); prova 25 fatta (l'ordine solo agli estremi); prova 26 fatta
    (le connessioni lontane peggiorano l'ordine ma, con il ritardo, portano la MC a 49).
    Prova 27 fatta: ritardi eterogenei per sinapsi, la rete α 0,1–1 con J 2 arriva a 0,84–0,85
-   sulla batteria (record). Seguono: conferma della ricetta (più semi, 32³), MC con
-   ritardi lunghi (prova 28), GA con i geni dei ritardi.
+   sulla batteria; confermata su 6 semi e a 32³ (0,86, record; M 4 J 2 fragile). Seguono: MC
+   con ritardi lunghi (prova 28), GA con i geni dei ritardi.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
