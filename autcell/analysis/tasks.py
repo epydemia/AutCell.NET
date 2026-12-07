@@ -64,6 +64,48 @@ def task_scores(states: np.ndarray, u: np.ndarray, washout: int, *, max_delay: i
     }
 
 
+# Tetti del punteggio breve v2 (esperimento 28): le reti migliori misurate con 1.000
+# neuroni letti arrivano a MC300 ≈ 59 e C2 ≈ 204.
+MC300_CAP, C2_CAP = 60.0, 200.0
+
+
+def capacity_scores(states: np.ndarray, u: np.ndarray, washout: int, *, max_delay: int = 300,
+                    nl_delay: int = 20, ridge: float = 1e-4) -> dict:
+    """Capacità lineare lunga, capacità non lineare di grado 2 e NARMA-10 (esperimento 28).
+
+    - MC50 e MC300: Σ r²(k) di u(t − k) per k 1–50 e 1–``max_delay``;
+    - C2 (Dambre et al. 2012, solo grado 2): Σ r² dei bersagli P₂(u(t − i)) e
+      u(t − i)·u(t − j), 0 ≤ i < j ≤ ``nl_delay`` (con ``nl_delay`` 20: 231 bersagli);
+    - NARMA-10 come in :func:`task_scores`.
+    Serve una serie lunga (l'esperimento 28 usa 30.000 cicli con 1.000 neuroni letti).
+    """
+    t0 = max(washout, max_delay + 1)
+    lin = [delayed(u, k) for k in range(max_delay + 1)]
+    p2 = [1.5 * lin[i] ** 2 - 0.5 for i in range(nl_delay + 1)]
+    cr = [lin[i] * lin[j] for i in range(nl_delay + 1) for j in range(i + 1, nl_delay + 1)]
+    y = narma10((u + 1.0) / 4.0)
+    if not np.all(np.isfinite(y)):
+        raise ValueError("NARMA-10 divergente con questo ingresso")
+    Y = np.stack(lin + p2 + cr + [y], axis=1)
+    r2, pred, Yte = ridge_r2(states, Y, t0, ridge=ridge)
+    a, b = max_delay + 1, max_delay + 1 + nl_delay + 1
+    r2_lin, r2_p2, r2_cr = r2[:a], r2[a:b], r2[b:-1]
+    return {
+        "mc50": float(r2_lin[1:51].sum()), "mc300": float(r2_lin[1:].sum()), "r2": r2_lin.tolist(),
+        "c2": float(r2_p2.sum() + r2_cr.sum()), "c2_p2": float(r2_p2.sum()), "c2_cross": float(r2_cr.sum()),
+        "narma_nrmse": nrmse(pred[:, -1], Yte[:, -1]),
+    }
+
+
+def short_score_v2(c: dict) -> float:
+    """Punteggio dei compiti brevi v2: media di MC300/60, C2/200 (tagliati a 1) e 1 − NARMA.
+
+    Sostituisce ``(min(MC/25, 1) + min(QC/12, 1) + min(XC/12, 1) + (1 − NARMA)) / 4``, che
+    con le reti con i ritardi saturava (esperimento 28).
+    """
+    return (min(c["mc300"] / MC300_CAP, 1.0) + min(c["c2"] / C2_CAP, 1.0) + max(0.0, 1.0 - c["narma_nrmse"])) / 3
+
+
 def xor_scores(states: np.ndarray, u: np.ndarray, washout: int, *, max_delay: int = 10,
                ridge: float = 1e-4) -> dict:
     """XOR ritardato da stati registrati con ingresso binario u ∈ {−1, +1}."""
