@@ -25,6 +25,15 @@ class GridConfig:
     # Ritardi assonali (docs/model.md §2): "level" = un ciclo per livello (l'originale);
     # "unit" = un ciclo per tutte le sinapsi, per confrontare a parità di intorno.
     delays: str = "level"
+    # Connessioni lontane (docs/model.md §1.1): ``long_range`` sinapsi in più per neurone,
+    # da presinaptici a distanza di Chebyshev ``long_min``–``long_max``, con gli stessi
+    # offset per tutti i neuroni (scelti a caso con ``long_seed``). Ritardo = distanza
+    # ("distance") oppure 1 ("unit", controllo). 0 = nessuna, come l'originale.
+    long_range: int = 0
+    long_min: int = 4
+    long_max: int = 7
+    long_delays: str = "distance"
+    long_seed: int = 0
 
     def validate(self) -> None:
         if len(self.shape) != 3 or any(int(n) < 1 for n in self.shape):
@@ -36,6 +45,16 @@ class GridConfig:
             raise ConfigError("grid.boundary deve essere 'periodic' o 'open'")
         if self.delays not in ("level", "unit"):
             raise ConfigError("grid.delays deve essere 'level' o 'unit'")
+        if self.long_range < 0:
+            raise ConfigError("grid.long_range deve essere >= 0")
+        if self.long_range > 0:
+            if not self.levels < self.long_min <= self.long_max:
+                raise ConfigError("grid.long_min deve essere > grid.levels e <= grid.long_max")
+            lim = min(self.shape) / 2 if self.boundary == "periodic" else min(self.shape)
+            if self.long_max >= lim:
+                raise ConfigError(f"grid.long_max deve essere < {lim:g} (metà del lato con bordi periodici)")
+            if self.long_delays not in ("distance", "unit"):
+                raise ConfigError("grid.long_delays deve essere 'distance' o 'unit'")
 
 
 @dataclass
@@ -226,6 +245,8 @@ class Config:
             raise ConfigError("neuron.threshold_leak > 0 richiede init.theta0 > 0 (la perdita tira log θ verso log θ0)")
         self.apoptosis.validate()
         self.plasticity.validate()
+        if self.grid.long_range > 0 and self.plasticity.kandel.enabled:
+            raise ConfigError("grid.long_range non è compatibile con la legge di Kandel (usa le sinapsi opposte)")
         self.run.validate(self.grid.shape)
         return self
 

@@ -16,7 +16,7 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
     sinapsi è poi una semplice finestra di quella griglia, copiata in ``out``
     (riusabile tra un ciclo e l'altro per non allocare memoria).
     """
-    L, lv = buf.shape[0], topo.levels
+    L, lv = buf.shape[0], topo.reach
     if out is None:
         out = np.empty((topo.K, *buf.shape[1:]), dtype=buf.dtype)
     n0, n1, n2 = buf.shape[1:]

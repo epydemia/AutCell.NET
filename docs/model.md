@@ -35,6 +35,27 @@ neurone `i` (postsinaptico), con valori in `[−1, 1]`.
 > Originale: `w(i,j,k,a)` interi in ±10000; `wlw`/`wl` (tabelle dei livelli,
 > identiche per tutti i neuroni) qui diventano il vettore `ℓ_a`.
 
+### 1.1 Connessioni lontane (`grid.long_range`, 6 dicembre 2026)
+
+Oltre all'intorno locale, ogni neurone può ricevere `M = grid.long_range` sinapsi da
+presinaptici lontani, a distanza di Chebyshev tra `long_min` e `long_max` (oltre
+l'intorno: `long_min > lv`). Gli offset sono **gli stessi per tutti i neuroni**, scelti
+a caso una volta sola (`long_seed`): così le sinapsi lontane sono offset in più in coda
+a quelli locali (`K = K_locale + M`) e tutto il resto del modello e dei backend resta
+uguale. Il **ritardo** di una sinapsi lontana è la sua distanza (`long_delays =
+"distance"`, un ciclo per livello come nell'intorno) oppure 1 (`"unit"`, il controllo:
+stesse sinapsi, senza ritardo). Il buffer dei ritardi ha `ritardo massimo + 1` slot.
+
+I pesi iniziali delle sinapsi lontane seguono le stesse regole (`weight_mean`,
+`weight_spread`, `inhibitory_fraction`, segno del presinaptico con `sign_mode =
+"neuron"`), ma con un generatore separato: i pesi locali e il buffer iniziale sono
+identici bit per bit a quelli della stessa rete senza connessioni lontane. Non è
+compatibile con la legge di Kandel, che usa le sinapsi opposte dell'intorno.
+
+Perché: nelle prove 23–24 un intorno denso più grande (2–3 livelli) produce ritmi propri ma
+peggiora i compiti; nel cervello le connessioni sono dense vicino e rade lontano, con
+ritardi lunghi (bRain, fase A punto 4).
+
 ---
 
 ## 2. Ritardi assonali
@@ -556,6 +577,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 3 dic 2026 | presinaptici con alone, `weight_stats_every` (§6.1, §7) | il backend NumPy è limitato dalla banda di memoria | risultati identici bit per bit, 4–16% più veloce sul Pi 4, misure dei pesi più leggere |
 | 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
+| 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

@@ -151,7 +151,7 @@ class BatchSimulation:
         self.configs = configs
         c0 = configs[0]
         g = c0.grid
-        self.topo = Topology.build(g.shape, g.levels, g.boundary == "periodic", g.delays)
+        self.topo = Topology.from_grid(g)
         self.B, self.N, self.K = len(configs), self.topo.n_neurons, self.topo.K
         self.shape = self.topo.shape
         if states is None:

@@ -152,9 +152,16 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   150–300 cicli; classifica come la memoria lunga (α 0,1–1 davanti). Secondo ordine
   A B A C troppo facile (~1). EEG alto solo dal ritmo dei simboli. Prossimo: poche
   connessioni lontane con ritardo, criterio posizioni 2–3 sopra 0,4.
+- **Connessioni lontane** (esp. 26, `docs/esperimenti/2026-12-06-lontane/`, opzione
+  `grid.long_range`/`long_min`/`long_max`/`long_delays`/`long_seed`, `model.md` §1.1):
+  M sinapsi lontane per neurone (distanza 4–7) **peggiorano l'ordine** (posizioni 2–3
+  0,40 → 0,33) ma con ritardo = distanza **alzano la MC** (28,8 → 49 nella rete delle
+  prestazioni, tetto della misura 51; con ritardo 1 nessun guadagno); cala la memoria
+  lunga, (S+L)/2 non migliora. Poi esp. 27 (`grid.delay_jitter`, branch
+  `claude/brain-ritardi-var`) e MC con ritardi lunghi.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria

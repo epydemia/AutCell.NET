@@ -100,7 +100,7 @@ def cmd_resume(args) -> int:
 
 def _print_info(config: Config) -> None:
     g = config.grid
-    topo = Topology.build(g.shape, g.levels, g.boundary == "periodic", g.delays)
+    topo = Topology.from_grid(g)
     n, K = topo.n_neurons, topo.K
     syn = n * K
     w_bytes = syn * 4

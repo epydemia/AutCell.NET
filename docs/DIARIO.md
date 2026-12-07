@@ -55,6 +55,8 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    perché fluttuazioni indipendenti si cancellano nella media.
 6. **La memoria cresce con la rete** (esp. 19): MC 24–27 a 16³, 30–35 a 32³, 33–36 a 48³,
    con la stessa ricetta.
+   **Esteso dalla prova 26**: anche le connessioni lontane con ritardo la fanno crescere,
+   senza ingrandire la rete (MC 49 a 16³), ma a spese della memoria lunga.
 7. **Memoria breve e memoria lunga sono in conflitto** (esp. 20). La rete migliore sui
    compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
    eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
@@ -481,6 +483,31 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
 - **Conseguenza**: la memoria a tracce dei singoli neuroni tiene i simboli ma non l'ordine
   tra di essi. Le posizioni centrali dell'ordine sono il banco di prova delle connessioni
   lontane con ritardo (prossimo passo); il secondo ordine va reso più difficile.
+
+### 26. bRain, quarto passo: le connessioni lontane
+- **Obiettivo**: alzare le posizioni centrali dell'ordine (prova 25) con poche connessioni
+  lontane con ritardo sopra l'intorno di 1 livello. Criterio: posizioni 2–3 sopra 0,4.
+- **Perché**: la prova 24 aveva mostrato che l'intorno denso grande costa, e una catena di
+  ritardi è una memoria ordinata per costruzione.
+- **Come**: opzione nuova `grid.long_range` (M sinapsi lontane per neurone, distanza 4–7,
+  ritardo = distanza; controllo con ritardo 1 e le stesse sinapsi); α 0,1–1 e prestazioni
+  η 0,5, M 0/4/8/16, 3 semi, ordine, terzo ordine più difficile e batteria (216 run).
+- **Risultato**:
+  - l'ordine **peggiora** con qualunque M, con e senza ritardo (posizioni 2–3 0,40 →
+    0,32–0,37; terzo ordine 0,98 → 0,75–0,85): criterio non raggiunto;
+  - sorpresa: con il ritardo vero la **memoria breve sale molto**, MC 28,8 → 41 → 48 → 49
+    (M 4/8/16) nella rete delle prestazioni, S 0,92; con ritardo 1 nessun guadagno. Le
+    connessioni lontane lente fanno da linee di ritardo distribuite. 49 è vicino al tetto
+    della misura (51), quindi il guadagno vero può essere maggiore;
+  - il prezzo è la memoria lunga (0,93 → 0,46–0,59 nella rete α) e il ritmo nel silenzio:
+    (S+L)/2 non migliora, α M 4 pari (0,76);
+  - nella rete delle prestazioni un lettore sulla sola soglia ricorda l'ordine quanto gli
+    stati; EEG invariato.
+- **Conseguenza**: le connessioni lontane non sono la strada per l'ordine, ma il ritardo è
+  l'ingrediente che conta per la memoria breve. Prova 27: ritardi eterogenei per sinapsi
+  (da soli e con M 4); prova 28: MC con ritardi fino a 200. Lezione di metodo: un
+  confronto parziale va fatto con il riferimento della stessa prova, non con una prova
+  precedente (sui primi run M 16 sembrava un miglioramento).
 
 ## Lezioni di metodo, in ordine di apparizione
 
