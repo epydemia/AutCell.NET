@@ -74,13 +74,27 @@ def to_ind(g):
                 jitter=int(g["jitter"]), lato=16)
 
 
+def safe_input(seed, n):
+    """Ingresso u del compito base: rng(seed + 2800) come la prova 28, ma se su quella serie
+    NARMA-10 diverge (succede, es. seme 1 al ciclo ~9.000) si passa alla serie successiva
+    (+1.000), in modo deterministico. Restituisce (u, scostamento usato)."""
+    from autcell.analysis.tasks import narma10
+    for k in range(20):
+        u = np.random.default_rng(seed + 2800 + 1000 * k).uniform(-1, 1, n)
+        with np.errstate(over="ignore", invalid="ignore"):
+            y = narma10((u[WARM:] + 1.0) / 4.0)
+        if np.all(np.isfinite(y)) and np.abs(y).max() < 10:
+            return u, 1000 * k
+    raise ValueError("nessuna serie d'ingresso con NARMA-10 stabile")
+
+
 def run_base(ind, seed, out, gk):
     """Compito base v2 (come l'esperimento 28, 1.000 neuroni letti)."""
     sim = Simulation(rv.config(ind, seed)); shape = sim.topo.shape; n_all = int(np.prod(shape))
     win = input_weights(shape, FRAC, 0); quiet = (win.reshape(-1) == 0)
     pick = np.random.default_rng(1).permutation(n_all)[:N_READ]
     amp = C_IN * ind["gain"]; T = LEN["base"] - WARM
-    u = np.random.default_rng(seed + 2800).uniform(-1, 1, LEN["base"])
+    u, shift = safe_input(seed, LEN["base"])
     X = np.empty((T, N_READ), np.float32); mq = np.empty(T, np.float32)
     for t in range(LEN["base"]):
         sim.ext = (amp * u[t]) * win
@@ -95,7 +109,7 @@ def run_base(ind, seed, out, gk):
     x = mq[-EEG_N:]
     np.save(os.path.join(out, "tracce", f"{gk}_s{seed}_base.npy"), x)
     e = eeg(x.astype(float))
-    return dict({k: v for k, v in c.items() if k != "r2"}, r2=[round(v, 4) for v in c["r2"]], S2=short_score_v2(c),
+    return dict({k: v for k, v in c.items() if k != "r2"}, r2=[round(v, 4) for v in c["r2"]], S2=short_score_v2(c), u_shift=shift,
                 frozen=frozen, alive=alive, bianco=e, eeg=e["eeg"], cv=float(x.std() / max(x.mean(), 1e-12)), act=float(x.mean()))
 
 
