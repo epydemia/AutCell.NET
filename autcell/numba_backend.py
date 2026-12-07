@@ -42,8 +42,9 @@ def unsupported(config) -> list[str]:
         out.append("plasticity.kandel")
     if pc.retro.enabled:
         out.append("plasticity.retro")
-    if min(config.grid.shape) <= config.grid.levels:
-        out.append("griglie con lato <= grid.levels")
+    g = config.grid
+    if min(g.shape) <= max(g.levels, g.long_max if g.long_range else 0):
+        out.append("griglie con lato <= grid.levels (o grid.long_max)")
     return out
 
 
@@ -62,7 +63,7 @@ if numba is not None:
     def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
-              ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0):
+              ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -88,7 +89,10 @@ if numba is not None:
                         kk = _wrap(k + off[a, 2], n2, periodic)
                         if kk < 0:
                             continue
-                        pa = float(buf[src, ii, jj, kk])
+                        s2 = src
+                        if has_dmap:
+                            s2 = (t - dmap[a, i, j, k]) % L
+                        pa = float(buf[s2, ii, jj, kk])
                         if freq:
                             pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
                         net[j, k] += float(w[a, i, j, k]) * pa
@@ -155,7 +159,10 @@ if numba is not None:
                             kk = _wrap(k + off[a, 2], n2, periodic)
                             pa = 0.0
                             if ii >= 0 and jj >= 0 and kk >= 0:
-                                pa = float(buf[src, ii, jj, kk])
+                                s2 = src
+                                if has_dmap:
+                                    s2 = (t - dmap[a, i, j, k]) % L
+                                pa = float(buf[s2, ii, jj, kk])
                             wa = float(w[a, i, j, k])
                             sg = 0.0
                             if wa > 0.0:
@@ -192,6 +199,8 @@ class NumbaStepper:
         self._no_ext = np.zeros((1, 1, 1), np.float32)  # segnaposto quando non c'è corrente esterna
         self.alpha = (np.ascontiguousarray(sim.alpha, dtype=np.float32) if sim.alpha is not None
                       else np.ones((1, 1, 1), np.float32))  # α per neurone, o segnaposto
+        self.dmap = (np.ascontiguousarray(topo.delay_map, dtype=np.int64) if topo.delay_map is not None
+                     else np.zeros((1, 1, 1, 1), np.int64))  # ritardi eterogenei, o segnaposto
 
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
@@ -218,6 +227,7 @@ class NumbaStepper:
               float(pc.hebb.forget * pc.hebb.forget), float(pc.w_max), bool(pc.preserve_sign),
               ext, ext is not self._no_ext, self.alpha, sim.alpha is not None,
               float(nc.threshold_rate), float(nc.threshold_leak),
-              math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0)
+              math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0,
+              self.dmap, sim.topo.delay_map is not None)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

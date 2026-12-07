@@ -1,0 +1,34 @@
+Esperimento 25: compiti di sequenza a 1 livello (medie sui semi; controllo = stati spostati di T/2)
+
+== Ordine: 4 simboli in ordine casuale, poi pausa 150–300 cicli; il lettore dice quale simbolo era in ogni posizione (caso 0,25)
+rete                   compito   semi   acc   ctl   pos1  pos2  pos3  pos4      0-50   50-150  150-300   acc per seme          EEG per seme
+prestazioni            ordine10     4  0.44  0.25   0.55  0.27  0.27  0.65      0.62     0.46     0.29   0.41 0.47 0.41 0.44   0.40 0.00 0.50 0.35
+prestazioni            ordine40     4  0.49  0.24   0.57  0.34  0.32  0.72      0.64     0.50     0.38   0.46 0.51 0.43 0.55   0.00 0.00 0.00 0.00
+prestazioni α 0,91     ordine10     4  0.49  0.25   0.65  0.28  0.29  0.75      0.62     0.53     0.34   0.47 0.50 0.49 0.50   0.45 0.00 0.00 0.00
+prestazioni α 0,91     ordine40     4  0.57  0.24   0.72  0.35  0.34  0.88      0.71     0.58     0.47   0.53 0.59 0.57 0.60   0.00 0.00 0.00 0.00
+prestazioni η 0,5      ordine10     4  0.49  0.25   0.65  0.26  0.30  0.76      0.62     0.54     0.34   0.48 0.51 0.49 0.49   0.40 0.00 0.00 0.00
+prestazioni η 0,5      ordine40     4  0.58  0.24   0.74  0.35  0.35  0.87      0.72     0.59     0.47   0.53 0.58 0.59 0.60   0.00 0.00 0.00 0.00
+GA8 migliore           ordine10     4  0.50  0.25   0.62  0.32  0.35  0.69      0.64     0.54     0.34   0.50 0.57 0.48 0.44   0.00 0.87 0.41 0.00
+GA8 migliore           ordine40     4  0.55  0.26   0.68  0.31  0.36  0.84      0.63     0.57     0.47   0.55 0.60 0.55 0.49   0.00 0.00 0.00 0.00
+α 0,1–1                ordine10     4  0.56  0.26   0.72  0.36  0.39  0.79      0.69     0.60     0.42   0.56 0.63 0.52 0.54   0.00 0.86 0.00 0.94
+α 0,1–1                ordine40     4  0.58  0.25   0.76  0.34  0.34  0.90      0.66     0.59     0.52   0.53 0.61 0.56 0.63   0.00 0.00 0.00 0.00
+α 0,1–1 32³            ordine10     2  0.59  0.25   0.76  0.38  0.40  0.82      0.71     0.63     0.45   0.57 0.61   1.00 1.00
+α 0,1–1 32³            ordine40     2  0.57  0.24   0.74  0.36  0.33  0.86      0.64     0.58     0.52   0.59 0.56   0.00 0.00
+
+== Secondo ordine: A B A C con intervalli irregolari; dopo A il lettore deve dire B o C (caso 0,5)
+rete                   compito    semi 2° ordine   ctl successivo   ctl   2° ordine per seme      EEG max
+prestazioni            secondo30     4     0.999  0.50      0.999  0.33   0.998 0.998 0.999 0.999   0.00
+prestazioni            secondo100    4     0.973  0.48      0.978  0.33   0.932 0.990 0.984 0.985   0.00
+prestazioni α 0,91     secondo30     4     1.000  0.50      1.000  0.33   1.000 1.000 1.000 0.999   0.00
+prestazioni α 0,91     secondo100    4     0.997  0.48      0.998  0.33   0.997 0.996 0.999 0.997   0.00
+prestazioni η 0,5      secondo30     4     0.999  0.50      0.999  0.33   0.999 0.999 0.999 0.999   0.00
+prestazioni η 0,5      secondo100    4     0.995  0.48      0.996  0.33   0.991 0.993 0.998 0.997   0.00
+GA8 migliore           secondo30     4     1.000  0.49      1.000  0.33   1.000 1.000 1.000 1.000   0.00
+GA8 migliore           secondo100    4     0.994  0.48      0.995  0.32   0.997 0.992 0.996 0.989   0.00
+α 0,1–1                secondo30     4     1.000  0.50      1.000  0.33   1.000 1.000 1.000 1.000   0.00
+α 0,1–1                secondo100    4     0.998  0.50      0.999  0.32   0.998 0.999 0.998 0.999   0.00
+α 0,1–1 32³            secondo30     2     1.000  0.47      1.000  0.33   1.000 1.000   0.00
+α 0,1–1 32³            secondo100    2     0.997  0.53      0.998  0.32   0.998 0.997   0.00
+
+run con neuroni letti fermi o neuroni morti: 0
+EEG > 0,5: α 0,1–1 32³ ordine10 s0 (1.00, picco 0.082 cicli⁻¹, cv 0.005), α 0,1–1 32³ ordine10 s1 (1.00, picco 0.094 cicli⁻¹, cv 0.005), GA8 migliore ordine10 s1 (0.87, picco 0.109 cicli⁻¹, cv 0.011), α 0,1–1 ordine10 s1 (0.86, picco 0.102 cicli⁻¹, cv 0.006), α 0,1–1 ordine10 s3 (0.94, picco 0.080 cicli⁻¹, cv 0.012)

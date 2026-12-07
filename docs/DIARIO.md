@@ -55,12 +55,17 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    perché fluttuazioni indipendenti si cancellano nella media.
 6. **La memoria cresce con la rete** (esp. 19): MC 24–27 a 16³, 30–35 a 32³, 33–36 a 48³,
    con la stessa ricetta.
+   **Esteso dalla prova 26**: anche le connessioni lontane con ritardo la fanno crescere,
+   senza ingrandire la rete (MC 49 a 16³), ma a spese della memoria lunga.
 7. **Memoria breve e memoria lunga sono in conflitto** (esp. 20). La rete migliore sui
    compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
    eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
    cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
    utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
    parametri attuali il conflitto è duro.
+   **Sfumato dalla prova 27**: un ritardo diverso per ogni sinapsi alza la memoria breve
+   della rete α 0,1–1 (MC 17,6 → 27) quasi senza toccare quella lunga ((S+L)/2 0,76 →
+   0,84–0,85). Il bordo si sposta con un ingrediente strutturale, non con i 4 geni del GA.
 8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -459,6 +464,84 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
 - **Conseguenza**: i ritardi non sono un costo, l'intorno denso grande sì. Per bRain:
   intorno locale piccolo più **poche connessioni lontane con ritardo** (anticipare la
   fase B del piano), con il compito di sequenze come banco di prova.
+
+### 25. bRain, terzo passo: le sequenze
+- **Obiettivo**: il riferimento sulle sequenze delle reti a 1 livello, prima delle
+  connessioni lontane con ritardo.
+- **Perché**: il punto 5 della proposta bRain chiedeva sequenze; la batteria misurava
+  solo **quale** simbolo è arrivato, mai **in che ordine**.
+- **Come**: due compiti nuovi. Ordine: A B C D in ordine casuale, uno ogni 10 o 40 cicli,
+  il lettore dice chi era in ogni posizione (caso 0,25). Secondo ordine: A B A C, dopo A
+  dire B o C (caso 0,5). Le 5 reti di riferimento della baseline 3 a 16³ (4 semi) e α 0,1–1
+  a 32³ (2 semi), 88 run da 60.000 cicli.
+- **Risultato**:
+  - tutte ricordano l'ordine sopra il caso (0,44–0,59), con la curva a U della
+    **posizione seriale**: primo e ultimo simbolo bene (0,55–0,90), quelli in mezzo poco
+    (0,26–0,40);
+  - il ricordo dell'ordine svanisce in 150–300 cicli; simboli più distanziati aiutano;
+  - classifica come la memoria lunga: α 0,1–1, η 0,5 e α 0,91 davanti, prestazioni
+    ultima; 32³ non migliora;
+  - il secondo ordine è a ~1 per tutte: troppo facile, basta la memoria di lavoro;
+  - EEG alto solo dove lo impone il ritmo dei simboli (picco a 1/10 cicli⁻¹, ampiezza 1%).
+- **Conseguenza**: la memoria a tracce dei singoli neuroni tiene i simboli ma non l'ordine
+  tra di essi. Le posizioni centrali dell'ordine sono il banco di prova delle connessioni
+  lontane con ritardo (prossimo passo); il secondo ordine va reso più difficile.
+
+### 26. bRain, quarto passo: le connessioni lontane
+- **Obiettivo**: alzare le posizioni centrali dell'ordine (prova 25) con poche connessioni
+  lontane con ritardo sopra l'intorno di 1 livello. Criterio: posizioni 2–3 sopra 0,4.
+- **Perché**: la prova 24 aveva mostrato che l'intorno denso grande costa, e una catena di
+  ritardi è una memoria ordinata per costruzione.
+- **Come**: opzione nuova `grid.long_range` (M sinapsi lontane per neurone, distanza 4–7,
+  ritardo = distanza; controllo con ritardo 1 e le stesse sinapsi); α 0,1–1 e prestazioni
+  η 0,5, M 0/4/8/16, 3 semi, ordine, terzo ordine più difficile e batteria (216 run).
+- **Risultato**:
+  - l'ordine **peggiora** con qualunque M, con e senza ritardo (posizioni 2–3 0,40 →
+    0,32–0,37; terzo ordine 0,98 → 0,75–0,85): criterio non raggiunto;
+  - sorpresa: con il ritardo vero la **memoria breve sale molto**, MC 28,8 → 41 → 48 → 49
+    (M 4/8/16) nella rete delle prestazioni, S 0,92; con ritardo 1 nessun guadagno. Le
+    connessioni lontane lente fanno da linee di ritardo distribuite. 49 è vicino al tetto
+    della misura (51), quindi il guadagno vero può essere maggiore;
+  - il prezzo è la memoria lunga (0,93 → 0,46–0,59 nella rete α) e il ritmo nel silenzio:
+    (S+L)/2 non migliora, α M 4 pari (0,76);
+  - nella rete delle prestazioni un lettore sulla sola soglia ricorda l'ordine quanto gli
+    stati; EEG invariato.
+- **Conseguenza**: le connessioni lontane non sono la strada per l'ordine, ma il ritardo è
+  l'ingrediente che conta per la memoria breve. Prova 27: ritardi eterogenei per sinapsi
+  (da soli e con M 4); prova 28: MC con ritardi fino a 200. Lezione di metodo: un
+  confronto parziale va fatto con il riferimento della stessa prova, non con una prova
+  precedente (sui primi run M 16 sembrava un miglioramento).
+
+### 27. bRain, quinto passo: i ritardi eterogenei
+- **Obiettivo**: avere il guadagno di memoria breve della prova 26 senza perdere la memoria
+  lunga.
+- **Perché**: nella prova 26 a far salire la MC era il ritardo, e il costo sembrava venire
+  dalle sinapsi lontane che mescolano le tracce dei neuroni. Un ritardo diverso per ogni
+  sinapsi locale separa le due cose.
+- **Come**: opzione nuova `grid.delay_jitter` (ritardo di base più 0–J cicli, fisso per
+  sinapsi); J 2 e J 4, da soli e con M 4; stesse reti, semi e compiti della prova 26
+  (144 run, riferimenti M0 e M4 dalla prova 26).
+- **Risultato**:
+  - nella rete α 0,1–1 J 2 alza la MC da 17,6 a 27 e i compiti brevi da 0,63 a 0,80, e
+    tiene la memoria lunga (0,93 → 0,87) e il ritmo nel silenzio (0,93): (S+L)/2 da 0,76 a
+    **0,84**, migliore su tutti e 3 i semi; con M 4 J 2 **0,85**. È il record della
+    batteria, sopra la α 0,1–1 a 32³ (0,81), con una rete 8 volte più piccola;
+  - a parità di MC i ritardi locali costano molto meno delle connessioni lontane (memoria
+    lunga 0,87 contro 0,59): conferma che il costo era il mescolamento;
+  - nella rete delle prestazioni la MC va al tetto della misura ma la memoria lunga
+    crolla: (S+L)/2 scende. I ritardi aiutano le reti con memoria lunga e breve scarsa;
+  - l'ordine non migliora (posizioni 2–3 0,36–0,39);
+  - con J 4 la rete α produce un ritmo collettivo di periodo ~16 cicli (riga stretta): non
+    è un EEG, EEG medio 0,10–0,14;
+  - **conferma** (52 run, sola batteria): sui semi nuovi 3–5 J 2 dà 0,84 contro 0,74, meglio
+    su tutti e 3 (6 semi su 6 in totale); a **32³** J 2 dà **0,86** contro 0,79 su entrambi i
+    semi, il nuovo record. M 4 J 2 invece crolla sul seme 3 (0,65) per un'oscillazione
+    collettiva lenta che cancella la memoria lunga: le connessioni lontane rendono la rete
+    fragile. Anche M0 oscilla (periodo 10) sui semi 3 e 5, e J 2 spegne quell'oscillazione.
+- **Conseguenza**: il conflitto breve/lungo (scoperta 7) non è duro: un ingrediente
+  strutturale sposta il bordo. Ricetta **adottata** dopo la conferma: α 0,1–1 con
+  `delay_jitter` 2, senza connessioni lontane; `delay_jitter` e M diventano geni per
+  un GA. Prova 28 (MC con ritardi lunghi) necessaria: troppe reti sono al tetto della misura.
 
 ## Lezioni di metodo, in ordine di apparizione
 

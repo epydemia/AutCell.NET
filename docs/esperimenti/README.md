@@ -36,6 +36,14 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 19 | 4–5 dic | [`2026-12-04-scala-talamo`](2026-12-04-scala-talamo/README.md) | Pi 4 | la ricetta del GA e l'EEG sotto talamo reggono a 32³ e 48³? |
 | 20 | 5 dic | [`2026-12-05-compiti-lunghi`](2026-12-05-compiti-lunghi/README.md) | Pi 4 | sui compiti di tempi lunghi (centinaia di cicli) vincono reti diverse? e l'EEG compare come conseguenza? |
 | — | 5 dic | [**baseline 2**](#la-baseline-2-5-dicembre-2026) | | cosa sa fare il modello con la membrana, prima di aggiungere i ritardi |
+| 21 | 5–6 dic | [`2026-12-05-ga-batteria`](2026-12-05-ga-batteria/README.md) | Pi 4 | un GA sulla batteria completa trova reti brave sui compiti brevi e lunghi insieme? |
+| 22 | 6 dic | [`2026-12-06-soglia`](2026-12-06-soglia/README.md) | Pi 4 | la soglia adattiva è la causa della memoria lunga? |
+| — | 6 dic | [**baseline 3**](#la-baseline-3-6-dicembre-2026) | Pi 4 | cosa sa fare il modello prima dei ritardi di bRain |
+| 23 | 6 dic | [`2026-12-06-ritardi`](2026-12-06-ritardi/README.md) | Pi 4 | i ritardi di conduzione fanno nascere ritmi collettivi propri? |
+| 24 | 6 dic | [`2026-12-06-ritardi-compiti`](2026-12-06-ritardi-compiti/README.md) | Pi 4 | i ritardi aiutano o danneggiano i compiti brevi e lunghi? |
+| 25 | 6 dic | [`2026-12-06-sequenze`](2026-12-06-sequenze/README.md) | Pi 4 | le reti a 1 livello ricordano l'ordine di una sequenza? |
+| 26 | 6–7 dic | [`2026-12-06-lontane`](2026-12-06-lontane/README.md) | Pi 4 | poche connessioni lontane con ritardo migliorano l'ordine e i compiti? |
+| 27 | 7 dic | [`2026-12-07-ritardi-var`](2026-12-07-ritardi-var/README.md) | Pi 4 | ritardi diversi per sinapsi danno la memoria breve senza perdere quella lunga? |
 
 ## L'obiettivo
 
@@ -76,6 +84,9 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 22 (soglia come causa) | la memoria lunga ha **due magazzini ridondanti**: la soglia adattiva e i pesi di Hebb. Se la soglia dimentica (perdita λ 1/20) la tengono i pesi (fino a 0,89 a 400–700 cicli); togliendo entrambi va al caso. η 2 rende le reti caotiche; η 0,5 tiene MC 29 e alza la memoria lunga. L'EEG non compare |
 | esperimento 23 (bRain, ritardi) | con i ritardi di conduzione la rete genera da sola un **ritmo collettivo** (periodo 4–5 cicli, a 3 livelli χ² 0,94, MC 15); senza ritardi lo stesso intorno dà solo l'alternanza a periodo 2. È un orologio regolare, non un EEG. Indizio: a 2 livelli un fondo a raffiche sotto carico (EEG 0,52, MC 24) senza talamo |
 | esperimento 24 (bRain, ritardi e compiti) | a parità di vicini i ritardi **aiutano** (MC più alta, niente periodo 2), ma l'intorno denso di 2 livelli **peggiora tutto** rispetto a 1 livello ((S+L)/2 0,61 contro 0,71 e 0,78), soprattutto il ritmo nel silenzio e la memoria lunga. Per bRain: intorno piccolo più poche connessioni lontane con ritardo |
+| esperimento 25 (bRain, sequenze) | le reti a 1 livello ricordano l'**ordine** di 4 simboli sopra il caso (0,44–0,59 contro 0,25) ma solo agli estremi: curva a U della posizione seriale (primo e ultimo 0,55–0,90, quelli in mezzo 0,26–0,40), svanisce in 150–300 cicli. Il secondo ordine (A B A C) è troppo facile (~1 per tutte). EEG alto solo per il ritmo dei simboli. Banco di prova delle connessioni lontane con ritardo |
+| esperimento 26 (bRain, connessioni lontane) | poche connessioni lontane (M 4–16 per neurone, distanza 4–7) **peggiorano l'ordine** (posizioni 2–3 da 0,40 a 0,32–0,37, terzo ordine da 0,98 a 0,75–0,85) ma, con il ritardo vero, **alzano molto la memoria breve** (MC 29 → 49 nella rete delle prestazioni, quasi il tetto della misura; con ritardo 1 nessun guadagno). Il prezzo è la memoria lunga (0,93 → 0,46–0,59): di nuovo il conflitto breve/lungo, (S+L)/2 non migliora |
+| esperimento 27 (bRain, ritardi eterogenei) | con un ritardo diverso per sinapsi (1–3 cicli) la rete α 0,1–1 alza la memoria breve (MC 17,6 → 27) **tenendo quasi tutta quella lunga** (0,93 → 0,87): (S+L)/2 da 0,76 a **0,84**, con M 4 lontane **0,85**, su tutti i 3 semi; record della batteria, sopra la α 0,1–1 a 32³ (0,81). Il conflitto breve/lungo non è duro. La rete delle prestazioni invece perde la memoria lunga. L'ordine non migliora; compare un ritmo collettivo di periodo ~16 cicli, non un EEG. **Confermato** su 3 semi nuovi (0,84 contro 0,74) e a 32³ (**0,86** contro 0,79, nuovo record); M 4 J 2 invece è fragile (crolla su un seme). Ricetta adottata: α 0,1–1 J 2 |
 
 ## Prima parte: il modello originale
 
@@ -460,6 +471,55 @@ Ma 1 livello vince sempre: (S+L)/2 0,71 contro al massimo 0,61 nella rete delle 
 parte della memoria lunga. Il fondo a raffiche sotto carico si riproduce (EEG 0,52–0,54 in
 4 run su 6) con β ≈ −2 e ampiezza dell'1%, insieme a una perdita sui compiti.
 
+### 25. bRain, le sequenze ([`2026-12-06-sequenze`](2026-12-06-sequenze/README.md))
+
+**Perché**: il punto 5 della proposta bRain chiedeva sequenze, e la batteria misurava solo
+quale simbolo è arrivato, non in che ordine; serve il riferimento delle reti a 1 livello
+prima delle connessioni lontane con ritardo.
+
+**Risultati**: due compiti nuovi (ordine di A B C D casuale; secondo ordine A B A C), le 5
+reti della baseline 3 a 16³ e α 0,1–1 a 32³, 88 run. L'ordine si ricorda sopra il caso
+(0,44–0,59 contro 0,25) con la curva a U della posizione seriale: primo e ultimo simbolo
+0,55–0,90, quelli in mezzo 0,26–0,40; il ricordo svanisce in 150–300 cicli. Classifica
+come la memoria lunga (α 0,1–1 davanti, prestazioni ultima), 32³ non migliora. Il secondo
+ordine è a ~1 per tutte: troppo facile. EEG alto solo nei run in cui lo impone il ritmo
+dei simboli.
+
+### 26. bRain, le connessioni lontane ([`2026-12-06-lontane`](2026-12-06-lontane/README.md))
+
+**Perché**: la prova 25 aveva lasciato le posizioni centrali dell'ordine a 0,26–0,40 e la
+prova 24 indicava un intorno di 1 livello più poche connessioni lontane con ritardo. Una
+catena di ritardi è una memoria ordinata: ipotesi, le posizioni 2–3 salgono sopra 0,4.
+
+**Risultati**: opzione nuova `grid.long_range` (M sinapsi lontane per neurone, distanza
+4–7, ritardo = distanza oppure 1 come controllo); α 0,1–1 e prestazioni η 0,5, M 0/4/8/16,
+3 semi, ordine, terzo ordine (A B C A B D, passo 100) e batteria, 216 run. L'ordine
+**peggiora** con qualunque M (posizioni 2–3 0,40 → 0,32–0,37 nella rete α; terzo ordine
+0,98 → 0,75–0,85), con e senza ritardo. Sorpresa: con il ritardo vero la **memoria breve
+sale molto** (MC 28,8 → 49 nella rete delle prestazioni, S 0,92; con ritardo 1 resta 27–29):
+le connessioni lontane lente fanno da linee di ritardo. MC 49 è vicina al tetto della
+misura (51). Il prezzo è la memoria lunga (0,93 → 0,46–0,59 a 400–700 cicli) e il ritmo
+nel silenzio; (S+L)/2 non migliora (α M 4 pari, 0,76). Nella rete delle prestazioni un
+lettore sulla sola soglia ricorda l'ordine quanto gli stati. EEG invariato.
+
+### 27. bRain, i ritardi eterogenei ([`2026-12-07-ritardi-var`](2026-12-07-ritardi-var/README.md))
+
+**Perché**: la prova 26 aveva mostrato che è il ritardo a far salire la memoria breve, ma
+le connessioni lontane mescolano le tracce dei neuroni e costano la memoria lunga. Un
+ritardo diverso per ogni sinapsi locale potrebbe dare il guadagno senza il costo.
+
+**Risultati**: opzione nuova `grid.delay_jitter` (ritardo di base più 0–J cicli per
+sinapsi); J 2 e J 4, da soli e con M 4 connessioni lontane, sulle reti della prova 26, 144
+run. Nella rete α 0,1–1, J 2 porta la MC da 17,6 a 27 e S da 0,63 a 0,80 tenendo la
+memoria di lavoro a 400–700 cicli a 0,87 (0,93) e il ritmo nel silenzio a 0,93: (S+L)/2 da
+0,76 a **0,84** su tutti e 3 i semi; con M 4, **0,85**, il valore più alto mai misurato
+sulla batteria. Migliorano anche QC, XC e NARMA. Nella rete delle prestazioni la MC va al
+tetto (47–50) ma la memoria lunga crolla: (S+L)/2 scende. L'ordine non migliora (0,36–0,39).
+Nella rete α con J 4 compare un ritmo collettivo di periodo ~16 cicli (riga stretta, non
+EEG). **Conferma** (52 run): sui semi nuovi 3–5 J 2 dà 0,84 contro 0,74 (6 semi su 6), a
+32³ **0,86** contro 0,79 su 2 semi, il nuovo record; M 4 J 2 crolla sul seme 3 (0,65) per
+un'oscillazione collettiva lenta. Ricetta adottata: α 0,1–1 J 2, senza connessioni lontane.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -600,8 +660,11 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
 2. ~~Baseline 3~~: fatta (tag `baseline-2026-12-06`, sezione "La baseline 3").
 3. **bRain, i ritardi di conduzione**: prova 23 fatta (ritmi propri sì, EEG no); prova 24
    fatta (i ritardi aiutano a parità di vicini, ma l'intorno denso grande peggiora i
-   compiti: resta 1 livello). Seguono: compito di sequenze a 1 livello; poche connessioni
-   lontane con ritardo sopra l'intorno locale; ritardi eterogenei e GA solo se servono.
+   compiti: resta 1 livello); prova 25 fatta (l'ordine solo agli estremi); prova 26 fatta
+   (le connessioni lontane peggiorano l'ordine ma, con il ritardo, portano la MC a 49).
+   Prova 27 fatta: ritardi eterogenei per sinapsi, la rete α 0,1–1 con J 2 arriva a 0,84–0,85
+   sulla batteria; confermata su 6 semi e a 32³ (0,86, record; M 4 J 2 fragile). Seguono: MC
+   con ritardi lunghi (prova 28), GA con i geni dei ritardi.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

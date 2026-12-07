@@ -13,7 +13,7 @@ from .topology import Topology
 @dataclass
 class State:
     t: int  # ciclo corrente (numero di cicli già eseguiti)
-    buf: np.ndarray  # (levels+1, *shape) f32: attività, y(t) nello slot t % (levels+1)
+    buf: np.ndarray  # (L, *shape) f32: attività, y(t) nello slot t % L; L = ritardo massimo + 1 (levels + 1 senza connessioni lontane)
     theta: np.ndarray  # (*shape) f32: soglia adattativa
     active_count: np.ndarray  # (*shape) i32: cicli consecutivi con y > fm_active_level
     quiet_count: np.ndarray  # (*shape) i32: cicli consecutivi in condizione di apoptosi
@@ -44,20 +44,35 @@ def init_state(config: Config, topo: Topology) -> State:
     ic = config.init
     rng = np.random.default_rng(ic.seed)
     shape = topo.shape
-    K = topo.K
+    K = topo.n_local   # vicinato locale: estratto come sempre, identico con o senza connessioni lontane
 
     buf = rng.random((topo.levels + 1, *shape), dtype=np.float32)
+    if topo.n_slots > topo.levels + 1:   # slot in più per i ritardi lunghi: partono vuoti
+        buf = np.concatenate([buf, np.zeros((topo.n_slots - topo.levels - 1, *shape), np.float32)])
 
     m, v = ic.weight_mean, ic.weight_spread
     magnitude = m * (1.0 + v * rng.uniform(-1.0, 1.0, size=(K, *shape)))
     magnitude = np.clip(magnitude, 0.0, config.plasticity.w_max).astype(np.float32)
 
     r = ic.inhibitory_fraction
+    local = topo.offsets[:K]
     if ic.sign_mode == "synapse":
         sign = np.where(rng.random((K, *shape)) < r, -1.0, 1.0).astype(np.float32)
     else:  # "neuron": principio di Dale, segno del presinaptico i + d_a
         neuron_sign = np.where(rng.random(shape) < r, -1.0, 1.0).astype(np.float32)
-        sign = np.stack([topo.shift(neuron_sign, d) for d in topo.offsets])
+        sign = np.stack([topo.shift(neuron_sign, d) for d in local])
+
+    if topo.K > K:
+        # connessioni lontane (§1.1): stesse regole, da un generatore separato
+        far = topo.offsets[K:]
+        rng2 = np.random.default_rng([int(ic.seed), 0x10A6])
+        mag2 = m * (1.0 + v * rng2.uniform(-1.0, 1.0, size=(len(far), *shape)))
+        magnitude = np.concatenate([magnitude, np.clip(mag2, 0.0, config.plasticity.w_max).astype(np.float32)])
+        if ic.sign_mode == "synapse":
+            sign2 = np.where(rng2.random((len(far), *shape)) < r, -1.0, 1.0).astype(np.float32)
+        else:
+            sign2 = np.stack([topo.shift(neuron_sign, d) for d in far])
+        sign = np.concatenate([sign, sign2])
 
     w = (magnitude * sign).astype(np.float32)
     if not topo.periodic:

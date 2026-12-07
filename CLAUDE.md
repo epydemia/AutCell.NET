@@ -78,7 +78,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   ~2× più lento di Numba lì). Sulla GPU dell'M1 (6 dicembre): da solo più lento di Numba
   a 16³ (0,48 contro 0,22 ms/ciclo), pari a 32³, ~20% più veloce da 48³; in parallelo a
   32³ 4 processi MLX ≈ 8 Numba (~1.300 cicli/s), **3 MLX + 5 Numba ~1.930 cicli/s**
-  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (branch `claude/mlx`): `BatchSimulation`, B reti con
+  (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (in master, PR #26): `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
   `tests/test_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
@@ -149,11 +149,31 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   di vicini (2 livelli) i ritardi aiutano (MC 21–25 contro 9–14, niente periodo 2), ma
   **1 livello vince sempre** sulla batteria ((S+L)/2 0,71 e 0,78 contro ≤ 0,61): con 124
   vicini si perdono il ritmo nel silenzio e la memoria lunga. Il fondo a raffiche si
-  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Prossimo: sequenze a 1 livello,
-  poi poche connessioni lontane con ritardo sopra l'intorno locale.
+  riproduce (EEG 0,52, β ≈ −2, 1%) e costa prestazioni. Poi le sequenze (esp. 25), poi poche connessioni lontane con ritardo sopra l'intorno locale.
+- **Sequenze** (esp. 25, `docs/esperimenti/2026-12-06-sequenze/`, compiti
+  `sequence_order` e `second_order` in `autcell/analysis/long_tasks.py`): le reti a 1
+  livello ricordano l'ordine di 4 simboli sopra il caso (0,44–0,59 contro 0,25) ma con la
+  curva a U della posizione seriale (primo e ultimo 0,55–0,90, in mezzo 0,26–0,40), per
+  150–300 cicli; classifica come la memoria lunga (α 0,1–1 davanti). Secondo ordine
+  A B A C troppo facile (~1). EEG alto solo dal ritmo dei simboli. Prossimo: poche
+  connessioni lontane con ritardo, criterio posizioni 2–3 sopra 0,4.
+- **Connessioni lontane** (esp. 26, `docs/esperimenti/2026-12-06-lontane/`, opzione
+  `grid.long_range`/`long_min`/`long_max`/`long_delays`/`long_seed`, `model.md` §1.1):
+  M sinapsi lontane per neurone (distanza 4–7) **peggiorano l'ordine** (posizioni 2–3
+  0,40 → 0,33) ma con ritardo = distanza **alzano la MC** (28,8 → 49 nella rete delle
+  prestazioni, tetto della misura 51; con ritardo 1 nessun guadagno); cala la memoria
+  lunga, (S+L)/2 non migliora.
+- **Ritardi eterogenei** (esp. 27, `docs/esperimenti/2026-12-07-ritardi-var/`, opzione
+  `grid.delay_jitter`/`delay_seed`, `model.md` §2; non in `mlx_batch`): ogni sinapsi ha
+  ritardo base + 0–J cicli. α 0,1–1 con J 2: MC 17,6 → 27, memoria lunga 0,87,
+  **(S+L)/2 0,84** (con M 4 **0,85**, record, su tutti i semi); nella rete delle
+  prestazioni la memoria lunga crolla. Ordine invariato. **Confermata** (semi 3–5: 0,84 contro
+  0,74, 6 semi su 6; 32³ semi 0–1: **0,86** contro 0,79, record): ricetta adottata α 0,1–1 J 2
+  **senza** M (M 4 J 2 crolla su un seme per un'oscillazione lenta). Prossimo: MC con
+  ritardi lunghi (tetto attuale 51).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria

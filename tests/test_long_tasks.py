@@ -5,7 +5,8 @@ import pytest
 from autcell import Simulation
 from autcell.analysis.long_tasks import (channel_masks, clicks, context, cues, drive_channels, rhythm,
                                          score_accumulation, score_context, score_rhythm,
-                                         score_working_memory, window_sum)
+                                         score_working_memory, window_sum, sequence_order,
+                                         score_sequence_order, second_order, score_second_order)
 
 
 def _noise(T, n=40, seed=9):
@@ -83,3 +84,29 @@ def test_drive_channels_shapes_and_input(small_config):
     states, mq = drive_channels(sim, U, ms, (1.0, 5.0), pick, quiet)
     assert states.shape == (30, 20) and mq.shape == (30,) and sim.ext is None
     assert np.all(np.isfinite(states))
+
+
+def test_sequence_order_ideal_vs_noise():
+    T = 30000; U, order, part, since = sequence_order(T, np.random.default_rng(4), step=10)
+    v = part == 1
+    assert (np.sort(order[v], axis=1) == np.arange(4)).all()        # ogni prova: tutti i simboli
+    assert U.sum() == pytest.approx(4 * 5 * (since == 0).sum(), abs=20)  # 4 simboli × 5 cicli per prova
+    ideal = np.concatenate([np.eye(4)[np.maximum(order[:, k], 0)] for k in range(4)], axis=1) + 0.1 * _noise(T, 16)
+    r = score_sequence_order(ideal, order, part, since, 500)
+    assert r["ord_acc"] > 0.99
+    # sapere solo quali simboli sono arrivati (sempre tutti e 4) non serve
+    r = score_sequence_order(_noise(T), order, part, since, 500)
+    assert abs(r["ord_acc"] - 0.25) < 0.1
+
+
+def test_second_order_ideal_first_order_and_noise():
+    T = 30000; U, nxt, cur, since, amb = second_order(T, np.random.default_rng(5))
+    assert set(np.unique(cur[amb])) == {0}                             # ambiguo solo dopo A
+    assert set(np.unique(nxt[amb])) == {1, 2}
+    r = score_second_order(np.eye(3)[nxt] + 0.1 * _noise(T, 3), nxt, since, amb, 500)
+    assert r["seq2_acc"] > 0.99 and r["seq_next_acc"] > 0.99
+    # un lettore che vede solo il simbolo corrente (memoria di primo ordine) resta al caso dopo A
+    r = score_second_order(np.eye(3)[cur] + 0.1 * _noise(T, 3), nxt, since, amb, 500)
+    assert abs(r["seq2_acc"] - 0.5) < 0.1 and r["seq_next_acc"] > 0.6
+    r = score_second_order(_noise(T), nxt, since, amb, 500)
+    assert abs(r["seq2_acc"] - 0.5) < 0.1

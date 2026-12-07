@@ -35,6 +35,27 @@ neurone `i` (postsinaptico), con valori in `[−1, 1]`.
 > Originale: `w(i,j,k,a)` interi in ±10000; `wlw`/`wl` (tabelle dei livelli,
 > identiche per tutti i neuroni) qui diventano il vettore `ℓ_a`.
 
+### 1.1 Connessioni lontane (`grid.long_range`, 6 dicembre 2026)
+
+Oltre all'intorno locale, ogni neurone può ricevere `M = grid.long_range` sinapsi da
+presinaptici lontani, a distanza di Chebyshev tra `long_min` e `long_max` (oltre
+l'intorno: `long_min > lv`). Gli offset sono **gli stessi per tutti i neuroni**, scelti
+a caso una volta sola (`long_seed`): così le sinapsi lontane sono offset in più in coda
+a quelli locali (`K = K_locale + M`) e tutto il resto del modello e dei backend resta
+uguale. Il **ritardo** di una sinapsi lontana è la sua distanza (`long_delays =
+"distance"`, un ciclo per livello come nell'intorno) oppure 1 (`"unit"`, il controllo:
+stesse sinapsi, senza ritardo). Il buffer dei ritardi ha `ritardo massimo + 1` slot.
+
+I pesi iniziali delle sinapsi lontane seguono le stesse regole (`weight_mean`,
+`weight_spread`, `inhibitory_fraction`, segno del presinaptico con `sign_mode =
+"neuron"`), ma con un generatore separato: i pesi locali e il buffer iniziale sono
+identici bit per bit a quelli della stessa rete senza connessioni lontane. Non è
+compatibile con la legge di Kandel, che usa le sinapsi opposte dell'intorno.
+
+Perché: nelle prove 23–24 un intorno denso più grande (2–3 livelli) produce ritmi propri ma
+peggiora i compiti; nel cervello le connessioni sono dense vicino e rade lontano, con
+ritardi lunghi (bRain, fase A punto 4).
+
 ---
 
 ## 2. Ritardi assonali
@@ -52,6 +73,14 @@ L'implementazione tiene un buffer circolare `buf[lv+1, n0, n1, n2]` delle ultime
 
 Poiché `ℓ_a ≥ 1`, nessun neurone legge un valore calcolato nello stesso ciclo:
 l'aggiornamento è **sincrono** e completamente parallelo.
+
+**Ritardi eterogenei** (`grid.delay_jitter = J`, 6 dicembre 2026): ogni sinapsi di ogni
+neurone ha un ritardo proprio, `ritardo di base + δ[a, i]` con `δ` intero a caso in
+`[0, J]`, fisso per tutto il run (`grid.delay_seed`). Così i ritardi non sono più uguali
+per tutte le sinapsi dello stesso livello: un modo di rompere la regolarità "a orologio"
+dei ritmi della prova 23 e di dare alla rete linee di ritardo di lunghezze diverse. Con
+`J = 0` (default) il modello è identico all'originale. Supportato da NumPy, Numba e MLX
+(non da `BatchSimulation`).
 
 > Originale: `sp(t(li), …)` con i puntatori `t()` ruotati da `sequenza`. Le regole
 > di plasticità leggevano invece gli slot fisici `sp(li, …)`, quindi con un ritardo
@@ -394,7 +423,8 @@ versione corretta è del 3 dicembre 2026.
 
 Tutti i punteggi dei compiti (memory capacity, compiti non lineari, compiti lunghi; codice
 in `autcell/analysis/memory.py`, `tasks.py` e `long_tasks.py`) usano lo stesso schema,
-quello del *reservoir computing*. La rete non viene addestrata a fare il compito: si
+quello del *reservoir computing* (Jaeger 2001; Maass, Natschläger e Markram 2002; vedi
+§11). La rete non viene addestrata a fare il compito: si
 misura quanta informazione utile c'è nel suo stato, con il decodificatore più semplice
 possibile.
 
@@ -557,6 +587,51 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 3 dic 2026 | presinaptici con alone, `weight_stats_every` (§6.1, §7) | il backend NumPy è limitato dalla banda di memoria | risultati identici bit per bit, 4–16% più veloce sul Pi 4, misure dei pesi più leggere |
 | 3 dic 2026 | **backend Numba** (§6.1) | gli esperimenti richiedono molti run (più semi, run lunghi, reti grandi) | 5–7 volte più veloce di NumPy, statistiche uguali |
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
+| 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
+| 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
+
+## 11. Riferimenti
+
+Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale AutCell
+(§9); le proposte hanno i loro riferimenti nei rispettivi file in `proposte/`.
+
+**Reservoir computing: rete fissa, solo il lettore lineare allenato (§7.2)**
+- H. Jaeger (2001), *The "echo state" approach to analysing and training recurrent
+  neural networks*, GMD Report 148, German National Research Center for Information
+  Technology. Le echo state network.
+- W. Maass, T. Natschläger, H. Markram (2002), *Real-time computing without stable
+  states: a new framework for neural computation based on perturbations*, Neural
+  Computation 14(11): 2531–2560. La liquid state machine: la stessa idea con neuroni a
+  impulsi, come modello di circuito corticale; è la più vicina ad AutCell.
+- M. Lukoševičius, H. Jaeger (2009), *Reservoir computing approaches to recurrent neural
+  network training*, Computer Science Review 3(3): 127–149. Rassegna.
+- M. Lukoševičius (2012), *A practical guide to applying echo state networks*, in
+  G. Montavon, G. B. Orr, K.-R. Müller (a cura di), Neural Networks: Tricks of the Trade,
+  2ª ed., LNCS 7700, Springer, pp. 659–686. La ricetta che seguiamo: stati normalizzati,
+  regressione ridge, test su un tratto di tempo successivo a quello di allenamento.
+
+**Misure**
+- H. Jaeger (2002), *Short term memory in echo state networks*, GMD Report 152.
+  Definizione della memory capacity (MC, §7.2).
+- A. F. Atiya, A. G. Parlos (2000), *New results on recurrent network training: unifying
+  the algorithms and accelerating convergence*, IEEE Transactions on Neural Networks
+  11(3): 697–709. Il compito NARMA.
+- N. Bertschinger, T. Natschläger (2004), *Real-time computation at the edge of chaos in
+  recurrent neural networks*, Neural Computation 16(7): 1413–1436. Il calcolo migliore
+  al bordo del caos (scoperta 3 del diario).
+- A. E. Hoerl, R. W. Kennard (1970), *Ridge regression: biased estimation for
+  nonorthogonal problems*, Technometrics 12(1): 55–67. La regressione ridge del lettore.
+
+**Uscita che rientra nella rete (idee per lo showcase, `showcase/IDEE.md`)**
+- H. Jaeger, H. Haas (2004), *Harnessing nonlinearity: predicting chaotic systems and
+  saving energy in wireless communication*, Science 304(5667): 78–80. Generazione di
+  segnali in anello chiuso.
+- D. Sussillo, L. F. Abbott (2009), *Generating coherent patterns of activity from
+  chaotic neural networks*, Neuron 63(4): 544–557. FORCE: lettore allenato in tempo
+  reale ad anello chiuso.
+
+Riferimenti scritti a memoria il 6 dicembre 2026: autori, titoli e riviste sono sicuri;
+volumi e pagine vanno ricontrollati prima di citarli in una pubblicazione.

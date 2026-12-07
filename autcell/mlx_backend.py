@@ -57,7 +57,7 @@ def _build(P: dict, hebb_on: bool, has_ext: bool):
     def step(buf, w, theta, v, ac, qc, alive, G, slotoff, wslot, ext, alpha_arr):
         # 1. presinaptici ritardati: un'unica lettura indicizzata del buffer dei ritardi
         bflat = mx.concatenate([buf.reshape(-1), mx.zeros((1,), f32)])
-        p = mx.take(bflat, mx.minimum(G + slotoff[:, None], L * N))           # (K, N)
+        p = mx.take(bflat, mx.minimum(G + slotoff, L * N))                    # (K, N)
         u = p
         if P["freq"]:
             acx = mx.concatenate([ac.reshape(-1), mx.zeros((1,), mx.int32)])
@@ -133,7 +133,9 @@ class MLXStepper:
         topo = sim.topo
         self.N = topo.n_neurons
         self.K = topo.K
-        self.delay = np.asarray(topo.delay_of, np.int64)
+        # ritardo per sinapsi (K, 1), o per sinapsi e neurone (K, N) se eterogeneo
+        self.delay = (np.asarray(topo.delay_map, np.int64).reshape(topo.K, -1) if topo.delay_map is not None
+                      else np.asarray(topo.delay_of, np.int64).reshape(-1, 1))
         self.level_phase = (topo.level_of * (2.0 * np.pi / topo.levels)).astype(np.float32)
         self.G = mx.array(neighbor_index(topo).astype(np.int32))
         self.alpha = mx.array(sim.alpha if sim.alpha is not None else np.ones(1, np.float32))
