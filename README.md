@@ -108,6 +108,9 @@ restano in cache).
 
 Sui Mac Apple Silicon c'è anche il backend `mlx`, sulla GPU (`pip install -e '.[gpu]'`,
 poi `--set run.backend=mlx`): conviene per le reti grandi, vedi `docs/prestazioni.md`.
+Per far girare molte reti insieme c'è `BatchSimulation`, con MLX (`autcell/mlx_batch.py`)
+o con JAX sulle GPU Nvidia (`autcell/jax_batch.py`, `pip install 'jax[cuda12]'`; prova su
+Colab con `docs/esperimenti/2026-12-03-velocita/colab_jax.ipynb`).
 
 ### Visualizzatore 3D in tempo reale
 

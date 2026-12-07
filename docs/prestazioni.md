@@ -267,7 +267,7 @@ gratuita) scarica il branch, esegue i test sulla GPU e misura il throughput a 16
 e 64³. Su una macchina in affitto (RunPod, Vast.ai...) basta:
 
 ```
-git clone -b claude/jax https://github.com/epydemia/AutCell.NET.git && cd AutCell.NET
+git clone https://github.com/epydemia/AutCell.NET.git && cd AutCell.NET
 pip install -e '.[dev]' 'jax[cuda12]'
 python -m pytest -q tests/test_batch.py
 cd docs/esperimenti/2026-12-03-velocita

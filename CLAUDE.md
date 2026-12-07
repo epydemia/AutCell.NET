@@ -31,7 +31,7 @@ ciclo), così da poter apprendere; con un'attività globale **simile a un EEG um
 riposo** (fondo 1/f^β con β 1–2, ritmo con ampiezza che va e viene). Poi verificare che
 sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
-## Stato (aggiornato al 6 dicembre 2026)
+## Stato (aggiornato al 7 dicembre 2026)
 
 - Tag `originale-2015`: codice VB.NET di partenza. Tag `baseline-2026-12-03`: master con
   modello NumPy ed esperimenti prima delle modifiche alla dinamica.
@@ -85,9 +85,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   rete sola batte Numba anche a 16³ (0,14 contro 0,22 ms/ciclo) e 32³ (0,86 contro 1,11);
   il batch satura a B ≈ 8 (~11.000 reti·cicli/s a 16³, ~1.550 a 32³, +20% su 8 Numba);
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
-  `autcell/jax_batch.py` (branch `claude/jax`, 6 dicembre): la stessa `BatchSimulation`
+  `autcell/jax_batch.py` (in master, PR #27, 7 dicembre): la stessa `BatchSimulation`
   con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
-  stessi test, parametrizzati su mlx e jax. Sul Pi resta Numba: JAX è più veloce su un core
+  stessi test, parametrizzati su mlx e jax; le parti comuni (compatibilità, parametri,
+  stato impilato) stanno in `autcell/batch_common.py`. Connessioni lontane sì, `delay_jitter` no. Sul Pi resta Numba: JAX è più veloce su un core
   solo (16³ 3,1 contro 4,8 ms/ciclo) ma con 4 processi rende meno (600 contro 740 cicli/s).
   Prova su GPU con `velocita/colab_jax.ipynb` (Colab, T4 gratuita).
 
@@ -164,7 +165,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   prestazioni, tetto della misura 51; con ritardo 1 nessun guadagno); cala la memoria
   lunga, (S+L)/2 non migliora.
 - **Ritardi eterogenei** (esp. 27, `docs/esperimenti/2026-12-07-ritardi-var/`, opzione
-  `grid.delay_jitter`/`delay_seed`, `model.md` §2; non in `mlx_batch`): ogni sinapsi ha
+  `grid.delay_jitter`/`delay_seed`, `model.md` §2; non nei batch MLX/JAX): ogni sinapsi ha
   ritardo base + 0–J cicli. α 0,1–1 con J 2: MC 17,6 → 27, memoria lunga 0,87,
   **(S+L)/2 0,84** (con M 4 **0,85**, record, su tutti i semi); nella rete delle
   prestazioni la memoria lunga crolla. Ordine invariato. **Confermata** (semi 3–5: 0,84 contro
@@ -175,12 +176,19 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
+- **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
+  ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
+- **Riferimenti bibliografici** in `docs/model.md` §11 (reservoir computing, ridge,
+  memory capacity, NARMA, bordo del caos); scritti a memoria, volumi e pagine da verificare.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria
   standard (Server-Sent Events + POST per i comandi), neuroni luminosi secondo l'attività.
 
 ## Prossimi passi proposti
 
+- **Subito** (7 dicembre): prova 28, memory capacity con ritardi fino a 200 e più neuroni
+  letti (il tetto attuale, 51, non distingue più le reti migliori); poi baseline 4 con la
+  ricetta α 0,1–1 J 2 e GA con i geni dei ritardi.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di
@@ -248,8 +256,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (154
-  test sul branch `claude/jax`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (167
+  test; quelli Numba, MLX e JAX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
   più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit
