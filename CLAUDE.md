@@ -176,6 +176,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   0,74, 6 semi su 6; 32³ semi 0–1: **0,86** contro 0,79, record): ricetta adottata α 0,1–1 J 2
   **senza** M (M 4 J 2 crolla su un seme per un'oscillazione lenta). Prossimo: MC con
   ritardi lunghi (tetto attuale 51).
+- **MC lunga** (esp. 28, `docs/esperimenti/2026-12-07-mc-lunga/`): ritardi fino a 300,
+  4.000 neuroni letti, 30.000 cicli. Prestazioni J 2 **MC300 64,5** (49 vecchia), baseline 4
+  a 32³ **56,2** (39), α M0 16³ 26,5. Memoria a scalino (prestazioni) o a coda lunga (α); il
+  limite è la rete (1.000 → 4.000 letti: +4–13%), C2 cresce coi lettori. S della batteria
+  (`min(MC/25,1)`) non vede più le differenze: da rivedere.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei; poi moduli, apoptosi, tre fattori, apprendimento motorio,
@@ -190,9 +195,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-- **Subito** (7 dicembre): prova 28, memory capacity con ritardi fino a 200 e più neuroni
-  letti (il tetto attuale, 51, non distingue più le reti migliori), in corso sul branch
-  `claude/mc-lunga`; baseline 4 fatta; poi GA con i geni dei ritardi.
+- **Subito** (7 dicembre): prova 28 fatta (MC lunga). Prossimo: rivedere il punteggio S
+  della batteria (MC300 su un tetto nuovo, C2 al posto di QC + XC), poi GA con i geni dei
+  ritardi (delay_jitter, M, α, guadagno).
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di

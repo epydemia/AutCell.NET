@@ -549,6 +549,29 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   `delay_jitter` 2, senza connessioni lontane; `delay_jitter` e M diventano geni per
   un GA. Prova 28 (MC con ritardi lunghi) necessaria: troppe reti sono al tetto della misura.
 
+### 28. bRain, sesto passo: un metro più lungo per la memoria breve
+- **Obiettivo**: misurare la memoria breve oltre il tetto della batteria (50), per
+  distinguere le reti con i ritardi.
+- **Perché**: nelle prove 26–27 molte reti avevano MC 47–50, attaccate al tetto; e S conta
+  la MC solo fino a 25.
+- **Come**: stesso ingresso del compito base, 30.000 cicli, ritardi fino a 300, lettori di
+  500–4.000 neuroni, capacità non lineare di grado 2 (C2); 9 reti (α e prestazioni con M0,
+  J2, J4, M4, M4 J2; α M0 e J2 a 32³), 25 run, controllo e verifica sul protocollo vecchio.
+- **Risultato**:
+  - la classifica cambia: prestazioni J 2 **MC300 64,5** (49 con la misura vecchia), α J 4
+    59,6, la baseline 4 a 32³ **56,2** (39);
+  - due forme di memoria: a scalino nelle reti delle prestazioni (ricordo perfetto fino a
+    ~50 cicli, poi niente), a coda lunga nelle reti α (fino a ~200 cicli); la scala
+    allunga la coda (oltre il ritardo 50: 7 a 16³, 17 a 32³);
+  - il limite è la rete: da 1.000 a 4.000 neuroni letti la MC sale del 4–13%, mentre C2
+    cresce molto (nelle α quasi il doppio) e satura a ~225 nelle prestazioni;
+  - i ritardi aggiungono capacità lineare e non lineare insieme: lo scambio delle prove
+    26–27 è con la memoria lunga, non fra queste;
+  - EEG 0,81 in un run, ma è l'oscillazione di periodo 16 della α J 4: una riga stretta.
+- **Conseguenza**: il punteggio S della batteria va rivisto (MC fino a 25 e misurata fino
+  a 50 non vede la differenza fra 30 e 64): proposta MC300 su un tetto nuovo e C2 al
+  posto di QC + XC, prima del GA con i geni dei ritardi.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
