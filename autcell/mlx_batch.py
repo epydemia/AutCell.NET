@@ -42,6 +42,7 @@ def _structure(cfg: Config) -> dict:
     """Le scelte che devono coincidere in tutto il batch."""
     g, nc, pc = cfg.grid, cfg.neuron, cfg.plasticity
     return dict(shape=tuple(g.shape), levels=g.levels, boundary=g.boundary, delays=g.delays, mode=nc.mode,
+                long_range=(g.long_range, g.long_min, g.long_max, g.long_delays, g.long_seed),
                 threshold_rule=nc.threshold_rule, apoptosis=cfg.apoptosis.cycles > 0, hebb=pc.hebb.enabled,
                 hebb_every=pc.hebb.every if pc.hebb.enabled else 0, preserve_sign=pc.preserve_sign)
 
@@ -55,6 +56,8 @@ def check_compatible(configs) -> None:
             raise ValueError(f"la rete {i} differisce dalla 0 in: {', '.join(diff)} (devono coincidere nel batch)")
     for i, c in enumerate(configs):
         missing = unsupported(c)
+        if c.grid.delay_jitter > 0:
+            missing = missing + ["grid.delay_jitter"]
         if missing:
             raise ValueError(f"rete {i}: il batch MLX non supporta " + ", ".join(missing))
 

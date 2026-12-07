@@ -157,11 +157,18 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   M sinapsi lontane per neurone (distanza 4–7) **peggiorano l'ordine** (posizioni 2–3
   0,40 → 0,33) ma con ritardo = distanza **alzano la MC** (28,8 → 49 nella rete delle
   prestazioni, tetto della misura 51; con ritardo 1 nessun guadagno); cala la memoria
-  lunga, (S+L)/2 non migliora. Poi esp. 27 (`grid.delay_jitter`, branch
-  `claude/brain-ritardi-var`) e MC con ritardi lunghi.
+  lunga, (S+L)/2 non migliora.
+- **Ritardi eterogenei** (esp. 27, `docs/esperimenti/2026-12-07-ritardi-var/`, opzione
+  `grid.delay_jitter`/`delay_seed`, `model.md` §2; non in `mlx_batch`): ogni sinapsi ha
+  ritardo base + 0–J cicli. α 0,1–1 con J 2: MC 17,6 → 27, memoria lunga 0,87,
+  **(S+L)/2 0,84** (con M 4 **0,85**, record, su tutti i semi); nella rete delle
+  prestazioni la memoria lunga crolla. Ordine invariato. **Confermata** (semi 3–5: 0,84 contro
+  0,74, 6 semi su 6; 32³ semi 0–1: **0,86** contro 0,79, record): ricetta adottata α 0,1–1 J 2
+  **senza** M (M 4 J 2 crolla su un seme per un'oscillazione lenta). Prossimo: MC con
+  ritardi lunghi (tetto attuale 51).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Visualizzatore 3D** (`autcell view CONFIG`, `autcell/viewer/`, doc in
   `docs/visualizzatore.md`): simulazione in un thread, pagina web servita con la sola libreria

@@ -27,11 +27,16 @@ class Topology:
     level_of: np.ndarray  # (K,) int, distanza di Chebyshev 1..levels
     delay_of: np.ndarray  # (K,) int, ritardo assonale in cicli (= level_of, oppure 1)
     n_local: int = -1     # sinapsi del vicinato locale (le prime); -1 = tutte
+    delay_jitter: int = 0
+    # (K, *shape) ritardo di ogni sinapsi di ogni neurone, se eterogeneo (grid.delay_jitter);
+    # None = delay_of per tutti i neuroni
+    delay_map: np.ndarray | None = None
 
     @classmethod
     def build(cls, shape: tuple[int, int, int], levels: int, periodic: bool = True,
               delays: str = "level", long_range: int = 0, long_min: int = 4, long_max: int = 7,
-              long_delays: str = "distance", long_seed: int = 0) -> "Topology":
+              long_delays: str = "distance", long_seed: int = 0, delay_jitter: int = 0,
+              delay_seed: int = 0) -> "Topology":
         r = range(-levels, levels + 1)
         offsets = np.array([d for d in itertools.product(r, r, r) if d != (0, 0, 0)], dtype=np.int64)
         level_of = np.abs(offsets).max(axis=1)
@@ -43,7 +48,12 @@ class Topology:
             offsets = np.concatenate([offsets, lo])
             level_of = np.concatenate([level_of, dist])
             delay_of = np.concatenate([delay_of, dist if long_delays == "distance" else np.ones_like(dist)])
-        return cls(tuple(int(n) for n in shape), int(levels), bool(periodic), offsets, level_of, delay_of, n_local)
+        shape = tuple(int(n) for n in shape)
+        dmap = None
+        if delay_jitter > 0:
+            rng = np.random.default_rng([int(delay_seed), 0xDE1A])
+            dmap = delay_of.reshape(-1, 1, 1, 1) + rng.integers(0, delay_jitter + 1, size=(len(offsets), *shape))
+        return cls(shape, int(levels), bool(periodic), offsets, level_of, delay_of, n_local, int(delay_jitter), dmap)
 
     def __post_init__(self) -> None:
         if self.n_local < 0:
@@ -53,7 +63,7 @@ class Topology:
     def from_grid(cls, g) -> "Topology":
         """Topologia di una ``GridConfig``."""
         return cls.build(g.shape, g.levels, g.boundary == "periodic", g.delays, g.long_range, g.long_min,
-                         g.long_max, g.long_delays, g.long_seed)
+                         g.long_max, g.long_delays, g.long_seed, g.delay_jitter, g.delay_seed)
 
     @property
     def reach(self) -> int:
@@ -63,7 +73,7 @@ class Topology:
     @property
     def n_slots(self) -> int:
         """Slot del buffer dei ritardi: ritardo massimo + 1 (almeno ``levels`` + 1, come l'originale)."""
-        return int(max(self.levels, int(self.delay_of.max()))) + 1
+        return int(max(self.levels, int(self.delay_of.max()) + self.delay_jitter)) + 1
 
     @property
     def K(self) -> int:
