@@ -63,6 +63,9 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
    utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
    parametri attuali il conflitto è duro.
+   **Sfumato dalla prova 27**: un ritardo diverso per ogni sinapsi alza la memoria breve
+   della rete α 0,1–1 (MC 17,6 → 27) quasi senza toccare quella lunga ((S+L)/2 0,76 →
+   0,84–0,85). Il bordo si sposta con un ingrediente strutturale, non con i 4 geni del GA.
 8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -508,6 +511,32 @@ l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
   (da soli e con M 4); prova 28: MC con ritardi fino a 200. Lezione di metodo: un
   confronto parziale va fatto con il riferimento della stessa prova, non con una prova
   precedente (sui primi run M 16 sembrava un miglioramento).
+
+### 27. bRain, quinto passo: i ritardi eterogenei
+- **Obiettivo**: avere il guadagno di memoria breve della prova 26 senza perdere la memoria
+  lunga.
+- **Perché**: nella prova 26 a far salire la MC era il ritardo, e il costo sembrava venire
+  dalle sinapsi lontane che mescolano le tracce dei neuroni. Un ritardo diverso per ogni
+  sinapsi locale separa le due cose.
+- **Come**: opzione nuova `grid.delay_jitter` (ritardo di base più 0–J cicli, fisso per
+  sinapsi); J 2 e J 4, da soli e con M 4; stesse reti, semi e compiti della prova 26
+  (144 run, riferimenti M0 e M4 dalla prova 26).
+- **Risultato**:
+  - nella rete α 0,1–1 J 2 alza la MC da 17,6 a 27 e i compiti brevi da 0,63 a 0,80, e
+    tiene la memoria lunga (0,93 → 0,87) e il ritmo nel silenzio (0,93): (S+L)/2 da 0,76 a
+    **0,84**, migliore su tutti e 3 i semi; con M 4 J 2 **0,85**. È il record della
+    batteria, sopra la α 0,1–1 a 32³ (0,81), con una rete 8 volte più piccola;
+  - a parità di MC i ritardi locali costano molto meno delle connessioni lontane (memoria
+    lunga 0,87 contro 0,59): conferma che il costo era il mescolamento;
+  - nella rete delle prestazioni la MC va al tetto della misura ma la memoria lunga
+    crolla: (S+L)/2 scende. I ritardi aiutano le reti con memoria lunga e breve scarsa;
+  - l'ordine non migliora (posizioni 2–3 0,36–0,39);
+  - con J 4 la rete α, che senza ritardi eterogenei non oscillava mai, produce un ritmo
+    collettivo di periodo ~16 cicli (riga stretta): non è un EEG, EEG medio 0,10–0,14.
+- **Conseguenza**: il conflitto breve/lungo (scoperta 7) non è duro: un ingrediente
+  strutturale sposta il bordo. Ricetta candidata α 0,1–1 con `delay_jitter` 2, da
+  confermare su 4–6 semi e a 32³ prima di adottarla; `delay_jitter` e M diventano geni per
+  un GA. Prova 28 (MC con ritardi lunghi) necessaria: troppe reti sono al tetto della misura.
 
 ## Lezioni di metodo, in ordine di apparizione
 
