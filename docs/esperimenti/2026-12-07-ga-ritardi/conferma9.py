@@ -3,9 +3,8 @@
 Uso: python conferma9.py CARTELLA_OUT [processi]   (riprende da sola; legge ga9/generazioni.jsonl)
 
 Perché: la fitness del GA usa 2 semi (0, 1), e la prova 21 ha insegnato che un vantaggio di
-0,01–0,03 su 2 semi può essere rumore. Qui le prime 3 reti dell'ultima generazione (geni
-diversi) e due riferimenti (α 0,1–1 J2 = baseline 4, α 0,1–1 M4 J2, fragile nella prova 27)
-rifanno la batteria completa della prova 29 (S v2 + L) a 16³ sui semi nuovi 2–5; a 32³
+0,01–0,03 su 2 semi può essere rumore. Qui tre reti del GA, una per famiglia (vedi PICK),
+e due riferimenti (α 0,1–1 J2 = baseline 4, α 0,1–1 M4 J2, fragile nella prova 27) rifanno la batteria completa della prova 29 (S v2 + L) a 16³ sui semi nuovi 2–5; a 32³
 (semi 0–1) la prima del GA e la baseline 4. Stessi compiti, lunghezze e punteggio di ga9.py.
 """
 import os, sys, json, time
@@ -20,15 +19,18 @@ from ga9 import TASKS, LEN, REF, fix, gkey, lunghi, ga5, eeg, versione, hardware
 SEEDS16, SEEDS32 = (2, 3, 4, 5), (0, 1)
 
 
+# Le reti del GA da confermare, una per famiglia (le prime 3 dell'ultima generazione sono la
+# stessa famiglia J4 M5 con geni quasi identici): la migliore (memoria lunga), la migliore
+# sulla memoria breve (S2 0,91) e la migliore delle equilibrate (J3 M5).
+PICK = (("GA 1 lunga", "52d21b97b9"), ("GA breve", "feb3ad04b4"), ("GA equilibrata", "bfd5db0c3e"))
+
+
 def nets():
-    last = [json.loads(l) for l in open(os.path.join(HERE, "ga9/generazioni.jsonl"))][-1]["pop"]
-    top, seen = [], set()
-    for x in sorted(last, key=lambda x: -x["fitness"]):
-        if x["gk"] not in seen:
-            seen.add(x["gk"]); top.append(x)
-        if len(top) == 3:
-            break
-    N = [(f"GA {i + 1}", x["genes"], x["fitness"]) for i, x in enumerate(top)]
+    A = {}
+    for l in open(os.path.join(HERE, "ga9/generazioni.jsonl")):
+        for x in json.loads(l)["pop"]:
+            A[x["gk"]] = x
+    N = [(n, A[k]["genes"], A[k]["fitness"]) for n, k in PICK]
     N += [("α J2 (baseline 4)", fix(REF[1]), None), ("α M4 J2", fix(REF[3]), None)]
     return N
 
