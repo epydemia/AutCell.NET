@@ -4,6 +4,8 @@ lontane, più la conferma a 32³.
 Uso: R27_MSTAR=M python ritardi_var.py CARTELLA_OUT [processi]   (riprende da sola)
      M = numero di connessioni lontane scelto dall'esperimento 26 (0 = nessuna);
      R27_BIG=1 aggiunge la conferma a 32³ (ordine10, M 0 contro M, 2 semi).
+     R27_CONF=1: seconda parte, conferma della ricetta α 0,1–1 con J 2 sulla sola batteria
+     (M0, J2, M4 J2 sui semi 3–5 a 16³; M0 e J2 sui semi 0–1 a 32³). Uscita in una cartella a parte.
 
 Ritardi eterogenei (``grid.delay_jitter`` J, docs/model.md §2): ogni sinapsi di ogni
 neurone ha ritardo = base + un intero a caso in [0, J]. Condizioni: J 2 e 4, con M 0 e
@@ -76,6 +78,12 @@ if MSTAR:
 SEEDS = (0, 1, 2)
 BIG = {f"32³ M{m}": (m, "distance", 0) for m in sorted({0, MSTAR})} if os.environ.get("R27_BIG") == "1" else {}
 TASKS = ("ordine10", "terzo100", "base", "accumulo", "memoria", "ritmo60")
+if os.environ.get("R27_CONF") == "1":   # seconda parte: conferma della ricetta α 0,1–1 con J 2 (semi nuovi, 32³), solo batteria
+    NETS = {"α 0,1–1": NETS["α 0,1–1"]}
+    CONDS = {"M0": (0, "distance", 0), "J2": (0, "distance", 2), "M4 J2": (4, "distance", 2)}
+    SEEDS = (3, 4, 5)
+    BIG = {"32³ M0": (0, "distance", 0), "32³ J2": (0, "distance", 2)}
+BATT = ("base", "accumulo", "memoria", "ritmo60")
 LEN = {"ordine10": 60_000, "terzo100": 60_000, "base": 10_800, "accumulo": 20_000, "memoria": 40_000, "ritmo60": 13_200}
 lunghi.length = lambda task: LEN[task]
 T0, N_READ, EEG_N, EV = 5000, 500, 5000, 0.5
@@ -136,6 +144,7 @@ def run_job(j):
     ind = make_ind(nome, cond)
     r = dict(nome=nome, cond=cond, seed=s, task=task, gain=ind["gain"], long_range=ind["long_range"],
              long_delays=ind["long_delays"], jitter=ind["jitter"], lato=ind["lato"])
+    ga5.SIDE = ind["lato"]   # sempre: i processi del pool riusano il modulo tra un job e l'altro
     if task == "base":
         od = os.path.join(out, "base", j["key"]); os.makedirs(os.path.join(od, "tracce"), exist_ok=True)
         b = talamo2.evaluate(dict(part="base", ind=ind, k=0.0, tau=20, mode="tutti", fb=0.0, sigma=1.0, seed=s, out=od))
@@ -157,8 +166,13 @@ def jobs_all(out):
     key = lambda n, c, s, t: f"{n}_{c}_s{s}_{t}".replace(" ", "_").replace(",", "").replace(".", "").replace("³", "3")
     J = [dict(nome=n, cond=c, seed=s, task=t, out=out, key=key(n, c, s, t))
          for n in NETS for c in CONDS for s in SEEDS for t in TASKS]
-    J += [dict(nome="α 0,1–1", cond=c, seed=s, task="ordine10", out=out, key=key("α 0,1–1", c, s, "ordine10"))
-          for c in BIG for s in (0, 1)]
+    if os.environ.get("R27_CONF") == "1":
+        J = [j for j in J if j["task"] in BATT]
+        J += [dict(nome="α 0,1–1", cond=c, seed=s, task=t, out=out, key=key("α 0,1–1", c, s, t))
+              for c in BIG for s in (0, 1) for t in BATT]
+    else:
+        J += [dict(nome="α 0,1–1", cond=c, seed=s, task="ordine10", out=out, key=key("α 0,1–1", c, s, "ordine10"))
+              for c in BIG for s in (0, 1)]
     cost = lambda j: LEN[j["task"]] * (26 + (CONDS | BIG)[j["cond"]][0]) * (8 if j["cond"] in BIG else 1)
     return sorted(J, key=lambda j: -cost(j))
 
