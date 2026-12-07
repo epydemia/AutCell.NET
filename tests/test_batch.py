@@ -1,12 +1,18 @@
-"""BatchSimulation (più reti insieme con MLX) deve fare, rete per rete, il modello NumPy."""
+"""BatchSimulation (più reti insieme, MLX e JAX) deve fare, rete per rete, il modello NumPy."""
+import importlib
+
 import numpy as np
 import pytest
 
-pytest.importorskip("mlx")
+from autcell import Config, Simulation
+from autcell.analysis.long_tasks import channel_masks, drive_channels
 
-from autcell import Config, Simulation  # noqa: E402
-from autcell.analysis.long_tasks import channel_masks, drive_channels  # noqa: E402
-from autcell.mlx_batch import BatchSimulation  # noqa: E402
+
+@pytest.fixture(params=["mlx", "jax"])
+def BatchSimulation(request):
+    """La classe BatchSimulation di ciascun backend; si salta se il pacchetto manca."""
+    pytest.importorskip(request.param)
+    return importlib.import_module(f"autcell.{request.param}_batch").BatchSimulation
 
 SHAPE = [7, 8, 9]
 
@@ -48,7 +54,7 @@ def _compare(bs, sims, tol=2e-5):
         assert st.t == s.state.t
 
 
-def test_mixed_batch_matches_numpy():
+def test_mixed_batch_matches_numpy(BatchSimulation):
     sims = [Simulation(c) for c in MIXED]
     bs = BatchSimulation(MIXED)
     for _ in range(4):
@@ -60,7 +66,7 @@ def test_mixed_batch_matches_numpy():
 
 
 @pytest.mark.parametrize("name", list(STRUCT))
-def test_structures_match_numpy(name):
+def test_structures_match_numpy(BatchSimulation, name):
     cfgs = [_config(seed, **STRUCT[name]) for seed in (5, 6)]
     sims = [Simulation(c) for c in cfgs]
     for s in sims:   # parte da uno stato già avviato, passato al batch
@@ -75,7 +81,7 @@ def test_structures_match_numpy(name):
     _compare(bs, sims, tol)
 
 
-def test_run_with_channels_matches_drive_channels():
+def test_run_with_channels_matches_drive_channels(BatchSimulation):
     """Ingresso a canali, letture e media dei quieti: come drive_channels, a blocchi."""
     rng = np.random.default_rng(0)
     T = 23
@@ -96,7 +102,7 @@ def test_run_with_channels_matches_drive_channels():
     assert bs.t == T
 
 
-def test_per_network_inputs_and_masks():
+def test_per_network_inputs_and_masks(BatchSimulation):
     """Ingresso e maschere diversi per rete (B × C × N): come due drive_channels separati."""
     rng = np.random.default_rng(1)
     T, N = 12, int(np.prod(SHAPE))
@@ -111,7 +117,7 @@ def test_per_network_inputs_and_masks():
         np.testing.assert_allclose(out["states"][b], states, atol=1e-4)
 
 
-def test_run_without_input_equals_steps():
+def test_run_without_input_equals_steps(BatchSimulation):
     a, b = BatchSimulation(MIXED[:2]), BatchSimulation(MIXED[:2])
     for _ in range(9):
         a.step()
@@ -120,7 +126,7 @@ def test_run_without_input_equals_steps():
         np.testing.assert_array_equal(a.state(i).buf, b.state(i).buf)
 
 
-def test_incompatible_configs_rejected():
+def test_incompatible_configs_rejected(BatchSimulation):
     with pytest.raises(ValueError, match="levels"):
         BatchSimulation([_config(1), _config(2, grid={"levels": 2})])
     with pytest.raises(ValueError, match="kandel"):

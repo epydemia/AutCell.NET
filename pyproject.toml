@@ -15,6 +15,7 @@ dependencies = ["numpy>=1.26"]
 dev = ["pytest>=8"]
 fast = ["numba>=0.60"]
 gpu = ["mlx>=0.20"]          # GPU dei Mac Apple Silicon; su Linux: pip install "mlx[cpu]"
+jax = ["jax>=0.4.30"]        # GPU Nvidia (jax_batch.py): pip install "jax[cuda12]"; senza GPU gira sulla CPU
 plots = ["matplotlib>=3.8"]
 
 [project.scripts]

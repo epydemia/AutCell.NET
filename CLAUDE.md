@@ -81,10 +81,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (in master, PR #26): `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
-  `tests/test_mlx_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
+  `tests/test_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
   rete sola batte Numba anche a 16³ (0,14 contro 0,22 ms/ciclo) e 32³ (0,86 contro 1,11);
   il batch satura a B ≈ 8 (~11.000 reti·cicli/s a 16³, ~1.550 a 32³, +20% su 8 Numba);
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
+  `autcell/jax_batch.py` (branch `claude/jax`, 6 dicembre): la stessa `BatchSimulation`
+  con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
+  stessi test, parametrizzati su mlx e jax. Sul Pi resta Numba: JAX è più veloce su un core
+  solo (16³ 3,1 contro 4,8 ms/ciclo) ma con 4 processi rende meno (600 contro 740 cicli/s).
+  Prova su GPU con `velocita/colab_jax.ipynb` (Colab, T4 gratuita).
 
 - **Stimoli e memoria** (in master, branch `claude/stimoli`): corrente esterna
   `Simulation.ext` (`docs/model.md` §3.5) e memory capacity (`autcell/analysis/memory.py`).
@@ -243,8 +248,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (143
-  test con `BatchSimulation`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (154
+  test sul branch `claude/jax`; quelli Numba e MLX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
   più processi in parallelo `NUMBA_NUM_THREADS=1`. Il backend Numba non è identico bit

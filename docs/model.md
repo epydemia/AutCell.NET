@@ -377,6 +377,8 @@ Lo stesso ciclo ha tre implementazioni (`run.backend`):
   `mlx_batch.BatchSimulation` fa avanzare insieme B reti con la stessa griglia e
   parametri diversi (un'intera generazione di un GA), con l'ingresso calcolato sulla
   GPU e più cicli per sincronizzazione; stesso modello, rete per rete.
+  `jax_batch.BatchSimulation` è la stessa classe con JAX, per le GPU Nvidia (`pip install
+  'jax[cuda12]'`): ogni blocco di cicli è un `lax.scan` compilato, lo stato resta sulla GPU.
 
 Nel backend NumPy la lettura dei presinaptici allarga una volta per livello la griglia
 con un "alone" di `lv` celle (copie periodiche o zeri con bordi aperti): ogni sinapsi è
