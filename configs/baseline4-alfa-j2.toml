@@ -1,0 +1,53 @@
+# Baseline 4 (7 dicembre 2026, docs/esperimenti/2026-12-07-ritardi-var): "α 0,1–1 J 2".
+# Rete α 0,1–1 della baseline 3 con ritardi eterogenei per sinapsi (grid.delay_jitter = 2: ritardi di 1–3 cicli).
+# Batteria completa (S+L)/2: 0,84 a 16³ (6 semi), 0,86 a 32³ (2 semi), contro 0,74–0,77 e 0,79 senza ritardi eterogenei.
+# Stessi parametri dei run degli esperimenti (default.toml + gli override di ga5/ga7/alfa), griglia 16³.
+# Negli esperimenti l'ingresso del compito è sul 20% dei neuroni (vedi docs/model.md §7.2); nessun talamo.
+
+[grid]
+shape = [16, 16, 16]
+levels = 1
+boundary = "periodic"
+delay_jitter = 2
+delay_seed = 0
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [0.35, 0.65]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 8.0
+slope = 3.2690923794719184
+refractory = 2.609070212686757
+threshold_rule = "multiplicative"
+threshold_step = 0.1
+threshold_rate = 1.0
+threshold_leak = 0.0
+membrane_alpha = 1.0
+membrane_alpha_min = 0.1
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.4169995573277647
+rate = 0.01
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = []
+backend = "numba"
+weight_stats_every = 1000

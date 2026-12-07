@@ -43,6 +43,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `configs/baseline3-alfa-eterogeneo.toml` (α 0,1–1: 0,810 sulla batteria a 32³) e
   `configs/baseline3-prestazioni-a091.toml`; sintesi in `docs/esperimenti/README.md`
   ("La baseline 3").
+- Tag `baseline-2026-12-07` (**baseline 4**): master dopo gli esperimenti 23–27 (ritardi di
+  bRain). Riferimento `configs/baseline4-alfa-j2.toml` (α 0,1–1 con `delay_jitter = 2`:
+  0,84 a 16³ su 6 semi, **0,86** a 32³); sintesi in `docs/esperimenti/README.md`
+  ("La baseline 4").
 - **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
   negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
 - **Membrana** (in master dal 3 dicembre, PR #2): `neuron.membrane_alpha`,
@@ -187,8 +191,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Prossimi passi proposti
 
 - **Subito** (7 dicembre): prova 28, memory capacity con ritardi fino a 200 e più neuroni
-  letti (il tetto attuale, 51, non distingue più le reti migliori); poi baseline 4 con la
-  ricetta α 0,1–1 J 2 e GA con i geni dei ritardi.
+  letti (il tetto attuale, 51, non distingue più le reti migliori), in corso sul branch
+  `claude/mc-lunga`; baseline 4 fatta; poi GA con i geni dei ritardi.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di

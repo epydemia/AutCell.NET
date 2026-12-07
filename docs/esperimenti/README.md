@@ -588,6 +588,39 @@ dimensione.
 rete con S e L sopra 0,8), e produrre un segnale collettivo da EEG: ogni neurone ricorda per
 conto suo e la media resta piatta. Da qui i ritardi di bRain.
 
+## La baseline 4 (7 dicembre 2026)
+
+Lo stato del modello dopo gli esperimenti 23–27 (i ritardi di bRain), fissato dal tag
+`baseline-2026-12-07`. Nessuna run nuova: i numeri vengono dalla prova 27 e dalla sua
+conferma ([`2026-12-07-ritardi-var`](2026-12-07-ritardi-var/README.md)).
+
+**Il modello**: quello della baseline 3 più i ritardi di conduzione per livello (prova 23),
+le connessioni lontane (`grid.long_range`, prova 26) e i ritardi eterogenei per sinapsi
+(`grid.delay_jitter`, prova 27), tutti spenti per default. Backend a batch MLX e JAX
+(senza `delay_jitter`).
+
+**La configurazione di riferimento**: [`configs/baseline4-alfa-j2.toml`](../../configs/baseline4-alfa-j2.toml),
+la α 0,1–1 della baseline 3 con `delay_jitter = 2` (ritardi di 1–3 cicli, uno per sinapsi).
+Verificata campo per campo contro la configurazione usata negli esperimenti. Batteria completa:
+
+| rete | lato | semi | S brevi | MC | L lunghi | memoria 400–700 | ritmo P 60 | (S+L)/2 | EEG |
+|---|---|---|---|---|---|---|---|---|---|
+| α 0,1–1 (baseline 3) | 16³ | 6 | 0,63 | 17,6 | 0,88 | 0,93 | 0,83 | 0,75 | ≤ 0,3 |
+| **α 0,1–1 J 2** | 16³ | 6 | 0,81 | 28,2 | 0,88 | 0,87 | 0,87 | **0,84** | ≤ 0,3 |
+| α 0,1–1 (baseline 3) | 32³ | 2 | 0,68 | 21,6 | 0,91 | 0,91 | 0,99 | 0,79 | ≤ 0,1 |
+| **α 0,1–1 J 2** | **32³** | 2 | 0,81 | 32,7 | 0,90 | 0,89 | **0,99** | **0,86** | ≤ 0,1 |
+
+(16³: semi 0–2 della prova 27, M0 dalla prova 26, più i semi 3–5 della conferma; 32³: la
+conferma. La α 0,1–1 a 32³ della baseline 3, 0,810, era su una versione precedente.)
+
+**Cosa sa fare in più**: memoria breve e memoria lunga insieme (S 0,81 e L 0,88–0,90): il
+conflitto breve/lungo, che nessun GA sui 4 geni spostava, cede a un ingrediente
+strutturale. Migliorano anche QC, XC e NARMA.
+
+**Cosa non sa ancora fare**: ricordare l'ordine di una sequenza nelle posizioni centrali
+(~0,4, prove 25–27), produrre un segnale collettivo da EEG. Le connessioni lontane alzano
+la memoria breve ma rendono la rete fragile (M 4 J 2 crolla su un seme su sei).
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
