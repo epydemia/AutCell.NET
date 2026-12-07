@@ -14,7 +14,7 @@ come sempre) su sottoinsiemi annidati di 500, 1.000, 2.000 e 4.000 neuroni:
 - capacità lineare r²(k) per k = 0..300: MC50 (k 1–50, la misura vecchia) e MC300;
 - capacità non lineare di grado 2 (Dambre et al. 2012): polinomi di Legendre
   P2(u(t−i)) e prodotti u(t−i)·u(t−j), 0 ≤ i < j ≤ 20; somma = C2;
-- controllo: gli stessi lettori sugli stati spostati di T/2 (ogni r² del controllo è il
+- controllo: gli stessi lettori con stati e bersagli sfasati di T/2 (ogni r² del controllo è il
   livello del caso; la somma dice quanto pesa l'errore di stima);
 - verifica: MC50 con 1.000 neuroni sui primi 7.000 cicli, il protocollo della batteria
   (deve tornare vicina ai valori delle prove 26–27).
@@ -120,12 +120,13 @@ def run_job(j):
     alive = float(sim.state.alive.mean()); frozen = float((X.std(axis=0) < 1e-6).mean())
     old = task_scores(X[:OLD_T, :1000].copy(), u[:OLD_T], OLD_WASH, max_delay=50, nl_delay=10)
     Y = targets(u)
-    # un lettore alla volta tra i processi (Gram 4.000² e stati in float64 a blocchi)
+    # un lettore alla volta tra i processi (Gram 4.000² e stati in float64 a blocchi).
+    # Controllo: stati e bersagli sfasati di T/2. Si sposta Y invece di X (stesse coppie
+    # stato–bersaglio di np.roll sugli stati, senza copiare 480 MB di stati).
     with open(os.path.join(HERE, ".lettori.lock"), "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        Xc = np.roll(X, T // 2, axis=0)
-        ctl = readout(Xc, Y, KMAX, (1000, max(N_READ))); del Xc
         res = readout(X, Y, KMAX, N_READ)
+        ctl = readout(X, np.roll(Y, -(T // 2), axis=0), KMAX, (1000, max(N_READ)))
     del X
     np.save(os.path.join(out, "tracce", f"{j['key']}.npy"), mq[-EEG_N:])
     e = eeg(mq[-EEG_N:].astype(float))
