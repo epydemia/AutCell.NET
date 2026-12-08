@@ -76,7 +76,7 @@ def alpha_map(cfg: NeuronConfig, shape, seed: int) -> np.ndarray | None:
 
 def activation(
     w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None,
-    ext: np.ndarray | None = None, alpha: np.ndarray | None = None,
+    ext: np.ndarray | None = None, alpha: np.ndarray | None = None, gain: np.ndarray | None = None,
 ):
     """Risposta del neurone (§3.2). Restituisce (V, y).
 
@@ -84,8 +84,10 @@ def activation(
     Con ``membrane_alpha`` = 1 (default) V = net: membrana senza memoria, come l'originale.
     ``ext`` è la corrente esterna per neurone (§3.5), sommata all'ingresso sinaptico.
     ``alpha``: α per neurone (vedi :func:`alpha_map`); se dato sostituisce ``membrane_alpha``.
+    ``gain``: guadagno per neurone; se dato sostituisce ``cfg.gain``.
     """
-    net = (np.float32(cfg.gain) * np.einsum("a...,a...->...", w, u, dtype=np.float32)).astype(np.float32)
+    g = np.float32(cfg.gain) if gain is None else np.asarray(gain, np.float32)
+    net = (g * np.einsum("a...,a...->...", w, u, dtype=np.float32)).astype(np.float32)
     if ext is not None:
         net = (net + ext).astype(np.float32)
     if alpha is not None and v_prev is not None:
@@ -97,10 +99,13 @@ def activation(
     return net, y
 
 
-def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0: float) -> np.ndarray:
-    """Soglia adattativa (§3.3)."""
+def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0: float,
+                     rate: np.ndarray | None = None) -> np.ndarray:
+    """Soglia adattativa (§3.3). ``rate``: η per neurone; se dato sostituisce ``threshold_rate``."""
     if cfg.threshold_rule == "multiplicative":
-        if cfg.threshold_rate == 1.0:
+        if rate is not None:
+            new = theta * (1.0 + np.asarray(rate, np.float32) * (y / cfg.spike_level - 1.0 / cfg.refractory))
+        elif cfg.threshold_rate == 1.0:
             new = theta * (1.0 + y / cfg.spike_level - 1.0 / cfg.refractory)
         else:
             new = theta * (1.0 + cfg.threshold_rate * (y / cfg.spike_level - 1.0 / cfg.refractory))
