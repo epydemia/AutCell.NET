@@ -45,6 +45,8 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 26 | 6–7 dic | [`2026-12-06-lontane`](2026-12-06-lontane/README.md) | Pi 4 | poche connessioni lontane con ritardo migliorano l'ordine e i compiti? |
 | 27 | 7 dic | [`2026-12-07-ritardi-var`](2026-12-07-ritardi-var/README.md) | Pi 4 | ritardi diversi per sinapsi danno la memoria breve senza perdere quella lunga? |
 | 28 | 7 dic | [`2026-12-07-mc-lunga`](2026-12-07-mc-lunga/README.md) | Pi 4 | quanta memoria breve hanno davvero le reti, con un metro più lungo (ritardi fino a 300, fino a 4.000 neuroni letti)? |
+| 29 | 7 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md) | Pi 4 | con i geni dei ritardi e il punteggio breve v2, un GA trova reti migliori della baseline 4? |
+| 30 | 7–8 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md#conferma-esperimento-30-8-dicembre) | Pi 4 | le reti del GA reggono su semi nuovi e a 32³? |
 
 ## L'obiettivo
 
@@ -89,6 +91,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 26 (bRain, connessioni lontane) | poche connessioni lontane (M 4–16 per neurone, distanza 4–7) **peggiorano l'ordine** (posizioni 2–3 da 0,40 a 0,32–0,37, terzo ordine da 0,98 a 0,75–0,85) ma, con il ritardo vero, **alzano molto la memoria breve** (MC 29 → 49 nella rete delle prestazioni, quasi il tetto della misura; con ritardo 1 nessun guadagno). Il prezzo è la memoria lunga (0,93 → 0,46–0,59): di nuovo il conflitto breve/lungo, (S+L)/2 non migliora |
 | esperimento 27 (bRain, ritardi eterogenei) | con un ritardo diverso per sinapsi (1–3 cicli) la rete α 0,1–1 alza la memoria breve (MC 17,6 → 27) **tenendo quasi tutta quella lunga** (0,93 → 0,87): (S+L)/2 da 0,76 a **0,84**, con M 4 lontane **0,85**, su tutti i 3 semi; record della batteria, sopra la α 0,1–1 a 32³ (0,81). Il conflitto breve/lungo non è duro. La rete delle prestazioni invece perde la memoria lunga. L'ordine non migliora; compare un ritmo collettivo di periodo ~16 cicli, non un EEG. **Confermato** su 3 semi nuovi (0,84 contro 0,74) e a 32³ (**0,86** contro 0,79, nuovo record); M 4 J 2 invece è fragile (crolla su un seme). Ricetta adottata: α 0,1–1 J 2 |
 | esperimento 28 (bRain, MC lunga) | con ritardi fino a 300 la memoria breve della rete delle prestazioni con J 2 è **64,5** (49 con la misura vecchia) e quella della baseline 4 a 32³ **56,2** (39). Due forme: memoria a scalino (prestazioni: ricordo perfetto fino a ~50 cicli, poi niente) e coda lunga (reti α). Il limite è la rete, non il lettore (da 1.000 a 4.000 neuroni +4–13%). I ritardi aggiungono capacità lineare e non lineare insieme. Il punteggio S va rivisto: conta la MC solo fino a 25 |
+| esperimenti 29–30 (bRain, GA con i ritardi e conferma) | punteggio breve v2 (MC300, C2, NARMA). Il GA con i geni J e M trova tre famiglie: **lunga** (α basso, η 0,58, J 4 M 5; L 0,94), **breve** (prestazioni J 4 M 2; C2 180) ed **equilibrata** (J 3 M 5). Sui semi nuovi **tutte e tre battono la baseline 4 su ogni seme** (0,79–0,81 contro 0,74); a 32³ la lunga fa **0,818** contro 0,789, record v2. Il conflitto breve/lungo si sposta ma resta. Le connessioni lontane portano oscillazioni collettive su alcuni semi (α M4 J2 crolla di nuovo sul seme 3) |
 
 ## Prima parte: il modello originale
 
@@ -539,6 +542,26 @@ aggiungono capacità, lo scambio resta con la memoria lunga. Controlli a 0,03–
 verifica ridà la MC vecchia. EEG 0,81 in un run (α J 4): l'oscillazione di periodo 16, una
 riga stretta.
 
+### 29–30. bRain, il GA con i geni dei ritardi e la conferma ([`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md))
+
+**Perché**: le prove 26–27 hanno mostrato che i ritardi spostano il bordo fra memoria breve
+e lunga, e la prova 28 che il vecchio punteggio S non vedeva più le differenze.
+
+**Risultati**: punteggio breve v2 = media di min(MC300/60, 1), min(C2/200, 1),
+1 − NARMA-10 (`short_score_v2`). GA a 16³ con 7 geni (guadagno, inibizione, α, rapporto α,
+η, J, M), 6 generazioni, 496 run. Fitness = media − dev. std su 2 semi di (S v2 + L)/2.
+Migliore 0,810 (g 6,4, inh 0,50, α 0,04–0,49, η 0,58, J 4 M 5; S2 0,68, L 0,94) contro 0,743
+del migliore riferimento. Tutte le reti sopra 0,75 hanno J 3–4. Tre famiglie: lunga,
+breve (prestazioni con J 4 M 2: S2 0,91, C2 182, ma ritmo nel silenzio 0,46) ed
+equilibrata (J 3 M 5).
+
+**Conferma** (96 run, semi nuovi 2–5): lunga 0,794, breve **0,808** (peggiore seme 0,798),
+equilibrata 0,797, baseline 4 0,744. Ognuna batte la baseline 4 su ogni seme. A 32³
+(semi 0–1) la lunga fa **0,818** contro 0,789, il record con il punteggio v2. Fra le
+famiglie le differenze sono rumore. Sul seme 5 le due famiglie con M 5 hanno
+un'oscillazione di periodo ~40 cicli che costa il ritmo nel silenzio; α M4 J2 crolla di
+nuovo sul seme 3 (0,33). EEG ≈ 0 nelle reti buone.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -715,8 +738,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    compiti: resta 1 livello); prova 25 fatta (l'ordine solo agli estremi); prova 26 fatta
    (le connessioni lontane peggiorano l'ordine ma, con il ritardo, portano la MC a 49).
    Prova 27 fatta: ritardi eterogenei per sinapsi, la rete α 0,1–1 con J 2 arriva a 0,84–0,85
-   sulla batteria; confermata su 6 semi e a 32³ (0,86, record; M 4 J 2 fragile). Seguono: MC
-   con ritardi lunghi (prova 28), GA con i geni dei ritardi.
+   sulla batteria; confermata su 6 semi e a 32³ (0,86, record; M 4 J 2 fragile). Prova 28
+   fatta (MC con ritardi fino a 300, il punteggio S va rivisto). Prove 29–30 fatte: punteggio
+   breve v2, GA con i geni dei ritardi, tre famiglie che battono la baseline 4 su semi nuovi
+   (a 32³ 0,818). Seguono: baseline 5, controllo delle oscillazioni, fase B (moduli).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

@@ -105,17 +105,84 @@ crollare M4 J2 su un seme nuovo: la conferma deve controllarlo.
 - Le reti migliori hanno EEG 0.
 - Come sempre, l'EEG alto sta nelle reti che calcolano poco.
 
-## Conferma (esperimento 30)
+## Conferma (esperimento 30), 8 dicembre
 
-In corso: [`conferma9.py`](conferma9.py), versione `cf2c4f6`. Una rete per famiglia, più
-baseline 4 e α M4 J2, a 16³ sui semi nuovi 2–5; il vincitore e la baseline 4 anche a 32³
-(semi 0–1). 96 run.
+Versione `cf2c4f6`, stesso hardware, 3 processi; 96 run in 4 ore e 46 minuti (20:55–01:41).
+Script [`conferma9.py`](conferma9.py), dati in `conferma9/conferma9.jsonl`.
+
+**Perché**: la fitness usa 2 semi, e nella prova 21 un vincitore su 2 semi era sparito
+nella conferma. Le prime 3 reti dell'ultima generazione sono la stessa famiglia (J 4 M 5,
+geni quasi uguali), quindi si conferma una rete per famiglia: "lunga" (il vincitore,
+0,810), "breve" (0,776) ed "equilibrata" (0,765). I riferimenti sono la baseline 4 (α J2)
+e α M4 J2, fragile nella prova 27. Tutte sono provate a 16³ sui semi nuovi 2–5; il
+vincitore e la baseline 4 anche a 32³ (semi 0–1).
+
+![conferma](conferma9_sintesi.png)
+
+| rete | lato | semi | (S+L)/2 | peggiore | S2 | L | acc | wm | ritmo | MC300 | C2 | NARMA |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GA lunga (J4 M5) | 16³ | 4 | 0,794 | 0,742 | 0,66 | **0,93** | 0,94 | 0,91 | 0,94 | 51 | 83 | 0,29 |
+| **GA breve (J4 M2)** | 16³ | 4 | **0,808** | **0,798** | **0,89** | 0,72 | 0,88 | 0,84 | 0,45 | **57** | **180** | **0,17** |
+| GA equilibrata (J3 M5) | 16³ | 4 | 0,797 | 0,755 | 0,70 | 0,89 | 0,94 | 0,84 | 0,89 | 51 | 110 | 0,28 |
+| α J2 (baseline 4) | 16³ | 4 | 0,744 | 0,731 | 0,61 | 0,88 | 0,89 | 0,89 | 0,85 | 38 | 96 | 0,27 |
+| α M4 J2 | 16³ | 4 | 0,673 | **0,329** | 0,56 | 0,79 | 0,86 | 0,71 | 0,79 | 35 | 89 | 0,36 |
+| **GA lunga (J4 M5)** | 32³ | 2 | **0,818** | 0,816 | 0,69 | **0,95** | 0,90 | 0,95 | 0,99 | 55 | 87 | 0,29 |
+| α J2 (baseline 4) | 32³ | 2 | 0,789 | 0,775 | 0,67 | 0,90 | 0,79 | 0,92 | 0,99 | 49 | 95 | 0,27 |
+
+Per seme (16³, semi 2 / 3 / 4 / 5):
+- GA lunga 0,828 / 0,805 / 0,800 / 0,742;
+- GA breve 0,798 / 0,825 / 0,798 / 0,811;
+- GA equilibrata 0,814 / 0,808 / 0,810 / 0,755;
+- baseline 4 0,749 / 0,735 / 0,762 / 0,731.
+
+A 32³ i semi 0 / 1 danno 0,820 / 0,816 per il vincitore e 0,775 / 0,803 per la baseline 4.
+Nessun neurone letto fermo o morto. EEG 0 quasi ovunque, massimo 0,57 (GA lunga, seme 5,
+memoria di lavoro: è l'oscillazione descritta sotto).
+
+**1. Il GA regge: tutte e tre le famiglie battono la baseline 4 su tutti i semi nuovi.** In
+media +0,05–0,06 a 16³ (0,79–0,81 contro 0,74), e su ogni seme preso da solo. Per la rete
+lunga il margine sul seme 5 è minimo (0,742 contro 0,731). A **32³** il vincitore fa
+**0,818** contro 0,789, meglio su entrambi i semi: è il nuovo record della batteria con il
+punteggio v2. Più neuroni aiutano soprattutto la memoria lunga (0,95) e la MC300 (55).
+
+**2. L'ordine fra le famiglie cambia, e le differenze fra loro sono rumore.** Il vincitore
+del GA (0,810 sui semi 0–1) scende a 0,794 sui semi nuovi. La rete breve, terza nel GA,
+sale a 0,808 ed è la più stabile (peggiore seme 0,798). Fra le tre famiglie ci sono
+0,014, meno della variazione fra un seme e l'altro. Si sceglie la famiglia in base a che
+cosa serve:
+- **la breve** per calcolo e memoria breve (C2 180, NARMA 0,17), ma perde il ritmo nel
+  silenzio (0,45);
+- **la lunga** per la memoria di centinaia di cicli (0,93–0,95).
+
+**3. Le connessioni lontane portano oscillazioni collettive su alcuni semi.**
+
+![tracce della conferma](conferma9_tracce.png)
+
+Il seme peggiore delle due famiglie con M 5 (lunga ed equilibrata, entrambe seme 5) ha
+un'oscillazione regolare di periodo ~40 cicli (picco-picco ~2% dell'attività media), sia
+nel compito base sia nella memoria di lavoro. Costa soprattutto il ritmo nel silenzio (0,84 e 0,71 contro
+0,94–0,98 sugli altri semi), ma non fa crollare la rete. α M4 J2 invece crolla di nuovo
+sul seme 3 (0,329, MC300 17, memoria di lavoro 0,35), lo stesso seme della prova 27,
+con un'oscillazione più forte. La rete breve (M 2) e la baseline 4 (M 0) non oscillano su
+nessun seme. Con α basso e η ~0,55 il danno è molto minore che nella rete α 0,1–1, ma
+il rischio resta: è la stessa lezione della prova 27.
+
+**4. A 32³ l'oscillazione non c'è** (vincitore, semi 0–1): forse la rete più grande la
+smorza, ma con 2 semi non si può dire.
+
+**Conseguenze**:
+- **Candidata baseline 5**: la rete lunga a 32³ (0,818), oppure la breve a 16³, la più
+  stabile fra i semi. La decisione spetta a Daniele.
+- Le connessioni lontane vanno tenute con un controllo delle oscillazioni (una penalità
+  nel GA, o una misura della riga spettrale nelle tracce).
+- Il conflitto breve/lungo si è spostato, non è sparito: la rete breve ha S2 0,89 e L 0,72,
+  la lunga S2 0,66 e L 0,93.
 
 ## Rigenerare
 
 ```
 python rivaluta.py > rivaluta.txt     # punteggio S v2 sulle reti delle prove 26–28
 python ga9.py ga9 3 6                 # il GA, ~10,5 ore sul Pi a 3 processi (riprende da solo)
-python conferma9.py conferma9 3       # la conferma, ~6 ore
+python conferma9.py conferma9 3       # la conferma, ~5 ore
 python grafici.py > risultati.txt     # tabelle e grafici del GA e della conferma
 ```

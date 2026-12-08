@@ -144,7 +144,7 @@ if os.path.exists(CP):
             v = [x[1] for x in summ[k]]
             ax[j].bar(i, np.mean(v), color="C%d" % i, alpha=.6); ax[j].plot([i] * len(v), v, "ko", ms=4)
         ax[j].set_xticks(range(len(ks))); ax[j].set_xticklabels([k[0] for k in ks], fontsize=8, rotation=15)
-        ax[j].set_ylim(0.4, 0.95); ax[j].set_ylabel("(S v2 + L)/2"); ax[j].set_title(f"{l}³, semi nuovi" if l == 16 else "32³, semi 0–1", fontsize=10)
+        ax[j].set_ylim(0.3, 0.9); ax[j].set_ylabel("(S v2 + L)/2"); ax[j].set_title(f"{l}³, semi nuovi" if l == 16 else "32³, semi 0–1", fontsize=10)
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "conferma9_sintesi.png"), dpi=110)
     # tracce della conferma: seme peggiore di ogni rete
     T2 = os.path.join(HERE, "conferma9/tracce")

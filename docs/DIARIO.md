@@ -66,6 +66,10 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
    **Sfumato dalla prova 27**: un ritardo diverso per ogni sinapsi alza la memoria breve
    della rete α 0,1–1 (MC 17,6 → 27) quasi senza toccare quella lunga ((S+L)/2 0,76 →
    0,84–0,85). Il bordo si sposta con un ingrediente strutturale, non con i 4 geni del GA.
+  **Esteso dalle prove 29–30**: con i geni dei ritardi un GA trova reti che battono la
+  baseline 4 su ogni seme nuovo. La migliore, a 32³, ha memoria lunga 0,95 e MC300 55. Il
+  conflitto resta, spostato più in alto: la rete più forte sulla memoria breve (C2 180) ha
+  memoria lunga 0,72.
 8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -572,6 +576,52 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   a 50 non vede la differenza fra 30 e 64): proposta MC300 su un tetto nuovo e C2 al
   posto di QC + XC, prima del GA con i geni dei ritardi.
 
+### 29. bRain, settimo passo: il GA con i geni dei ritardi
+- **Obiettivo**: lasciare che un GA combini ritardi eterogenei (J), connessioni lontane (M)
+  e i geni dei neuroni (guadagno, inibizione, α, η) per alzare memoria breve e lunga insieme.
+- **Perché**: le prove 26–27 hanno mostrato che i ritardi spostano il bordo breve/lungo, ma
+  solo in poche combinazioni provate a mano. La prova 28 ha mostrato che il punteggio breve
+  vecchio non vedeva più le differenze.
+- **Come**:
+  - punteggio breve v2 = media di MC300/60, C2/200 e 1 − NARMA (`short_score_v2`).
+    Rivalutate con questo punteggio, le reti delle prove 26–28 cambiano poco in testa, ma
+    la rete delle prestazioni J 2 non è più penalizzata;
+  - GA a 16³ con 7 geni, popolazione 14, 6 generazioni. La generazione 0 contiene le 6 reti
+    di riferimento. Fitness = media − dev. std su 2 semi di (S v2 + L)/2; 496 run, 10,5 ore.
+- **Risultato**:
+  - migliore **0,810** (α 0,04–0,49, η 0,58, J 4 M 5): memoria lunga 0,94 (memoria di
+    lavoro 0,96, ritmo 0,98), MC300 52. Il migliore riferimento si ferma a 0,743, la
+    baseline 4 a 0,709;
+  - tre famiglie: **lunga** (quella del vincitore), **breve** (la rete delle prestazioni con
+    J 4 M 2: S2 0,91, C2 182, ma ritmo nel silenzio 0,46) ed **equilibrata** (J 3 M 5);
+  - tutte le reti sopra 0,75 hanno J 3–4. Le connessioni lontane convivono con la memoria
+    lunga se α è basso e η ~0,55;
+  - nessuna rete ha S2 e L sopra 0,8 insieme (correlazione −0,33 fra le reti buone);
+  - EEG alto (fino a 0,85) solo nelle reti che calcolano poco.
+- **Conseguenza**: prima di adottare qualcosa serve la conferma su semi nuovi (lezione
+  della prova 21). Si conferma una rete per famiglia, perché le prime tre erano quasi
+  identiche.
+
+### 30. Conferma del GA con i ritardi
+- **Obiettivo**: verificare che le reti del GA reggano su semi nuovi e a 32³.
+- **Perché**: un vincitore su 2 semi può essere rumore (prova 21). La rete con connessioni
+  lontane della prova 27 era crollata su un seme nuovo.
+- **Come**: le reti lunga, breve ed equilibrata, più la baseline 4 e α M4 J2, a 16³ sui
+  semi 2–5; la lunga e la baseline 4 anche a 32³ (semi 0–1). 96 run, 4 ore e 46 minuti.
+- **Risultato**:
+  - **tutte e tre le famiglie battono la baseline 4 su ogni seme**: breve 0,808 (la più
+    stabile, peggiore 0,798), equilibrata 0,797, lunga 0,794, baseline 4 0,744;
+  - a 32³ la lunga fa **0,818** contro 0,789, meglio su entrambi i semi: il record con il
+    punteggio v2, con memoria lunga 0,95 e MC300 55;
+  - l'ordine fra le famiglie cambia rispetto al GA: le loro differenze (0,014) sono rumore;
+  - le due famiglie con M 5 oscillano sul seme 5 (periodo ~40 cicli): perdono soprattutto
+    il ritmo nel silenzio, ma non crollano. α M4 J2 crolla di nuovo sul seme 3 (0,33), come
+    nella prova 27. Le reti con M 0–2 non oscillano mai;
+  - EEG ≈ 0 nelle reti buone.
+- **Conseguenza**: i ritardi trovati dal GA sono un passo vero, il terzo dopo l'α eterogeneo
+  e J 2. Da decidere la baseline 5. Le connessioni lontane vanno tenute sotto controllo con
+  una misura delle oscillazioni. L'EEG resta assente nelle reti che calcolano bene.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -588,3 +638,6 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
    quando un risultato contraddice la previsione, cercare l'altro magazzino (esp. 20, 22).
 9. Controllare la scala di un parametro sui primi run e allargarla subito se non arriva
    alla zona interessante, prima di spendere ore sulle condizioni più costose (esp. 23).
+10. Confermare un GA con una rete per famiglia, non con le prime N, che spesso sono quasi
+    la stessa rete; e guardare il seme peggiore di ognuna, perché lì si vedono le
+    oscillazioni (esp. 30).

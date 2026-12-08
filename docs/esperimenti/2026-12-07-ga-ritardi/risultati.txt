@@ -46,29 +46,12 @@ correlazione fra S2 e L (reti con fitness > 0,3, n = 51): -0.33
 Esperimento 30: conferma su semi nuovi (16³ semi 2–5, 32³ semi 0–1)
 
 rete                 lato semi (S+L)/2    min    S2     L   acc    wm ritmo  MC300    C2 NARMA EEGmax   per seme
+GA 1 lunga             16    4   0.794  0.742  0.66  0.93  0.94  0.91  0.94   50.8    83  0.29   0.57   s2 0.828 s3 0.805 s4 0.800 s5 0.742
+GA breve               16    4   0.808  0.798  0.89  0.72  0.88  0.84  0.45   56.9   180  0.17   0.00   s2 0.798 s3 0.825 s4 0.798 s5 0.811
+GA equilibrata         16    4   0.797  0.755  0.70  0.89  0.94  0.84  0.89   50.5   110  0.28   0.00   s2 0.814 s3 0.808 s4 0.810 s5 0.755
+α J2 (baseline 4)      16    4   0.744  0.731  0.61  0.88  0.89  0.89  0.85   37.6    96  0.27   0.25   s2 0.749 s3 0.735 s4 0.762 s5 0.731
+α M4 J2                16    4   0.673  0.329  0.56  0.79  0.86  0.71  0.79   35.3    89  0.36   0.35   s2 0.776 s3 0.329 s4 0.754 s5 0.831
+GA 1 lunga             32    2   0.818  0.816  0.69  0.95  0.90  0.95  0.99   55.4    87  0.29   0.00   s0 0.820 s1 0.816
+α J2 (baseline 4)      32    2   0.789  0.775  0.67  0.90  0.79  0.92  0.99   49.3    95  0.27   0.02   s0 0.775 s1 0.803
 
 run con più di metà dei neuroni letti fermi o morti: 0
-Traceback (most recent call last):
-  File "/home/daniele/dev/AutCell-mc/docs/esperimenti/2026-12-07-ga-ritardi/grafici.py", line 152, in <module>
-    fig, ax = plt.subplots(len(ks), 2, figsize=(16, 1.6 * len(ks)), gridspec_kw=dict(width_ratios=[3, 1]))
-              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/pyplot.py", line 1887, in subplots
-    axs = fig.subplots(nrows=nrows, ncols=ncols, sharex=sharex, sharey=sharey,
-                       squeeze=squeeze, subplot_kw=subplot_kw,
-                       gridspec_kw=gridspec_kw, height_ratios=height_ratios,
-                       width_ratios=width_ratios)
-  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/figure.py", line 925, in subplots
-    gs = self.add_gridspec(nrows, ncols, figure=self, **gridspec_kw)
-  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/figure.py", line 1608, in add_gridspec
-    gs = GridSpec(nrows=nrows, ncols=ncols, figure=self, **kwargs)
-  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/gridspec.py", line 364, in __init__
-    super().__init__(nrows, ncols,
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-                     width_ratios=width_ratios,
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-                     height_ratios=height_ratios)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/daniele/dev/AutCell.NET/.venv/lib/python3.14/site-packages/matplotlib/gridspec.py", line 49, in __init__
-    raise ValueError(
-        f"Number of rows must be a positive integer, not {nrows!r}")
-ValueError: Number of rows must be a positive integer, not 0
