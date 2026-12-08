@@ -199,10 +199,13 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   50/50 (due metà del cubo) **0,856**, mista 25% 0,847 (L 0,94, S2 0,75), contro 0,80.
   Niente oscillazioni. **Moduli e scala** (esp. 32, `2026-12-08-moduli-scala/scala.py`): a 32³
   moduli 50/50 **0,893** (record; S2 0,86, L 0,93, MC300 64) contro 0,818 della lunga pura; a
-  16³ moduli 25 0,864. I moduli battono i neuroni sparsi a ogni quota.
+  16³ moduli 25 0,864. I moduli battono i neuroni sparsi a ogni quota. **Conferma** (esp. 33,
+  `2026-12-08-conferma-moduli/`): moduli 50/50 a 32³ **0,894 su 4 semi** (0,890–0,900), +0,074–0,083
+  sulla lunga pura a ogni seme; i moduli 25 a 32³ fanno 0,857 e su un seme oscillano (periodo ~120).
+  Candidata baseline 5; la config toml non sa ancora esprimere due popolazioni.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati (in corso); poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -214,9 +217,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-- **Subito** (8 dicembre): prove 28–32 fatte (MC lunga, punteggio v2, GA con i ritardi e
-  conferma, due popolazioni, moduli e scala). Candidata baseline 5: due popolazioni in
-  moduli (32³ moduli 50/50, 0,893), da confermare su semi nuovi. Poi un GA sui due insiemi
+- **Subito** (8 dicembre): prove 28–33 fatte (MC lunga, punteggio v2, GA con i ritardi e
+  conferma, due popolazioni, moduli e scala, conferma dei moduli). Baseline 5: moduli 50/50
+  a 32³ (0,894 su 4 semi), da fissare dopo aver deciso come scrivere due popolazioni in
+  config. Prova 34 (moduli isolati e lettura per modulo) in corso. Poi un GA sui due insiemi
   di geni più quota e forma dei moduli, moduli più piccoli, fibre fra i moduli. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto

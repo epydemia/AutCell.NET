@@ -1,0 +1,39 @@
+Esperimento 33: conferma dei moduli a 32³ sui semi nuovi 2–3 (con i semi 0–1 delle prove 30 e 32)
+
+== Solo i semi nuovi (2–3)
+rete                   semi    n (S+L)/2    min    S2     L   acc    wm ritmo  MC300    C2 NARMA EEGmax picco   per seme
+moduli 50               2–3    2   0.895  0.891  0.85  0.94  0.93  0.91  0.98   64.0   152  0.21   0.00  0.06   s2 0.900 s3 0.891
+moduli 25               2–3    2   0.857  0.852  0.79  0.92  0.94  0.86  0.97   61.2   125  0.25   0.00  0.53   s2 0.862 s3 0.852
+lenta pura (lunga)      2–3    2   0.814  0.812  0.68  0.95  0.94  0.91  0.99   54.6    86  0.29   0.00  0.31   s2 0.817 s3 0.812
+
+== Tutti i semi a 32³
+rete                   semi    n (S+L)/2    min    S2     L   acc    wm ritmo  MC300    C2 NARMA EEGmax picco   per seme
+moduli 50             tutti    4   0.894  0.890  0.86  0.93  0.91  0.91  0.98   64.0   154  0.20   0.00  0.07   s0 0.897 s1 0.890 s2 0.900 s3 0.891
+moduli 25             tutti    2   0.857  0.852  0.79  0.92  0.94  0.86  0.97   61.2   125  0.25   0.00  0.53   s2 0.862 s3 0.852
+mista 25              tutti    2   0.860  0.856  0.77  0.95  0.90  0.96  0.99   57.2   121  0.25   0.00  0.06   s0 0.856 s1 0.863
+lenta pura (lunga)    tutti    4   0.816  0.812  0.69  0.95  0.92  0.93  0.99   55.0    87  0.29   0.00  0.35   s0 0.820 s1 0.816 s2 0.817 s3 0.812
+baseline 4 (α J2)     tutti    2   0.789  0.775  0.67  0.90  0.79  0.92  0.99   49.3    95  0.27   0.02  0.25   s0 0.775 s1 0.803
+
+picco = quota massima della potenza in una riga spettrale (tracce base e memoria)
+
+== Per seme: (S+L)/2 [S2/L]
+moduli 50            s0 0.897 [0.86/0.93]  s1 0.890 [0.86/0.92]  s2 0.900 [0.84/0.96]  s3 0.891 [0.86/0.92]
+moduli 25            s2 0.862 [0.80/0.93]  s3 0.852 [0.79/0.92]
+mista 25             s0 0.856 [0.76/0.95]  s1 0.863 [0.77/0.95]
+lenta pura (lunga)   s0 0.820 [0.69/0.95]  s1 0.816 [0.69/0.94]  s2 0.817 [0.68/0.95]  s3 0.812 [0.68/0.94]
+baseline 4 (α J2)    s0 0.775 [0.66/0.89]  s1 0.803 [0.69/0.92]
+
+== Moduli contro la rete lunga pura, stesso seme
+moduli 50            differenze +0.077 +0.074 +0.083 +0.079  (media +0.078, minima +0.074)
+moduli 25            differenze +0.045 +0.040  (media +0.043, minima +0.040)
+
+== Righe spettrali sopra 0,3 della potenza nei run nuovi (rete, seme, compito: quota, periodo)
+  lenta pura (lunga) s2 base: 0.31, periodo 104.2 cicli
+  moduli 25 s3 accumulo: 0.40, periodo 119.0 cicli
+  moduli 25 s3 base: 0.53, periodo 119.0 cicli
+  moduli 25 s3 memoria: 0.47, periodo 119.0 cicli
+  moduli 25 s3 ritmo60: 0.41, periodo 122.0 cicli
+
+run nuovi con più di metà dei neuroni letti fermi o morti: []
+frazione massima di neuroni letti fermi nei run nuovi: 0.000; vivi minimo: 1.000
+tracce nuove con deriva (medie delle due metà distanti più di 0,5 dev. std): []

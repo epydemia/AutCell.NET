@@ -675,6 +675,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   nuovi (a 32³ solo 2 semi). Poi: un GA sulle due popolazioni insieme, moduli più piccoli e
   numerosi, fibre fra i moduli.
 
+### 33. Conferma dei moduli
+- **Obiettivo**: confermare i moduli 50/50 a 32³ su semi nuovi, e provare a 32³ i moduli 25.
+- **Perché**: il record della prova 32 (0,893) veniva da 2 soli semi. Le baseline precedenti
+  sono state fissate solo dopo una conferma su semi nuovi.
+- **Come**: moduli 50, moduli 25 e rete lunga pura a 32³, semi 2 e 3. 24 run, 4,5 ore.
+- **Risultato**:
+  - **i moduli 50/50 reggono**: 0,900 e 0,891 sui semi nuovi, 0,894 su 4 semi, con tutti i
+    semi fra 0,890 e 0,900;
+  - battono la rete lunga pura a ogni seme, di +0,074–0,083. Il guadagno è nella memoria
+    breve (S2 0,69 → 0,86); la lunga cala appena (0,95 → 0,93);
+  - a 32³ i moduli 25 fanno peggio (0,857): meno memoria breve, e sul seme 3
+    un'oscillazione collettiva di periodo ~120 cicli con il 53% della potenza. Con metà dei
+    neuroni veloci lo spettro resta largo;
+  - nessuna deriva, nessun neurone fermo, EEG 0.
+- **Conseguenza**: la baseline 5 è la rete a moduli 50/50. Per fissarla serve un modo di
+  scrivere due popolazioni nella configurazione toml, che oggi non lo permette. Intanto è
+  partita la prova 34: i moduli isolati (si aiutano attraverso il confine?) e la lettura
+  di un solo modulo (cosa porta ciascuno?).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
