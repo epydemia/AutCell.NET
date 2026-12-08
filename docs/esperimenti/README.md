@@ -47,6 +47,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 28 | 7 dic | [`2026-12-07-mc-lunga`](2026-12-07-mc-lunga/README.md) | Pi 4 | quanta memoria breve hanno davvero le reti, con un metro più lungo (ritardi fino a 300, fino a 4.000 neuroni letti)? |
 | 29 | 7 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md) | Pi 4 | con i geni dei ritardi e il punteggio breve v2, un GA trova reti migliori della baseline 4? |
 | 30 | 7–8 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md#conferma-esperimento-30-8-dicembre) | Pi 4 | le reti del GA reggono su semi nuovi e a 32³? |
+| 31 | 8 dic | [`2026-12-08-due-popolazioni`](2026-12-08-due-popolazioni/README.md) | Pi 4 | una popolazione veloce e una lenta nello stesso cubo prendono il meglio di entrambe? |
 
 ## L'obiettivo
 
@@ -92,6 +93,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 27 (bRain, ritardi eterogenei) | con un ritardo diverso per sinapsi (1–3 cicli) la rete α 0,1–1 alza la memoria breve (MC 17,6 → 27) **tenendo quasi tutta quella lunga** (0,93 → 0,87): (S+L)/2 da 0,76 a **0,84**, con M 4 lontane **0,85**, su tutti i 3 semi; record della batteria, sopra la α 0,1–1 a 32³ (0,81). Il conflitto breve/lungo non è duro. La rete delle prestazioni invece perde la memoria lunga. L'ordine non migliora; compare un ritmo collettivo di periodo ~16 cicli, non un EEG. **Confermato** su 3 semi nuovi (0,84 contro 0,74) e a 32³ (**0,86** contro 0,79, nuovo record); M 4 J 2 invece è fragile (crolla su un seme). Ricetta adottata: α 0,1–1 J 2 |
 | esperimento 28 (bRain, MC lunga) | con ritardi fino a 300 la memoria breve della rete delle prestazioni con J 2 è **64,5** (49 con la misura vecchia) e quella della baseline 4 a 32³ **56,2** (39). Due forme: memoria a scalino (prestazioni: ricordo perfetto fino a ~50 cicli, poi niente) e coda lunga (reti α). Il limite è la rete, non il lettore (da 1.000 a 4.000 neuroni +4–13%). I ritardi aggiungono capacità lineare e non lineare insieme. Il punteggio S va rivisto: conta la MC solo fino a 25 |
 | esperimenti 29–30 (bRain, GA con i ritardi e conferma) | punteggio breve v2 (MC300, C2, NARMA). Il GA con i geni J e M trova tre famiglie: **lunga** (α basso, η 0,58, J 4 M 5; L 0,94), **breve** (prestazioni J 4 M 2; C2 180) ed **equilibrata** (J 3 M 5). Sui semi nuovi **tutte e tre battono la baseline 4 su ogni seme** (0,79–0,81 contro 0,74); a 32³ la lunga fa **0,818** contro 0,789, record v2. Il conflitto breve/lungo si sposta ma resta. Le connessioni lontane portano oscillazioni collettive su alcuni semi (α M4 J2 crolla di nuovo sul seme 3) |
+| esperimento 31 (bRain fase B, due popolazioni) | la rete breve e la rete lunga del GA nello stesso cubo, con un solo lettore: **ogni miscela batte entrambe le reti pure** (moduli 50/50 **0,856**, mista 25% veloci 0,847, contro 0,80). Con il 25% di neuroni veloci la memoria breve sale (S2 0,66 → 0,75) e la lunga resta 0,94. La frazione veloce è una manopola fra breve e lunga; due moduli separati rendono più dell'impasto. La miscela spegne le oscillazioni della rete lenta. EEG 0 |
 
 ## Prima parte: il modello originale
 
@@ -562,6 +564,22 @@ famiglie le differenze sono rumore. Sul seme 5 le due famiglie con M 5 hanno
 un'oscillazione di periodo ~40 cicli che costa il ritmo nel silenzio; α M4 J2 crolla di
 nuovo sul seme 3 (0,33). EEG ≈ 0 nelle reti buone.
 
+### 31. bRain fase B, due popolazioni nello stesso cubo ([`2026-12-08-due-popolazioni`](2026-12-08-due-popolazioni/README.md))
+
+**Perché**: il GA ha trovato una rete breve (S2 0,90, L 0,71) e una lunga (S2 0,66, L 0,94),
+e nessuna con le due memorie insieme.
+
+**Risultati**: guadagno ed η per neurone nel modello (`Simulation.gain_map`,
+`th_rate_map`). Rete lunga (J 4 M 5) con una parte dei neuroni che prende i geni della
+breve (guadagno, η, α, inibizione, 2 connessioni lontane su 5). Batteria completa, semi
+0–5. Moduli 50/50 (due metà del cubo) **0,856**, mista 25% 0,847, mista 50% 0,842, mista
+75% 0,837; reti pure 0,803 e 0,799, baseline 4 0,748. Il seme peggiore di ogni miscela
+(0,807–0,825) è sopra la media delle pure. Con il 25% di veloci S2 0,75 e L 0,94 (ritmo
+0,97). Dal 25 al 75% S2 sale da 0,75 a 0,86 e L scende da 0,94 a 0,81. Due moduli
+separati danno più memoria breve dell'impasto (0,85 contro 0,81). La riga di periodo 42
+della rete lenta (82% della potenza sul seme 5) sparisce nelle miscele (≤ 9%). EEG 0. La
+rete lenta pura rifatta con il codice nuovo ridà la prova 29 identica.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -741,7 +759,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    sulla batteria; confermata su 6 semi e a 32³ (0,86, record; M 4 J 2 fragile). Prova 28
    fatta (MC con ritardi fino a 300, il punteggio S va rivisto). Prove 29–30 fatte: punteggio
    breve v2, GA con i geni dei ritardi, tre famiglie che battono la baseline 4 su semi nuovi
-   (a 32³ 0,818). Seguono: baseline 5, controllo delle oscillazioni, fase B (moduli).
+   (a 32³ 0,818). Prova 31 fatta (fase B, due popolazioni: ogni miscela batte le reti
+   pure, moduli 50/50 0,856). Seguono: moduli al 25%, 32³, GA sulle due popolazioni,
+   baseline 5.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

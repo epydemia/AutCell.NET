@@ -191,9 +191,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   battono la baseline 4 su ogni seme (0,79–0,81 contro 0,74); a 32³ la lunga fa **0,818**
   contro 0,789 (record v2). Le famiglie con M 5 oscillano sul seme 5 (periodo ~40), α M4 J2
   crolla di nuovo sul seme 3: le connessioni lontane portano un rischio di sincronia.
+- **Due popolazioni** (esp. 31, fase B, `docs/esperimenti/2026-12-08-due-popolazioni/`,
+  `popolazioni.py`): guadagno ed η per neurone (`Simulation.gain_map`/`th_rate_map`, None
+  = come prima; NumPy e Numba, MLX li rifiuta). Rete lunga J4 M5 con una parte dei neuroni
+  che prende i geni della breve. Ogni miscela batte entrambe le pure su 6 semi: moduli
+  50/50 (due metà del cubo) **0,856**, mista 25% 0,847 (L 0,94, S2 0,75), contro 0,80.
+  Niente oscillazioni.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -205,10 +211,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-- **Subito** (8 dicembre): prove 28–30 fatte (MC lunga, punteggio v2, GA con i ritardi e
-  conferma). Da decidere con Daniele: baseline 5 (la rete lunga J4 M5 a 32³, 0,818, o la
-  breve J4 M2, la più stabile). Poi: controllo delle oscillazioni con le connessioni lontane
-  (penalità o misura della riga spettrale), fase B di bRain (moduli, due popolazioni).
+- **Subito** (8 dicembre): prove 28–31 fatte (MC lunga, punteggio v2, GA con i ritardi e
+  conferma, due popolazioni). La baseline 5 sarà probabilmente a due popolazioni: prima
+  moduli al 25% di neuroni veloci, le migliori a 32³, poi un GA sui due insiemi di geni più
+  la frazione. La misura delle oscillazioni (quota della riga spettrale più forte) è in
+  `2026-12-08-due-popolazioni/grafici.py`.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di
