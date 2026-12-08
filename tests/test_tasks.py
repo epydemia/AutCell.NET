@@ -4,7 +4,8 @@ import pytest
 
 from autcell import Config
 from autcell.analysis.memory import delayed
-from autcell.analysis.tasks import narma10, nonlinear_tasks, nrmse, task_scores, xor_scores
+from autcell.analysis.tasks import (capacity_scores, narma10, nonlinear_tasks, nrmse, short_score_v2, task_scores,
+                                    xor_scores)
 
 
 def _u(n=4000, seed=0):
@@ -63,3 +64,21 @@ def test_nonlinear_tasks_on_a_small_network():
     for k in ("mc", "qc", "xc", "narma_nrmse", "xor_cap"):
         assert np.isfinite(r[k])
     assert r["mc"] > 1.0 and len(r["xor_acc"]) == 4
+
+
+def test_capacity_scores_long_delays_and_degree_two():
+    u = _u(6000)
+    feats = [delayed(u, k) for k in range(80)] + [delayed(u * u, k) for k in range(3)] + [u * delayed(u, 2)]
+    r = capacity_scores(np.stack(feats, axis=1), u, 100, max_delay=120, nl_delay=5)
+    assert r["mc50"] == pytest.approx(50.0, abs=0.2)
+    assert r["mc300"] == pytest.approx(79.0, abs=0.5)        # ritardi 1–79 oltre il vecchio tetto di 50
+    assert r["c2_p2"] == pytest.approx(3.0, abs=0.1)
+    assert r["c2_cross"] == pytest.approx(1.0, abs=0.1)
+    assert 0 <= short_score_v2(r) <= 1
+
+
+def test_capacity_scores_noise_is_near_zero():
+    u = _u(6000)
+    noise = np.random.default_rng(5).standard_normal((6000, 50))
+    r = capacity_scores(noise, u, 100, max_delay=100, nl_delay=5)
+    assert r["mc300"] < 1.0 and r["c2"] < 0.5 and r["narma_nrmse"] > 0.95

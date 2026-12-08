@@ -176,9 +176,24 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   0,74, 6 semi su 6; 32³ semi 0–1: **0,86** contro 0,79, record): ricetta adottata α 0,1–1 J 2
   **senza** M (M 4 J 2 crolla su un seme per un'oscillazione lenta). Prossimo: MC con
   ritardi lunghi (tetto attuale 51).
+- **MC lunga** (esp. 28, `docs/esperimenti/2026-12-07-mc-lunga/`): ritardi fino a 300,
+  4.000 neuroni letti, 30.000 cicli. Prestazioni J 2 **MC300 64,5** (49 vecchia), baseline 4
+  a 32³ **56,2** (39), α M0 16³ 26,5. Memoria a scalino (prestazioni) o a coda lunga (α); il
+  limite è la rete (1.000 → 4.000 letti: +4–13%), C2 cresce coi lettori. S della batteria
+  (`min(MC/25,1)`) non vede più le differenze: da rivedere.
+- **Punteggio breve v2** (`autcell.analysis.tasks.capacity_scores`/`short_score_v2`, dal 7
+  dicembre): S v2 = media di min(MC300/60, 1), min(C2/200, 1), 1 − NARMA-10, su 30.000 cicli con
+  1.000 neuroni letti. Batteria = (S v2 + L)/2.
+- **GA con i ritardi** (esp. 29, `docs/esperimenti/2026-12-07-ga-ritardi/`, `ga9.py`): geni
+  guadagno, inibizione, α, rapporto α, η, J, M; 6 generazioni, 496 run. Migliore 0,810 sui semi
+  0–1 (α 0,04–0,49, η 0,58, J 4 M 5). Tre famiglie: lunga (J4 M5), breve (prestazioni J4 M2,
+  C2 180), equilibrata (J3 M5). **Conferma** (esp. 30, `conferma9.py`, semi 2–5): tutte e tre
+  battono la baseline 4 su ogni seme (0,79–0,81 contro 0,74); a 32³ la lunga fa **0,818**
+  contro 0,789 (record v2). Le famiglie con M 5 oscillano sul seme 5 (periodo ~40), α M4 J2
+  crolla di nuovo sul seme 3: le connessioni lontane portano un rischio di sincronia.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -190,9 +205,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-- **Subito** (7 dicembre): prova 28, memory capacity con ritardi fino a 200 e più neuroni
-  letti (il tetto attuale, 51, non distingue più le reti migliori), in corso sul branch
-  `claude/mc-lunga`; baseline 4 fatta; poi GA con i geni dei ritardi.
+- **Subito** (8 dicembre): prove 28–30 fatte (MC lunga, punteggio v2, GA con i ritardi e
+  conferma). Da decidere con Daniele: baseline 5 (la rete lunga J4 M5 a 32³, 0,818, o la
+  breve J4 M2, la più stabile). Poi: controllo delle oscillazioni con le connessioni lontane
+  (penalità o misura della riga spettrale), fase B di bRain (moduli, due popolazioni).
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di
