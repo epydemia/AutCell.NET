@@ -74,7 +74,8 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
   mettono nello stesso cubo una popolazione veloce e una lenta. Con il 25% di neuroni
   veloci la memoria breve sale e quella lunga resta intatta; ogni miscela batte entrambe
   le reti pure (fino a 0,856 contro 0,80). Il conflitto stava nel singolo neurone, non nel
-  cubo.
+  cubo. Con due moduli separati a 32³ la batteria arriva a **0,893** (prova 32): memoria
+  breve 0,86 e lunga 0,93 nella stessa rete.
 8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -654,6 +655,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   - il controllo con la rete lenta pura ridà la prova 29 fino all'ultima cifra.
 - **Conseguenza**: è il passo più grande dopo l'α eterogeneo. La baseline 5 sarà una rete a
   due popolazioni. Da provare: moduli al 25%, la scala 32³, un GA sui due insiemi di geni.
+
+### 32. Moduli e scala
+- **Obiettivo**: la curva dei moduli (25, 50, 75% di neuroni veloci) e le due popolazioni
+  a 32³.
+- **Perché**: nella prova 31 i moduli 50/50 avevano la media più alta. Restava da vedere se
+  il guadagno regge con la scala, dove la rete lunga pura fa 0,818.
+- **Come**: moduli 25 e 75 a 16³ (semi 0–5); moduli 50 e mista 25 a 32³ (semi 0–1);
+  le altre reti dalle prove 29–31. 64 run, 4 ore.
+- **Risultato**:
+  - **a 32³ i moduli 50/50 fanno 0,893**, nuovo record della batteria (0,897 e 0,890):
+    memoria breve 0,86, lunga 0,93, MC300 64. La lunga pura fa 0,818, la baseline 4 0,789;
+  - con la scala i moduli guadagnano il doppio delle reti pure (+0,037 contro +0,019);
+  - i moduli battono i neuroni sparsi a ogni quota (+0,01–0,02 a 16³, +0,03 a 32³);
+  - nei moduli la quota conta poco (0,856–0,864); moduli 25 è la rete più stabile a 16³
+    (seme peggiore 0,844);
+  - nessuna oscillazione, EEG 0.
+- **Conseguenza**: la baseline 5 sono due popolazioni in moduli. Va confermata su semi
+  nuovi (a 32³ solo 2 semi). Poi: un GA sulle due popolazioni insieme, moduli più piccoli e
+  numerosi, fibre fra i moduli.
 
 ## Lezioni di metodo, in ordine di apparizione
 

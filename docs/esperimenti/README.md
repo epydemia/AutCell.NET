@@ -48,6 +48,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 29 | 7 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md) | Pi 4 | con i geni dei ritardi e il punteggio breve v2, un GA trova reti migliori della baseline 4? |
 | 30 | 7–8 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md#conferma-esperimento-30-8-dicembre) | Pi 4 | le reti del GA reggono su semi nuovi e a 32³? |
 | 31 | 8 dic | [`2026-12-08-due-popolazioni`](2026-12-08-due-popolazioni/README.md) | Pi 4 | una popolazione veloce e una lenta nello stesso cubo prendono il meglio di entrambe? |
+| 32 | 8 dic | [`2026-12-08-moduli-scala`](2026-12-08-moduli-scala/README.md) | Pi 4 | come cambiano i moduli con la quota di neuroni veloci, e reggono a 32³? |
 
 ## L'obiettivo
 
@@ -94,6 +95,7 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 28 (bRain, MC lunga) | con ritardi fino a 300 la memoria breve della rete delle prestazioni con J 2 è **64,5** (49 con la misura vecchia) e quella della baseline 4 a 32³ **56,2** (39). Due forme: memoria a scalino (prestazioni: ricordo perfetto fino a ~50 cicli, poi niente) e coda lunga (reti α). Il limite è la rete, non il lettore (da 1.000 a 4.000 neuroni +4–13%). I ritardi aggiungono capacità lineare e non lineare insieme. Il punteggio S va rivisto: conta la MC solo fino a 25 |
 | esperimenti 29–30 (bRain, GA con i ritardi e conferma) | punteggio breve v2 (MC300, C2, NARMA). Il GA con i geni J e M trova tre famiglie: **lunga** (α basso, η 0,58, J 4 M 5; L 0,94), **breve** (prestazioni J 4 M 2; C2 180) ed **equilibrata** (J 3 M 5). Sui semi nuovi **tutte e tre battono la baseline 4 su ogni seme** (0,79–0,81 contro 0,74); a 32³ la lunga fa **0,818** contro 0,789, record v2. Il conflitto breve/lungo si sposta ma resta. Le connessioni lontane portano oscillazioni collettive su alcuni semi (α M4 J2 crolla di nuovo sul seme 3) |
 | esperimento 31 (bRain fase B, due popolazioni) | la rete breve e la rete lunga del GA nello stesso cubo, con un solo lettore: **ogni miscela batte entrambe le reti pure** (moduli 50/50 **0,856**, mista 25% veloci 0,847, contro 0,80). Con il 25% di neuroni veloci la memoria breve sale (S2 0,66 → 0,75) e la lunga resta 0,94. La frazione veloce è una manopola fra breve e lunga; due moduli separati rendono più dell'impasto. La miscela spegne le oscillazioni della rete lenta. EEG 0 |
+| esperimento 32 (bRain fase B, moduli e scala) | **a 32³ i moduli 50/50 fanno 0,893**, record della batteria (S2 0,86, L 0,93, MC300 64), contro 0,818 della rete lunga pura e 0,789 della baseline 4. Con la scala i moduli guadagnano il doppio delle reti pure. I moduli battono i neuroni sparsi a ogni quota; fra 25 e 75% di veloci la quota conta poco (moduli 25 il più stabile a 16³, 0,864). Nessuna oscillazione, EEG 0 |
 
 ## Prima parte: il modello originale
 
@@ -580,6 +582,16 @@ separati danno più memoria breve dell'impasto (0,85 contro 0,81). La riga di pe
 della rete lenta (82% della potenza sul seme 5) sparisce nelle miscele (≤ 9%). EEG 0. La
 rete lenta pura rifatta con il codice nuovo ridà la prova 29 identica.
 
+### 32. bRain fase B, moduli e scala ([`2026-12-08-moduli-scala`](2026-12-08-moduli-scala/README.md))
+
+**Perché**: dopo la prova 31, la curva dei moduli e la prova della scala.
+
+**Risultati**: a 16³ (semi 0–5) moduli 25 **0,864** (seme peggiore 0,844, S2 0,79, L 0,94),
+moduli 50 0,856, moduli 75 0,857: i moduli battono i neuroni sparsi alla stessa quota di
+0,01–0,02. A 32³ (semi 0–1) moduli 50/50 **0,893** (0,897 e 0,890; S2 0,86, L 0,93, MC300
+64), mista 25 0,860, lunga pura 0,818, baseline 4 0,789. Nessuna deriva, nessuna
+oscillazione, EEG 0. Candidata per la baseline 5, da confermare su semi nuovi.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -760,8 +772,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    fatta (MC con ritardi fino a 300, il punteggio S va rivisto). Prove 29–30 fatte: punteggio
    breve v2, GA con i geni dei ritardi, tre famiglie che battono la baseline 4 su semi nuovi
    (a 32³ 0,818). Prova 31 fatta (fase B, due popolazioni: ogni miscela batte le reti
-   pure, moduli 50/50 0,856). Seguono: moduli al 25%, 32³, GA sulle due popolazioni,
-   baseline 5.
+   pure, moduli 50/50 0,856). Prova 32 fatta (moduli a 32³ 0,893, record). Seguono:
+   conferma e baseline 5, GA sulle due popolazioni, moduli più piccoli, fibre fra i moduli.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

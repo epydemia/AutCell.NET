@@ -196,10 +196,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   = come prima; NumPy e Numba, MLX li rifiuta). Rete lunga J4 M5 con una parte dei neuroni
   che prende i geni della breve. Ogni miscela batte entrambe le pure su 6 semi: moduli
   50/50 (due metà del cubo) **0,856**, mista 25% 0,847 (L 0,94, S2 0,75), contro 0,80.
-  Niente oscillazioni.
+  Niente oscillazioni. **Moduli e scala** (esp. 32, `2026-12-08-moduli-scala/scala.py`): a 32³
+  moduli 50/50 **0,893** (record; S2 0,86, L 0,93, MC300 64) contro 0,818 della lunga pura; a
+  16³ moduli 25 0,864. I moduli battono i neuroni sparsi a ogni quota.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -211,10 +213,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
 ## Prossimi passi proposti
 
-- **Subito** (8 dicembre): prove 28–31 fatte (MC lunga, punteggio v2, GA con i ritardi e
-  conferma, due popolazioni). La baseline 5 sarà probabilmente a due popolazioni: prima
-  moduli al 25% di neuroni veloci, le migliori a 32³, poi un GA sui due insiemi di geni più
-  la frazione. La misura delle oscillazioni (quota della riga spettrale più forte) è in
+- **Subito** (8 dicembre): prove 28–32 fatte (MC lunga, punteggio v2, GA con i ritardi e
+  conferma, due popolazioni, moduli e scala). Candidata baseline 5: due popolazioni in
+  moduli (32³ moduli 50/50, 0,893), da confermare su semi nuovi. Poi un GA sui due insiemi
+  di geni più quota e forma dei moduli, moduli più piccoli, fibre fra i moduli. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
