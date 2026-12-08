@@ -70,6 +70,12 @@ esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
   baseline 4 su ogni seme nuovo. La migliore, a 32³, ha memoria lunga 0,95 e MC300 55. Il
   conflitto resta, spostato più in alto: la rete più forte sulla memoria breve (C2 180) ha
   memoria lunga 0,72.
+  **Superato in parte dalla prova 31**: invece di cercare una rete che faccia tutto, si
+  mettono nello stesso cubo una popolazione veloce e una lenta. Con il 25% di neuroni
+  veloci la memoria breve sale e quella lunga resta intatta; ogni miscela batte entrambe
+  le reti pure (fino a 0,856 contro 0,80). Il conflitto stava nel singolo neurone, non nel
+  cubo. Con due moduli separati a 32³ la batteria arriva a **0,893** (prova 32): memoria
+  breve 0,86 e lunga 0,93 nella stessa rete.
 8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
    Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
    dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
@@ -621,6 +627,53 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: i ritardi trovati dal GA sono un passo vero, il terzo dopo l'α eterogeneo
   e J 2. Da decidere la baseline 5. Le connessioni lontane vanno tenute sotto controllo con
   una misura delle oscillazioni. L'EEG resta assente nelle reti che calcolano bene.
+
+### 31. Due popolazioni nello stesso cubo (bRain, fase B)
+- **Obiettivo**: mettere insieme la rete breve e la rete lunga del GA in un solo cubo, con
+  un solo lettore.
+- **Perché**: il GA (prove 29–30) ha trovato due famiglie che si dividono il lavoro, la
+  breve (S2 0,90, ritmo 0,45) e la lunga (L 0,94, S2 0,66). Nessuna rete aveva le due
+  memorie insieme. Nel cervello convivono circuiti veloci e lenti.
+- **Come**:
+  - il modello ora accetta guadagno ed η per neurone (`Simulation.gain_map`,
+    `th_rate_map`), come già α;
+  - la rete parte dalla lunga (J 4 M 5); una parte dei neuroni prende i geni della breve
+    (guadagno, η, α, inibizione, solo 2 connessioni lontane su 5);
+  - quattro varianti: 25, 50 e 75% di neuroni veloci sparsi a caso, e 50% in due metà
+    del cubo ("moduli"); batteria completa, semi 0–5, 97 run in 2 ore e mezza.
+- **Risultato**:
+  - **ogni rete mista batte entrambe le reti pure**: moduli 50 **0,856**, mista 25 0,847,
+    mista 50 0,842, mista 75 0,837, contro 0,803 (breve) e 0,799 (lunga). Il seme
+    peggiore di ogni mista è sopra la media delle pure;
+  - con solo il 25% di neuroni veloci la memoria breve sale (S2 0,66 → 0,75) e quella
+    lunga resta intatta (L 0,94, ritmo 0,97);
+  - la frazione veloce sposta il compromesso quasi in linea retta (S2 0,75 → 0,86, L 0,94 →
+    0,81) senza cambiare molto il punteggio;
+  - due moduli separati rendono più di un impasto alla stessa quota (S2 0,85 contro 0,81);
+  - la miscela spegne le oscillazioni della rete lenta (riga al massimo il 9% della
+    potenza contro l'82%); EEG 0;
+  - il controllo con la rete lenta pura ridà la prova 29 fino all'ultima cifra.
+- **Conseguenza**: è il passo più grande dopo l'α eterogeneo. La baseline 5 sarà una rete a
+  due popolazioni. Da provare: moduli al 25%, la scala 32³, un GA sui due insiemi di geni.
+
+### 32. Moduli e scala
+- **Obiettivo**: la curva dei moduli (25, 50, 75% di neuroni veloci) e le due popolazioni
+  a 32³.
+- **Perché**: nella prova 31 i moduli 50/50 avevano la media più alta. Restava da vedere se
+  il guadagno regge con la scala, dove la rete lunga pura fa 0,818.
+- **Come**: moduli 25 e 75 a 16³ (semi 0–5); moduli 50 e mista 25 a 32³ (semi 0–1);
+  le altre reti dalle prove 29–31. 64 run, 4 ore.
+- **Risultato**:
+  - **a 32³ i moduli 50/50 fanno 0,893**, nuovo record della batteria (0,897 e 0,890):
+    memoria breve 0,86, lunga 0,93, MC300 64. La lunga pura fa 0,818, la baseline 4 0,789;
+  - con la scala i moduli guadagnano il doppio delle reti pure (+0,037 contro +0,019);
+  - i moduli battono i neuroni sparsi a ogni quota (+0,01–0,02 a 16³, +0,03 a 32³);
+  - nei moduli la quota conta poco (0,856–0,864); moduli 25 è la rete più stabile a 16³
+    (seme peggiore 0,844);
+  - nessuna oscillazione, EEG 0.
+- **Conseguenza**: la baseline 5 sono due popolazioni in moduli. Va confermata su semi
+  nuovi (a 32³ solo 2 semi). Poi: un GA sulle due popolazioni insieme, moduli più piccoli e
+  numerosi, fibre fra i moduli.
 
 ## Lezioni di metodo, in ordine di apparizione
 

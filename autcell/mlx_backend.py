@@ -177,6 +177,8 @@ class MLXStepper:
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
         pc = cfg.plasticity
+        if sim.gain_map is not None or sim.th_rate_map is not None:
+            raise ValueError("il backend mlx non supporta guadagno o η per neurone (usa numba o numpy)")
         t = s.t
         L = s.buf.shape[0]
         self._sync_in(s)

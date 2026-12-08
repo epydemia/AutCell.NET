@@ -63,7 +63,8 @@ if numba is not None:
     def _step(buf, t, w, theta, v, ac_old, ac_new, qc, alive, off, lvl, level_phase,
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
-              ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap):
+              ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
+              gain_arr, has_gain, rate_arr, has_rate):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -101,7 +102,7 @@ if numba is not None:
             am = np.zeros((n1, n2))
             for j in range(n1):
                 for k in range(n2):
-                    V = net[j, k] * gain
+                    V = net[j, k] * (float(gain_arr[i, j, k]) if has_gain else gain)
                     if has_ext:
                         V += float(ext[i, j, k])
                     if het:
@@ -116,10 +117,11 @@ if numba is not None:
                         y = 0.5 * (1.0 + math.tanh(0.5 * (V - th) / slope))
                         v[i, j, k] = V
                         if mult:
-                            if th_rate == 1.0:
+                            tr = float(rate_arr[i, j, k]) if has_rate else th_rate
+                            if tr == 1.0:
                                 th = th * (1.0 + y / spike - 1.0 / refr)
                             else:
-                                th = th * (1.0 + th_rate * (y / spike - 1.0 / refr))
+                                th = th * (1.0 + tr * (y / spike - 1.0 / refr))
                             if th_leak > 0.0:
                                 lt = math.log(max(th, theta_min))
                                 th = math.exp(lt - th_leak * (lt - log_theta0))
@@ -201,6 +203,10 @@ class NumbaStepper:
                       else np.ones((1, 1, 1), np.float32))  # α per neurone, o segnaposto
         self.dmap = (np.ascontiguousarray(topo.delay_map, dtype=np.int64) if topo.delay_map is not None
                      else np.zeros((1, 1, 1, 1), np.int64))  # ritardi eterogenei, o segnaposto
+        self._one = np.ones((1, 1, 1), np.float32)  # segnaposto per guadagno e η per neurone
+
+    def _map(self, m):
+        return self._one if m is None else np.ascontiguousarray(m, dtype=np.float32)
 
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
@@ -228,6 +234,7 @@ class NumbaStepper:
               ext, ext is not self._no_ext, self.alpha, sim.alpha is not None,
               float(nc.threshold_rate), float(nc.threshold_leak),
               math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0,
-              self.dmap, sim.topo.delay_map is not None)
+              self.dmap, sim.topo.delay_map is not None,
+              self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

@@ -1,0 +1,37 @@
+Esperimento 31: due popolazioni nello stesso cubo (16³, semi 0–5)
+
+rete                   semi (S+L)/2    min    S2     L   acc    wm ritmo  MC300    C2 NARMA EEGmax picco   per seme
+veloce pura (breve)       6   0.803  0.776  0.90  0.71  0.84  0.83  0.45   57.8   181  0.17   0.00  0.05   s0 0.776 s1 0.811 s2 0.798 s3 0.825 s4 0.798 s5 0.811
+lenta pura (lunga)        6   0.799  0.742  0.66  0.94  0.92  0.93  0.96   51.2    86  0.29   0.57  0.82   s0 0.810 s1 0.811 s2 0.828 s3 0.805 s4 0.800 s5 0.742
+mista 25                  6   0.847  0.825  0.75  0.94  0.91  0.95  0.97   53.4   124  0.25   0.00  0.09   s0 0.825 s1 0.828 s2 0.873 s3 0.831 s4 0.851 s5 0.876
+mista 50                  6   0.842  0.815  0.81  0.87  0.90  0.92  0.79   55.0   148  0.22   0.00  0.05   s0 0.821 s1 0.826 s2 0.883 s3 0.815 s4 0.878 s5 0.829
+mista 75                  6   0.837  0.807  0.86  0.81  0.88  0.89  0.65   56.8   167  0.19   0.00  0.04   s0 0.820 s1 0.829 s2 0.840 s3 0.807 s4 0.876 s5 0.850
+moduli 50                 6   0.856  0.821  0.85  0.86  0.90  0.87  0.82   57.9   157  0.20   0.00  0.09   s0 0.821 s1 0.858 s2 0.874 s3 0.826 s4 0.877 s5 0.878
+baseline 4 (α J2)         6   0.748  0.709  0.62  0.88  0.86  0.91  0.87   37.2   100  0.26   0.25  0.63   s0 0.801 s1 0.709 s2 0.749 s3 0.735 s4 0.762 s5 0.731
+
+picco = quota massima della potenza in una riga spettrale (tracce base e memoria, tutti i semi)
+
+== Per seme: S2 / L
+veloce pura (breve)    s0 0.92/0.63  s1 0.90/0.72  s2 0.90/0.70  s3 0.90/0.75  s4 0.89/0.70  s5 0.87/0.75
+lenta pura (lunga)     s0 0.68/0.94  s1 0.67/0.95  s2 0.68/0.97  s3 0.67/0.94  s4 0.67/0.93  s5 0.61/0.87
+mista 25               s0 0.75/0.90  s1 0.72/0.93  s2 0.79/0.96  s3 0.72/0.94  s4 0.75/0.95  s5 0.79/0.96
+mista 50               s0 0.82/0.83  s1 0.79/0.86  s2 0.84/0.93  s3 0.79/0.84  s4 0.81/0.94  s5 0.83/0.82
+mista 75               s0 0.86/0.78  s1 0.87/0.78  s2 0.88/0.80  s3 0.84/0.77  s4 0.87/0.89  s5 0.87/0.83
+moduli 50              s0 0.84/0.80  s1 0.86/0.86  s2 0.87/0.87  s3 0.82/0.83  s4 0.83/0.93  s5 0.86/0.89
+baseline 4 (α J2)      s0 0.72/0.89  s1 0.55/0.87  s2 0.60/0.90  s3 0.65/0.82  s4 0.58/0.95  s5 0.62/0.84
+
+== Righe spettrali sopra 0,3 della potenza (rete, seme, compito: quota, periodo)
+  baseline 4 (α J2) s0 memoria: 0.46, periodo 2.0 cicli
+  baseline 4 (α J2) s2 accumulo: 0.66, periodo 12.4 cicli
+  baseline 4 (α J2) s2 base: 0.52, periodo 12.4 cicli
+  baseline 4 (α J2) s2 memoria: 0.63, periodo 12.4 cicli
+  baseline 4 (α J2) s2 ritmo60: 0.82, periodo 12.4 cicli
+  baseline 4 (α J2) s3 memoria: 0.36, periodo 11.1 cicli
+  baseline 4 (α J2) s3 ritmo60: 0.57, periodo 11.1 cicli
+  lenta pura (lunga) s5 accumulo: 0.81, periodo 42.0 cicli
+  lenta pura (lunga) s5 base: 0.82, periodo 42.0 cicli
+  lenta pura (lunga) s5 memoria: 0.77, periodo 42.0 cicli
+  lenta pura (lunga) s5 ritmo60: 0.85, periodo 42.0 cicli
+
+run con più di metà dei neuroni letti fermi o morti: 0
+controllo (lenta pura, seme 0, ritmo60, codice nuovo contro prova 29): R_off 0.9788786241782196 contro 0.9788786241782196

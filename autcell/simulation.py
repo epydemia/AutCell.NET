@@ -24,6 +24,12 @@ class Simulation:
         self._kandel_m = self.topo.kandel_matrix() if config.plasticity.kandel.enabled else None
         # α per neurone (None = uguale per tutti); dipende solo dalla configurazione
         self.alpha = dynamics.alpha_map(config.neuron, g.shape, config.init.seed)
+        # guadagno e η della soglia per neurone (None = neuron.gain e neuron.threshold_rate per
+        # tutti). Non vengono dalla configurazione: li imposta chi usa la simulazione, per
+        # esempio per mettere due popolazioni diverse nello stesso cubo; si possono cambiare
+        # fra un ciclo e l'altro. Array con la forma della griglia.
+        self.gain_map: np.ndarray | None = None
+        self.th_rate_map: np.ndarray | None = None
         self._stepper = None
         if config.run.backend == "numba":
             from .numba_backend import NumbaStepper
@@ -63,12 +69,12 @@ class Simulation:
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext(), self.alpha)
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext(), self.alpha, self.gain_map)
         y = np.where(s.alive, y, np.float32(0.0))
         s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
         # 3. soglia, contatori, apoptosi (solo neuroni vivi)
-        theta = np.where(s.alive, dynamics.update_threshold(s.theta, y, nc, cfg.init.theta0), s.theta)
+        theta = np.where(s.alive, dynamics.update_threshold(s.theta, y, nc, cfg.init.theta0, self.th_rate_map), s.theta)
         s.active_count = np.where(s.alive & (y > nc.fm_active_level), s.active_count + 1, 0).astype(np.int32)
         quiet, dying = dynamics.apoptosis_step(net, theta, s.quiet_count, cfg.apoptosis)
         dying &= s.alive
