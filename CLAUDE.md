@@ -141,7 +141,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Con la soglia che dimentica (λ 1/20) la tengono i pesi (0,89 a 400–700 cicli nella rete
   del GA); togliendo soglia e Hebb va al caso. Corregge "non nei pesi" della prova 20.
   η 2 → caos; η 0,5 → MC 29 e memoria lunga 0,61 nella rete delle prestazioni.
-- **Lettore** dei compiti spiegato in `docs/model.md` §7.2. Compiti brevi: 1.000 neuroni
+- **Lettore** dei compiti spiegato in `docs/model.md` §7.2; sigle dei punteggi (S v2, L, MC300, C2,
+  memoria di lavoro, ritmo, EEG, picco) nel glossario §7.3. Compiti brevi: 1.000 neuroni
   fra tutti (~20% riceve l'ingresso); compiti lunghi: 500 senza ingresso.
 - **Ritardi assonali** (esp. 23, `docs/esperimenti/2026-12-06-ritardi/`): esistono da
   sempre (`docs/model.md` §2, un ciclo per livello); fino al 21 tutti con `grid.levels = 1`.
