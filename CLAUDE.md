@@ -47,6 +47,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   bRain). Riferimento `configs/baseline4-alfa-j2.toml` (α 0,1–1 con `delay_jitter = 2`:
   0,84 a 16³ su 6 semi, **0,86** a 32³); sintesi in `docs/esperimenti/README.md`
   ("La baseline 4").
+- Tag `baseline-2026-12-08` (**baseline 5**): master dopo gli esperimenti 28–33 (GA con i
+  ritardi, due popolazioni). Rete di riferimento: **moduli 50/50 a 32³** (lenta = rete lunga
+  del GA, veloce = rete breve; **0,894** su 4 semi, batteria v2). La config toml non esprime
+  due popolazioni: `configs/baseline5-moduli-lenta.toml` è la sola lenta, la veloce si
+  aggiunge con `Mista` di `docs/esperimenti/2026-12-08-due-popolazioni/popolazioni.py`
+  (`SPEC = ("moduli", 0.5)`); sintesi in `docs/esperimenti/README.md` ("La baseline 5").
 - **Baseline**: reti vive e debolmente caotiche, ma nessuno spettro 1/f (β sempre
   negativo), tetto di fitness 0,55. Causa: nessun processo lento nel modello.
 - **Membrana** (in master dal 3 dicembre, PR #2): `neuron.membrane_alpha`,
@@ -202,7 +208,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   16³ moduli 25 0,864. I moduli battono i neuroni sparsi a ogni quota. **Conferma** (esp. 33,
   `2026-12-08-conferma-moduli/`): moduli 50/50 a 32³ **0,894 su 4 semi** (0,890–0,900), +0,074–0,083
   sulla lunga pura a ogni seme; i moduli 25 a 32³ fanno 0,857 e su un seme oscillano (periodo ~120).
-  Candidata baseline 5; la config toml non sa ancora esprimere due popolazioni.
+  È la **baseline 5** (tag `baseline-2026-12-08`); la config toml non sa ancora esprimere due popolazioni.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati (in corso); poi moduli, apoptosi, tre fattori, apprendimento motorio,
@@ -218,9 +224,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Prossimi passi proposti
 
 - **Subito** (8 dicembre): prove 28–33 fatte (MC lunga, punteggio v2, GA con i ritardi e
-  conferma, due popolazioni, moduli e scala, conferma dei moduli). Baseline 5: moduli 50/50
-  a 32³ (0,894 su 4 semi), da fissare dopo aver deciso come scrivere due popolazioni in
-  config. Prova 34 (moduli isolati e lettura per modulo) in corso. Poi un GA sui due insiemi
+  conferma, due popolazioni, moduli e scala, conferma dei moduli). Baseline 5 fissata: moduli 50/50
+  a 32³ (0,894 su 4 semi), tag `baseline-2026-12-08`, con rimando allo script; la sezione
+  `[popolazioni]` in config è rimandata. Prova 34 (moduli isolati e lettura per modulo) in corso. Poi un GA sui due insiemi
   di geni più quota e forma dei moduli, moduli più piccoli, fibre fra i moduli. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
