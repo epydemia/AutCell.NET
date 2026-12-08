@@ -496,6 +496,55 @@ r² ≤ 0,02, accuratezze 0,24–0,26 con 4 classi e 0,48–0,53 con 2.
   da noi. Una rete che usa da sé ciò che ricorda richiede un apprendimento interno (la
   proposta [a tre fattori](proposte/2026-12-05-tre-fattori.md)).
 
+### 7.3 Punteggi: glossario delle tabelle
+
+Le sigle delle tabelle degli esperimenti, dalla prova 29 in poi (per le prove precedenti
+vedi in fondo). Tutti i punteggi vengono dal lettore lineare di §7.2, misurato sul 30%
+finale del run, che il lettore non ha visto in allenamento.
+
+**La batteria** (prove 29 in poi): quattro run per ogni rete e seme. Il compito base dà
+la memoria breve (**S v2**), gli altri tre la memoria lunga (**L**).
+
+| sigla | cosa misura | come si calcola | scala |
+|---|---|---|---|
+| **(S v2 + L)/2** | punteggio complessivo della batteria | media di S v2 e L, per seme; nelle tabelle la media sui semi | 0–1 |
+| **seme peggiore** | robustezza | il valore più basso di (S v2 + L)/2 fra i semi | 0–1 |
+| **S v2** (o S2) | memoria breve e calcolo sugli ingressi recenti | media di min(MC300/60, 1), min(C2/200, 1) e max(0, 1 − NARMA); `short_score_v2` | 0–1 |
+| **MC300** | memoria lineare: quanti cicli passati dell'ingresso si ricostruiscono | somma degli r² con cui il lettore ricostruisce u(t − k), per k da 1 a 300 | 0–300; 60 vale pieno in S v2 |
+| **MC50** | come MC300, solo il passato vicino | k da 1 a 50 | 0–50 |
+| **C2** | calcolo non lineare (di grado 2) sul passato | somma degli r² su 231 bersagli: i quadrati u(t − i)² (come polinomi di Legendre) e i prodotti u(t − i)·u(t − j), con i, j fino a 20 (Dambre et al. 2012) | 0–231; 200 vale pieno in S v2 |
+| **NARMA** | un sistema non lineare con memoria di 10 passi, classico del reservoir computing | errore (NRMSE) nel prevedere l'uscita di NARMA-10 alimentato dall'ingresso | 0 perfetto, 1 come dire sempre la media |
+| **L** | memoria lunga (centinaia di cicli) | media di accumulo, memoria di lavoro e ritmo, ognuno tagliato fra 0 e 1; `long_score` in `ga9.py` (prova 29) | 0–1 |
+| **accumulo** (acc400) | contare le evidenze nel tempo | clic a caso a destra e a sinistra (probabilità 0,04 per ciclo ciascuno); r² della differenza destra − sinistra sugli ultimi 400 cicli | 0–1 |
+| **mem. lavoro** (wm) | tenere a mente un simbolo nonostante i distrattori | 4 simboli, uno ogni 300–700 cicli, con rumore bianco come distrattore; accuratezza bilanciata nel dire l'ultimo simbolo, media delle fasce 200–400 e 400–700 cicli dopo il simbolo, riscalata con (acc − 0,25)/0,75 | 0 = caso (1 su 4), 1 = sempre giusto |
+| **ritmo** (R_off) | continuare un ritmo nel silenzio | blocchi di 5 battiti di periodo 60 cicli seguiti da 3 periodi di silenzio; aggancio di fase R = \|media(e^{iΔφ})\| fra fase stimata e fase vera, solo nel silenzio (R_on: lo stesso durante i battiti) | 0 = nessuna informazione, 1 = fase perfetta |
+| **EEG** | somiglianza a un EEG a riposo (solo misura, non entra nel punteggio) | `eegscore4.py` ([prova 8](esperimenti/2026-12-03-fitness-v4/README.md)) sull'attività media dei neuroni senza ingresso, ultimi 5.000 cicli: fondo 1/f^β con β 1–2 (peso 45%), un picco moderato (25%), entropia spettrale (15%), ampiezza a raffiche (15%), per due penalità (alternanze ciclo per ciclo, fondo piatto alle basse frequenze) | 0–1; il rumore bianco fa circa 0,3 |
+| **picco** | oscillazione collettiva: un ritmo unico invece di uno spettro largo | quota della potenza nella riga spettrale più forte (5 bin, sopra 0,005 cicli⁻¹), sulle stesse tracce dell'EEG | 0–1; sopra 0,3 è una riga netta |
+
+Come sono fatti i run:
+- **compito base**: 31.000 cicli (i primi 1.000 scartati), ingresso u uniforme in [−1, 1]
+  sul 20% dei neuroni, **1.000 neuroni letti scelti fra tutti**;
+- **compiti lunghi**: accumulo 20.000 cicli, memoria 40.000, ritmo60 13.200, con **500
+  neuroni letti fra quelli senza ingresso** (§7.2) e i primi 2.000 cicli scartati. Codice
+  in `autcell/analysis/long_tasks.py`.
+
+Controlli che compaiono nei README:
+- **controllo** (compiti lunghi): lo stesso lettore sugli stati spostati di mezzo run
+  rispetto ai bersagli. Deve dare il livello del caso (§7.2);
+- **fermi / morti**: neuroni letti con attività costante, e quota di neuroni vivi
+  (apoptosi, §3.4);
+- **deriva**: le medie della prima e della seconda metà di una traccia non devono
+  differire più di 0,5 deviazioni standard.
+
+Nei GA (prova 29 in poi) la **fitness** è media − deviazione standard di (S v2 + L)/2 su
+2 semi: premia le reti stabili.
+
+**Prove precedenti.** Fino alla 28 il punteggio breve era **S** (v1) = media di
+min(MC/25, 1), min(QC/12, 1), min(XC/12, 1) e 1 − NARMA, con MC sui ritardi fino a 50 e
+QC, XC le capacità quadratica e incrociata (prova 12). Con i ritardi saturava, e la prova
+28 lo ha sostituito con S v2. Le prove 24–28 riportano **(S + L)/2** con questo S. Le
+prove 1–10 usano solo le fitness "da EEG" (v1–v4) e l'esponente di Lyapunov (§7.1).
+
 ---
 
 ## 8. Parametri

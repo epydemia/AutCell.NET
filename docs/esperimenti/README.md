@@ -9,6 +9,10 @@ descritte in `CLAUDE.md` ("Macchine").
 Il racconto del perché di ogni esperimento, e di come sono cambiati gli obiettivi, è nel
 [diario](../DIARIO.md).
 
+Le sigle delle tabelle (S v2, L, MC300, C2, NARMA, accumulo, memoria di lavoro, ritmo,
+EEG, picco...) sono spiegate nel [glossario dei punteggi](../model.md#73-punteggi-glossario-delle-tabelle)
+(`docs/model.md` §7.3).
+
 Tag git: `originale-2015` (codice VB.NET di partenza), `baseline-2026-12-03` (modello ed
 esperimenti prima di qualsiasi modifica alla dinamica).
 
