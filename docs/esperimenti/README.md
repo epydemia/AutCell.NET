@@ -48,12 +48,14 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 25 | 6 dic | [`2026-12-06-sequenze`](2026-12-06-sequenze/README.md) | Pi 4 | le reti a 1 livello ricordano l'ordine di una sequenza? |
 | 26 | 6–7 dic | [`2026-12-06-lontane`](2026-12-06-lontane/README.md) | Pi 4 | poche connessioni lontane con ritardo migliorano l'ordine e i compiti? |
 | 27 | 7 dic | [`2026-12-07-ritardi-var`](2026-12-07-ritardi-var/README.md) | Pi 4 | ritardi diversi per sinapsi danno la memoria breve senza perdere quella lunga? |
+| — | 7 dic | [**baseline 4**](#la-baseline-4-7-dicembre-2026) | Pi 4 | cosa sa fare il modello con i ritardi eterogenei |
 | 28 | 7 dic | [`2026-12-07-mc-lunga`](2026-12-07-mc-lunga/README.md) | Pi 4 | quanta memoria breve hanno davvero le reti, con un metro più lungo (ritardi fino a 300, fino a 4.000 neuroni letti)? |
 | 29 | 7 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md) | Pi 4 | con i geni dei ritardi e il punteggio breve v2, un GA trova reti migliori della baseline 4? |
 | 30 | 7–8 dic | [`2026-12-07-ga-ritardi`](2026-12-07-ga-ritardi/README.md#conferma-esperimento-30-8-dicembre) | Pi 4 | le reti del GA reggono su semi nuovi e a 32³? |
 | 31 | 8 dic | [`2026-12-08-due-popolazioni`](2026-12-08-due-popolazioni/README.md) | Pi 4 | una popolazione veloce e una lenta nello stesso cubo prendono il meglio di entrambe? |
 | 32 | 8 dic | [`2026-12-08-moduli-scala`](2026-12-08-moduli-scala/README.md) | Pi 4 | come cambiano i moduli con la quota di neuroni veloci, e reggono a 32³? |
 | 33 | 8 dic | [`2026-12-08-conferma-moduli`](2026-12-08-conferma-moduli/README.md) | Pi 4 | i moduli 50/50 a 32³ reggono su semi nuovi? E i moduli 25? |
+| — | 8 dic | [**baseline 5**](#la-baseline-5-8-dicembre-2026) | Pi 4 | cosa sa fare la rete a due popolazioni in moduli |
 
 ## L'obiettivo
 
@@ -710,6 +712,56 @@ strutturale. Migliorano anche QC, XC e NARMA.
 **Cosa non sa ancora fare**: ricordare l'ordine di una sequenza nelle posizioni centrali
 (~0,4, prove 25–27), produrre un segnale collettivo da EEG. Le connessioni lontane alzano
 la memoria breve ma rendono la rete fragile (M 4 J 2 crolla su un seme su sei).
+
+## La baseline 5 (8 dicembre 2026)
+
+Lo stato del modello dopo gli esperimenti 28–33 (GA con i ritardi, due popolazioni), fissato
+dal tag `baseline-2026-12-08`. Nessuna run nuova: i numeri vengono dalle prove 30, 32 e 33
+([`2026-12-08-conferma-moduli`](2026-12-08-conferma-moduli/README.md)). Da qui i punteggi
+sono quelli della batteria v2 (S v2 + L, prova 29; sigle nel
+[glossario](../model.md#73-punteggi-glossario-delle-tabelle)).
+
+**Il modello**: quello della baseline 4 più guadagno ed η della soglia per neurone
+(`Simulation.gain_map` e `th_rate_map`, prova 31; `None` per default, backend NumPy e
+Numba).
+
+**La rete di riferimento: moduli 50/50 a 32³.** Due popolazioni in due lastre del cubo, lungo
+x:
+- la **lenta** (16 piani) è la rete "lunga" del GA della prova 29 (`52d21b97b9`: guadagno
+  6,43, inibizione 0,50, α 0,039–0,49, η 0,58, ritardi J 4, 5 connessioni lontane);
+- la **veloce** (gli altri 16 piani) prende i geni della rete "breve" (`feb3ad04b4`:
+  guadagno 3,88, inibizione 0,58, α 0,36–1, η 0,64, 2 connessioni lontane).
+
+**Come si costruisce**: la configurazione toml non sa ancora esprimere due popolazioni.
+[`configs/baseline5-moduli-lenta.toml`](../../configs/baseline5-moduli-lenta.toml) descrive la
+sola popolazione lenta, verificata campo per campo contro i run (da sola è la "lenta pura").
+La popolazione veloce si aggiunge con la classe `Mista` di
+[`2026-12-08-due-popolazioni/popolazioni.py`](2026-12-08-due-popolazioni/popolazioni.py)
+(`SPEC = ("moduli", 0.5)`): la costruzione è descritta nel README della
+[prova 31](2026-12-08-due-popolazioni/README.md). Una sezione `[popolazioni]` nella
+configurazione è rimandata.
+
+| rete | lato | semi | (S v2 + L)/2 | seme peggiore | S v2 | L | MC300 | C2 | EEG |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline 4 (α 0,1–1 J 2) | 16³ | 6 | 0,748 | 0,709 | 0,62 | 0,88 | 37,2 | 100 | ≤ 0,25 |
+| lenta pura (lunga del GA) | 16³ | 6 | 0,799 | 0,742 | 0,66 | 0,94 | 51,2 | 86 | ≤ 0,57 |
+| moduli 50/50 | 16³ | 6 | 0,856 | 0,821 | 0,85 | 0,86 | 57,9 | 157 | 0 |
+| baseline 4 (α 0,1–1 J 2) | 32³ | 2 | 0,789 | 0,775 | 0,67 | 0,90 | 49,3 | 95 | ≤ 0,02 |
+| lenta pura (lunga del GA) | 32³ | 4 | 0,816 | 0,812 | 0,69 | 0,95 | 55,0 | 87 | 0 |
+| **moduli 50/50** | **32³** | 4 | **0,894** | **0,890** | 0,86 | 0,93 | 64,0 | 154 | 0 |
+
+(16³: prova 31, reti pure dalle prove 29–30; 32³: prove 30, 32 e 33. L'EEG 0,57 della lenta
+pura a 16³ è un'oscillazione su un seme, non un fondo 1/f.)
+
+**Cosa sa fare in più**: memoria breve e lunga alte insieme (S v2 0,86 e L 0,93), che nessuna
+rete del GA otteneva: ogni popolazione fa la sua parte e un unico lettore lineare le usa
+entrambe. Moduli separati rendono più dell'impasto, e il vantaggio cresce con la scala. La
+popolazione veloce smorza le oscillazioni collettive della lenta.
+
+**Cosa non sa ancora fare**: produrre un segnale collettivo da EEG (0 in tutti i run).
+Le due popolazioni sono state ottimizzate ciascuna da sola, non per stare insieme. Con un
+quarto di neuroni veloci a 32³ l'oscillazione collettiva torna su un seme. Non sappiamo
+ancora quanto conti il dialogo fra i moduli (prova 34, in corso).
 
 ## Come si è evoluta la fitness
 
