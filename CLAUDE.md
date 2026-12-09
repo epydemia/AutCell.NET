@@ -225,7 +225,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   normalizza ogni neurone) lo ricava da variazioni di 10⁻⁵ mentre la rete si ferma. Nuovo
   **`long_tasks.score_rhythm_v2`** (rumore di lettura 0,003 − periodo finto 1,37·P o 0,73·P):
   oscillatori sintetici 0,9, orologi 0. Tutte le baseline 3–5 scendono da ~0,99 a 0,00–0,08;
-  punteggi (S+L)/2 delle prove 21–35 gonfiati di ~0,16 (baseline 5 ~0,73), ordine invariato.
+  punteggi (S+L)/2 delle prove 21–35 gonfiati di ~0,16 (`batteria_v2.py`: baseline 5 0,894 → **0,730**, lenta pura 0,652, baseline 4 0,623), ordine invariato.
   **La baseline 5 senza ingresso si congela** a un punto fisso (attività 0,29, Δ ~10⁻⁸), le
   baseline 3–4 no (Δ ~10⁻³). Usare la v2 da qui in avanti.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia

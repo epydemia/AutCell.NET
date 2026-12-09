@@ -94,6 +94,25 @@ tardo" = 150–240 cicli dopo l'ultimo battito. Valori per seme in `rivaluta.jso
 
 ![rumore](ritmo_rumore.png)
 
+## La batteria con il ritmo v2 (`batteria_v2.py`)
+
+Per avere i punteggi veri, non stimati, si è rifatto **solo il compito ritmo60** delle tre reti
+a 32³, con lo stesso codice delle prove 30–33 (`lunghi.run_task`, `ga9.to_ind`, classe `Mista`,
+stessi semi, ingressi e `delay_seed`), backend MLX (versione `d99c847`, 3 processi sulla GPU,
+10 run in 4 minuti); base, accumulo e memoria vengono dai run già fatti (Numba). La v1 rifatta
+con MLX coincide con quella delle prove 30–33 seme per seme (al centesimo): cambiare backend
+non sposta il risultato.
+
+| rete | semi | S v2 | accumulo | mem. lavoro | ritmo v1 | ritmo v2 | L v1 → v2 | (S+L)/2 v1 → **v2** | seme peggiore v2 |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline 5 moduli 50/50 | 0–3 | 0,86 | 0,91 | 0,91 | 0,98 | 0,00 | 0,93 → 0,61 | 0,894 → **0,730** | 0,725 |
+| baseline 5 lenta pura | 0–3 | 0,69 | 0,92 | 0,93 | 0,99 | 0,01 | 0,95 → 0,62 | 0,816 → **0,652** | 0,648 |
+| baseline 4 α J2 | 0–1 | 0,67 | 0,79 | 0,92 | 0,99 | 0,00 | 0,90 → 0,57 | 0,789 → **0,623** | 0,610 |
+
+Righe per seme in `batteria_v2.jsonl` e `batteria_v2.txt`. Il vantaggio della baseline 5 resta
+intatto (+0,08 sulla lenta pura, +0,11 sulla baseline 4) perché viene dalla memoria breve (S),
+non dal ritmo.
+
 ## Che cosa vuol dire
 
 1. **Nessuna baseline tiene un ritmo nel silenzio.** Con la v2 il massimo per seme è 0,19
@@ -106,8 +125,8 @@ tardo" = 150–240 cicli dopo l'ultimo battito. Valori per seme in `rivaluta.jso
 3. **Con i battiti il lettore funziona** (v2 R_on 0,95–0,97, tranne la rete delle prestazioni):
    seguire un ritmo presente è facile; continuarlo da sole, nessuna rete lo sa fare.
 4. **Effetto sui punteggi**: nei GA 8–9 e nelle prove 30–35 il ritmo vale un terzo di L, cioè
-   un sesto di (S+L)/2. Con la v2 al posto della v1 (stima sulle tabelle della prova 33): moduli
-   50/50 da 0,894 a ~0,73, lenta pura da 0,816 a ~0,66, baseline 4 da 0,789 a ~0,63. L'ordine
+   un sesto di (S+L)/2. Con la v2 al posto della v1 (sezione sopra): moduli 50/50 da 0,894 a 0,730, lenta pura da
+   0,816 a 0,652, baseline 4 da 0,789 a 0,623. L'ordine
    fra le reti non cambia; le conclusioni su moduli e due popolazioni (prove 31–35) reggono, ma
    il loro vantaggio sul ritmo (la prova 34 lo attribuiva al modulo lento) era un orologio più
    lento a fermarsi, non un ritmo.
@@ -122,16 +141,13 @@ tardo" = 150–240 cicli dopo l'ultimo battito. Valori per seme in `rivaluta.jso
   non ha rumore interno. Un rumore *nella* rete (ingresso di fondo) cambierebbe anche la
   dinamica; non provato.
 - La rivalutazione usa i semi 0–3 con `delay_seed` e `long_seed` dei file di configurazione,
-  non quelli per seme dei GA; i punteggi complessivi con la v2 sono stime dalle tabelle, non
-  run ripetuti dell'intera batteria.
+  non quelli per seme dei GA (la batteria con la v2, sopra, usa invece quelli dei GA).
 - MLX e Numba non sono identici bit per bit: la v1 della baseline 5 con MLX (0,98) coincide con
   quella con Numba della prova 33 (0,98) solo statisticamente.
 
 ## Prossimi passi
 
 - Usare **`score_rhythm_v2`** in tutti i prossimi GA e batterie al posto della v1.
-- Rifare la batteria completa delle baseline 4 e 5 con la v2 (con `BatchSimulation` su MLX è
-  questione di minuti).
 - Il compito ora misura qualcosa che nessuna rete sa fare: è un obiettivo vero. Candidati per
   ottenerlo: un ritmo proprio della rete (ritardi con inibizione, prova 23: periodo 4–5 cicli,
   troppo corto), attività spontanea (rumore interno, talamo con punto di lavoro fisso), oppure
@@ -141,6 +157,7 @@ tardo" = 150–240 cicli dopo l'ultimo battito. Valori per seme in `rivaluta.jso
 
 - `sintetici.py` → `sintetici.json`: calibrazione della v2.
 - `rivaluta.py` → `rivaluta.jsonl`: rivalutazione delle baseline (riprende da sola).
+- `batteria_v2.py` → `batteria_v2.jsonl`, `batteria_v2.txt`: batteria delle baseline 4 e 5 con il ritmo v2.
 - `grafici.py` → `ritmo_v1_v2.png`, `ritmo_rumore.png`.
 
 ```

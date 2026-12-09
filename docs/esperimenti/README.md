@@ -650,8 +650,8 @@ rete si ferma: un orologio, non un ritmo. Segue anche periodi finti (83 cicli: 1
 con un rumore di lettura di 0,001. Nuovo punteggio `score_rhythm_v2` (rumore 0,003 − periodo
 finto), calibrato su sintetici: oscillatori 0,88–0,91, orologi e rumore 0. Rivalutazione a 32³
 su MLX, 4 semi: tutte le baseline 3–5 passano da 0,98–0,99 a 0,00–0,08. Le baseline 3 e 4
-senza ingresso si muovono ancora, la 5 si congela del tutto. Stima: baseline 5 da 0,894 a
-~0,73, l'ordine fra le reti non cambia. Sesto imbroglio, il primo su un compito.
+senza ingresso si muovono ancora, la 5 si congela del tutto. Batteria con la v2: baseline 5 da
+0,894 a 0,730, lenta pura 0,652, baseline 4 0,623; l'ordine fra le reti non cambia. Sesto imbroglio, il primo su un compito.
 
 ## La baseline 2 (5 dicembre 2026)
 

@@ -747,7 +747,7 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     funziona (0,95–0,97): seguire un ritmo sì, continuarlo da sole no;
   - le baseline 3 e 4 senza ingresso si muovono ancora (Δ ~10⁻³), la baseline 5 si congela.
 - **Conseguenza**: la v2 sostituisce la v1 da qui in avanti. I punteggi delle prove 21–35 sono
-  gonfiati di circa 0,16 (baseline 5 ~0,73 invece di 0,894), ma l'ordine fra le reti non
+  gonfiati di circa 0,16 (baseline 5 0,730 invece di 0,894, misurato rifacendo il ritmo), ma l'ordine fra le reti non
   cambia. Il ritmo nel silenzio diventa un obiettivo vero, non raggiunto da nessuna rete; come
   l'EEG, richiede attività propria della rete.
 
