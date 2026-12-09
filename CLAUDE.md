@@ -299,8 +299,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `docs/esperimenti/README.md`.
 - **Dopo ogni esperimento aggiorna il diario** `docs/DIARIO.md` (richiesta di Daniele, 4
   dicembre): una voce con obiettivo, perché, risultato e conseguenza sugli esperimenti
-  successivi; se l'obiettivo cambia, aggiorna anche la tabella "Gli obiettivi e come sono
-  cambiati" spiegando perché.
+  successivi, nel capitolo in corso (dal 9 dicembre il diario è diviso in capitoli, ognuno con
+  un riassunto in testa e una riga nella tabella "I capitoli"; un filone nuovo apre un capitolo
+  nuovo). Se cambia una scoperta riscrivi "Cosa abbiamo scoperto"; se cambia l'obiettivo,
+  aggiorna la tabella "Gli obiettivi e come sono cambiati" spiegando perché.
 - **Ogni report indica la versione del programma usata**: in testa al README una riga
   `Versione: <commit> (branch <nome>)`, con l'hash del commit del pacchetto `autcell` da
   cui sono partiti i run (`git rev-parse --short HEAD` al lancio). Se al lancio c'erano
