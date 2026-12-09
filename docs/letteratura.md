@@ -179,6 +179,51 @@ metodo (controlli contro gli imbrogli, calibrazione su sintetici, conferme su se
   combinazione di comportamenti. → La nostra lezione "prima di un GA, una mappa regolare"
   (esperimenti 13–14), resa sistematica (proposta §6).
 
+## 8. bRain (2017): ecologia, multiverso, embriologia
+
+Le idee della [proposta bRain](proposte/2017-bRain.md), punto per punto. Ricerca rapida, non
+sistematica: nessun lavoro le riunisce tutte, ma ciascuna ha precedenti.
+
+- **Ecologia invece di fitness fissa** (punto 1).
+  - **Avida** (Lenski, Ofria, Pennock e Adami, "The evolutionary origin of complex
+    features", *Nature* 2003; a memoria): programmi digitali ricevono energia (tempo di CPU)
+    per ogni funzione logica calcolata, di più per le complesse; le complesse emergono dalle
+    semplici solo se anche le semplici sono premiate (un curriculum). Con risorse che si
+    esauriscono nascono specializzazione e convivenza: le prede che si estinguono di bRain.
+  - **Polyworld** (Yaeger 1994; [Wikipedia](https://en.wikipedia.org/wiki/Polyworld),
+    [uno studio successivo](https://arxiv.org/pdf/1112.4906)): agenti con reti hebbiane
+    costruite dal genoma; ogni azione costa energia, anche l'attività neurale, e il costo
+    cresce con la densità della popolazione.
+  - **POET** (Wang, Lehman, Clune e Stanley 2019, [arXiv](https://arxiv.org/abs/1901.01753v1)):
+    genera insieme problemi sempre più difficili e i loro solutori, con soluzioni che passano
+    da un problema all'altro.
+  - **Costo delle connessioni**: Clune, Mouret e Lipson (2013), "The evolutionary origins of
+    modularity", *Proc. R. Soc. B* ([arXiv](https://arxiv.org/pdf/1207.2743)): far pagare le
+    connessioni basta perché le reti evolvano **modulari** e più evolvibili; con lo stesso
+    costo diventano anche [gerarchiche](https://ar5iv.labs.arxiv.org/html/1505.06353)
+    (Mengistu e colleghi 2016). → I moduli della baseline 5 li abbiamo imposti; con un costo
+    per sinapsi potrebbero nascere da soli.
+- **Multiverso** (punto 2). In fisica la [selezione naturale cosmologica](https://wikipedia.com/wiki/Fecund_universes)
+  di Smolin (1992), speculativa e contestata; in informatica l'evoluzione dei parametri
+  dell'evoluzione stessa (costi, tassi di mutazione), di solito su un solo livello. Un
+  "universo distrutto se non produce cervelli capaci" non l'abbiamo trovato.
+- **Embriologia** (punti 3 e 4). Campo intero, l'*artificial embryogeny*: Stanley e
+  Miikkulainen (2003), "A Taxonomy for Artificial Embryogeny", *Artificial Life* 9(2)
+  ([PDF](https://cdn.aaai.org/Symposia/Spring/2003/SS-03-02/SS03-02-031.pdf)). A memoria:
+  codifica cellulare di Gruau (1994), neuroni con assoni che crescono e si ramificano nello
+  spazio di Nolfi e Parisi (anni '90, quasi il punto 4), HyperNEAT (Stanley 2009), reti
+  regolatrici di geni di Eggenberger (1997).
+- **Ritardi per le sequenze** (punto 5). Izhikevich (2006), "Polychronization: Computation
+  with Spikes", *Neural Computation* 18: 245–282 ([ModelDB](https://modeldb.science/115968)):
+  ritardi assonali e STDP; neuroni che sparano in tempi diversi fanno arrivare gli impulsi
+  insieme a un bersaglio, e la rete contiene molti più gruppi spazio-temporali che neuroni.
+  È l'idea di bRain con neuroni a impulsi e una plasticità che dipende dai tempi; con neuroni
+  a tasso e Hebb semplice i ritardi non hanno migliorato l'ordine (esperimento 25).
+
+Che cosa resta originale: un'ecologia di problemi-preda applicata a **reservoir** (reti con
+dinamica propria, non programmi o piccoli controllori), con lo scopo esplicito di reti vive e
+simili al cervello oltre che capaci, più il livello del multiverso.
+
 ## Tabella: esperimento → letteratura
 
 | esperimenti | scoperta | precedenti |
@@ -195,4 +240,6 @@ metodo (controlli contro gli imbrogli, calibrazione su sintetici, conferme su se
 | 23–24 | i ritardi danno un ritmo collettivo regolare | Brunel 2000 |
 | 31–35 | due popolazioni, veloce e lenta, si sommano | Chaudhuri e colleghi 2015; Murray e colleghi 2014; Rodriguez e colleghi 2019 |
 | 36 | il "ritmo nel silenzio" era un orologio transitorio | Karmarkar e Buonomano 2007; Laje e Buonomano 2013 |
+| 25 | i ritardi non migliorano l'ordine delle sequenze | Izhikevich 2006 (servono impulsi e STDP) |
+| bRain | ecologia, costi, embriologia | Avida 2003; Polyworld 1994; POET 2019; Clune e colleghi 2013; Stanley e Miikkulainen 2003 |
 | proposta | regola a tre fattori | Frémaux e Gerstner 2016; Hoerzer e colleghi 2014; Miconi 2017; Bellec e colleghi 2020 |
