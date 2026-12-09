@@ -2,6 +2,7 @@
 il punteggio v2 (rumore di lettura + periodi finti), su MLX (BatchSimulation).
 
 Uso: python rivaluta.py [semi]          (default 4 semi: 0–3)
+     AUTCELL_BATCH=jax python rivaluta.py  (GPU Nvidia; default mlx)
 Scrive rivaluta.jsonl (una riga per rete e seme) con versione, hardware e backend.
 
 Compito "ritmo60" come negli esperimenti 21–33 (lunghi.run_task): battito di 2 cicli sul 10%
@@ -16,7 +17,9 @@ sys.path.insert(0, REPO); sys.path.insert(0, os.path.join(REPO, "docs/esperiment
 import numpy as np
 from autcell.cli import _load_config
 from autcell import Simulation
-from autcell.mlx_batch import BatchSimulation
+import importlib
+BACKEND = os.environ.get("AUTCELL_BATCH", "mlx")
+BatchSimulation = importlib.import_module(f"autcell.{BACKEND}_batch").BatchSimulation
 import autcell.analysis.long_tasks as LT
 from autcell.analysis.memory import ridge_r2
 
@@ -30,7 +33,7 @@ NETS = {   # nome: (file di configurazione, due popolazioni?)
     "baseline 5 lenta pura": ("configs/baseline5-moduli-lenta.toml", False),
     "baseline 5 moduli 50/50": ("configs/baseline5-moduli-lenta.toml", True),
 }
-OUT = os.path.join(HERE, "rivaluta.jsonl")
+OUT = os.path.join(HERE, os.environ.get("RIVALUTA_OUT", "rivaluta.jsonl"))
 
 
 def versione():
@@ -38,6 +41,9 @@ def versione():
 
 
 def hardware():
+    if BACKEND == "jax":
+        import jax
+        return f"{platform.machine()}, {jax.devices()[0]}, JAX {jax.__version__}, NumPy {np.__version__}, BatchSimulation"
     import mlx.core as mx
     return f"{platform.machine()} {platform.mac_ver()[0]} (Mac M1), MLX {mx.__version__}, NumPy {np.__version__}, BatchSimulation"
 
@@ -95,7 +101,7 @@ def main():
             dX = np.abs(np.diff(X, axis=0, prepend=X[:1])).mean(1)
             sil = lambda a, b_: float(dX[(part == 2) & (since >= a) & (since < b_)].mean())
             Xf = free["states"][b]
-            r = dict(rete=name, seme=s, lato=32, versione=ver, hardware=hw, backend="mlx (BatchSimulation, chunk 64)",
+            r = dict(rete=name, seme=s, lato=32, versione=ver, hardware=hw, backend=f"{BACKEND} (BatchSimulation, chunk 64)",
                      v1=LT.score_rhythm(X, phase, part, T0), v2=LT.score_rhythm_v2(X, phase, part, T0),
                      rumore={str(sd): (lock(X + np.random.default_rng(7).normal(0, sd, X.shape).astype(np.float32), phase, part, 2)
                                        if sd else lock(X, phase, part, 2)) for sd in (0, 1e-4, 1e-3, 3e-3, 1e-2)},

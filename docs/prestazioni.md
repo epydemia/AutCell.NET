@@ -297,9 +297,14 @@ Che cosa dicono:
 
 Da misurare ancora su Kaggle: più processi con B 1 sulla stessa GPU (se l'efficienza
 torna, il problema è il batch e non la GPU), chunk 256, i lati 16³ e 64³, e i test
-(`tests/test_batch.py`) sulla GPU. Il backend JAX non ha ancora le funzioni dell'esperimento
-36 (ritardi eterogenei nel batch, mappe per neurone, `from_simulations`): per la baseline 5
-vanno portate da `mlx_batch.py`.
+(`tests/test_batch.py`) sulla GPU. Dal 9 dicembre il backend JAX ha anche le funzioni
+dell'esperimento 36 (ritardi eterogenei nel batch, guadagno/η/α per neurone,
+`from_simulations`): le baseline 4 e 5 girano su Nvidia. `batch.py` le misura con
+`BATCH_RETE=baseline4|baseline5` (e `BATCH_CHUNKS=64,256`); il notebook
+[`colab_jax.ipynb`](esperimenti/2026-12-03-velocita/colab_jax.ipynb) funziona anche su Kaggle
+(due T4) e fa tutte queste prove, più l'esperimento 36 su JAX (`AUTCELL_BATCH=jax rivaluta.py`).
+Sulla CPU dell'M1 (JAX 0.12.1, `JAX_PLATFORMS=cpu`) la baseline 5 coincide con NumPy entro
+3·10⁻⁷ dopo 10 cicli e l'esperimento 36 dà gli stessi punteggi di MLX sul seme 0.
 
 Prova su GPU Nvidia senza averne una: il notebook
 [`colab_jax.ipynb`](esperimenti/2026-12-03-velocita/colab_jax.ipynb) (Google Colab, T4
@@ -323,8 +328,7 @@ REPO=$PWD/../../.. python batch.py jax 16 1 4 16 64 256
   in un solo processo), affiancata da processi Numba: le misure sul Mac lo confermano
   (×1,75–1,9, vedi sopra).
 - Backend JAX: capire perché il batch peggiora il tempo per rete sulla T4 (provare `vmap` di
-  una funzione a una rete, o lo stato con B come ultimo asse); portare le funzioni
-  dell'esperimento 36 (jitter nel batch, mappe per neurone, `from_simulations`).
+  una funzione a una rete, o lo stato con B come ultimo asse).
 - Pesi in float16: il modello è limitato dalla banda e i pesi sono la parte più grande
   dello stato; da verificare che la memoria nei pesi di Hebb non ne soffra.
 - Kandel e retrodiffusione nel kernel Numba.

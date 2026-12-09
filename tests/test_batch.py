@@ -133,13 +133,13 @@ def test_incompatible_configs_rejected(BatchSimulation):
         BatchSimulation([_config(1, plasticity={"kandel": {"enabled": True}})])
 
 
-# --- solo MLX: ritardi eterogenei, mappe per neurone, reti costruite a mano ---------------------
+# --- MLX e JAX: ritardi eterogenei, mappe per neurone, reti costruite a mano ---------------------
 
-@pytest.fixture
-def MLXBatch():
-    pytest.importorskip("mlx")
-    from autcell.mlx_batch import BatchSimulation
-    return BatchSimulation
+@pytest.fixture(params=["mlx", "jax"])
+def MLXBatch(request):
+    """Funzioni dell'esperimento 36 (prima solo MLX, ora anche JAX)."""
+    pytest.importorskip(request.param)
+    return importlib.import_module(f"autcell.{request.param}_batch").BatchSimulation
 
 
 @pytest.mark.parametrize("grid", [{"delay_jitter": 3},
