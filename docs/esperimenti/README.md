@@ -639,6 +639,20 @@ e il punteggio scende appena: la memoria breve è la stessa (S2 0,86), quella lu
 0,02. Differenze vicine al rumore fra semi. Con la prova 34: la disposizione dei moduli è una
 manopola poco utile; il guadagno viene dalle due popolazioni lette insieme.
 
+### 36. Il ritmo è un orologio ([`2026-12-09-ritmo-orologio`](2026-12-09-ritmo-orologio/README.md))
+
+**Perché**: nel visualizzatore la baseline 5 senza compito si congela, eppure aveva un ritmo
+nel silenzio di 0,98. Come fa una rete ferma a tenere un ritmo?
+
+**Risultati**: non lo tiene. Nel silenzio la fase è funzione del tempo trascorso dall'ultimo
+battito, e il lettore, che normalizza ogni neurone, la ricava da variazioni di 10⁻⁵ mentre la
+rete si ferma: un orologio, non un ritmo. Segue anche periodi finti (83 cicli: 1,00) e crolla
+con un rumore di lettura di 0,001. Nuovo punteggio `score_rhythm_v2` (rumore 0,003 − periodo
+finto), calibrato su sintetici: oscillatori 0,88–0,91, orologi e rumore 0. Rivalutazione a 32³
+su MLX, 4 semi: tutte le baseline 3–5 passano da 0,98–0,99 a 0,00–0,08. Le baseline 3 e 4
+senza ingresso si muovono ancora, la 5 si congela del tutto. Batteria con la v2: baseline 5 da
+0,894 a 0,730, lenta pura 0,652, baseline 4 0,623; l'ordine fra le reti non cambia. Sesto imbroglio, il primo su un compito.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -798,11 +812,12 @@ ancora quanto conti il dialogo fra i moduli (prova 34, in corso).
 | v2 | giro 2 (`eegscore2.py`) | calibrata su EEG sintetici; cancello sul caos (λ 0–0,2) | la v1 premiava rumore bianco e caos forte |
 | v3 | giro 3 (`eegscore3.py`) | trend tolto, picco su tutta la banda, penalità sopra 0,3 cicli⁻¹, cancello più severo | la v2 premiava alternanze di periodo 2 con deriva |
 | v4 | esperimento 8 (`eegscore4.py`) | β_basso sotto il picco come fattore moltiplicativo | la v3 premiava gobbe larghe con fondo piatto |
+| ritmo v2 | esperimento 36 (`long_tasks.score_rhythm_v2`) | compito ritmo: rumore di lettura 0,003 e controllo con periodi finti | la v1 premiava un orologio del tempo trascorso, leggibile solo sotto 0,001 |
 | (v5) | da fare | scarto più lungo, penalità per rampe e derive lente | la v4 premia le rampe e il transitorio a 32³ (esperimenti 10 e 13) |
 
 ## Lezioni di metodo
 
-1. **Ogni fitness viene aggirata.** È successo quattro volte (spettro bianco con caos
+1. **Ogni fitness viene aggirata.** È successo quattro volte sulla fitness EEG (e una sul compito del ritmo, esp. 36) (spettro bianco con caos
    forte; alternanza di periodo 2 con deriva; gobba larga presa per 1/f; rampa lenta o
    transitorio presi per 1/f). Prima di annunciare
    un vincitore bisogna **guardare la sua traccia e il suo spettro**, a una risoluzione
@@ -827,6 +842,9 @@ ancora quanto conti il dialogo fra i moduli (prova 34, in corso).
    mescolano i backend NumPy e Numba nello stesso confronto.
 9. **Fitness = minimo su più semi** premia la robustezza, ma finché tutti i minimi sono
    vicini a 0 la classifica è rumore: meglio media − deviazione standard.
+11. **Anche i compiti si aggirano, non solo le fitness** (esp. 36). Un lettore che normalizza
+    ogni neurone legge differenze minuscole: controllare ogni compito con un rumore di lettura
+    e con un bersaglio finto (periodo, ritardo o simbolo che nell'ingresso non c'è).
 10. **I run lunghi vanno resi riprendibili** (cache su disco, `--riprendi`) e lanciati con
     `caffeinate -is` sul Mac: il giro 5 si è interrotto per uno spegnimento.
 

@@ -728,6 +728,29 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la baseline 5 resta a 2 lastre. La disposizione è una manopola poco utile;
   il prossimo passo è un GA sui geni delle due popolazioni e sulla quota.
 
+### 36. Il ritmo è un orologio
+
+- **Obiettivo**: capire come la baseline 5 tenga un ritmo nel silenzio (0,98) se, guardata nel
+  visualizzatore, senza compito si ferma.
+- **Perché**: Daniele ha notato nel visualizzatore che "senza compito" l'attività si ferma.
+  Misurata: la rete non muore, si congela a un punto fisso (attività 0,29, variazione 0) in
+  ~50 cicli dopo l'ultimo ingresso.
+- **Come**: analisi del lettore sul compito ritmo P 60 (periodi finti, rumore di lettura),
+  calibrazione di un punteggio nuovo su sintetici, rivalutazione di 5 reti delle baseline 3–5
+  a 32³ su 4 semi, con il backend MLX (portato per l'occasione alle due popolazioni).
+- **Risultato**:
+  - il "ritmo nel silenzio" è un **orologio**: la fase nel silenzio dipende solo dal tempo
+    trascorso dall'ultimo battito, e il lettore lo ricava da variazioni di 10⁻⁵ mentre la rete
+    si ferma (normalizza ogni neurone). Segue anche ritmi finti; crolla con rumore 0,001;
+  - nuovo `score_rhythm_v2` (rumore 0,003 − periodo finto): oscillatori sintetici 0,9, orologi 0;
+  - **tutte** le baseline 3–5 scendono da ~0,99 a 0,00–0,08. Con i battiti presenti il lettore
+    funziona (0,95–0,97): seguire un ritmo sì, continuarlo da sole no;
+  - le baseline 3 e 4 senza ingresso si muovono ancora (Δ ~10⁻³), la baseline 5 si congela.
+- **Conseguenza**: la v2 sostituisce la v1 da qui in avanti. I punteggi delle prove 21–35 sono
+  gonfiati di circa 0,16 (baseline 5 0,730 invece di 0,894, misurato rifacendo il ritmo), ma l'ordine fra le reti non
+  cambia. Il ritmo nel silenzio diventa un obiettivo vero, non raggiunto da nessuna rete; come
+  l'EEG, richiede attività propria della rete.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -747,3 +770,6 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 10. Confermare un GA con una rete per famiglia, non con le prime N, che spesso sono quasi
     la stessa rete; e guardare il seme peggiore di ognuna, perché lì si vedono le
     oscillazioni (esp. 30).
+11. **Anche i compiti si aggirano** (esp. 36): un lettore che normalizza ogni neurone legge
+    differenze di 10⁻⁵. Ogni compito va controllato con un rumore di lettura e con un bersaglio
+    finto che nell'ingresso non c'è.

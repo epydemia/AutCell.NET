@@ -54,7 +54,7 @@ def _build(P: dict, hebb_on: bool, has_ext: bool):
     phase = mx.array(P["level_phase"], dtype=f32)[:, None] if P["freq"] else None
     two_pi = 2.0 * math.pi
 
-    def step(buf, w, theta, v, ac, qc, alive, G, slotoff, wslot, ext, alpha_arr):
+    def step(buf, w, theta, v, ac, qc, alive, G, slotoff, wslot, ext, alpha_arr, gain_arr, rate_arr):
         # 1. presinaptici ritardati: un'unica lettura indicizzata del buffer dei ritardi
         bflat = mx.concatenate([buf.reshape(-1), mx.zeros((1,), f32)])
         p = mx.take(bflat, mx.minimum(G + slotoff, L * N))                    # (K, N)
@@ -65,7 +65,7 @@ def _build(P: dict, hebb_on: bool, has_ext: bool):
             u = p * mx.cos(two_pi * p * c + phase)
         wf = w.reshape(K, N)
         # 2. membrana e attivazione
-        V = (wf * u).sum(axis=0) * gain
+        V = (wf * u).sum(axis=0) * (gain_arr.reshape(N) if P["gmap"] else gain)
         if has_ext:
             V = V + ext.reshape(N)
         vf = v.reshape(N)
@@ -80,7 +80,9 @@ def _build(P: dict, hebb_on: bool, has_ext: bool):
         v_new = mx.where(alv, V, 0.0)
         # 3. soglia (solo neuroni vivi), contatori, apoptosi
         if P["mult"]:
-            if P["th_rate"] == 1.0:
+            if P["rmap"]:   # η per neurone (Simulation.th_rate_map)
+                thn = th * (1.0 + rate_arr.reshape(N) * (y / P["spike"] - 1.0 / P["refr"]))
+            elif P["th_rate"] == 1.0:
                 thn = th * (1.0 + y / P["spike"] - 1.0 / P["refr"])
             else:
                 thn = th * (1.0 + P["th_rate"] * (y / P["spike"] - 1.0 / P["refr"]))
@@ -138,7 +140,7 @@ class MLXStepper:
                       else np.asarray(topo.delay_of, np.int64).reshape(-1, 1))
         self.level_phase = (topo.level_of * (2.0 * np.pi / topo.levels)).astype(np.float32)
         self.G = mx.array(neighbor_index(topo).astype(np.int32))
-        self.alpha = mx.array(sim.alpha if sim.alpha is not None else np.ones(1, np.float32))
+        self._alpha_src, self._alpha_dev = None, None
         self._no_ext = mx.zeros((1,), mx.float32)
         self._fns = {}
         self._dev = {}    # array MLX dello stato
@@ -150,6 +152,7 @@ class MLXStepper:
         return dict(
             K=self.K, L=L, N=self.N, shape=tuple(sim.topo.shape), freq=nc.mode == "frequency",
             level_phase=tuple(self.level_phase.tolist()), het=sim.alpha is not None,
+            gmap=sim.gain_map is not None, rmap=sim.th_rate_map is not None,
             gain=float(nc.gain), slope=float(nc.slope), alpha=float(nc.membrane_alpha),
             mult=nc.threshold_rule == "multiplicative", spike=float(nc.spike_level), refr=float(nc.refractory),
             theta_min=float(nc.theta_min), th_step=float(nc.threshold_step), theta0=float(cfg.init.theta0),
@@ -159,6 +162,18 @@ class MLXStepper:
             theta_level=float(ac.theta_level), rate=float(pc.hebb.rate * pc.hebb.every),
             lam=float(pc.hebb.forget * pc.hebb.forget), w_max=float(pc.w_max), preserve=bool(pc.preserve_sign),
         )
+
+    def _alpha(self, sim):
+        # α per neurone: si rilegge se sim.alpha è stato sostituito (es. due popolazioni)
+        if self._alpha_dev is None or sim.alpha is not self._alpha_src:
+            self._alpha_src = sim.alpha
+            self._alpha_dev = mx.array(np.asarray(sim.alpha, np.float32) if sim.alpha is not None
+                                       else np.ones(1, np.float32))
+        return self._alpha_dev
+
+    def _map(self, m):
+        # guadagno o η per neurone: copiati a ogni ciclo, perché si possono cambiare sul posto
+        return self._no_ext if m is None else mx.array(np.asarray(m, np.float32))
 
     def _sync_in(self, s) -> None:
         for name in STATE_FIELDS:
@@ -177,8 +192,6 @@ class MLXStepper:
     def step(self, sim) -> np.ndarray:
         cfg, s = sim.config, sim.state
         pc = cfg.plasticity
-        if sim.gain_map is not None or sim.th_rate_map is not None:
-            raise ValueError("il backend mlx non supporta guadagno o η per neurone (usa numba o numpy)")
         t = s.t
         L = s.buf.shape[0]
         self._sync_in(s)
@@ -194,6 +207,7 @@ class MLXStepper:
         d = self._dev
         out = fn(d["buf"], d["w"], d["theta"], d["v"], d["active_count"], d["quiet_count"], d["alive"],
                  self.G, slotoff, mx.array(t % L, dtype=mx.int32),
-                 mx.array(ext) if has_ext else self._no_ext, self.alpha)
+                 mx.array(ext) if has_ext else self._no_ext, self._alpha(sim),
+                 self._map(sim.gain_map), self._map(sim.th_rate_map))
         self._sync_out(s, out)
         return s.buf[t % L]
