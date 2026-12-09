@@ -1,12 +1,75 @@
 # Diario degli esperimenti
 
-Il racconto del lavoro sul modello Python di AutCell, esperimento per esperimento: quale
-era l'obiettivo, perché abbiamo fatto quell'esperimento, cosa abbiamo trovato e come il
-risultato ha deciso il passo successivo. I numeri e i dettagli sono nei report delle
-singole cartelle e nella sintesi [`esperimenti/README.md`](esperimenti/README.md); qui
-conta il filo del ragionamento.
+Il racconto del lavoro sul modello Python di AutCell: quale era l'obiettivo di ogni
+esperimento, perché l'abbiamo fatto, cosa abbiamo trovato e come il risultato ha deciso il
+passo successivo. I numeri e i dettagli sono nei report delle singole cartelle e nella
+sintesi [`esperimenti/README.md`](esperimenti/README.md); qui conta il filo del
+ragionamento. La letteratura collegata a ogni capitolo è in [`letteratura.md`](letteratura.md).
 
-Il diario si aggiorna **dopo ogni esperimento**.
+Il diario si aggiorna **dopo ogni esperimento**: una voce nel capitolo in corso e, se
+cambia qualcosa, la sintesi qui sotto.
+
+**Come leggerlo.** Per il quadro bastano le prime tre sezioni (capitoli, scoperte,
+obiettivi). Ogni capitolo si apre con un riassunto di poche righe; le voci dei singoli
+esperimenti, con obiettivo, perché, risultato e conseguenza, servono per i dettagli.
+
+## I capitoli
+
+| capitolo | esperimenti | date | la domanda | la risposta |
+|---|---|---|---|---|
+| [1. Il modello originale](#capitolo-1-il-modello-originale) | 1–5 | 2–3 dic | il modello originale produce un EEG? | vive e caos debole sì, 1/f no: manca un processo lento |
+| [2. La membrana e la caccia all'EEG](#capitolo-2-la-membrana-e-la-caccia-alleeg) | 6–10 | 3 dic | una membrana lenta porta l'1/f? | sì, ma la ricetta è fragile e il GA la imbroglia |
+| [3. Sanno imparare?](#capitolo-3-sanno-imparare) | 11–13 | 3–4 dic | le reti da EEG ricordano e calcolano? | no: memoria e calcolo stanno nelle reti ordinate ma vive |
+| [4. Prima le prestazioni; il talamo](#capitolo-4-prima-le-prestazioni-il-talamo) | 14–19 | 4–5 dic | le reti brave nei compiti hanno un EEG? | solo con un ingresso comune, che l'EEG poi copia |
+| [5. La memoria lunga](#capitolo-5-la-memoria-lunga) | 20–22 | 5–6 dic | dove sta la memoria di centinaia di cicli? | nella soglia adattiva e nei pesi, due magazzini |
+| [6. bRain: i ritardi](#capitolo-6-brain-i-ritardi) | 23–30 | 6–7 dic | i ritardi di conduzione aiutano? | sì, ritardi eterogenei: memoria breve e lunga insieme |
+| [7. Due popolazioni e moduli](#capitolo-7-due-popolazioni-e-moduli) | 31–35 | 8–9 dic | una rete veloce e una lenta nello stesso cubo? | sì: il record, due magazzini letti insieme |
+| [8. Verifiche](#capitolo-8-verifiche) | 36 | 9 dic | il ritmo nel silenzio è vero? | no, era un orologio letto dal lettore |
+
+Le baseline (stati fissati con un tag) chiudono i capitoli 1 (dentro l'esperimento 5), 4, 5, 6 e 7.
+
+## Cosa abbiamo scoperto (aggiornato al 9 dicembre, dopo l'esperimento 36)
+
+Dalle più solide alle più nuove; tra parentesi i capitoli.
+
+1. **Il modello originale non ha processi lenti** (cap. 1–2). Tutto avviene su 1–5 cicli,
+   quindi nessun parametro dà un fondo 1/f. L'inibizione è la manopola del caos; una
+   membrana che integra nel tempo (α) regola la pendenza dello spettro.
+2. **Ogni misura viene aggirata** (cap. 2–3, 8). Un GA che insegue uno spettro ha trovato
+   rumore bianco, alternanze, gobbe e rampe lente (cinque imbrogli in sei giri). Anche un
+   compito si aggira: il "ritmo nel silenzio" era un orologio letto in variazioni di 10⁻⁵.
+3. **Si calcola meglio vicino al bordo del caos, misurato sotto carico** (cap. 3–4).
+   Memoria e calcolo sono massimi nelle reti ordinate ma vive; le prestazioni le predice
+   la distanza dal bordo mentre la rete riceve l'ingresso.
+4. **Sincronia contro diversità** (cap. 3–4, 6). Un EEG è una media e fluttua solo se molti
+   neuroni si muovono insieme; la memoria vuole neuroni diversi. Una sincronia debole che
+   arriva da fuori (il talamo) convive con la memoria, ma allora l'EEG misura l'ingresso. I
+   ritardi fanno nascere ritmi propri, ma regolari come un orologio, non un EEG.
+5. **La diversità fra neuroni aiuta** (cap. 4–6). Costanti di tempo diverse (α eterogeneo)
+   inclinano lo spettro verso 1/f, portano le reti al bordo del caos e allungano la
+   memoria; ritardi diversi per sinapsi (J 2) alzano la memoria breve senza toccare la
+   lunga.
+6. **La memoria lunga ha due magazzini** (cap. 5): la soglia adattiva dell'originale, quasi
+   un integratore, e i pesi di Hebb. Togliendoli entrambi va al caso.
+7. **Il conflitto fra memoria breve e lunga stava nel singolo neurone** (cap. 5–7). Con i
+   soli geni dei neuroni è duro; i ritardi eterogenei lo spostano; due popolazioni nello
+   stesso cubo, una veloce e una lenta, lo superano: la baseline 5 ha memoria breve 0,86 e
+   lunga 0,93. I due moduli lavorano come magazzini affiancati, letti insieme.
+8. **La memoria cresce con la rete** (cap. 4, 6–7): con la stessa ricetta, da 16³ a 32³ e
+   48³; i ritardi la fanno crescere anche senza ingrandire la rete.
+9. **Le reti non hanno attività propria** (cap. 4, 8). Le reti migliori nei compiti non
+   hanno un EEG, e senza ingresso si fermano (la baseline 5 si congela a un punto fisso):
+   seguono un ritmo ma non lo continuano. EEG a riposo e ritmo nel silenzio chiedono la
+   stessa cosa che oggi manca, un'attività generata dalla rete.
+
+**Che cosa ne segue.** La letteratura (vedi [`letteratura.md`](letteratura.md)) dice che il
+cervello non è mai senza ingresso: un rumore di fondo indipendente tiene la corteccia in
+un regime "riverberante" appena sotto il caos, dove nascono le fluttuazioni lente. Per
+generare da sole un ritmo, le reti hanno bisogno di una retroazione dall'uscita o di pesi
+ricorrenti addestrati. È la fase B2 del [piano](proposte/2026-12-05-piano.md)
+([proposta](proposte/2026-12-09-oltre.md)).
+
+Questa sezione si riscrive quando una scoperta cambia.
 
 ## Gli obiettivi e come sono cambiati
 
@@ -16,95 +79,24 @@ Il diario si aggiorna **dopo ogni esperimento**.
 | esp. 2–10 | una rete viva, al bordo del caos, con un'attività globale **simile a un EEG a riposo** (fondo 1/f, ritmi, burst) | trovata la vita e il caos debole, mancava la "firma" del cervello |
 | esp. 11–12 | verificare che le reti "da EEG" sappiano **apprendere** (memoria, calcolo) | la ricetta EEG esisteva ma era fragile; prima di insistere, bisognava sapere se serviva a qualcosa |
 | esp. 13 | una rete con spettro da EEG **e** memoria | le reti da EEG ricordavano poco: le due proprietà sembravano in conflitto |
-| esp. 14–21 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 14–19 | reti che **eseguono bene i compiti**, e poi verificare se il loro EEG **sotto carico** è realistico | sei giri evolutivi sullo spettro "a riposo" hanno prodotto cinque imbrogli; i compiti sono più difficili da imbrogliare, e un cervello non è mai senza ingresso |
+| esp. 20–35 | le **capacità** (batteria di compiti brevi e lunghi), l'EEG come conseguenza | richiesta di Daniele: l'EEG è un obiettivo secondario; i compiti di centinaia di cicli mostravano capacità che i compiti brevi non vedevano |
+| esp. 36 → | capacità misurate **con controlli contro gli imbrogli**, e un'attività **propria** della rete (ritmo nel silenzio vero, rete viva a riposo) | il ritmo nel silenzio era un orologio; senza ingresso la baseline 5 si ferma |
 
 L'obiettivo di fondo non è cambiato: un modello che **somigli a un cervello** e che
 **sappia apprendere**. È cambiato l'ordine: prima cercavamo la somiglianza (lo spettro) e
 poi verificavamo l'apprendimento; ora partiamo dalla capacità di calcolo e verifichiamo
 la somiglianza.
 
-## Cosa abbiamo scoperto finora (5 dicembre, dopo l'esperimento 20)
+## Capitolo 1: il modello originale
 
-Una sintesi delle scoperte, dalle più solide alle più nuove. Ogni punto rimanda agli
-esperimenti che lo sostengono; i dettagli sono più sotto e nei report.
+*Esperimenti 1–5, 2–3 dicembre.*
 
-1. **Il modello originale non ha nessun processo lento** (esp. 1–5). Tutto avviene su 1–5
-   cicli, quindi nessuna combinazione di parametri dà un fondo 1/f. Il limite era
-   strutturale. L'inibizione è la manopola del caos. Una membrana che integra nel tempo
-   (α) basta a regolare la pendenza dello spettro (esp. 6–7).
-2. **Un GA che insegue uno spettro lo imbroglia sempre** (esp. 2–13: cinque imbrogli in sei
-   giri). Ha trovato rumore bianco, alternanze, gobbe e rampe lente. I compiti misurati su
-   dati mai visti invece danno un gradiente vero e finora non sono stati imbrogliati
-   (esp. 14–20).
-3. **Si calcola meglio al bordo del caos, ma sotto carico** (esp. 11–14). Memoria e calcolo
-   non lineare sono massimi nelle reti ordinate ma vive. Le prestazioni le predice la
-   distanza dal bordo del caos misurata mentre la rete riceve l'ingresso (correlazione
-   −0,76). Molte delle reti migliori a riposo sono ferme e si "accendono" solo con
-   l'ingresso.
-4. **Sincronia contro diversità** (esp. 13–19). Un EEG è una media e fluttua solo se molti
-   neuroni si muovono insieme. La memoria invece vuole neuroni diversi che tengano tracce
-   distinte, e una grande fluttuazione collettiva le cancella. È il risultato che torna in
-   tutte le prove. Una sincronia **debole e venuta da fuori** (il talamo) convive con la
-   memoria, ma allora l'EEG misura l'ingresso e non la rete (fino al 98% a 48³).
-   **Sfumato dalla prova 23**: con i ritardi di conduzione la rete produce da sola un ritmo
-   sincrono (χ² 0,94) e tiene comunque una memoria discreta (MC 15). Il ritmo però è un
-   orologio regolare, non un EEG.
-5. **La diversità tra neuroni dà la forma di un EEG senza sincronia** (esp. 15). Con
-   costanti di tempo diverse per ogni neurone lo spettro si inclina verso 1/f (effetto
-   McWhorter) e le reti si portano da sole al bordo del caos. Ma l'ampiezza è minuscola,
-   perché fluttuazioni indipendenti si cancellano nella media.
-6. **La memoria cresce con la rete** (esp. 19): MC 24–27 a 16³, 30–35 a 32³, 33–36 a 48³,
-   con la stessa ricetta.
-   **Esteso dalla prova 26**: anche le connessioni lontane con ritardo la fanno crescere,
-   senza ingrandire la rete (MC 49 a 16³), ma a spese della memoria lunga.
-7. **Memoria breve e memoria lunga sono in conflitto** (esp. 20). La rete migliore sui
-   compiti brevi (MC 29) è superata sui compiti di centinaia di cicli dalle reti con α
-   eterogeneo, che sui compiti brevi perdevano: memoria di lavoro 0,92–0,97 a 400–700
-   cicli, accumulo su 800 cicli. Un GA che guarda solo i compiti brevi butta via capacità
-   utili, e uno che li premia insieme (esp. 21) non trova reti migliori in entrambi: con i
-   parametri attuali il conflitto è duro.
-   **Sfumato dalla prova 27**: un ritardo diverso per ogni sinapsi alza la memoria breve
-   della rete α 0,1–1 (MC 17,6 → 27) quasi senza toccare quella lunga ((S+L)/2 0,76 →
-   0,84–0,85). Il bordo si sposta con un ingrediente strutturale, non con i 4 geni del GA.
-  **Esteso dalle prove 29–30**: con i geni dei ritardi un GA trova reti che battono la
-  baseline 4 su ogni seme nuovo. La migliore, a 32³, ha memoria lunga 0,95 e MC300 55. Il
-  conflitto resta, spostato più in alto: la rete più forte sulla memoria breve (C2 180) ha
-  memoria lunga 0,72.
-  **Superato in parte dalla prova 31**: invece di cercare una rete che faccia tutto, si
-  mettono nello stesso cubo una popolazione veloce e una lenta. Con il 25% di neuroni
-  veloci la memoria breve sale e quella lunga resta intatta; ogni miscela batte entrambe
-  le reti pure (fino a 0,856 contro 0,80). Il conflitto stava nel singolo neurone, non nel
-  cubo. Con due moduli separati a 32³ la batteria arriva a **0,893** (prova 32): memoria
-  breve 0,86 e lunga 0,93 nella stessa rete.
-8. **La memoria lunga sta nelle variabili lente dei neuroni o nei pesi, non nella sincronia** (esp. 20, 22).
-   Con i pesi congelati resta quasi uguale. La porta in gran parte la soglia adattiva
-   dell'originale, `θ ← θ·(1 + y/0,9 − 1/pr)`, che è quasi un integratore; nelle reti
-   eterogenee contribuisce anche la membrana lenta. Era un ingrediente del modello
-   originale di cui non conoscevamo il ruolo, e nel cervello ha analoghi (adattamento
-   della frequenza di scarica, plasticità intrinseca).
-   **Corretto dalla prova 22**: la soglia non è l'unico magazzino. Se la si fa dimenticare,
-   la memoria la tengono i pesi di Hebb; togliendo entrambi va al caso. Sono due magazzini
-   ridondanti, e il controllo della prova 20 (pesi fermi, soglia intatta) non poteva vederlo.
-9. **La risposta alla domanda di fondo, per ora, è no** (esp. 14, 18–20). Le reti più brave
-   nei compiti, brevi o lunghi, non hanno un EEG da cervello reale, e spingere verso l'EEG
-   peggiora i compiti. L'EEG compare solo quando l'ingresso è già sincrono: un talamo
-   comune, un ritmo imposto.
-
-**Che cosa ne segue.** I punti 4, 8 e 9 dicono la stessa cosa: finché ogni neurone lavora
-per conto suo, la rete calcola e ricorda ma non produce un segnale collettivo. Nel
-cervello l'EEG nasce da popolazioni **coordinate** su grandi distanze. Per vederlo emergere
-servono probabilmente due cose che oggi mancano:
-- una struttura che renda possibile la coordinazione: i ritardi di conduzione o i moduli
-  della proposta [bRain](proposte/2017-bRain.md);
-- compiti che la richiedano, cioè che mettano in relazione parti lontane della rete.
-
-In più, nei controlli della prova 20 l'apprendimento Hebb locale conta poco: la proposta
-[a tre fattori](proposte/2026-12-05-tre-fattori.md) è la strada per un apprendimento
-guidato da un segnale globale.
-
-Questa sezione si riscrive quando una scoperta cambia.
-
-## Prima parte: il modello originale (2–3 dicembre)
+Il modello Python appena tradotto dal VB.NET: quali parametri lo tengono vivo, e se
+produce un'attività simile a un EEG. Le reti vive esistono (inibizione come manopola del
+caos), un GA trova punteggi alti ma imbrogliando, e a nessuna dimensione compare un fondo
+1/f. Conclusione: il limite è strutturale, nel modello non c'è nessun processo lento.
+La prima baseline (tag `baseline-2026-12-03`) è fissata alla fine dell'esperimento 5.
 
 ### 1. Sweep a griglia
 - **Obiettivo**: capire quali parametri tengono viva la rete.
@@ -149,7 +141,14 @@ Questa sezione si riscrive quando una scoperta cambia.
   1–5 cicli, non c'è nessun processo lento. Abbiamo fissato la **baseline** (tag
   `baseline-2026-12-03`) e deciso di modificare il modello.
 
-## Seconda parte: la membrana con memoria (3 dicembre)
+## Capitolo 2: la membrana e la caccia all'EEG
+
+*Esperimenti 6–10, 3 dicembre.*
+
+Un potenziale di membrana che integra nel tempo (α) porta il primo vero fondo 1/f e gli
+stati up/down. Ma la ricetta è fragile (5 semi su 20) e a 32³ il GA premia rampe lente.
+Invece di insistere sullo spettro, si decide di verificare se queste reti sanno fare
+qualcosa. Nel frattempo il backend Numba rende gli esperimenti 5–7 volte più veloci.
 
 ### 6. Primo test della membrana
 - **Obiettivo**: verificare se un processo lento porta l'1/f.
@@ -192,7 +191,14 @@ Questa sezione si riscrive quando una scoperta cambia.
   fare). Ma soprattutto: prima di insistere sulla robustezza dello spettro, **conviene
   verificare se le reti "da EEG" sanno fare qualcosa**. Cambio di obiettivo.
 
-## Terza parte: la capacità di apprendere (3–4 dicembre)
+## Capitolo 3: sanno imparare?
+
+*Esperimenti 11–13, 3–4 dicembre.*
+
+Memoria e calcolo non lineare sono massimi nelle reti ordinate ma vive e calano con il
+caos; le reti da EEG sono fra le peggiori. EEG e memoria occupano zone disgiunte dello
+spazio dei parametri. Ipotesi che tornerà spesso: sincronia (serve all'EEG) contro
+diversità (serve alla memoria).
 
 ### 11. Memory capacity
 - **Obiettivo**: le reti "da EEG" ricordano meglio gli ingressi?
@@ -230,7 +236,15 @@ Questa sezione si riscrive quando una scoperta cambia.
   Daniele). (b) Trovare un modo di avere un fondo 1/f **senza sincronia**: costanti di
   tempo diverse per ogni neurone (effetto McWhorter).
 
-## Quarta parte: prestazioni prima, EEG sotto carico (4 dicembre)
+## Capitolo 4: prima le prestazioni; il talamo
+
+*Esperimenti 14–19, 4–5 dicembre.*
+
+Cambio di strategia: premiare i compiti e guardare l'EEG come conseguenza. Le prestazioni
+le predice la distanza dal bordo del caos sotto carico, non l'EEG. L'α eterogeneo dà la
+forma di un 1/f ma con ampiezza minuscola; un talamo esterno lento la riporta e convive con
+la memoria, ma l'EEG diventa la copia dell'ingresso. La ricetta delle prestazioni regge
+fino a 48³, con memoria che cresce con la rete.
 
 ### 14. Prova pilota "EEG sotto carico"
 - **Obiettivo**: le reti che eseguono meglio i compiti hanno, **mentre lavorano**, uno
@@ -352,6 +366,15 @@ Il modello calcola bene al bordo del caos (MC fino a ~35 a 48³) ma non genera d
 EEG mentre calcola: senza ingresso comune l'attività media è piatta, con il talamo è
 l'ingresso copiato. Il passo successivo cambia il modello: i ritardi di conduzione.
 
+## Capitolo 5: la memoria lunga
+
+*Esperimenti 20–22, 5–6 dicembre.*
+
+Compiti di centinaia di cicli (accumulo, memoria di lavoro, ritmo, contesto) ribaltano la
+classifica: vincono le reti con α eterogeneo. La memoria lunga sta nella soglia adattiva
+dell'originale e nei pesi di Hebb, due magazzini ridondanti. Un GA su compiti brevi e lunghi
+insieme non trova reti migliori: con i geni dei neuroni il conflitto è duro.
+
 ### 20. Compiti lunghi
 - **Obiettivo**: la baseline di tutti i compiti, vecchi e nuovi. I nuovi durano centinaia
   di cicli: accumulo di evidenze, memoria di lavoro con distrattori, ritmo con
@@ -426,11 +449,16 @@ lavoro ~1 a 700 cicli, ritmo nel silenzio 0,99, MC 22). Le ricette nuove della p
 η 0,5 vale quanto α 0,91 (0,756), λ 1/20 perde il ritmo (0,643). Il conflitto breve/lungo e
 l'assenza di EEG restano: il passo successivo sono i ritardi di conduzione.
 
-**Baseline 4 (7 dicembre).** Dopo la conferma della prova 27 abbiamo fissato la nuova
-ricetta con il tag `baseline-2026-12-07` e `configs/baseline4-alfa-j2.toml`: la α 0,1–1
-con ritardi eterogenei di 1–3 cicli per sinapsi. Batteria completa 0,84 a 16³ (6 semi) e
-**0,86 a 32³**, contro 0,75 e 0,79 senza. Per la prima volta S e L stanno insieme sopra 0,8:
-il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
+## Capitolo 6: bRain, i ritardi
+
+*Esperimenti 23–30, 6–7 dicembre.*
+
+I ritardi di conduzione della proposta bRain del 2017. Fanno nascere ritmi collettivi
+propri, ma regolari come un orologio; un intorno grande costa, le connessioni lontane
+alzano la memoria breve ma rovinano la lunga. La svolta sono i **ritardi eterogenei** per
+sinapsi (J 2): memoria breve e lunga insieme (baseline 4). Una misura più lunga della
+memoria (MC300) e un GA con i geni dei ritardi trovano tre famiglie di reti, confermate su
+semi nuovi. L'ordine delle sequenze non migliora mai.
 
 ### 23. bRain, primo passo: i ritardi di conduzione
 - **Obiettivo**: vedere se i ritardi di conduzione fanno nascere ritmi collettivi propri,
@@ -628,6 +656,21 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   e J 2. Da decidere la baseline 5. Le connessioni lontane vanno tenute sotto controllo con
   una misura delle oscillazioni. L'EEG resta assente nelle reti che calcolano bene.
 
+**Baseline 4 (7 dicembre).** Dopo la conferma della prova 27 abbiamo fissato la nuova
+ricetta con il tag `baseline-2026-12-07` e `configs/baseline4-alfa-j2.toml`: la α 0,1–1
+con ritardi eterogenei di 1–3 cicli per sinapsi. Batteria completa 0,84 a 16³ (6 semi) e
+**0,86 a 32³**, contro 0,75 e 0,79 senza. Per la prima volta S e L stanno insieme sopra 0,8:
+il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
+
+## Capitolo 7: due popolazioni e moduli
+
+*Esperimenti 31–35, 8–9 dicembre.*
+
+La rete breve e la rete lunga del GA nello stesso cubo: ogni miscela batte entrambe le
+reti pure, e due moduli separati a 32³ fanno il record (0,894 su 4 semi, baseline 5).
+I moduli funzionano come due magazzini affiancati letti insieme: isolarli costa poco, e
+forma e numero dei moduli contano poco.
+
 ### 31. Due popolazioni nello stesso cubo (bRain, fase B)
 - **Obiettivo**: mettere insieme la rete breve e la rete lunga del GA in un solo cubo, con
   un solo lettore.
@@ -727,6 +770,23 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   - nessuna oscillazione, EEG 0.
 - **Conseguenza**: la baseline 5 resta a 2 lastre. La disposizione è una manopola poco utile;
   il prossimo passo è un GA sui geni delle due popolazioni e sulla quota.
+
+**Baseline 5 (8 dicembre).** Dopo la conferma della prova 33 abbiamo fissato la rete a due
+popolazioni in moduli 50/50 a 32³ con il tag `baseline-2026-12-08` (sintesi in
+[`esperimenti/README.md`](esperimenti/README.md)): 0,894 sulla batteria su 4 semi, memoria
+breve e lunga insieme sopra 0,85. La configurazione toml non sa ancora esprimere due
+popolazioni: la rete si costruisce con lo script della prova 31. Con il ritmo v2 (prova 36)
+il punteggio diventa 0,730.
+
+## Capitolo 8: verifiche
+
+*Esperimento 36, 9 dicembre.*
+
+Il "ritmo nel silenzio", che tutte le reti dalla baseline 3 in poi superavano a ~0,99, era
+un orologio: il lettore ricavava il tempo dall'ultimo battito da variazioni minuscole della
+rete che si ferma. Con il punteggio corretto (v2) tutte le baseline scendono a ~0 e la
+batteria perde circa 0,16; l'ordine fra le reti resta. Il prossimo capitolo segue la fase
+B2 del [piano](proposte/2026-12-05-piano.md): rendere la rete viva a riposo.
 
 ### 36. Il ritmo è un orologio
 
