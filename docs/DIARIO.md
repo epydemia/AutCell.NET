@@ -772,6 +772,26 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   cambiare il modello, non i geni. Daniele decide di portare nel modello quello che si conosce
   in letteratura ([proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md)).
 
+### 38. Il rumore intrinseco
+
+- **Obiettivo**: far muovere la rete senza ingresso con un rumore di fondo per neurone (passo
+  M1 della proposta del 9 dicembre) e misurarne il regime con m.
+- **Perché**: la baseline 5 a riposo si congela; in letteratura il rumore di fondo porta la
+  rete nel regime riverberante della corteccia (m ≈ 0,98–0,995).
+- **Come**: baseline 6 a 16³ sul Pi, semi 0–1, σ_n da 0 a 1 (più guadagno ×0,85 e ×1,15),
+  batteria della prova 37 con il rumore acceso più 15.000 cicli di riposo.
+- **Risultato**:
+  - senza rumore 0,766, come a 32³;
+  - con σ 0,01 il punteggio scende a 0,431, con σ 0,1 a 0,192; la memoria lunga sparisce per
+    prima;
+  - a riposo con il rumore m ≈ 0,32 a ogni σ: la rete spegne le perturbazioni in un ciclo e
+    l'attività media resta piatta; nessun EEG;
+  - la m ≈ 1 senza rumore è un artefatto della deriva lenta verso il punto fisso.
+- **Conseguenza**: la baseline 6 calcola con una dinamica deterministica e contrattiva; il
+  rumore additivo la rende sorda, non viva. Il rumore resta spento; l'attività spontanea va
+  cercata in un meccanismo interno (prova 39: STP, NMDA, normalizzazione, connessioni per
+  neurone).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

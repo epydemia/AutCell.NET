@@ -253,6 +253,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   "per_neuron"`; M6 `plasticity.three_factor` + `Simulation.modulator`; M7 `plasticity.temporal`; M8
   `synapse.nmda`. MLX rifiuta M3, M4, M6–M8 (e M1 nel batch). Convalide: esp. 38 (rumore, Pi 16³), esp. 39
   (una aggiunta alla volta sulla baseline 6, `docs/esperimenti/2026-12-10-varianti/varianti.py`).
+- **Rumore intrinseco** (esp. 38, `docs/esperimenti/2026-12-09-rumore/`, branch `claude/modello-m1`,
+  Pi 16³): `neuron.noise_sigma` distrugge le capacità della baseline 6 anche a σ 0,01 (0,766 →
+  0,431; L per prima), a riposo m ≈ 0,32 (contrattiva), CV piatto, nessun EEG. Senza rumore
+  m ≈ 1 è un artefatto della deriva verso il punto fisso. Tenere il rumore spento.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
