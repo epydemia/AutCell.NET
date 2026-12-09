@@ -102,7 +102,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
   **JAX su Kaggle** (9 dicembre, 2 GPU T4): a 32³ B 1 chunk 64 **0,150 ms/ciclo**
   (6.650 cicli/s per GPU, ~13.200 con due: ×10 sull'M1, ×110 sul Pi); il batch non aiuta (B 4: 0,208
-  ms per rete); chunk 1 costa 2,76 ms. Su Nvidia: una rete per GPU, chunk 64. Tabella in `docs/prestazioni.md`.
+  ms per rete); chunk 1 costa 2,76 ms. Seconda serie: **4 processi B 1 sulla stessa T4 ~9.170**
+  (×1,38): il limite è il batch, non la GPU; chunk 256 peggio di 64; baseline 4 0,197 ms, baseline 5
+  0,240 ms (~8.540 reti·cicli/s con due T4, ×12 sull'M1). Su Nvidia: B 1, chunk 64, più processi per
+  GPU. Tabelle in `docs/prestazioni.md`.
   `autcell/jax_batch.py` (in master, PR #27, 7 dicembre): la stessa `BatchSimulation`
   con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
   stessi test, parametrizzati su mlx e jax; le parti comuni (compatibilità, parametri,
