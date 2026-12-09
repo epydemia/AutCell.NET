@@ -1,0 +1,74 @@
+{
+ "oscillatore 0,05": {
+  "v1": {
+   "rhythm_R_on": 0.9999999999999976,
+   "rhythm_R_off": 0.9999999999999972
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.9999814604239476,
+   "rhythm_R_off_noisy": 0.9999819735549739,
+   "rhythm_R_off_fake": 0.09188308729791471,
+   "rhythm_R_off_v2": 0.9080988862570591
+  }
+ },
+ "oscillatore 0,01": {
+  "v1": {
+   "rhythm_R_on": 0.9999999999999976,
+   "rhythm_R_off": 0.9999999999999972
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.9995349321635955,
+   "rhythm_R_off_noisy": 0.9995481089856407,
+   "rhythm_R_off_fake": 0.08954381204536564,
+   "rhythm_R_off_v2": 0.9100042969402751
+  }
+ },
+ "oscillatore smorzato (τ 100)": {
+  "v1": {
+   "rhythm_R_on": 0.9999281557779002,
+   "rhythm_R_off": 0.9993670533721593
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.9992965689652464,
+   "rhythm_R_off_noisy": 0.9933696244915106,
+   "rhythm_R_off_fake": 0.11506947545159608,
+   "rhythm_R_off_v2": 0.8783001490399145
+  }
+ },
+ "cellule del tempo 0,05": {
+  "v1": {
+   "rhythm_R_on": 0.9999265781335358,
+   "rhythm_R_off": 0.9999772771087734
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.9952239649424733,
+   "rhythm_R_off_noisy": 0.99372211081584,
+   "rhythm_R_off_fake": 0.9928927953301305,
+   "rhythm_R_off_v2": 0.0008293154857095253
+  }
+ },
+ "cellule del tempo 0,001": {
+  "v1": {
+   "rhythm_R_on": 0.9999265781335492,
+   "rhythm_R_off": 0.999977277108758
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.4241560808190285,
+   "rhythm_R_off_noisy": 0.030790928716966794,
+   "rhythm_R_off_fake": 0.22580535997281148,
+   "rhythm_R_off_v2": 0.0
+  }
+ },
+ "rumore": {
+  "v1": {
+   "rhythm_R_on": 0.029153170501746203,
+   "rhythm_R_off": 0.02536056320101737
+  },
+  "v2": {
+   "rhythm_R_on_v2": 0.033223939832200476,
+   "rhythm_R_off_noisy": 0.026382773713390404,
+   "rhythm_R_off_fake": 0.0360775091330242,
+   "rhythm_R_off_v2": 0.0
+  }
+ }
+}

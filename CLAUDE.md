@@ -31,7 +31,7 @@ ciclo), così da poter apprendere; con un'attività globale **simile a un EEG um
 riposo** (fondo 1/f^β con β 1–2, ritmo con ampiezza che va e viene). Poi verificare che
 sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 
-## Stato (aggiornato al 7 dicembre 2026)
+## Stato (aggiornato al 9 dicembre 2026)
 
 - Tag `originale-2015`: codice VB.NET di partenza. Tag `baseline-2026-12-03`: master con
   modello NumPy ed esperimenti prima delle modifiche alla dinamica.
@@ -91,7 +91,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (+50%). Tabelle in `docs/prestazioni.md`. `autcell/mlx_batch.py` (in master, PR #26): `BatchSimulation`, B reti con
   la stessa griglia e parametri diversi avanzate insieme, ingresso sulla GPU, più cicli per
   sincronizzazione (`run(T, U, masks, amps, pick, quiet, chunk)`); test contro NumPy in
-  `tests/test_batch.py`. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
+  `tests/test_batch.py`. Dal 9 dicembre (esp. 36) MLX supporta anche `gain_map`/`th_rate_map`
+  (due popolazioni, baseline 5: 4,6 ms/ciclo a 32³ contro 6,5 di Numba) e il batch i ritardi
+  eterogenei e le mappe per neurone: `BatchSimulation.from_simulations(sims)` parte da reti
+  costruite a mano (classe `Mista`); l'ampiezza d'ingresso per neurone va messa nelle maschere
+  (B × C × N). JAX non aggiornato. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
   rete sola batte Numba anche a 16³ (0,14 contro 0,22 ms/ciclo) e 32³ (0,86 contro 1,11);
   il batch satura a B ≈ 8 (~11.000 reti·cicli/s a 16³, ~1.550 a 32³, +20% su 8 Numba);
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
@@ -215,9 +219,18 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **Moduli piccoli** (esp. 35, `2026-12-09-moduli-piccoli/`): a parità di quota la forma conta poco (4 lastre
   0,889, scacchiere di 8 e 64 cubi 0,883, contro 0,893 delle 2 lastre). Memoria del Pi: a 32³ al massimo 2 processi
   (con 3 il kernel ne ha ucciso uno).
+- **Il ritmo è un orologio** (esp. 36, `docs/esperimenti/2026-12-09-ritmo-orologio/`, branch
+  `claude/ritmo-orologio`): il "ritmo nel silenzio" (compito ritmo P 60) era un **imbroglio**.
+  Nel silenzio la fase dipende solo dal tempo trascorso dall'ultimo battito, e il lettore (che
+  normalizza ogni neurone) lo ricava da variazioni di 10⁻⁵ mentre la rete si ferma. Nuovo
+  **`long_tasks.score_rhythm_v2`** (rumore di lettura 0,003 − periodo finto 1,37·P o 0,73·P):
+  oscillatori sintetici 0,9, orologi 0. Tutte le baseline 3–5 scendono da ~0,99 a 0,00–0,08;
+  punteggi (S+L)/2 delle prove 21–35 gonfiati di ~0,16 (baseline 5 ~0,73), ordine invariato.
+  **La baseline 5 senza ingresso si congela** a un punto fisso (attività 0,29, Δ ~10⁻⁸), le
+  baseline 3–4 no (Δ ~10⁻³). Usare la v2 da qui in avanti.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli; poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -265,6 +278,9 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   alternanza di periodo 2 con deriva; gobba larga presa per 1/f, corretta nella v4; rampa
   lenta o transitorio presi per 1/f, giro 5, da correggere nella v5). Prima di annunciare un
   vincitore, **guarda la traccia e lo spettro**.
+- **Anche i compiti si aggirano** (esp. 36): il lettore normalizza ogni neurone e legge
+  differenze di 10⁻⁵. Controlla ogni compito con un rumore di lettura e con un bersaglio finto
+  (periodo, ritardo o simbolo che nell'ingresso non c'è).
 - Calibra ogni nuova fitness su segnali sintetici noti (EEG sintetico, rumore bianco,
   oscillazione pura, gobba AR(2), ginocchio: vedi `2026-12-03-fitness-v4/sintetici.py`).
 - **Dopo ogni run di esperimenti scrivi un report**: il README della cartella
@@ -302,7 +318,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (167
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (198
   test; quelli Numba, MLX e JAX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
