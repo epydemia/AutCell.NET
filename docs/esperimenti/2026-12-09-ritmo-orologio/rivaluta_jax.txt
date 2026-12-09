@@ -1,0 +1,22 @@
+# Esperimento 36 su JAX: Kaggle, una GPU Tesla T4, JAX 0.11.1, master 9ebc51e (9 dicembre 2026).
+# Uscita a schermo di rivaluta.py con AUTCELL_BATCH=jax (il jsonl è rimasto su Kaggle).
+baseline 3 α 0,1–1               seme 0: v1 0.98  v2 0.00 (rumore 0.08, finto 0.20)  libera Δ 6.1e-04
+baseline 3 α 0,1–1               seme 1: v1 0.99  v2 0.00 (rumore 0.20, finto 0.40)  libera Δ 1.1e-03
+baseline 3 α 0,1–1               seme 2: v1 1.00  v2 0.13 (rumore 0.25, finto 0.12)  libera Δ 2.7e-04
+baseline 3 α 0,1–1               seme 3: v1 0.98  v2 0.23 (rumore 0.42, finto 0.19)  libera Δ 1.8e-03
+baseline 3 prestazioni α 0,91    seme 0: v1 0.15  v2 0.00 (rumore 0.03, finto 0.04)  libera Δ 1.6e-03
+baseline 3 prestazioni α 0,91    seme 1: v1 0.23  v2 0.00 (rumore 0.02, finto 0.06)  libera Δ 2.3e-03
+baseline 3 prestazioni α 0,91    seme 2: v1 0.33  v2 0.01 (rumore 0.03, finto 0.02)  libera Δ 1.6e-03
+baseline 3 prestazioni α 0,91    seme 3: v1 0.13  v2 0.00 (rumore 0.02, finto 0.04)  libera Δ 1.6e-03
+baseline 4 α J2                  seme 0: v1 0.99  v2 0.00 (rumore 0.15, finto 0.16)  libera Δ 3.2e-03
+baseline 4 α J2                  seme 1: v1 1.00  v2 0.00 (rumore 0.16, finto 0.25)  libera Δ 8.6e-04
+baseline 4 α J2                  seme 2: v1 1.00  v2 0.11 (rumore 0.30, finto 0.19)  libera Δ 1.2e-03
+baseline 4 α J2                  seme 3: v1 0.98  v2 0.01 (rumore 0.26, finto 0.25)  libera Δ 2.1e-03
+baseline 5 lenta pura            seme 0: v1 0.99  v2 0.04 (rumore 0.21, finto 0.17)  libera Δ 1.3e-08
+baseline 5 lenta pura            seme 1: v1 0.99  v2 0.00 (rumore 0.16, finto 0.44)  libera Δ 2.5e-08
+baseline 5 lenta pura            seme 2: v1 0.99  v2 0.00 (rumore 0.14, finto 0.15)  libera Δ 4.4e-06
+baseline 5 lenta pura            seme 3: v1 0.98  v2 0.00 (rumore 0.05, finto 0.13)  libera Δ 1.3e-08
+baseline 5 moduli 50/50          seme 0: v1 0.98  v2 0.00 (rumore 0.07, finto 0.14)  libera Δ 1.5e-08
+baseline 5 moduli 50/50          seme 1: v1 0.99  v2 0.00 (rumore 0.05, finto 0.17)  libera Δ 1.3e-08
+baseline 5 moduli 50/50          seme 2: v1 0.99  v2 0.00 (rumore 0.09, finto 0.13)  libera Δ 1.4e-08
+baseline 5 moduli 50/50          seme 3: v1 0.97  v2 0.00 (rumore 0.04, finto 0.08)  libera Δ 1.3e-08
