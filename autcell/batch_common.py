@@ -72,7 +72,9 @@ def structure(cfg: Config) -> dict:
                 threshold_rule=nc.threshold_rule, apoptosis=cfg.apoptosis.cycles > 0, hebb=pc.hebb.enabled,
                 hebb_every=pc.hebb.every if pc.hebb.enabled else 0, preserve_sign=pc.preserve_sign,
                 stp=cfg.synapse.stp, normalize=(pc.normalize.enabled, pc.normalize.every),
-                three_factor=pc.three_factor if pc.three_factor.enabled else None)
+                three_factor=pc.three_factor if pc.three_factor.enabled else None,
+                temporal=pc.temporal if pc.temporal.enabled else None,
+                nmda=(cfg.synapse.nmda_fraction, cfg.synapse.nmda_alpha) if cfg.synapse.nmda else None)
 
 
 def check_compatible(configs, jitter: bool = False) -> None:
@@ -187,6 +189,9 @@ class BatchSetup:
                                       np.asarray(s.elig, np.float32).reshape(self.K, N) for s in states]),
                             np.stack([np.zeros(N, np.float32) if s.ybar is None else
                                       np.asarray(s.ybar, np.float32).reshape(N) for s in states])]
+        if c0.synapse.nmda:     # sinapsi lente NMDA (§3.7): in fondo allo stato
+            self.arrays.append(np.stack([np.zeros(N, np.float32) if s.nmda is None else
+                                         np.asarray(s.nmda, np.float32).reshape(N) for s in states]))
         par = [params(c) for c in configs]
         self.params = [np.array([[p[k]] for p in par], np.int32 if k == "apo_cycles" else np.float32)
                        for k in PARAMS]
@@ -256,9 +261,12 @@ class BatchSetup:
         if self.stp is not None:          # dopo α: sbuf, u, x
             sb, u, x = arrays[8:11]
             stp = dict(sbuf=sb.reshape(self.L, *sh), stp_u=u.reshape(sh), stp_x=x.reshape(sh))
+        nm = 1 if self.configs[0].synapse.nmda else 0
         if self.three_factor is not None:
-            e, yb = arrays[-2:]
+            e, yb = arrays[len(arrays) - 2 - nm:len(arrays) - nm]
             stp.update(elig=e.reshape(self.K, *sh), ybar=yb.reshape(sh))
+        if nm:
+            stp["nmda"] = arrays[-1].reshape(sh)
         return State(t=t, buf=buf.reshape(self.L, *sh), theta=theta.reshape(sh), active_count=ac.reshape(sh),
                      quiet_count=qc.reshape(sh), alive=alive.reshape(sh), conc=np.zeros(sh, np.float32),
                      w=w.reshape(self.K, *sh), v=v.reshape(sh), **stp)

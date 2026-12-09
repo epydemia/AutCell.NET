@@ -9,7 +9,7 @@ import numpy as np
 
 from . import dynamics, noise, populations
 from .config import Config
-from .plasticity import apply_delta, hebb, kandel, normalize, retro, three_factor
+from .plasticity import apply_delta, hebb, kandel, normalize, retro, temporal, three_factor
 from .probes import Recorder
 from .state import State, init_state
 from .topology import Topology
@@ -71,6 +71,8 @@ class Simulation:
         # neuromodulatore globale M(t) per Hebb a tre fattori (§4.6): premio meno la sua media,
         # impostato da chi usa la simulazione, ciclo per ciclo; 0 = i pesi non cambiano per questa via
         self.modulator: float = 0.0
+        if config.synapse.nmda and self.state.nmda is None:
+            self.state.nmda = np.zeros(self.topo.shape, np.float32)
         if config.plasticity.three_factor.enabled and self.state.elig is None:    # checkpoint vecchio
             self.state.elig = np.zeros_like(self.state.w)
             self.state.ybar = np.zeros(self.topo.shape, np.float32)
@@ -97,10 +99,21 @@ class Simulation:
         # 1. attività presinaptiche ritardate
         p = dynamics.presynaptic(topo, s.sbuf if self.stp is not None else s.buf, t, out=self._p)
         counts = dynamics.presynaptic_counts(topo, s.active_count) if nc.mode == "frequency" else None
+        if pc.temporal.enabled:     # Hebb temporale (§4.7): presinaptici e attività del ciclo prima
+            L = s.buf.shape[0]
+            if L < topo.n_slots + 1:
+                raise ValueError("plasticity.temporal richiede uno slot in più nel buffer (stato creato senza)")
+            p_prev = dynamics.presynaptic(topo, s.sbuf if self.stp is not None else s.buf, t - 1)
+            y_prev = s.buf[(t - 1) % L].copy()
 
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
-        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, self._ext(), self.alpha, self.gain_map)
+        ext = self._ext()
+        if cfg.synapse.nmda:          # sinapsi lente NMDA (§3.7): una corrente in più
+            g = np.float32(nc.gain) if self.gain_map is None else self.gain_map
+            s.nmda, i_nmda = dynamics.nmda_step(s.nmda, s.w, u, s.v, s.theta, g, cfg.synapse, nc.slope)
+            ext = i_nmda if ext is None else (ext + i_nmda).astype(np.float32)
+        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, ext, self.alpha, self.gain_map)
         y = np.where(s.alive, y, np.float32(0.0))
         s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
@@ -131,6 +144,8 @@ class Simulation:
             if t % pc.retro.every == 0:
                 c_hat = retro.diffuse(topo, s.conc)
                 dw = _acc(dw, retro.delta(p, s.w, c_hat, pc.retro.rate * pc.retro.every))
+        if pc.temporal.enabled:
+            dw = _acc(dw, temporal.delta(p, p_prev, y, y_prev, s.w, pc.temporal.rate))
         if pc.three_factor.enabled:
             tf = pc.three_factor
             s.elig, s.ybar = three_factor.trace_step(s.elig, s.ybar, p, y, tf.tau_e, tf.tau_y, tf.trace)

@@ -219,6 +219,13 @@ class ThreeFactorConfig:
 
 
 @dataclass
+class TemporalConfig:
+    """Hebb temporale, asimmetrico nel tempo (docs/model.md §4.7)."""
+    enabled: bool = False
+    rate: float = 0.01
+
+
+@dataclass
 class NormalizeConfig:
     """Normalizzazione omeostatica delle afferenze (docs/model.md §4.5); target 0 = automatico."""
     enabled: bool = False
@@ -239,8 +246,15 @@ class SynapseConfig:
     U: float = 0.2
     tau_f: float = 150.0
     tau_d: float = 20.0
+    # sinapsi lente "NMDA" (docs/model.md §3.7): componente lenta dell'ingresso eccitatorio,
+    # aperta dal potenziale del postsinaptico. nmda = false (default): nessun effetto.
+    nmda: bool = False
+    nmda_fraction: float = 0.2
+    nmda_alpha: float = 0.05
 
     def validate(self) -> None:
+        if self.nmda_fraction < 0 or not 0 < self.nmda_alpha <= 1:
+            raise ConfigError("synapse.nmda_fraction deve essere >= 0 e synapse.nmda_alpha in (0, 1]")
         if not 0 < self.U <= 1:
             raise ConfigError("synapse.U deve essere in (0, 1]")
         if self.tau_f < 1 or self.tau_d < 1:
@@ -256,8 +270,11 @@ class PlasticityConfig:
     retro: RetroConfig = field(default_factory=RetroConfig)
     normalize: NormalizeConfig = field(default_factory=NormalizeConfig)
     three_factor: ThreeFactorConfig = field(default_factory=ThreeFactorConfig)
+    temporal: TemporalConfig = field(default_factory=TemporalConfig)
 
     def validate(self) -> None:
+        if self.temporal.rate < 0:
+            raise ConfigError("plasticity.temporal.rate deve essere >= 0")
         tf = self.three_factor
         if tf.rate < 0 or tf.tau_e < 1 or tf.tau_y < 1:
             raise ConfigError("plasticity.three_factor: rate >= 0, tau_e e tau_y >= 1")

@@ -140,6 +140,17 @@ def stp_step(u, x, y, U, itf, itd):
     return un, xn, (r / U).astype(np.float32)
 
 
+def nmda_step(s, w, u, v, theta, gain, cfg_syn, slope):
+    """Sinapsi lente NMDA (§3.7). Restituisce (s⁺, corrente aggiunta a net).
+
+    e = g · Σ_{a: w > 0} w·u ;  s⁺ = s + (e − s) · α_s ;  I = ρ · σ((V_prec − θ)/pendenza) · s⁺.
+    """
+    e = (gain * np.einsum("a...,a...->...", np.maximum(w, np.float32(0.0)), u, dtype=np.float32)).astype(np.float32)
+    sn = (s + (e - s) * np.float32(cfg_syn.nmda_alpha)).astype(np.float32)
+    gate = sigmoid((v - theta) / np.float32(slope)).astype(np.float32)
+    return sn, (np.float32(cfg_syn.nmda_fraction) * gate * sn).astype(np.float32)
+
+
 def apoptosis_step(
     net: np.ndarray, theta: np.ndarray, quiet_count: np.ndarray, cfg: ApoptosisConfig
 ) -> tuple[np.ndarray, np.ndarray]:

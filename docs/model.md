@@ -268,6 +268,26 @@ Backend: NumPy, Numba e MLX (rete singola) lo ricevono come parte della corrente
 (`Simulation._ext`); JAX (`BatchSimulation`) lo genera sulla GPU dentro il ciclo, con seme e σ
 per rete. `mlx_batch` non lo supporta ancora.
 
+### 3.7 Sinapsi lente NMDA (`synapse.nmda`, 9 dicembre 2026)
+
+Una seconda componente dell'ingresso, lenta, alimentata dalla sola parte eccitatoria e aperta
+dal potenziale del postsinaptico, come la corrente NMDA (Wang 2001):
+
+```
+e(i)  = g · Σ_{a: w > 0} w[a, i] · u[a, i]
+s(i) ← s(i) + (e(i) − s(i)) · α_s
+net(i) += ρ · σ((V_prec(i) − θ(i)) / pendenza) · s(i)
+```
+
+Il fattore σ usa il potenziale del ciclo prima: la corrente si apre solo nei neuroni già
+depolarizzati, ed è questo che la rende non lineare e capace di bistabilità. Parametri: `nmda`
+(default `false`, identico bit per bit), `nmda_fraction` ρ (0,2) e `nmda_alpha` α_s (0,05, cioè
+~20 cicli). La corrente `s` è nello stato (`nmda`).
+
+**Perché.** Nei modelli di Wang la memoria di lavoro poggia su questa corrente lenta. Da noi una
+parte del ruolo la fa già α piccolo; va provata dopo M3 (plasticità a breve termine). Passo M8.
+Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
+
 ---
 
 ## 4. Plasticità
@@ -439,6 +459,24 @@ la memoria dei pesi raddoppia: su GPU va bene, sul Pi a 32³ pesa. Traccia e ȳ 
 parte del modello (passo M6): imparare per tentativi ed errori senza retropropagazione (Frémaux
 e Gerstner 2016; e-prop, Bellec e colleghi 2020). Il rumore intrinseco (§3.6) fa da
 esplorazione. Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
+
+### 4.7 Hebb temporale (`plasticity.temporal`, 9 dicembre 2026)
+
+Una regola asimmetrica nel tempo, l'equivalente a tasso della STDP: rinforza "prima il
+presinaptico, poi il postsinaptico" e indebolisce l'ordine inverso.
+
+```
+Δw[a, i] = η_T · sgn(w[a, i]) · ( p[a, i](t − 1) · y(i, t) − p[a, i](t) · y(i, t − 1) )
+```
+
+`p(t − 1)` è il presinaptico ritardato visto al ciclo prima: per leggerlo il buffer dei ritardi
+ha uno slot in più quando la regola è accesa. Si somma alle altre leggi a ogni ciclo. Parametri:
+`enabled` (default `false`) e `rate` η_T (0,01).
+
+**Perché.** La prova 25 ha trovato la memoria dell'ordine solo agli estremi, e Hebb simmetrico
+con i ritardi non l'ha migliorata. Izhikevich (2006) ottiene i gruppi "policroni" proprio da
+ritardi più una plasticità asimmetrica nel tempo. Passo M7. Backend: NumPy, Numba e JAX; MLX per
+ora la rifiuta.
 
 ---
 
@@ -842,6 +880,8 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **sinapsi lente NMDA** `synapse.nmda` (§3.7) | memoria di lavoro bistabile nei modelli di Wang; passo M8 | convalida da fare |
+| 9 dic 2026 | **Hebb temporale** `plasticity.temporal` (§4.7) | l'ordine delle sequenze si ricorda solo agli estremi (prova 25); passo M7 | convalida da fare |
 | 9 dic 2026 | **Hebb a tre fattori** `plasticity.three_factor` (§4.6) | il modello non impara da un risultato (proposta del 5 dicembre); passo M6 | convalida da fare |
 | 9 dic 2026 | **connessioni lontane per neurone** `grid.long_mode` (§1.1) | gli offset condivisi fanno un reticolo regolare, forse la causa delle oscillazioni con M = 5; passo M5 | convalida da fare |
 | 9 dic 2026 | **normalizzazione omeostatica** `plasticity.normalize` (§4.5) | Hebb lega la forza dei pesi all'attività media; SORN usa intrinseca + Hebb + normalizzazione; passo M4 | convalida da fare |
@@ -873,6 +913,10 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   regressione ridge, test su un tratto di tempo successivo a quello di allenamento.
 
 **Rumore, regime riverberante e plasticità a breve termine (§3.6, §4.4, §7.4)**
+- E. M. Izhikevich (2006), *Polychronization: computation with spikes*, Neural Computation
+  18(2): 245–282. Ritardi più plasticità asimmetrica nel tempo (§4.7).
+- X.-J. Wang (2001), *Synaptic reverberation underlying mnemonic persistent activity*, Trends
+  in Neurosciences 24(8): 455–463. La corrente NMDA lenta nella memoria di lavoro (§3.7).
 - J. Wilting, V. Priesemann (2018), *Inferring collective dynamical states from widely
   unobserved systems*, Nature Communications 9: 2325. Lo stimatore MR.
 - J. Wilting, V. Priesemann (2019), *Between perfectly critical and fully irregular: a

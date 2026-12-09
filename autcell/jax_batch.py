@@ -44,7 +44,7 @@ def available() -> bool:
     return jax is not None
 
 
-def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=None, tf=None):
+def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=None, tf=None, tm=None, nm=None):
     """Un ciclo di tutto il batch: (stato, P, t, corrente esterna o None) -> (stato, y).
 
     ``noise``: None oppure (tipo, σ B×1, probabilità B×1, seme B×1) del rumore intrinseco (§3.6).
@@ -61,7 +61,8 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
     def cycle(st, P, t, ext, mod=None):
         buf, w, theta, v, ac, qc, alive, alpha = st[:8]
         sbuf, su, sx = st[8:11] if stp is not None else (None, None, None)
-        elig, ybar = st[-2:] if tf is not None else (None, None)
+        elig, ybar = (st[-3:-1] if nm is not None else st[-2:]) if tf is not None else (None, None)
+        nmda = st[-1] if nm is not None else None
         (gain, slope, _, spike, refr, theta_min, th_step, theta0, th_rate, th_leak, log_theta0, fm_level,
          net_level, theta_level, apo_cycles, rate, lam, w_max) = P
         B = buf.shape[0]
@@ -71,6 +72,10 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
         bflat = jnp.concatenate([rb.reshape(B, L * N), jnp.zeros((B, 1), f32)], axis=1)
         idx = jnp.minimum(G + slotoff, L * N).reshape(-1)         # slotoff (K, 1) o (K, N) con i ritardi eterogenei
         p = jnp.take(bflat, idx, axis=1, mode="clip").reshape(B, K, N)
+        if tm is not None:     # Hebb temporale (§4.7): presinaptici e attività del ciclo prima
+            idx_p = jnp.minimum(G + ((t - 1 - delay) % L) * N, L * N).reshape(-1)
+            p_prev = jnp.take(bflat, idx_p, axis=1, mode="clip").reshape(B, K, N)
+            y_prev = jnp.take(buf, (t - 1) % L, axis=1)
         uu = p
         if S["freq"]:
             acx = jnp.concatenate([ac, jnp.zeros((B, 1), jnp.int32)], axis=1)
@@ -82,6 +87,13 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
             kind, n_sigma, n_rate, n_seed = noise
             z = _noise.sample(jnp, n_seed, t, N, kind, n_sigma, n_rate)
             ext = z if ext is None else ext + z
+        nm_tail = ()
+        if nm is not None:          # sinapsi lente NMDA (§3.7)
+            rho, a_s = nm
+            sn = nmda + ((jnp.maximum(w, 0.0) * uu).sum(axis=1) * gain - nmda) * a_s
+            nm_tail = (sn,)
+            i_nm = rho * (0.5 * (1.0 + jnp.tanh(0.5 * (v - theta) / slope))) * sn
+            ext = i_nm if ext is None else ext + i_nm
         if ext is not None:
             V = V + ext
         V = (1.0 - alpha) * v + alpha * V
@@ -136,6 +148,10 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
             tail = (elig_n, ybar + (y - ybar) * tf_ity)
             if mod is not None:
                 dtf = (tf_rate * mod)[:, None, None] * elig_n * jnp.sign(w)
+        if tm is not None:
+            dtm = tm * jnp.sign(w) * (p_prev * y[:, None, :] - p * y_prev[:, None, :])
+            dtf = dtm if dtf is None else dtf + dtm
+        always = tm is not None          # con Hebb temporale i pesi cambiano a ogni ciclo
         w_new = w
         if hebb_every:
             def hebb(w):
@@ -145,10 +161,14 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
                 return clip(w, w + d * am)
 
             def no_hebb(w):
-                return w if dtf is None else jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
+                if dtf is None:
+                    return w
+                if always:
+                    return clip(w, w + dtf * am)
+                return jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
             w_new = hebb(w) if hebb_every == 1 else lax.cond(t % hebb_every == 0, hebb, no_hebb, w)
         elif dtf is not None:
-            w_new = jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
+            w_new = clip(w, w + dtf * am) if always else jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
         if norm is not None:                       # normalizzazione omeostatica (§4.5)
             n_every, n_te, n_ti = norm
 
@@ -161,7 +181,7 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
                 wm = w_max[:, :, None]
                 return jnp.clip(pos * fe[:, None, :] + neg * fi[:, None, :], -wm, wm)
             w_new = normalize(w_new) if n_every == 1 else lax.cond(t % n_every == 0, normalize, lambda w: w, w_new)
-        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha) + extra + tail, y
+        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha) + extra + tail + nm_tail, y
 
     return cycle
 
@@ -196,7 +216,11 @@ class BatchSimulation:
         tc = su.three_factor
         tfa = None if tc is None else (float(tc.rate), float(1.0 - 1.0 / tc.tau_e), float(1.0 / tc.tau_y),
                                        tc.trace == "cubic")
-        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm, tfa)
+        tmp = su.configs[0].plasticity.temporal
+        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm, tfa,
+                                float(tmp.rate) if tmp.enabled else None,
+                                (float(su.configs[0].synapse.nmda_fraction), float(su.configs[0].synapse.nmda_alpha))
+                                if su.configs[0].synapse.nmda else None)
         # sulla GPU lo stato vecchio si riusa in posto (donazione); sulla CPU JAX lo ignora con un avviso
         self._donate = (0,) if jax.default_backend() != "cpu" else ()
         self._fns = {}

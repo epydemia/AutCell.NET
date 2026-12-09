@@ -29,6 +29,8 @@ class State:
     # Hebb a tre fattori (§4.6), solo con plasticity.three_factor: traccia per sinapsi e media ȳ
     elig: np.ndarray | None = None
     ybar: np.ndarray | None = None
+    # sinapsi lente NMDA (§3.7), solo con synapse.nmda: corrente lenta per neurone
+    nmda: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         # checkpoint precedenti alla membrana con memoria: potenziale nullo
@@ -55,8 +57,10 @@ def init_state(config: Config, topo: Topology) -> State:
     K = topo.n_local   # vicinato locale: estratto come sempre, identico con o senza connessioni lontane
 
     buf = rng.random((topo.levels + 1, *shape), dtype=np.float32)
-    if topo.n_slots > topo.levels + 1:   # slot in più per i ritardi lunghi: partono vuoti
-        buf = np.concatenate([buf, np.zeros((topo.n_slots - topo.levels - 1, *shape), np.float32)])
+    # slot in più per i ritardi lunghi, e uno per Hebb temporale (§4.7, legge p(t − 1)): partono vuoti
+    n_slots = topo.n_slots + (1 if config.plasticity.temporal.enabled else 0)
+    if n_slots > topo.levels + 1:
+        buf = np.concatenate([buf, np.zeros((n_slots - topo.levels - 1, *shape), np.float32)])
 
     m, v = ic.weight_mean, ic.weight_spread
     magnitude = m * (1.0 + v * rng.uniform(-1.0, 1.0, size=(K, *shape)))
@@ -92,6 +96,8 @@ def init_state(config: Config, topo: Topology) -> State:
     if config.synapse.stp:
         stp = dict(sbuf=buf.copy(), stp_u=np.full(shape, config.synapse.U, np.float32),
                    stp_x=np.ones(shape, np.float32))
+    if config.synapse.nmda:
+        stp["nmda"] = np.zeros(shape, np.float32)
     if config.plasticity.three_factor.enabled:
         stp.update(elig=np.zeros_like(w), ybar=np.zeros(shape, np.float32))
     return State(

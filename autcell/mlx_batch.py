@@ -110,6 +110,10 @@ class BatchSimulation:
             raise ImportError("BatchSimulation richiede il pacchetto mlx (pip install mlx; su Linux 'mlx[cpu]')")
         su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps,
                         input_scales=input_scales)
+        if su.configs[0].synapse.nmda:
+            raise ValueError("mlx_batch non supporta ancora synapse.nmda (usa jax_batch o Simulation)")
+        if su.configs[0].plasticity.temporal.enabled:
+            raise ValueError("mlx_batch non supporta ancora plasticity.temporal (usa jax_batch o Simulation)")
         if su.three_factor is not None:
             raise ValueError("mlx_batch non supporta ancora plasticity.three_factor (usa jax_batch o Simulation)")
         if su.normalize is not None:
