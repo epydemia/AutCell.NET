@@ -147,6 +147,14 @@ class BatchSetup:
                            leak=any(c.neuron.threshold_leak > 0 for c in configs),
                            apo=c0.apoptosis.cycles > 0, preserve=bool(c0.plasticity.preserve_sign))
         self.hebb = c0.plasticity.hebb
+        # rumore intrinseco (§3.6): tipo comune alle reti che lo usano; σ, probabilità e seme per rete
+        kinds = {c.neuron.noise for c in configs if c.neuron.has_noise}
+        if len(kinds) > 1:
+            raise ValueError("neuron.noise deve essere lo stesso in tutte le reti del batch che usano il rumore")
+        self.noise_kind = kinds.pop() if kinds else None
+        self.noise = (np.array([[c.neuron.noise_sigma if c.neuron.has_noise else 0.0] for c in configs], np.float32),
+                      np.array([[c.neuron.noise_rate] for c in configs], np.float32),
+                      np.array([[c.init.seed] for c in configs], np.uint32))
         self.G = neighbor_index(self.topo).astype(np.int32)
         self.delay = np.asarray(self.topo.delay_of, np.int64)
         # ritardo per sinapsi (K, 1), o per sinapsi e neurone (K, N) con i ritardi eterogenei

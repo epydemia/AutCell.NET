@@ -41,6 +41,8 @@ STRUCT = {
     "senza_preserve_sign": dict(plasticity={"preserve_sign": False}),
     "senza_hebb": dict(plasticity={"hebb": {"enabled": False}}),
     "ritardi_unitari": dict(grid={"levels": 2, "delays": "unit"}),
+    "rumore_gauss": dict(neuron={"noise_sigma": 0.5, "membrane_alpha": 0.5}),
+    "rumore_poisson": dict(neuron={"noise": "poisson", "noise_sigma": 2.0, "noise_rate": 0.05}),
 }
 
 
@@ -67,6 +69,8 @@ def test_mixed_batch_matches_numpy(BatchSimulation):
 
 @pytest.mark.parametrize("name", list(STRUCT))
 def test_structures_match_numpy(BatchSimulation, name):
+    if name.startswith("rumore") and BatchSimulation.__module__.endswith("mlx_batch"):
+        pytest.skip("rumore intrinseco non ancora in mlx_batch")
     cfgs = [_config(seed, **STRUCT[name]) for seed in (5, 6)]
     sims = [Simulation(c) for c in cfgs]
     for s in sims:   # parte da uno stato già avviato, passato al batch

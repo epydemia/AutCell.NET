@@ -113,6 +113,17 @@ class NeuronConfig:
     # estratto log-uniforme in [membrane_alpha_min, membrane_alpha] (costanti di tempo
     # 1/α distribuite su più scale). 0 = tutti i neuroni con membrane_alpha.
     membrane_alpha_min: float = 0.0
+    # Rumore di fondo intrinseco (docs/model.md §3.6): un termine σ_n · ξ(i, t) indipendente per
+    # neurone e per ciclo, sommato a net. "gauss": ξ gaussiano standard; "poisson": impulsi di
+    # ampiezza noise_sigma con probabilità noise_rate per ciclo. noise_sigma = 0 (default) = spento.
+    # Generatore a contatore (hash di init.seed, t, i): stessi numeri su tutti i backend.
+    noise: str = "gauss"
+    noise_sigma: float = 0.0
+    noise_rate: float = 0.0
+
+    @property
+    def has_noise(self) -> bool:
+        return self.noise_sigma > 0.0 and (self.noise == "gauss" or self.noise_rate > 0.0)
 
     @property
     def heterogeneous_alpha(self) -> bool:
@@ -146,6 +157,12 @@ class NeuronConfig:
             raise ConfigError("neuron.membrane_alpha deve essere in (0, 1] (1 = membrana senza memoria)")
         if not 0 <= self.membrane_alpha_min <= self.membrane_alpha:
             raise ConfigError("neuron.membrane_alpha_min deve essere in [0, membrane_alpha] (0 = α uguale per tutti)")
+        if self.noise not in ("gauss", "poisson"):
+            raise ConfigError("neuron.noise deve essere 'gauss' o 'poisson'")
+        if self.noise_sigma < 0:
+            raise ConfigError("neuron.noise_sigma deve essere >= 0 (0 = nessun rumore)")
+        if not 0 <= self.noise_rate <= 1:
+            raise ConfigError("neuron.noise_rate deve essere in [0, 1] (probabilità per ciclo)")
 
 
 @dataclass

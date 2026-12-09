@@ -17,6 +17,8 @@ CASES = {
     "senza_preserve_sign": {"plasticity": {"preserve_sign": False}},
     "senza_hebb": {"plasticity": {"hebb": {"enabled": False}}},
     "alfa_eterogeneo": {"neuron": {"gain": 6.0, "membrane_alpha": 0.9, "membrane_alpha_min": 0.05}},
+    "rumore_gauss": {"neuron": {"noise_sigma": 0.5, "membrane_alpha": 0.5}},
+    "rumore_poisson": {"neuron": {"noise": "poisson", "noise_sigma": 2.0, "noise_rate": 0.05}},
 }
 
 

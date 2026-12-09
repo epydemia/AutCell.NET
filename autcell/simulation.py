@@ -7,7 +7,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import dynamics
+from . import dynamics, noise
 from .config import Config
 from .plasticity import apply_delta, hebb, kandel, retro
 from .probes import Recorder
@@ -106,12 +106,14 @@ class Simulation:
         s.t = t + 1
 
     def _ext(self) -> np.ndarray | None:
+        """Corrente esterna del ciclo corrente più il rumore intrinseco (§3.5–3.6), o None."""
+        z = noise.for_config(self.config, self.state.t, self.topo.shape)
         if self.ext is None:
-            return None
+            return z
         ext = np.asarray(self.ext, dtype=np.float32)
         if ext.shape != self.topo.shape:
             raise ValueError(f"Simulation.ext deve avere forma {self.topo.shape}, non {ext.shape}")
-        return ext
+        return ext if z is None else (ext + z).astype(np.float32)
 
     def run(
         self,

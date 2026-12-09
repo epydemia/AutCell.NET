@@ -222,6 +222,38 @@ esempio la misura di memory capacity (`autcell/analysis/memory.py`).
 > Originale (.NET 2015): stimoli esterni su un layer, da file CSV, con pulsazione 5 ON /
 > 5 OFF e ampiezza 10.
 
+### 3.6 Rumore di fondo intrinseco (`neuron.noise_sigma`, 9 dicembre 2026)
+
+Un termine casuale indipendente per neurone e per ciclo, sommato a `net` insieme alla corrente
+esterna:
+
+```
+net(i, t) = g · Σ_a w[a, i] · u[a, i] + I_ext(i, t) + σ_n · ξ(i, t)
+```
+
+- `noise = "gauss"` (default): `ξ` gaussiano standard;
+- `noise = "poisson"`: `σ_n · ξ` vale `σ_n` con probabilità `noise_rate` per ciclo e 0 altrimenti
+  (impulsi sinaptici casuali).
+
+`noise_sigma = 0` (default) spegne il rumore, e la simulazione resta identica bit per bit.
+
+**Perché.** La baseline 5 senza ingresso si congela a un punto fisso (prova 36). Nel cervello un
+ingresso sinaptico casuale arriva sempre, e la sua forza decide il regime: raffiche, riverberante
+o irregolare (Zierenberg e colleghi 2018). Il regime riverberante (m ≈ 0,98–0,995, §7.4) è quello
+della corteccia a riposo (Wilting e Priesemann 2019).
+
+**Generatore a contatore** (`autcell/noise.py`). Il numero del neurone `i` al ciclo `t` è un hash
+a 32 bit di (`init.seed`, `t`, `i`): tre passaggi dell'hash `lowbias32`, poi Box–Muller su due
+uniformi a 24 bit (indici 2i e 2i+1). Non c'è stato del generatore, quindi:
+- la ripresa da checkpoint è esatta;
+- lo stesso codice gira con NumPy e JAX e dà gli stessi interi. Il rumore di Poisson è identico
+  bit per bit; quello gaussiano differisce al massimo di 5·10⁻⁷ fra NumPy e JAX, per i float32
+  di `log` e `cos`.
+
+Backend: NumPy, Numba e MLX (rete singola) lo ricevono come parte della corrente esterna
+(`Simulation._ext`); JAX (`BatchSimulation`) lo genera sulla GPU dentro il ciclo, con seme e σ
+per rete. `mlx_batch` non lo supporta ancora.
+
 ---
 
 ## 4. Plasticità
@@ -547,6 +579,26 @@ prove 1–10 usano solo le fitness "da EEG" (v1–v4) e l'esponente di Lyapunov 
 
 ---
 
+### 7.4 Rapporto di ramificazione m (`autcell/analysis/branching.py`)
+
+Stimatore a regressione multipla (MR) di Wilting e Priesemann (2018). Per ogni ritardo k si
+calcola la pendenza `r_k` della regressione di A(t+k) su A(t), e si adatta `r_k = b · m^k`.
+Il fattore `b` assorbe il sotto-campionamento: osservando solo una parte dei neuroni, la
+pendenza a un passo sottostima m, mentre la stima MR resta corretta. `τ = −1 / ln m` è il
+tempo, in cicli, in cui una perturbazione collettiva si spegne.
+
+Lettura: m ≈ 1 critico, m ≈ 0,98–0,995 riverberante (corteccia a riposo), m ≪ 1 irregolare.
+Senza correlazioni fra cicli (rumore bianco) la funzione restituisce m = 0. Il nostro neurone
+è a tasso: su A(t) m misura la lentezza delle fluttuazioni collettive, non un conteggio di
+impulsi.
+
+Calibrazione (in `tests/test_branching.py`): su processi di ramificazione di Poisson con m noto
+0,9, 0,98 e 0,995, sotto-campionati al 5% (3 semi, 40.000 cicli), la stima sbaglia al massimo
+di 0,02 (0,98: 0,979–0,982); con m 0,98 osservato al 2% la pendenza a un passo dà meno di 0,88.
+Con m 0,5 la stima è corretta solo osservando tutto il processo: al 5% le correlazioni sono
+troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) con m 0,99 l'errore
+è sotto 0,005.
+
 ## 8. Parametri
 
 | Sezione TOML | Parametro | Originale | Default | Note |
@@ -572,6 +624,9 @@ prove 1–10 usano solo le fitness "da EEG" (v1–v4) e l'esponente di Lyapunov 
 | | `threshold_leak` | — | 0 | λ, perdita della soglia verso θ₀ (§3.3) |
 | | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
 | | `membrane_alpha` | — | 1,0 | `α_m` in (0, 1], 1 = senza memoria |
+| | `noise` | — | `"gauss"` | o `"poisson"`: tipo di rumore intrinseco (§3.6) |
+| | `noise_sigma` | — | 0 | σ_n, ampiezza del rumore; 0 = spento |
+| | `noise_rate` | — | 0 | probabilità per ciclo di un impulso (solo `"poisson"`) |
 | `apoptosis` | `cycles` | `cla` | 50 | 0 = disattivata |
 | | `net_level` | 1 | 1,0 | |
 | | `theta_level` | 0,02 | 0,02 | |
@@ -638,6 +693,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
@@ -661,6 +717,19 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   G. Montavon, G. B. Orr, K.-R. Müller (a cura di), Neural Networks: Tricks of the Trade,
   2ª ed., LNCS 7700, Springer, pp. 659–686. La ricetta che seguiamo: stati normalizzati,
   regressione ridge, test su un tratto di tempo successivo a quello di allenamento.
+
+**Rumore e regime riverberante (§3.6, §7.4)**
+- J. Wilting, V. Priesemann (2018), *Inferring collective dynamical states from widely
+  unobserved systems*, Nature Communications 9: 2325. Lo stimatore MR.
+- J. Wilting, V. Priesemann (2019), *Between perfectly critical and fully irregular: a
+  reverberating model captures and predicts cortical spike propagation*, Cerebral Cortex
+  29(6): 2759–2770. Il regime riverberante.
+- J. Zierenberg, J. Wilting, V. Priesemann (2018), *Homeostatic plasticity and external input
+  shape neural network dynamics*, Physical Review X 8: 031018. L'ingresso esterno decide il
+  regime.
+- C. Wellons (2018), *Prospecting for hash functions*, nullprogram.com. L'hash `lowbias32`.
+
+(Scritti a memoria come gli altri; volumi e pagine da verificare.)
 
 **Misure**
 - H. Jaeger (2002), *Short term memory in echo state networks*, GMD Report 152.

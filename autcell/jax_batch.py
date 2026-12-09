@@ -35,6 +35,7 @@ try:
 except ImportError:  # pragma: no cover - dipende dall'ambiente
     jax = None
 
+from . import noise as _noise
 from .batch_common import BatchSetup, check_compatible  # noqa: F401  (check_compatible: API)
 from .state import State
 
@@ -43,8 +44,10 @@ def available() -> bool:
     return jax is not None
 
 
-def _cycle_fn(S: dict, hebb_every: int, G, delay):
-    """Un ciclo di tutto il batch: (stato, P, t, corrente esterna o None) -> (stato, y)."""
+def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None):
+    """Un ciclo di tutto il batch: (stato, P, t, corrente esterna o None) -> (stato, y).
+
+    ``noise``: None oppure (tipo, σ B×1, probabilità B×1, seme B×1) del rumore intrinseco (§3.6)."""
     K, L, N = S["K"], S["L"], S["N"]
     f32 = jnp.float32
     phase = jnp.asarray(S["level_phase"], f32)[None, :, None] if S["freq"] else None
@@ -69,6 +72,10 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay):
             uu = p * jnp.cos(two_pi * p * c + phase)
         # 2. membrana e attivazione
         V = (w * uu).sum(axis=1) * gain
+        if noise is not None:
+            kind, n_sigma, n_rate, n_seed = noise
+            z = _noise.sample(jnp, n_seed, t, N, kind, n_sigma, n_rate)
+            ext = z if ext is None else ext + z
         if ext is not None:
             V = V + ext
         V = (1.0 - alpha) * v + alpha * V
@@ -133,7 +140,8 @@ class BatchSimulation:
         self._st = tuple(jnp.asarray(a) for a in su.arrays)
         self._P = tuple(jnp.asarray(p) for p in su.params)
         every = su.hebb.every if su.hebb.enabled else 0
-        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)))
+        nz = None if su.noise_kind is None else (su.noise_kind, *(jnp.asarray(a) for a in su.noise))
+        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz)
         # sulla GPU lo stato vecchio si riusa in posto (donazione); sulla CPU JAX lo ignora con un avviso
         self._donate = (0,) if jax.default_backend() != "cpu" else ()
         self._fns = {}
