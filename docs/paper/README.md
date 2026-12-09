@@ -1,8 +1,8 @@
 # Bozza di articolo
 
-[`autcell-paper.md`](autcell-paper.md): il lavoro fatto finora (esperimenti 1–35) in forma
+[`autcell-paper.md`](autcell-paper.md): il lavoro fatto finora (esperimenti 1–36) in forma
 di articolo. È una bozza: autori da completare, bibliografia da verificare (volumi e pagine),
-esperimento 36 in corso e non incluso. [`autcell-paper.pdf`](autcell-paper.pdf) è la stessa
+esperimento 37 (GA sulle due popolazioni) in corso e non incluso. [`autcell-paper.pdf`](autcell-paper.pdf) è la stessa
 bozza impaginata.
 
 Rigenerare (pandoc e Chromium di Playwright):

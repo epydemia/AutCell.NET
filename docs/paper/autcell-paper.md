@@ -1,6 +1,6 @@
 ---
 title: "Due popolazioni con costanti di tempo diverse superano il conflitto fra memoria breve e memoria lunga in un automa cellulare 3D di neuroni"
-subtitle: "Trentacinque esperimenti con AutCell, dalla ricerca di un EEG al reservoir a due moduli"
+subtitle: "Trentasei esperimenti con AutCell, dalla ricerca di un EEG al reservoir a due moduli"
 author: "[autori da completare]"
 date: "Bozza del 9 dicembre 2026"
 lang: it
@@ -10,8 +10,10 @@ lang: it
 > (`docs/esperimenti/`), dal diario (`docs/DIARIO.md`) e dalla specifica del modello
 > (`docs/model.md`). Ogni numero rimanda all'esperimento che lo ha prodotto. I riferimenti
 > bibliografici sono stati scritti a memoria: autori, titoli e riviste sono affidabili,
-> volumi e pagine vanno verificati prima di una sottomissione. L'esperimento 36 (un
+> volumi e pagine vanno verificati prima di una sottomissione. L'esperimento 37 (un
 > algoritmo genetico sulle due popolazioni) è in corso e non è incluso nei risultati.
+> I punteggi delle §4.6–4.8 usano la prima misura del ritmo (v1); l'esperimento 36 (§4.9)
+> mostra che era aggirabile e ridà i punteggi con la misura corretta (v2).
 
 ## Sommario
 
@@ -19,7 +21,7 @@ AutCell è un automa cellulare tridimensionale di neuroni a frequenza di scarica
 QuickBASIC fra il 1990 e il 2002 e riscritto da zero in Python nel dicembre 2026. Ogni
 neurone riceve dai 26 vicini su un toro 3D, ha una soglia adattiva, una membrana che
 integra nel tempo, può morire per apoptosi e modifica le sue sinapsi con una regola di
-Hebb. Riportiamo 35 esperimenti condotti su un Raspberry Pi 4 in otto giorni.
+Hebb. Riportiamo 36 esperimenti condotti su un Raspberry Pi 4 e un Mac M1 in otto giorni.
 
 L'obiettivo iniziale era una rete la cui attività globale somigliasse a un EEG a riposo.
 Sei giri di algoritmo genetico (GA) sullo spettro hanno prodotto cinque "imbrogli"
@@ -35,12 +37,20 @@ fra memoria breve e memoria lunga** nelle reti omogenee. Lo hanno spostato tre i
 strutturali: costanti di membrana eterogenee, ritardi di conduzione diversi per ogni
 sinapsi e poche connessioni lontane con ritardo. Il passo decisivo però è stato mettere
 nello stesso cubo **due popolazioni**, una "veloce" e una "lenta", ottimizzate
-separatamente. A 32³ neuroni la rete a due moduli raggiunge un punteggio di **0,894** (4
-semi, fra 0,890 e 0,900), contro 0,816 della migliore rete a una popolazione e 0,789 della
-precedente rete di riferimento. Gli esperimenti di controllo mostrano che il guadagno non
+separatamente. A 32³ neuroni la rete a due moduli raggiunge un punteggio di **0,730** (4
+semi, fra 0,725 e 0,736), contro 0,652 della migliore rete a una popolazione e 0,623 della
+precedente rete di riferimento (0,894, 0,816 e 0,789 con la prima misura del ritmo). Gli esperimenti di controllo mostrano che il guadagno non
 viene dal dialogo fra i moduli: isolarli costa 0,010, quanto tagliare a caso lo stesso
 numero di sinapsi, e la forma dei moduli conta poco. Viene da **due magazzini di memoria
 affiancati, letti insieme** da un unico decodificatore lineare.
+
+Un sesto imbroglio, questa volta su un compito, riguarda la continuazione del ritmo: nel
+silenzio le reti si fermano lentamente, e il lettore, che normalizza ogni neurone, ricava
+da variazioni di 10⁻⁵ il tempo trascorso dall'ultimo battito, e da quello la fase di
+qualunque periodo, anche di periodi mai presentati. Con un rumore di lettura e un controllo
+su periodi finti il ritmo nel silenzio scende a 0 in tutte le reti: **nessuna sa continuare
+un ritmo da sola**. L'ordine fra le reti non cambia, perché il vantaggio delle due
+popolazioni sta nella memoria breve.
 
 Nessuna delle reti capaci di calcolare bene produce da sola un'attività globale simile a un
 EEG. Quando l'EEG compare, è copiato da un ingresso comune o è un'oscillazione regolare.
@@ -86,10 +96,13 @@ l'informazione è **presente e leggibile linearmente**, non che la rete la usi.
    sinapsi, connessioni lontane con ritardo (§4.4–4.7).
 3. La prova causale che la memoria lunga sta in **due magazzini ridondanti**, la soglia
    adattiva e i pesi di Hebb (§4.5).
-4. Una rete a **due popolazioni** che supera il conflitto (0,894 a 32³), con esperimenti di
+4. Una rete a **due popolazioni** che supera il conflitto (0,730 a 32³ con la misura
+   corretta del ritmo, +0,08 sulla migliore rete a una popolazione), con esperimenti di
    controllo che ne identificano il meccanismo: due magazzini affiancati letti insieme, non
    il loro dialogo (§4.8).
-5. Un insieme di lezioni di metodo per la ricerca di parametri in modelli dinamici con
+5. Un caso di compito aggirato dal lettore (un orologio al posto di un ritmo) e una misura
+   corretta, calibrata su segnali sintetici (§4.9).
+6. Un insieme di lezioni di metodo per la ricerca di parametri in modelli dinamici con
    ottimizzatori evolutivi (§5.4).
 
 ## 2. Il modello
@@ -183,7 +196,7 @@ Dall'esperimento 29 ogni rete e ogni seme hanno quattro run.
 | base | 31.000 (1.000 scartati) | ingresso uniforme in [−1, 1]: memory capacity MC300 (ritardi 1–300), capacità non lineare di grado 2 C2 (231 bersagli; Dambre et al. 2012), NARMA-10 |
 | accumulo | 20.000 | clic a destra e a sinistra; r² della differenza sugli ultimi 400 cicli |
 | memoria di lavoro | 40.000 | 4 simboli, uno ogni 300–700 cicli, con distrattori; accuratezza a 200–700 cicli dal simbolo |
-| ritmo | 13.200 | blocchi di 5 battiti di periodo 60 e 3 periodi di silenzio; aggancio di fase nel silenzio |
+| ritmo | 13.200 | blocchi di 5 battiti di periodo 60 e 3 periodi di silenzio; aggancio di fase nel silenzio (v1; v2 dall'esperimento 36, §4.9) |
 
 Punteggi:
 
@@ -192,7 +205,8 @@ Punteggi:
 - punteggio del seme = **(S v2 + L)/2**, fra 0 e 1.
 
 Fino all'esperimento 28 il punteggio breve era S v1: MC fino a 50, saturata a 25. Saturava
-con i ritardi ed è stato sostituito (§4.6).
+con i ritardi ed è stato sostituito (§4.6). Fino all'esperimento 35 il ritmo è misurato
+con la v1, poi aggirabile (§4.9): i punteggi delle §4.6–4.8 vanno letti con questa avvertenza.
 
 ### 3.3 Misure di controllo
 
@@ -339,7 +353,7 @@ famiglie:
 
 - **lunga**: α 0,04–0,49, η 0,58, J 4, M 5; L 0,94, S v2 0,68;
 - **breve**: la rete delle prestazioni con J 4, M 2; S v2 0,91, C2 182, ma ritmo nel silenzio
-  0,46;
+  (v1) 0,46;
 - **equilibrata**: J 3, M 5.
 
 Nessuna rete ha S v2 e L sopra 0,8 insieme (correlazione −0,33 fra le reti buone). Sui semi
@@ -394,8 +408,9 @@ neuroni, solo sul modulo veloce, solo su quello lento.
 Isolare i moduli costa 0,010, non più che tagliare a caso lo stesso numero di sinapsi. Ogni
 modulo ha la sua specialità: il veloce la memoria breve, il lento la lunga. Letti insieme
 superano di 0,04–0,05 ciascuno dei due. Il confine trasmette qualcosa: isolato, il modulo
-veloce perde il ritmo (0,71 → 0,45) e quello lento un po' di memoria breve (0,75 → 0,66). Nel
-lettore unico però questi scambi pesano poco.
+veloce perde il ritmo v1 (0,71 → 0,45) e quello lento un po' di memoria breve (0,75 → 0,66).
+Nel lettore unico però questi scambi pesano poco. Alla luce della §4.9 il "ritmo" che il
+modulo lento passava a quello veloce era un orologio più lento a fermarsi, non un ritmo.
 
 ![Esperimento 34: punteggi per variante e per lettore (punti = semi).](../esperimenti/2026-12-08-moduli-isolati/isolamento_sintesi.png)
 
@@ -406,6 +421,55 @@ e una di 64 cubi 8³ (0,883). La quota di coppie di vicini fra veloce e lenta sa
 più contatto non aiuta.**
 
 In tutti gli esperimenti 31–35: nessuna deriva, nessun neurone letto fermo o morto, EEG 0.
+
+### 4.9 Il ritmo era un orologio (esp. 36)
+
+Guardando la baseline 5 in un visualizzatore, senza ingresso l'attività sembra fermarsi. A
+32³ la rete non muore ma **si congela**: l'attività media resta 0,29, la variazione da un
+ciclo all'altro va a zero in ~50 cicli dopo la fine dell'ingresso. Eppure il suo ritmo nel
+silenzio valeva 0,98.
+
+Il lettore del compito ritmo stima seno e coseno della fase con una regressione ridge che
+**normalizza ogni neurone a varianza 1**: una variazione di 10⁻⁵ pesa quanto una di 0,1. Nel
+silenzio la fase è una funzione del tempo trascorso dall'ultimo battito, e il modo in cui la
+rete si ferma è una clessidra che quel tempo lo segna. Due prove sulla baseline 5:
+
+- **periodi finti**: lo stesso lettore stima la fase di ritmi mai presentati (periodo 83: R
+  1,00; 137: 0,97; 47: 0,87). Un oscillatore a 60 cicli darebbe circa 0;
+- **rumore di lettura**: con 0,0001 sugli stati il ritmo nel silenzio scende a 0,57, con
+  0,001 a 0,19; con i battiti presenti resta 0,98.
+
+La **v2** aggiunge un rumore di lettura σ = 0,003 e sottrae il migliore aggancio su due
+periodi finti (1,37·P e 0,73·P): R_off v2 = max(0, R_off − R_finto). Servono entrambe le
+correzioni: un orologio grande supera il rumore, uno piccolo segue anche i periodi finti.
+Calibrazione su segnali sintetici (200 neuroni):
+
+| segnale | v1 | v2 |
+|---|---|---|
+| oscillatore, ampiezza 0,01–0,05 | 1,00 | 0,91 |
+| oscillatore smorzato (τ 100 cicli) | 1,00 | 0,88 |
+| orologio a "cellule del tempo", ampiezza 0,05 | 1,00 | 0 |
+| orologio a "cellule del tempo", ampiezza 0,001 | 1,00 | 0 |
+| rumore | 0,03 | 0 |
+
+Sulle reti di riferimento a 32³ (backend MLX su GPU, 20 run in 7 minuti) il ritmo nel
+silenzio con la v2 vale al massimo 0,08 in media e 0,19 sul seme migliore. Con i battiti
+presenti il lettore funziona (R_on v2 0,95–0,97). Rifacendo solo il compito ritmo con lo
+stesso codice e gli stessi semi delle prove 30–33:
+
+| rete (32³) | semi | S v2 | L v1 → v2 | (S v2 + L)/2 v1 → **v2** | seme peggiore v2 |
+|---|---|---|---|---|---|
+| baseline 4 (α 0,1–1, J 2) | 2 | 0,67 | 0,90 → 0,57 | 0,789 → **0,623** | 0,610 |
+| lenta pura | 4 | 0,69 | 0,95 → 0,62 | 0,816 → **0,652** | 0,648 |
+| **moduli 50/50 (baseline 5)** | **4** | 0,86 | 0,93 → 0,61 | 0,894 → **0,730** | **0,725** |
+
+La v1 rifatta con MLX coincide con quella Numba seme per seme al centesimo. **L'ordine fra
+le reti non cambia** e il vantaggio delle due popolazioni resta (+0,08 e +0,11), perché sta
+nella memoria breve. Cambia la lettura: nessuna rete continua un ritmo, e senza ingresso le
+reti α 0,1–1 continuano a muoversi (Δ ~10⁻³ per ciclo) mentre le due popolazioni vanno a un
+punto fisso (Δ 10⁻⁶–10⁻⁸). Queste reti **non hanno attività spontanea propria**.
+
+![Esperimento 36: ritmo nel silenzio con la misura v1 e la v2 per le reti di riferimento.](../esperimenti/2026-12-09-ritmo-orologio/ritmo_v1_v2.png)
 
 ## 5. Discussione
 
@@ -440,20 +504,25 @@ sincrono (un talamo comune) o come oscillazione regolare (ritardi con intorno de
 connessioni lontane). Le reti migliori, comprese le due popolazioni, hanno EEG 0. La nostra
 interpretazione: finché ogni neurone ricorda per conto suo, la media resta piatta. Un EEG
 vero richiede popolazioni coordinate su grandi distanze, e probabilmente compiti che
-richiedano quella coordinazione.
+richiedano quella coordinazione. L'esperimento 36 aggiunge un tassello: senza ingresso le
+reti migliori si fermano su un punto fisso. Un EEG a riposo presuppone un'attività
+spontanea che il modello, oggi, non ha.
 
 ### 5.4 Lezioni di metodo
 
 1. **Guardare le tracce prima di annunciare un vincitore.** Cinque imbrogli in sei giri di
-   GA sullo spettro.
-2. Calibrare ogni fitness su segnali sintetici con risposta nota.
-3. Verificare sempre su più semi: un vincitore su 2 semi è stato rumore più volte
+   GA sullo spettro, e un sesto su un compito (§4.9), scoperto guardando la rete.
+2. **Diffidare dei lettori che normalizzano.** Una regressione su neuroni standardizzati
+   legge segnali di 10⁻⁵ che nessun sistema reale saprebbe usare: serve un rumore di
+   lettura, e un controllo su bersagli che nell'ingresso non ci sono.
+3. Calibrare ogni fitness su segnali sintetici con risposta nota.
+4. Verificare sempre su più semi: un vincitore su 2 semi è stato rumore più volte
    (esperimenti 21, 27).
-4. Scartare il transitorio, che a 32³ dura ~4.000 cicli.
-5. Una fitness a prodotto o a minimo, che vale quasi sempre 0, non dà direzione al GA.
-6. Prima di un GA, una mappa regolare: senza fitness da aggirare mostra com'è fatto lo spazio.
-7. Un controllo che toglie un solo meccanismo non esclude un meccanismo ridondante.
-8. Confermare un GA con una rete per famiglia, non con le prime N, e guardare il seme
+5. Scartare il transitorio, che a 32³ dura ~4.000 cicli.
+6. Una fitness a prodotto o a minimo, che vale quasi sempre 0, non dà direzione al GA.
+7. Prima di un GA, una mappa regolare: senza fitness da aggirare mostra com'è fatto lo spazio.
+8. Un controllo che toglie un solo meccanismo non esclude un meccanismo ridondante.
+9. Confermare un GA con una rete per famiglia, non con le prime N, e guardare il seme
    peggiore di ciascuna, perché lì si vedono le oscillazioni.
 
 ## 6. Limiti
@@ -468,7 +537,11 @@ richiedano quella coordinazione.
   l'obiettivo era lo spettro. Non sono mai stati provati sui compiti. La facilitazione non è
   compatibile con le connessioni lontane.
 - **Popolazioni non co-evolute.** Le due popolazioni della baseline 5 sono state ottimizzate
-  ciascuna da sola. Un GA che le evolve insieme è in corso (esperimento 36).
+  ciascuna da sola. Un GA che le evolve insieme è in corso (esperimento 37).
+- **Ritmo.** Con la misura v2 nessuna rete continua un ritmo nel silenzio. Il rumore di
+  lettura (0,003) è una scelta: il modello non ha rumore interno, e un rumore *nella* rete
+  cambierebbe anche la dinamica. I punteggi delle §4.6–4.8 usano la v1; solo le reti di
+  riferimento sono state rivalutate con la v2.
 - **Ordine delle sequenze.** Le posizioni centrali di una sequenza restano vicine al caso
   (~0,4) in tutte le reti provate.
 - **Metrica EEG.** Il punteggio EEG è una misura nostra, calibrata su segnali sintetici e non
@@ -479,10 +552,13 @@ richiedano quella coordinazione.
 
 ## 7. Lavori in corso e futuri
 
-- **Esperimento 36 (in corso):** un GA a 16³ sui geni delle due popolazioni (6 per ciascuna),
-  sui ritardi e sulla quota di neuroni veloci. La generazione 0 suggerisce già che la
+- **Esperimento 37 (in corso):** un GA a 16³ sui geni delle due popolazioni (6 per ciascuna),
+  sui ritardi e sulla quota di neuroni veloci.  Va rifatto o rivalutato con il ritmo v2. La generazione 0 suggerisce già che la
   popolazione veloce renda di più con tutte e 5 le connessioni lontane invece di 2 (0,884
   contro 0,840 su 2 semi; da confermare).
+- **Un ritmo vero:** ora che la misura non si aggira, continuare un ritmo è un obiettivo
+  che nessuna rete raggiunge. Candidati: un ritmo proprio della rete (ritardi con
+  inibizione), attività spontanea (rumore interno, talamo), plasticità che impari il periodo.
 - **Apprendimento interno:** una regola a tre fattori (Hebb modulato da un segnale globale di
   ricompensa), perché la rete usi ciò che ricorda senza un lettore esterno.
 - Le altre due leggi di plasticità dell'originale, provate sui compiti.
@@ -558,17 +634,19 @@ rigenerarli. Gli stati di riferimento sono fissati con i tag git `baseline-2026-
 | 33 | 8 dic | conferma su semi nuovi | 0,894 su 4 semi; baseline 5 |
 | 34 | 8–9 dic | moduli isolati, lettura per modulo | il confine conta poco; due magazzini letti insieme |
 | 35 | 9 dic | moduli più piccoli e numerosi | la forma conta poco |
+| 36 | 9 dic | il ritmo nel silenzio è vero? | no, è un orologio; ritmo v2; baseline 5 a 0,730 |
 
 ## Appendice B. Le reti di riferimento
 
-| baseline | data | rete | 16³ | 32³ | cosa aggiunge |
-|---|---|---|---|---|---|
-| 1 | 3 dic | modello originale | — | — | reti vive e debolmente caotiche, nessun processo lento |
-| 2 | 5 dic | prestazioni (guadagno 3,88, α 1) | 0,593 | — | calcolo al bordo del caos |
-| 3 | 6 dic | α 0,1–1 | 0,671 | 0,703 | memoria lunga |
-| 4 | 7 dic | α 0,1–1 con J 2 | 0,748 | 0,789 | memoria breve e lunga insieme sopra 0,8 (S v1) |
-| 5 | 8 dic | moduli 50/50 | 0,856 | **0,894** | due popolazioni, S v2 0,86 e L 0,93 |
+| baseline | data | rete | 16³ | 32³ | 32³, ritmo v2 | cosa aggiunge |
+|---|---|---|---|---|---|---|
+| 1 | 3 dic | modello originale | — | — | — | reti vive e debolmente caotiche, nessun processo lento |
+| 2 | 5 dic | prestazioni (guadagno 3,88, α 1) | 0,593 | — | — | calcolo al bordo del caos |
+| 3 | 6 dic | α 0,1–1 | 0,671 | 0,703 | — | memoria lunga |
+| 4 | 7 dic | α 0,1–1 con J 2 | 0,748 | 0,789 | 0,623 | memoria breve e lunga insieme sopra 0,8 (S v1) |
+| 5 | 8 dic | moduli 50/50 | 0,856 | 0,894 | **0,730** | due popolazioni, S v2 0,86 e L 0,93 |
 
 Punteggi (S v2 + L)/2 sulla batteria degli esperimenti 29 in poi, medie sui semi. Le baseline
 2 e 3 sono rivalutate con questa batteria nell'esperimento 29: la baseline 2 con η 0,5, e la
 baseline 3 a 32³ su una versione successiva. La baseline 1 non è misurata su questa batteria.
+L'ultima colonna rifà il solo compito ritmo con la misura v2 (esperimento 36).
