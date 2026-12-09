@@ -140,8 +140,8 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
         tail = ()
         dtf = None
         if tf is not None:
-            tf_rate, tf_decay, tf_ity, cubic = tf
-            x = p * (y - ybar)[:, None, :]
+            tf_rate, tf_decay, tf_ity, cubic, use_z = tf
+            x = p * (z[:, None, :] if use_z else (y - ybar)[:, None, :])
             if cubic:
                 x = x * x * x
             elig_n = tf_decay * elig + x
@@ -215,7 +215,7 @@ class BatchSimulation:
         nm = None if su.normalize is None else (su.normalize[0], *(jnp.asarray(a) for a in su.normalize[1:]))
         tc = su.three_factor
         tfa = None if tc is None else (float(tc.rate), float(1.0 - 1.0 / tc.tau_e), float(1.0 / tc.tau_y),
-                                       tc.trace == "cubic")
+                                       tc.trace == "cubic", tc.trace == "noise")
         tmp = su.configs[0].plasticity.temporal
         self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm, tfa,
                                 float(tmp.rate) if tmp.enabled else None,
