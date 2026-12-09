@@ -295,9 +295,67 @@ Che cosa dicono:
   ~117). Una batteria della baseline 5 (~104.000 cicli per seme) durerebbe ~16 secondi per
   seme su una GPU, contro ~8 minuti su MLX a una rete.
 
-Da misurare ancora su Kaggle: più processi con B 1 sulla stessa GPU (se l'efficienza
-torna, il problema è il batch e non la GPU), chunk 256, i lati 16³ e 64³, e i test
-(`tests/test_batch.py`) sulla GPU. Dal 9 dicembre il backend JAX ha anche le funzioni
+**Seconda serie su Kaggle** (9 dicembre, due T4, notebook `colab_jax.ipynb` da master
+`9ebc51e`, JAX 0.11.1), 32³:
+
+*Baseline nuove*, un processo, `BATCH_T=3200`, ms/ciclo del batch (reti·cicli/s):
+
+| B | baseline 4, chunk 64 | baseline 4, chunk 256 | baseline 5, chunk 64 | baseline 5, chunk 256 |
+|---|---|---|---|---|
+| 1 | **0,197** (5.080) | 0,365 (2.740) | **0,240** (4.170) | 0,392 (2.550) |
+| 2 | 0,451 (4.440) | 0,650 (3.080) | 0,586 (3.410) | 0,804 (2.490) |
+| 4 | 1,03 (3.870) | 1,23 (3.260) | 1,23 (3.250) | 1,44 (2.780) |
+
+*Più processi*, B 1, chunk 64, `BATCH_T=6400`: 4 processi con la ricetta di sempre sulla
+stessa GPU fanno 0,42–0,46 ms/ciclo ciascuno, **~9.170 reti·cicli/s in tutto**; la baseline 5
+con un processo per GPU 0,235 ms su ciascuna, **~8.540 con le due T4**.
+
+Che cosa dicono:
+
+- **A 32³ il batch non usa la capacità libera della GPU.** Quattro processi con B 1 sulla
+  stessa T4 fanno ×1,38 rispetto a un processo solo (9.170 contro 6.650) e ×1,9 rispetto a un
+  processo con B 4 (4.800). Con le baseline nuove il batch peggiora ancora: baseline 5 da
+  0,240 ms per rete (B 1) a 0,29 (B 2) e 0,31 (B 4). Ma dipende dal lato: vedi sotto.
+- **Chunk 256 è peggio di 64** (baseline 4: 0,365 contro 0,197 ms): blocchi più lunghi non
+  tolgono altro costo fisso e rallentano lo `scan`, probabilmente per le letture registrate
+  (B × chunk × 500) o per il compilatore. Resta chunk 64.
+- **Le baseline nuove costano poco di più**: baseline 4 ×1,3 e baseline 5 ×1,6 rispetto alla
+  ricetta di sempre (31 sinapsi invece di 26 con le connessioni lontane, buffer dei ritardi
+  più lungo con i ritardi eterogenei, mappe per neurone).
+- **Baseline 5 su Nvidia**: 4.200–4.300 reti·cicli/s per T4, ~8.540 con due: ×6 sul miglior
+  batch MLX dell'M1 per la stessa rete (~710) per GPU, ×12 con due, ×20 su MLX a una rete
+  (4,6 ms/ciclo). Una batteria completa di un seme (~104.000 cicli) dura ~24 secondi.
+- **A 32³ su Nvidia**: B 1, chunk 64, **più processi per GPU** (con 4 si guadagna ×1,38;
+  8 da provare) e un gruppo di processi per ogni GPU (`CUDA_VISIBLE_DEVICES`,
+  `XLA_PYTHON_CLIENT_PREALLOCATE=false` per dividere la memoria).
+
+*Per lato*, ricetta di sempre, un processo, `BATCH_T=640` (reti·cicli/s, chunk 1 → 64):
+
+| B | 16³ | 32³ | 64³ |
+|---|---|---|---|
+| 1 | 425 → 11.590 (0,086 ms) | 409 → 5.960 (0,168 ms) | 239 → 550 (1,82 ms) |
+| 4 | 1.560 → 32.020 | 1.250 → 4.730 | 444 → 634 |
+| 8 | | | 521 → 641 |
+| 16 | 6.140 → 47.510 | 3.190 → 6.340 | |
+| 64 | 18.930 → 63.540 | 5.070 → 6.620 | |
+| 256 | 39.480 → **68.830** | | |
+
+- **A 16³ il batch funziona benissimo**: da 11.590 (B 1) a 68.830 reti·cicli/s (B 256), ×5,9.
+  Una rete 16³ da sola lascia la GPU quasi vuota. Rispetto all'M1 è ×6 sul miglior batch MLX
+  (~11.200) e ×7,6 su 8 processi Numba (~9.100): un GA a 16³ con 256 individui per batch
+  valuta ~69.000 cicli·rete al secondo su una T4.
+- **A 32³ il batch è quasi piatto**: 5.960 con B 1, 4.730 con B 4, 6.620 con B 64 (+11%).
+  Una rete 32³ riempie già gran parte della GPU, e i B piccoli pagano qualcosa in più nella
+  lettura indicizzata dei presinaptici. Il guadagno dei 4 processi (×1,38) viene piuttosto dal
+  sovrapporre il lavoro della CPU (Python, copia delle letture a ogni blocco) al calcolo di
+  un altro processo: con un processo solo la GPU resta ferma in quei momenti.
+- **A 64³**: 1,82 ms/ciclo con B 1, ×3,7 su MLX dell'M1 (6,77) e ×4,7 su Numba 4 thread
+  (8,48); il batch dà solo +17% (B 8). Circa 50 GB/s di traffico stimato, un sesto della banda
+  della T4: il limite sembra la lettura indicizzata (accessi sparsi), non la banda.
+- **Quindi, su Nvidia**: a 16³ un batch grande (B 64–256); a 32³ B 1 (o B 64) con più processi
+  per GPU; a 64³ una rete per processo.
+
+Ancora da misurare: i test sulla GPU e 8 processi per GPU a 32³. Dal 9 dicembre il backend JAX ha anche le funzioni
 dell'esperimento 36 (ritardi eterogenei nel batch, guadagno/η/α per neurone,
 `from_simulations`): le baseline 4 e 5 girano su Nvidia. `batch.py` le misura con
 `BATCH_RETE=baseline4|baseline5` (e `BATCH_CHUNKS=64,256`); il notebook
@@ -327,8 +385,11 @@ REPO=$PWD/../../.. python batch.py jax 16 1 4 16 64 256
 - Usare `BatchSimulation` nei GA e nelle batterie (una generazione, o i semi di una rete,
   in un solo processo), affiancata da processi Numba: le misure sul Mac lo confermano
   (×1,75–1,9, vedi sopra).
-- Backend JAX: capire perché il batch peggiora il tempo per rete sulla T4 (provare `vmap` di
-  una funzione a una rete, o lo stato con B come ultimo asse).
+- Backend JAX: a 32³ il batch con B piccolo peggiora il tempo per rete, mentre più processi
+  B 1 sulla stessa GPU guadagnano ×1,38; a 64³ si usa un sesto della banda. Provare la
+  lettura dei presinaptici senza `take` (spostamenti della griglia, come NumPy, per le
+  sinapsi locali), `vmap` di una funzione a una rete, e una copia delle letture
+  asincrona per non fermare la GPU fra un blocco e l'altro.
 - Pesi in float16: il modello è limitato dalla banda e i pesi sono la parte più grande
   dello stato; da verificare che la memoria nei pesi di Hebb non ne soffra.
 - Kandel e retrodiffusione nel kernel Numba.

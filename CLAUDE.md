@@ -21,6 +21,8 @@ storico: **non modificarlo**.
 - Esperimenti (sintesi di tutti, in ordine cronologico, e indice): `docs/esperimenti/README.md`
 - Membrana con memoria (motivazione biologica): `docs/membrana.md`
 - Backend e prestazioni: `docs/prestazioni.md`
+- Letteratura collegata a ogni esperimento: `docs/letteratura.md`; proposte che ne derivano
+  in `docs/proposte/2026-12-09-oltre.md`
 - Proposte di modifiche non ancora fatte: `docs/proposte/` (quando una proposta entra
   nel modello, spostane la descrizione in `docs/model.md` e segnala lo stato nella proposta)
 
@@ -102,7 +104,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
   **JAX su Kaggle** (9 dicembre, 2 GPU T4): a 32³ B 1 chunk 64 **0,150 ms/ciclo**
   (6.650 cicli/s per GPU, ~13.200 con due: ×10 sull'M1, ×110 sul Pi); il batch non aiuta (B 4: 0,208
-  ms per rete); chunk 1 costa 2,76 ms. Su Nvidia: una rete per GPU, chunk 64. Tabella in `docs/prestazioni.md`.
+  ms per rete); chunk 1 costa 2,76 ms. Seconda serie: **4 processi B 1 sulla stessa T4 ~9.170**
+  (×1,38); chunk 256 peggio di 64; **a 16³ il batch rende moltissimo** (B 256: ~68.800
+  reti·cicli/s, ×6 sull'M1), a 32³ è quasi piatto, a 64³ 1,82 ms/ciclo (×3,7 sull'M1); baseline 4 0,197 ms, baseline 5
+  0,240 ms (~8.540 reti·cicli/s con due T4, ×12 sull'M1). Su Nvidia: 16³ batch grande; 32³ B 1 e più
+  processi per GPU; 64³ una rete per processo. Tabelle in `docs/prestazioni.md`.
   `autcell/jax_batch.py` (in master, PR #27, 7 dicembre): la stessa `BatchSimulation`
   con JAX per le GPU Nvidia (`lax.scan` per blocco di cicli, stato sempre sulla GPU);
   stessi test, parametrizzati su mlx e jax; le parti comuni (compatibilità, parametri,
@@ -223,8 +229,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **Moduli piccoli** (esp. 35, `2026-12-09-moduli-piccoli/`): a parità di quota la forma conta poco (4 lastre
   0,889, scacchiere di 8 e 64 cubi 0,883, contro 0,893 delle 2 lastre). Memoria del Pi: a 32³ al massimo 2 processi
   (con 3 il kernel ne ha ucciso uno).
-- **Il ritmo è un orologio** (esp. 36, `docs/esperimenti/2026-12-09-ritmo-orologio/`, branch
-  `claude/ritmo-orologio`): il "ritmo nel silenzio" (compito ritmo P 60) era un **imbroglio**.
+- **Il ritmo è un orologio** (esp. 36, `docs/esperimenti/2026-12-09-ritmo-orologio/`, in master): il "ritmo nel silenzio" (compito ritmo P 60) era un **imbroglio**.
   Nel silenzio la fase dipende solo dal tempo trascorso dall'ultimo battito, e il lettore (che
   normalizza ogni neurone) lo ricava da variazioni di 10⁻⁵ mentre la rete si ferma. Nuovo
   **`long_tasks.score_rhythm_v2`** (rumore di lettura 0,003 − periodo finto 1,37·P o 0,73·P):
@@ -252,7 +257,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `[popolazioni]` in config è rimandata. Prove 34–35 fatte (9 dicembre): il confine fra i moduli e la loro forma contano
   poco. Poi un GA sui due insiemi di geni più la quota; fibre fra i moduli solo con compiti di coordinazione. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
-- **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
+- **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (dal 9 dicembre con la fase B2,
+  "come andare oltre"; più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di
   fluttuazioni lente correlate, perché con un talamo esterno l'EEG copia l'ingresso.
