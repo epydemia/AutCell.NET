@@ -694,6 +694,40 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   partita la prova 34: i moduli isolati (si aiutano attraverso il confine?) e la lettura
   di un solo modulo (cosa porta ciascuno?).
 
+### 34. Moduli isolati e lettura per modulo
+- **Obiettivo**: capire da dove viene il guadagno della baseline 5.
+- **Perché**: i due moduli sono collegati. Il guadagno poteva venire dal loro dialogo
+  attraverso il confine, oppure solo dal lettore che legge tutti e due.
+- **Come**: moduli 50/50 a 32³, semi 0–1, in tre versioni: intatti, isolati (tutte le sinapsi
+  fra veloce e lenta azzerate) e taglio casuale (lo stesso numero di sinapsi azzerate dentro i
+  moduli). In ogni run, oltre al lettore solito, un lettore solo sulla lastra veloce e uno solo
+  sulla lenta. 24 run, 7 ore. Un processo è stato ucciso per memoria piena: rifatto il run
+  perso, poi 2 processi invece di 3.
+- **Risultato**:
+  - isolati 0,883 contro 0,893, e il taglio casuale 0,878: **il confine non vale più delle
+    altre sinapsi**;
+  - **ogni modulo ha il suo mestiere**: da solo il veloce ha S2 0,91 e L 0,77, il lento S2
+    0,75 e L 0,95; letti insieme 0,893;
+  - il confine passa qualcosa (il ritmo alla lastra veloce, memoria breve a quella lenta), ma
+    nel lettore unico pesa poco;
+  - nessuna oscillazione, EEG 0.
+- **Conseguenza**: la baseline 5 funziona come due magazzini affiancati letti insieme. Le fibre
+  fra i moduli hanno poco margine sui compiti di oggi.
+
+### 35. Moduli più piccoli e numerosi
+- **Obiettivo**: vedere se, a parità di quota e di geni, contano il numero e la forma dei moduli.
+- **Perché**: nella corteccia i moduli sono tanti e piccoli, la baseline 5 ne ha due. Più
+  moduli vogliono dire più contatto fra veloce e lenta: l'opposto della prova 34.
+- **Come**: metà dei neuroni veloci a 32³, semi 0–1, in 4 lastre, in una scacchiera di 8 cubi
+  16³ e in una di 64 cubi 8³. Il contatto passa dal 4% al 22% delle coppie di vicini. 24 run, 6
+  ore, partiti da soli alla fine della 34.
+- **Risultato**:
+  - 2 lastre 0,893, 4 lastre 0,889, 8 cubi 0,883, 64 cubi 0,883: **la forma conta poco**;
+  - la memoria breve è identica, la lunga cala appena con più contatto;
+  - nessuna oscillazione, EEG 0.
+- **Conseguenza**: la baseline 5 resta a 2 lastre. La disposizione è una manopola poco utile;
+  il prossimo passo è un GA sui geni delle due popolazioni e sulla quota.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

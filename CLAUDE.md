@@ -209,9 +209,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `2026-12-08-conferma-moduli/`): moduli 50/50 a 32³ **0,894 su 4 semi** (0,890–0,900), +0,074–0,083
   sulla lunga pura a ogni seme; i moduli 25 a 32³ fanno 0,857 e su un seme oscillano (periodo ~120).
   È la **baseline 5** (tag `baseline-2026-12-08`); la config toml non sa ancora esprimere due popolazioni.
+  **Moduli isolati** (esp. 34, `2026-12-08-moduli-isolati/`, lettori per modulo nello stesso run): isolare i moduli
+  costa 0,010 (0,883), meno del taglio casuale dello stesso numero di sinapsi (0,878). Da solo il modulo veloce
+  ha S2 0,91 e L 0,77, il lento S2 0,75 e L 0,95; il guadagno viene dal lettore che legge entrambi.
+  **Moduli piccoli** (esp. 35, `2026-12-09-moduli-piccoli/`): a parità di quota la forma conta poco (4 lastre
+  0,889, scacchiere di 8 e 64 cubi 0,883, contro 0,893 delle 2 lastre). Memoria del Pi: a 32³ al massimo 2 processi
+  (con 3 il kernel ne ha ucciso uno).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
-  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati (in corso); poi moduli, apoptosi, tre fattori, apprendimento motorio,
+  esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli; poi moduli, apoptosi, tre fattori, apprendimento motorio,
   ecologia, multiverso.
 - **Showcase**: idee per demo interattive in `docs/showcase/IDEE.md` (la prima: "batti un
   ritmo, la rete lo prosegue"); si costruiscono solo su richiesta.
@@ -226,8 +232,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - **Subito** (8 dicembre): prove 28–33 fatte (MC lunga, punteggio v2, GA con i ritardi e
   conferma, due popolazioni, moduli e scala, conferma dei moduli). Baseline 5 fissata: moduli 50/50
   a 32³ (0,894 su 4 semi), tag `baseline-2026-12-08`, con rimando allo script; la sezione
-  `[popolazioni]` in config è rimandata. Prova 34 (moduli isolati e lettura per modulo) in corso. Poi un GA sui due insiemi
-  di geni più quota e forma dei moduli, moduli più piccoli, fibre fra i moduli. La misura delle oscillazioni (quota della riga spettrale più forte) è in
+  `[popolazioni]` in config è rimandata. Prove 34–35 fatte (9 dicembre): il confine fra i moduli e la loro forma contano
+  poco. Poi un GA sui due insiemi di geni più la quota; fibre fra i moduli solo con compiti di coordinazione. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
 - **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
   segue).
