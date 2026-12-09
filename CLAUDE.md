@@ -21,6 +21,8 @@ storico: **non modificarlo**.
 - Esperimenti (sintesi di tutti, in ordine cronologico, e indice): `docs/esperimenti/README.md`
 - Membrana con memoria (motivazione biologica): `docs/membrana.md`
 - Backend e prestazioni: `docs/prestazioni.md`
+- Letteratura collegata a ogni esperimento: `docs/letteratura.md`; proposte che ne derivano
+  in `docs/proposte/2026-12-09-oltre.md`
 - Proposte di modifiche non ancora fatte: `docs/proposte/` (quando una proposta entra
   nel modello, spostane la descrizione in `docs/model.md` e segnala lo stato nella proposta)
 
@@ -227,8 +229,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **Moduli piccoli** (esp. 35, `2026-12-09-moduli-piccoli/`): a parità di quota la forma conta poco (4 lastre
   0,889, scacchiere di 8 e 64 cubi 0,883, contro 0,893 delle 2 lastre). Memoria del Pi: a 32³ al massimo 2 processi
   (con 3 il kernel ne ha ucciso uno).
-- **Il ritmo è un orologio** (esp. 36, `docs/esperimenti/2026-12-09-ritmo-orologio/`, branch
-  `claude/ritmo-orologio`): il "ritmo nel silenzio" (compito ritmo P 60) era un **imbroglio**.
+- **Il ritmo è un orologio** (esp. 36, `docs/esperimenti/2026-12-09-ritmo-orologio/`, in master): il "ritmo nel silenzio" (compito ritmo P 60) era un **imbroglio**.
   Nel silenzio la fase dipende solo dal tempo trascorso dall'ultimo battito, e il lettore (che
   normalizza ogni neurone) lo ricava da variazioni di 10⁻⁵ mentre la rete si ferma. Nuovo
   **`long_tasks.score_rhythm_v2`** (rumore di lettura 0,003 − periodo finto 1,37·P o 0,73·P):
