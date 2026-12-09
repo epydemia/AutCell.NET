@@ -60,6 +60,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 35 | 9 dic | [`2026-12-09-moduli-piccoli`](2026-12-09-moduli-piccoli/README.md) | Pi 4 | contano il numero e la forma dei moduli, a parità di quota? |
 | 36 | 9 dic | [`2026-12-09-ritmo-orologio`](2026-12-09-ritmo-orologio/README.md) | Mac (MLX) | come fa una rete ferma a tenere un ritmo? |
 | 37 | 9 dic | [`2026-12-09-ga-popolazioni`](2026-12-09-ga-popolazioni/README.md) | Kaggle (2 × T4, JAX) | evolvendo insieme i geni delle due popolazioni e la quota si batte la baseline 5? |
+| 38 | 9 dic | [`2026-12-09-rumore`](2026-12-09-rumore/README.md) | Pi 4 (Numba, 16³) | un rumore di fondo per neurone fa muovere la baseline 6 a riposo, e a che prezzo? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -671,6 +672,20 @@ quota intorno a 0,5; il vincitore ha anche una veloce più uniforme (α 0,67–0
 la settima rete oscillano sul seme 1 e sono scartate. È la baseline 6, provvisoria finché la
 conferma sui semi 2–5 non è fatta.
 
+### 38. Il rumore intrinseco ([`2026-12-09-rumore`](2026-12-09-rumore/README.md))
+
+**Perché**: la baseline 5 senza ingresso si congela; in letteratura un ingresso casuale di
+fondo porta la rete nel regime riverberante della corteccia a riposo (m ≈ 0,98–0,995). Primo
+passo M1 del modello completo: `neuron.noise_sigma` e la misura di m (stimatore MR).
+
+**Risultati**: baseline 6 a 16³ sul Pi, σ_n da 0 a 1, rumore acceso anche nei compiti. Senza
+rumore 0,766 (come a 32³). **Il rumore distrugge le capacità anche al livello più basso**: σ
+0,01 → 0,431, σ 0,1 → 0,192; la memoria lunga crolla per prima (L 0,59 → 0,27 → 0,03). Il
+guadagno ×0,85 o ×1,15 non cambia niente. A riposo senza rumore la rete è un punto fisso (la m
+≈ 1 misurata lì è la deriva lenta verso il punto fisso, non criticità); con il rumore m ≈ 0,32 a
+ogni σ: la rete è fortemente contrattiva, l'attività media non si muove (CV ≤ 0,5%), nessun
+EEG. Il rumore resta spento nelle baseline; serve un meccanismo interno che porti m vicino a 1.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -954,7 +969,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    ([proposta del 9 dicembre](../proposte/2026-12-09-modello-completo.md)): M1 rumore intrinseco
    e misura m, M2 popolazioni nel nucleo, M3 plasticità a breve termine, M4 normalizzazione, M5
    connessioni lontane per neurone, M6 tre fattori; ognuna spenta per default, poi un GA sui
-   geni nuovi.
+   geni nuovi. Prova 38 fatta (M1): il rumore additivo distrugge le capacità della baseline 6
+   anche a σ 0,01 e la lascia contrattiva (m 0,32); resta spento. Prova 39 (M2–M8 sulla
+   baseline 6) in corso.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

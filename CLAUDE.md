@@ -244,6 +244,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   con guadagno 4,77. **Baseline 6** (provvisoria, conferma `conferma10.py` sui semi 2–5 da fare;
   tag `baseline-2026-12-09` al merge): `configs/baseline6-popolazioni-lenta.toml` (sola lenta) +
   `Mista`, sezione "La baseline 6" in `docs/esperimenti/README.md`.
+- **Rumore intrinseco** (esp. 38, `docs/esperimenti/2026-12-09-rumore/`, branch `claude/modello-m1`,
+  Pi 16³): `neuron.noise_sigma` distrugge le capacità della baseline 6 anche a σ 0,01 (0,766 →
+  0,431; L per prima), a riposo m ≈ 0,32 (contrattiva), CV piatto, nessun EEG. Senza rumore
+  m ≈ 1 è un artefatto della deriva verso il punto fisso. Tenere il rumore spento.
 - **Prossimo lavoro sul modello**: `docs/proposte/2026-12-09-modello-completo.md` (PR #49),
   M1–M8, ognuna spenta per default e bit-identica.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
