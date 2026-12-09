@@ -13,6 +13,37 @@ opzionale, ha un default che riproduce il comportamento precedente ed è descrit
 insieme al suo motivo; la cronologia è in §10. Le modifiche ancora da fare sono in
 [`proposte/`](proposte/).
 
+### Il modello in breve (9 dicembre 2026)
+
+Un cubo di neuroni a tasso, ciascuno collegato al suo intorno e, se richiesto, a pochi neuroni
+lontani. Tutto quello che va oltre il nucleo dell'originale si accende da configurazione.
+
+| parte | che cosa fa | sezione | config | default |
+|---|---|---|---|---|
+| topologia | intorno cubico di raggio `levels`, bordi periodici o aperti | §1 | `grid` | — |
+| connessioni lontane | M sinapsi rade a distanza 4–7, uguali per tutti o diverse per ogni neurone | §1.1 | `grid.long_range`, `long_mode` | spente |
+| ritardi | un ciclo per livello, eterogenei per sinapsi | §2 | `grid.delays`, `delay_jitter` | per livello |
+| neurone | ingresso, membrana con perdita (α anche per neurone), sigmoide | §3.1–3.2 | `neuron` | membrana senza memoria |
+| soglia adattiva | moltiplicativa (η, λ) o additiva | §3.3 | `neuron.threshold_*` | moltiplicativa |
+| apoptosi | muore chi resta spento | §3.4 | `apoptosis` | 50 cicli |
+| corrente esterna | gli stimoli dei compiti | §3.5 | `Simulation.ext` | — |
+| rumore intrinseco | gaussiano o a impulsi, stesso su tutti i backend | §3.6 | `neuron.noise_sigma` | spento |
+| sinapsi lente NMDA | corrente lenta eccitatoria aperta dal potenziale | §3.7 | `synapse.nmda` | spente |
+| Hebb | con dimenticanza | §4.1 | `plasticity.hebb` | acceso |
+| Kandel, retrodiffusione | leggi dell'originale | §4.2–4.3 | `plasticity.kandel`, `retro` | spente |
+| plasticità a breve termine | facilitazione e depressione di Tsodyks e Markram | §4.4 | `synapse.stp` | spenta |
+| normalizzazione | afferenze riscalate a un totale fisso | §4.5 | `plasticity.normalize` | spenta |
+| tre fattori | traccia di eleggibilità × neuromodulatore globale | §4.6 | `plasticity.three_factor` | spenta |
+| Hebb temporale | prima il pre, poi il post | §4.7 | `plasticity.temporal` | spento |
+| inizializzazione | pesi casuali, segno per neurone (Dale) | §5 | `init` | — |
+| tipi di neurone | popolazioni (lastre, a caso, gradiente, interneuroni) con parametri propri | §5.1 | `[[populations]]` | una sola |
+| misure | attività, Lyapunov, compiti e lettore, rapporto di ramificazione m | §7 | — | — |
+
+Con tutti i default la simulazione è quella della baseline 4 (prima di popolazioni, rumore e
+plasticità nuove). Le reti di riferimento attuali sono in `configs/baseline5.toml` e
+`configs/baseline6.toml` (due popolazioni, §5.1). Quali backend supportano che cosa è nella
+tabella di §6.1.
+
 ---
 
 ## 1. Topologia
@@ -555,13 +586,17 @@ pesi e scala d'ingresso, semi 0 e 1 a 32³); il test è `tests/test_populations.
 
 Per ogni ciclo `t`:
 
-1. lettura delle attività ritardate `p[a, i]` (§2) e, in modalità frequenza, dei
-   contatori `c` dei presinaptici;
-2. ingresso `u`, `net`, potenziale `V` e attività `y` (§3.1–3.2), `y = V = 0` per i
-   morti;
+1. lettura delle attività ritardate `p[a, i]` (§2; con la plasticità a breve termine il
+   segnale trasmesso, §4.4) e, in modalità frequenza, dei contatori `c` dei presinaptici;
+   con Hebb temporale anche quelle del ciclo prima (§4.7);
+2. ingresso `u`, `net` con corrente esterna, rumore (§3.5–3.6) e corrente lenta NMDA (§3.7),
+   potenziale `V` e attività `y` (§3.1–3.2), `y = V = 0` per i morti;
 3. aggiornamento di soglie, contatori di attività e apoptosi (§3.3–3.4);
-4. scrittura di `y` nel buffer dei ritardi;
-5. plasticità (§4) e applicazione di `Δw`;
+4. scrittura di `y` nel buffer dei ritardi e, con la STP, aggiornamento di u, x e del segnale
+   trasmesso (§4.4);
+5. plasticità (§4): Hebb, Kandel, retrodiffusione, Hebb temporale e tre fattori (traccia, e
+   Δw se il neuromodulatore non è 0) sommano le loro `Δw`, applicate una volta con i limiti;
+   poi la normalizzazione (§4.5);
 6. misure (§7).
 
 ### 6.1 Backend
@@ -575,13 +610,14 @@ Lo stesso ciclo ha tre implementazioni (`run.backend`):
 - **`"numba"`** (`numba_backend.py`, `pip install -e '.[fast]'`): un ciclo completo in
   un kernel compilato e parallelo. Per ogni piano di neuroni legge i presinaptici,
   calcola ingresso, membrana, attivazione, soglia, contatori e apoptosi e aggiorna i
-  pesi con Hebb, leggendo i pesi due volte e scrivendoli una. È 5–7 volte più veloce
+  pesi con Hebb (e con le leggi nuove della tabella sotto), leggendo i pesi due volte e
+scrivendoli una. È 5–7 volte più veloce
   di NumPy (misure in [`prestazioni.md`](prestazioni.md)). L'abbiamo introdotto perché
   gli esperimenti ora richiedono molti run per configurazione (più semi casuali, run
   più lunghi, reti più grandi). **Non è identico bit per bit** al backend NumPy
   (ordine delle somme, calcoli intermedi in `float64`): un ciclo coincide entro
   2·10⁻⁵, poi in una dinamica caotica le traiettorie divergono, ma le statistiche
-  coincidono. Supporta solo la legge di Hebb. Il numero di thread si regola con
+  coincidono. Delle leggi dell'originale supporta solo Hebb. Il numero di thread si regola con
   `NUMBA_NUM_THREADS`.
 - **`"mlx"`** (`mlx_backend.py`, `pip install -e '.[gpu]'`): il ciclo sulla GPU dei Mac
   Apple Silicon con [MLX](https://github.com/ml-explore/mlx). Le stesse operazioni
@@ -598,6 +634,21 @@ Lo stesso ciclo ha tre implementazioni (`run.backend`):
   GPU e più cicli per sincronizzazione; stesso modello, rete per rete.
   `jax_batch.BatchSimulation` è la stessa classe con JAX, per le GPU Nvidia (`pip install
   'jax[cuda12]'`): ogni blocco di cicli è un `lax.scan` compilato, lo stato resta sulla GPU.
+
+**Che cosa supporta ogni backend** (9 dicembre 2026; i backend rifiutano con un messaggio
+chiaro quello che non sanno fare):
+
+| | NumPy | Numba | MLX (rete) | MLX (batch) | JAX (batch) |
+|---|---|---|---|---|---|
+| Hebb, membrana, soglia, apoptosi, ritardi, lontane | sì | sì | sì | sì | sì |
+| Kandel, retrodiffusione | sì | no | no | no | no |
+| α, guadagno, η per neurone; popolazioni (§5.1) | sì | sì | sì | sì | sì |
+| lontane per neurone (§1.1) | sì | sì | sì | sì | sì |
+| rumore intrinseco (§3.6) | sì | sì | sì | no | sì |
+| NMDA (§3.7), STP (§4.4), normalizzazione (§4.5), tre fattori (§4.6), Hebb temporale (§4.7) | sì | sì | no | no | sì |
+
+MLX va portato sul Mac, dove si può provare; "sì" per MLX e lontane per neurone vuol dire che
+usa la stessa tabella dei presinaptici di JAX, non ancora provato su un Mac.
 
 Nel backend NumPy la lettura dei presinaptici allarga una volta per livello la griglia
 con un "alone" di `lv` celle (copie periodiche o zeri con bordi aperti): ogni sinapsi è
@@ -793,6 +844,15 @@ troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) co
 | `grid` | `shape` | `ncl+1` | `[32, 32, 32]` | dimensioni della griglia |
 | | `levels` | `lv` | 1 | raggio dell'intorno |
 | | `boundary` | — | `"periodic"` | o `"open"` |
+| | `delays` | — | `"level"` | o `"unit"` (§2) |
+| | `long_range` | — | 0 | connessioni lontane per neurone (§1.1) |
+| | `long_min`, `long_max` | — | 4, 7 | distanze di Chebyshev |
+| | `long_delays` | — | `"distance"` | o `"unit"` |
+| | `long_seed` | — | 0 | |
+| | `long_mode` | — | `"shared"` | o `"per_neuron"` (§1.1) |
+| | `long_lambda` | — | 0 | scala esponenziale delle distanze; 0 = uniforme |
+| | `delay_jitter` | — | 0 | ritardo in più, intero in [0, J] per sinapsi (§2) |
+| | `delay_seed` | — | 0 | |
 | `init` | `seed` | `seme` | 0 | |
 | | `weight_mean` | `vmw` | 0,5 | |
 | | `weight_spread` | `vw`/100 | 0,5 | variabilità relativa |
@@ -811,6 +871,7 @@ troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) co
 | | `threshold_leak` | — | 0 | λ, perdita della soglia verso θ₀ (§3.3) |
 | | `fm_active_level` | 0,1 | 0,1 | solo modalità frequenza |
 | | `membrane_alpha` | — | 1,0 | `α_m` in (0, 1], 1 = senza memoria |
+| | `membrane_alpha_min` | — | 0 | se > 0: α log-uniforme in [min, `membrane_alpha`] per neurone |
 | | `noise` | — | `"gauss"` | o `"poisson"`: tipo di rumore intrinseco (§3.6) |
 | | `noise_sigma` | — | 0 | σ_n, ampiezza del rumore; 0 = spento |
 | | `noise_rate` | — | 0 | probabilità per ciclo di un impulso (solo `"poisson"`) |
@@ -830,6 +891,23 @@ troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) co
 | | `decay` | `der` | 1,2 | > 1 |
 | | `rate` | 1 | 0,001 | `η_R`, vedi §4.3 |
 | | `every` | — | 1 | |
+| `plasticity.normalize` | `enabled` | — | `false` | normalizzazione (§4.5) |
+| | `every` | — | 1 | |
+| | `target_e`, `target_i` | — | 0 | totali delle afferenze; 0 = valore atteso iniziale |
+| `plasticity.three_factor` | `enabled` | — | `false` | Hebb a tre fattori (§4.6) |
+| | `rate` | — | 0,01 | η₃ |
+| | `tau_e`, `tau_y` | — | 20, 50 | cicli: traccia e media del postsinaptico |
+| | `trace` | — | `"cubic"` | o `"linear"` |
+| `plasticity.temporal` | `enabled` | — | `false` | Hebb temporale (§4.7) |
+| | `rate` | — | 0,01 | η_T |
+| `synapse` | `stp` | — | `false` | plasticità a breve termine (§4.4) |
+| | `U` | — | 0,2 | probabilità di rilascio a riposo |
+| | `tau_f`, `tau_d` | — | 150, 20 | cicli: facilitazione e recupero delle risorse |
+| | `nmda` | — | `false` | sinapsi lente (§3.7) |
+| | `nmda_fraction`, `nmda_alpha` | — | 0,2, 0,05 | ρ e α_s |
+| `[[populations]]` | `name`, `region`, `axis`, `start`, `stop`, `fraction`, `sign` | — | lista vuota | tipi di neurone (§5.1) |
+| | `gain`, `threshold_rate`, `membrane_alpha`, `membrane_alpha_min`, `inhibitory_fraction`, `long_range` | — | ereditati | per popolazione |
+| | `stp_U`, `stp_tau_f`, `stp_tau_d`, `input_scale` | — | ereditati, 1 | STP e scala della corrente esterna |
 | `run` | `steps` | `y1` | 1000 | |
 | | `histogram_every` | — | 100 | |
 | | `checkpoint_every_s` | — | 600 | secondi |
@@ -861,8 +939,13 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | Tassi di Kandel e retrodiffusione | saturano i pesi in pochi cicli | ridotti (0,01 e 0,001) |
 | Griglia | solo cubo periodico | `n0×n1×n2`, bordi periodici o aperti |
 | Aggiornamento | sequenziale | sincrono, vettoriale |
-| Generatore casuale | `RND` QuickBASIC | `numpy.random.Generator` (PCG64) |
+| Generatore casuale | `RND` QuickBASIC | `numpy.random.Generator` (PCG64); rumore con un hash a contatore |
 | I/O | file binari `.UC3`/`.A0x` | `.npz` + `.json` |
+| Ritardi | uno per livello | anche eterogenei per sinapsi, e connessioni lontane |
+| Tipi di neurone | uno | popolazioni con parametri propri (§5.1) |
+| Sinapsi | solo pesi | anche facilitazione/depressione (§4.4) e componente lenta (§3.7) |
+| Ingresso spontaneo | nessuno | rumore intrinseco opzionale (§3.6) |
+| Apprendimento | Hebb, Kandel, retrodiffusione | più normalizzazione, tre fattori con premio, Hebb temporale (§4.5–4.7) |
 
 ---
 
