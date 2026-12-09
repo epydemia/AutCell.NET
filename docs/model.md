@@ -362,6 +362,55 @@ Poiché il generatore è usato solo all'inizializzazione, una simulazione è
 deterministica e la ripresa da checkpoint dà lo stesso risultato di un'esecuzione
 continua.
 
+### 5.1 Tipi di neurone (`[[populations]]`, 9 dicembre 2026)
+
+Una lista di popolazioni, ciascuna una regione del cubo con parametri propri. I parametri non
+indicati ereditano quelli di `[neuron]`, `[init]` e `[grid]`, e i neuroni fuori da tutte le
+popolazioni sono la popolazione "di base". Con la lista vuota (default) non cambia nulla.
+
+```toml
+[[populations]]
+name = "veloce"
+region = "slab"          # "slab" (piani lungo axis), "random" (fraction a caso), "gradient"
+axis = 0
+start = 0.0              # slab: piani [start, stop) in frazioni del lato
+stop = 0.5
+sign = "mixed"           # o "excitatory" / "inhibitory": tutto il tipo (interneuroni)
+gain = 3.88
+threshold_rate = 0.635
+membrane_alpha = 0.979   # α log-uniforme in [membrane_alpha_min, membrane_alpha]
+membrane_alpha_min = 0.669
+inhibitory_fraction = 0.579
+long_range = 3           # tiene solo le prime 3 delle grid.long_range connessioni lontane
+input_scale = "gain"     # corrente esterna × gain / neuron.gain (o un numero)
+```
+
+**Perché.** Le due popolazioni sono il risultato più forte delle prove 31–37, ma vivevano in uno
+script (la classe `Mista`), che ogni backend nuovo doveva imparare a copiare. Il passo M2 della
+[proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md) le porta nella configurazione.
+Lo stesso meccanismo dà gli interneuroni inibitori con una dinamica propria (Brunel 2000) e il
+gradiente di scale di tempo lungo un asse (Chaudhuri e colleghi 2015).
+
+**Costruzione** (`autcell/populations.py`), deterministica dato `init.seed`:
+1. le regioni: lastre, neuroni a caso (generatore `[seed, 0xB0B]`, popolazioni casuali disgiunte)
+   o gradiente. Nel gradiente ogni parametro va dal valore di base (prima coordinata) a quello
+   della popolazione (ultima): lineare per guadagno, η e frazione inibitoria, logaritmico per α;
+2. guadagno, η, frazione inibitoria, connessioni lontane e scala d'ingresso per neurone;
+3. α: per ogni popolazione che lo fissa, un'estrazione log-uniforme sull'intera griglia
+   (generatore `[seed, 0xB0B, 1]`);
+4. su uno stato nuovo, i segni per neurone vengono riestratti con le frazioni inibitorie per
+   neurone (stesso generatore, principio di Dale), e le connessioni lontane oltre `long_range`
+   vengono azzerate (un peso nullo resta nullo con Hebb).
+
+Richiede `init.sign_mode = "neuron"`. Il risultato sono le mappe per neurone che tutti i backend
+usano già (`Simulation.alpha`, `gain_map`, `th_rate_map`), più `Simulation.input_scale`, che
+moltiplica la corrente esterna. `BatchSimulation` (JAX e MLX) costruisce le stesse mappe dalla
+configurazione; nelle maschere di `run` mette anche la scala d'ingresso.
+
+**Le baseline come configurazione.** `configs/baseline5.toml` e `configs/baseline6.toml` sono le
+due reti di riferimento complete. Rifanno bit per bit la costruzione con `Mista` (guadagno, η, α,
+pesi e scala d'ingresso, semi 0 e 1 a 32³); il test è `tests/test_populations.py`.
+
 ---
 
 ## 6. Ciclo
@@ -693,6 +742,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **tipi di neurone** `[[populations]]` (§5.1) | le due popolazioni (prove 31–37) vivevano in uno script; passo M2 della proposta del 9 dicembre | baseline 5 e 6 dalla configurazione, identiche bit per bit |
 | 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi

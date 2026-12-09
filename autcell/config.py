@@ -223,6 +223,76 @@ class PlasticityConfig:
 
 
 @dataclass
+class PopulationConfig:
+    """Un tipo di neurone (docs/model.md §5.1): una regione del cubo con parametri propri.
+
+    I parametri lasciati a None ereditano quelli di [neuron], [init] e [grid]; i neuroni fuori
+    da tutte le popolazioni sono la popolazione "di base" della configurazione.
+    """
+    name: str = ""
+    # "slab": piani [start, stop) (frazioni del lato) lungo ``axis``; "random": ``fraction`` dei
+    # neuroni a caso (disgiunti dalle popolazioni casuali precedenti); "gradient": tutti i
+    # neuroni, con i parametri che vanno da quelli di base (coordinata 0) a questi (ultima
+    # coordinata) lungo ``axis``.
+    region: str = "slab"
+    axis: int = 0
+    start: float = 0.0
+    stop: float = 0.5
+    fraction: float = 0.5
+    # "mixed": segni a caso con inhibitory_fraction; "excitatory" / "inhibitory": tutto il tipo
+    sign: str = "mixed"
+    gain: float | None = None
+    threshold_rate: float | None = None
+    membrane_alpha: float | None = None
+    membrane_alpha_min: float | None = None
+    inhibitory_fraction: float | None = None
+    long_range: int | None = None
+    # ampiezza della corrente esterna (Simulation.ext) su questi neuroni: un numero, oppure
+    # "gain" = gain / neuron.gain (corrente proporzionale al guadagno, come nelle prove 31–37)
+    input_scale: float | str | None = None
+
+    def validate(self, grid: "GridConfig", i: int) -> None:
+        w = f"populations[{i}]"
+        if self.region not in ("slab", "random", "gradient"):
+            raise ConfigError(f"{w}.region deve essere 'slab', 'random' o 'gradient'")
+        if self.axis not in (0, 1, 2):
+            raise ConfigError(f"{w}.axis deve essere 0, 1 o 2")
+        if self.region == "slab" and not 0.0 <= self.start < self.stop <= 1.0:
+            raise ConfigError(f"{w}: serve 0 <= start < stop <= 1")
+        if self.region == "random" and not 0.0 < self.fraction <= 1.0:
+            raise ConfigError(f"{w}.fraction deve essere in (0, 1]")
+        if self.sign not in ("mixed", "excitatory", "inhibitory"):
+            raise ConfigError(f"{w}.sign deve essere 'mixed', 'excitatory' o 'inhibitory'")
+        if self.sign != "mixed" and self.inhibitory_fraction is not None:
+            raise ConfigError(f"{w}: inhibitory_fraction vale solo con sign = 'mixed'")
+        for k in ("gain", "threshold_rate", "membrane_alpha", "membrane_alpha_min", "inhibitory_fraction"):
+            v = getattr(self, k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))):
+                raise ConfigError(f"{w}.{k} deve essere un numero")
+        if self.gain is not None and self.gain <= 0:
+            raise ConfigError(f"{w}.gain deve essere > 0")
+        if self.threshold_rate is not None and self.threshold_rate <= 0:
+            raise ConfigError(f"{w}.threshold_rate deve essere > 0")
+        if self.membrane_alpha is not None and not 0 < self.membrane_alpha <= 1:
+            raise ConfigError(f"{w}.membrane_alpha deve essere in (0, 1]")
+        if self.membrane_alpha_min is not None:
+            if self.membrane_alpha is None:
+                raise ConfigError(f"{w}.membrane_alpha_min richiede membrane_alpha")
+            if not 0 <= self.membrane_alpha_min <= self.membrane_alpha:
+                raise ConfigError(f"{w}.membrane_alpha_min deve essere in [0, membrane_alpha]")
+        if self.inhibitory_fraction is not None and not 0 <= self.inhibitory_fraction <= 1:
+            raise ConfigError(f"{w}.inhibitory_fraction deve essere in [0, 1]")
+        if self.long_range is not None:
+            if isinstance(self.long_range, bool) or not isinstance(self.long_range, int):
+                raise ConfigError(f"{w}.long_range deve essere un intero")
+            if not 0 <= self.long_range <= grid.long_range:
+                raise ConfigError(f"{w}.long_range deve essere in [0, grid.long_range]")
+        s = self.input_scale
+        if s is not None and s != "gain" and (isinstance(s, bool) or not isinstance(s, (int, float)) or s < 0):
+            raise ConfigError(f"{w}.input_scale deve essere un numero >= 0 o 'gain'")
+
+
+@dataclass
 class RunConfig:
     steps: int = 1000
     histogram_every: int = 100
@@ -260,6 +330,8 @@ class Config:
     apoptosis: ApoptosisConfig = field(default_factory=ApoptosisConfig)
     plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
     run: RunConfig = field(default_factory=RunConfig)
+    # tipi di neurone (docs/model.md §5.1); lista vuota = una sola popolazione, come sempre
+    populations: list[PopulationConfig] = field(default_factory=list)
 
     def validate(self) -> "Config":
         self.grid.validate()
@@ -272,6 +344,16 @@ class Config:
         if self.grid.long_range > 0 and self.plasticity.kandel.enabled:
             raise ConfigError("grid.long_range non è compatibile con la legge di Kandel (usa le sinapsi opposte)")
         self.run.validate(self.grid.shape)
+        self.populations = [p if isinstance(p, PopulationConfig) else _build(PopulationConfig, p, f"populations[{i}]")
+                            for i, p in enumerate(self.populations)]
+        for i, p in enumerate(self.populations):
+            p.validate(self.grid, i)
+            if p.threshold_rate is not None and self.neuron.threshold_rule != "multiplicative":
+                raise ConfigError(f"populations[{i}].threshold_rate vale solo con threshold_rule = 'multiplicative'")
+        if self.populations and self.init.sign_mode != "neuron":
+            raise ConfigError("le popolazioni richiedono init.sign_mode = 'neuron' (segno per neurone, Dale)")
+        if sum(p.region == "gradient" for p in self.populations) > 1:
+            raise ConfigError("al massimo una popolazione 'gradient'")
         return self
 
     def to_dict(self) -> dict[str, Any]:
@@ -300,7 +382,11 @@ def _build(cls, data: dict[str, Any], prefix: str):
     for name, value in data.items():
         f = fields[name]
         default = f.default_factory() if f.default_factory is not dataclasses.MISSING else f.default
-        if dataclasses.is_dataclass(default):
+        if name == "populations":
+            if not isinstance(value, list):
+                raise ConfigError("populations deve essere una lista di tabelle ([[populations]])")
+            kwargs[name] = [_build(PopulationConfig, p, f"populations[{i}]") for i, p in enumerate(value)]
+        elif dataclasses.is_dataclass(default):
             kwargs[name] = _build(type(default), value, f"{prefix}.{name}".lstrip("."))
         elif isinstance(default, bool):
             if not isinstance(value, bool):

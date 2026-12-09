@@ -128,12 +128,13 @@ def _ext(u, M, A, shared):
 class BatchSimulation:
     """B reti con la stessa griglia, avanzate insieme con JAX (GPU Nvidia, o CPU)."""
 
-    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None):
+    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None, input_scales=None):
         """``alphas``, ``gain_maps``, ``th_rate_maps``: mappe per neurone per ogni rete (vedi
         :class:`~autcell.batch_common.BatchSetup`); più comodo :meth:`from_simulations`."""
         if jax is None:
             raise ImportError("jax_batch richiede JAX (pip install 'jax[cuda12]' con GPU Nvidia, 'jax' per la CPU)")
-        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps)
+        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps,
+                        input_scales=input_scales)
         self._su = su
         self.configs, self.topo, self.shape = su.configs, su.topo, su.shape
         self.B, self.N, self.K, self.L, self.t = su.B, su.N, su.K, su.L, su.t
@@ -150,11 +151,13 @@ class BatchSimulation:
     def from_simulations(cls, sims) -> "BatchSimulation":
         """Batch da simulazioni già costruite, con il loro stato e le loro mappe per neurone
         (``alpha``, ``gain_map``, ``th_rate_map``): per esempio le reti a due popolazioni
-        (baseline 5). Gli stati vengono copiati. La corrente esterna non passa: in :meth:`run`
-        le ampiezze per neurone vanno messe nelle maschere (B × C × N)."""
+        (baseline 5). Gli stati vengono copiati. Passa anche
+        ``input_scale`` (popolazioni della configurazione, §5.1); le ampiezze per neurone di ``Mista``
+        invece vanno messe a mano nelle maschere di :meth:`run` (B × C × N)."""
         return cls([s.config for s in sims], [s.state.copy() for s in sims],
                    alphas=[s.alpha for s in sims], gain_maps=[s.gain_map for s in sims],
-                   th_rate_maps=[s.th_rate_map for s in sims])
+                   th_rate_maps=[s.th_rate_map for s in sims],
+                   input_scales=[getattr(s, "input_scale", None) for s in sims])
 
     @property
     def device(self) -> str:
@@ -192,7 +195,7 @@ class BatchSimulation:
     def step(self, ext: np.ndarray | None = None) -> np.ndarray:
         """Un ciclo; ``ext`` (B × N, o B × griglia) è la corrente esterna. Restituisce l'attività media (B,)."""
         has_ext = ext is not None
-        e = jnp.asarray(np.asarray(ext, np.float32).reshape(self.B, self.N)) if has_ext else jnp.zeros((1,), jnp.float32)
+        e = jnp.asarray(self._su.scale_ext(ext)) if has_ext else jnp.zeros((1,), jnp.float32)
         self._st, m = self._step_fn(has_ext)(self._st, self._P, jnp.int32(self.t), e)
         self.t += 1
         return np.asarray(m)

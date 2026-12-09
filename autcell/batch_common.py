@@ -13,6 +13,7 @@ import numpy as np
 
 from .config import Config
 from .dynamics import alpha_map
+from .populations import build as build_populations
 from .state import State, init_state
 from .topology import Topology
 
@@ -97,10 +98,13 @@ def params(cfg: Config) -> dict:
 class BatchSetup:
     """Tutto ciò che serve a un backend a batch, in NumPy: lo converte poi nei suoi array."""
 
-    def __init__(self, configs, states=None, jitter: bool = False, alphas=None, gain_maps=None, th_rate_maps=None):
-        """``alphas``, ``gain_maps``, ``th_rate_maps``: liste di B mappe per neurone (o None per
-        rete, o None per tutte), come ``Simulation.alpha``, ``gain_map`` e ``th_rate_map``: se
-        date sostituiscono α, guadagno ed η della configurazione di quella rete."""
+    def __init__(self, configs, states=None, jitter: bool = False, alphas=None, gain_maps=None, th_rate_maps=None,
+                 input_scales=None):
+        """``alphas``, ``gain_maps``, ``th_rate_maps``, ``input_scales``: liste di B mappe per
+        neurone (o None per rete, o None per tutte), come ``Simulation.alpha``, ``gain_map``,
+        ``th_rate_map`` e ``input_scale``: se date sostituiscono quelle della configurazione di
+        quella rete. Senza mappe date, le popolazioni della configurazione (§5.1) le costruiscono
+        (e, se ``states`` è None, modificano anche i pesi iniziali)."""
         configs = [c.validate() for c in configs]
         if not configs:
             raise ValueError("serve almeno una configurazione")
@@ -111,7 +115,8 @@ class BatchSetup:
         self.topo = Topology.from_grid(g)
         self.B, self.N, self.K = len(configs), self.topo.n_neurons, self.topo.K
         self.shape = self.topo.shape
-        if states is None:
+        new = states is None
+        if new:
             states = [init_state(c, self.topo) for c in configs]
         if len(states) != self.B:
             raise ValueError("servono tanti stati quante configurazioni")
@@ -120,6 +125,18 @@ class BatchSetup:
             raise ValueError("gli stati del batch devono essere allo stesso ciclo")
         self.L = states[0].buf.shape[0]
         B, N = self.B, self.N
+        # popolazioni (§5.1): mappe dalla configurazione dove il chiamante non le ha date
+        pms = [build_populations(c, self.topo, s, new_state=new) for c, s in zip(configs, states)]
+        pick = lambda given, i, attr: (given[i] if given is not None and given[i] is not None
+                                       else (getattr(pms[i], attr) if pms[i] is not None else None))
+        if any(pm is not None for pm in pms) or input_scales is not None:
+            alphas = [pick(alphas, i, "alpha") for i in range(B)]
+            gain_maps = [pick(gain_maps, i, "gain") for i in range(B)]
+            th_rate_maps = [pick(th_rate_maps, i, "th_rate") for i in range(B)]
+            input_scales = [pick(input_scales, i, "input_scale") for i in range(B)]
+        self.input_scale = (None if input_scales is None or all(m is None for m in input_scales) else
+                            np.stack([np.ones(N, np.float32) if m is None else np.asarray(m, np.float32).reshape(N)
+                                      for m in input_scales]))
         dtypes = dict(buf=np.float32, w=np.float32, theta=np.float32, v=np.float32, active_count=np.int32,
                       quiet_count=np.int32, alive=np.bool_)
         lead = dict(buf=(self.L,), w=(self.K,))
@@ -176,7 +193,15 @@ class BatchSetup:
         M = M.reshape(C, N) if shared else M.reshape(B, C, N)
         a = np.ones(C, np.float32) if amps is None else np.asarray(amps, np.float32)
         A = np.broadcast_to(a, (B, C)).copy()
+        if self.input_scale is not None:            # scala d'ingresso per neurone: maschere per rete
+            M = (M[None] if shared else M) * self.input_scale[:, None, :]
+            shared = False
         return U, M, A, shared
+
+    def scale_ext(self, ext: np.ndarray) -> np.ndarray:
+        """Corrente esterna B × N per ``step``, con la scala d'ingresso per neurone."""
+        e = np.asarray(ext, np.float32).reshape(self.B, self.N)
+        return e if self.input_scale is None else (e * self.input_scale).astype(np.float32)
 
     def quiet_mask(self, quiet) -> np.ndarray:
         q = np.zeros((1, self.N), np.float32)

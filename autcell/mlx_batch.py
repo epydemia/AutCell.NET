@@ -103,12 +103,13 @@ def _build(S: dict, hebb_on: bool, has_in: bool, shared_masks: bool, rec: bool):
 class BatchSimulation:
     """B reti con la stessa griglia, avanzate insieme sulla GPU (o sulla CPU con mlx[cpu])."""
 
-    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None):
+    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None, input_scales=None):
         """``alphas``, ``gain_maps``, ``th_rate_maps``: mappe per neurone per ogni rete (vedi
         :class:`~autcell.batch_common.BatchSetup`); più comodo :meth:`from_simulations`."""
         if mx is None:
             raise ImportError("BatchSimulation richiede il pacchetto mlx (pip install mlx; su Linux 'mlx[cpu]')")
-        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps)
+        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps,
+                        input_scales=input_scales)
         if su.noise_kind is not None:
             raise ValueError("mlx_batch non supporta ancora neuron.noise_sigma > 0 (usa jax_batch o Simulation)")
         dev = os.environ.get("AUTCELL_MLX_DEVICE")
@@ -129,11 +130,13 @@ class BatchSimulation:
     def from_simulations(cls, sims) -> "BatchSimulation":
         """Batch da simulazioni già costruite, con il loro stato e le loro mappe per neurone
         (``alpha``, ``gain_map``, ``th_rate_map``): per esempio le reti a due popolazioni.
-        Gli stati vengono copiati. La corrente esterna non passa: in :meth:`run` le ampiezze
-        per neurone vanno messe nelle maschere (B × C × N)."""
+        Gli stati vengono copiati. Passa anche
+        ``input_scale`` (popolazioni della configurazione, §5.1); le ampiezze per neurone di ``Mista``
+        invece vanno messe a mano nelle maschere di :meth:`run` (B × C × N)."""
         return cls([s.config for s in sims], [s.state.copy() for s in sims],
                    alphas=[s.alpha for s in sims], gain_maps=[s.gain_map for s in sims],
-                   th_rate_maps=[s.th_rate_map for s in sims])
+                   th_rate_maps=[s.th_rate_map for s in sims],
+                   input_scales=[getattr(s, "input_scale", None) for s in sims])
 
     # ------------------------------------------------------------------ ciclo
     def _fn(self, hebb_on, has_in, shared, rec):
@@ -163,7 +166,7 @@ class BatchSimulation:
         if ext is None:
             m = self._advance(None, None, None, None, None, True, False)
         else:
-            e = mx.array(np.asarray(ext, np.float32).reshape(self.B, 1, self.N))
+            e = mx.array(self._su.scale_ext(ext).reshape(self.B, 1, self.N))
             one = mx.ones((self.B, 1), mx.float32)
             m = self._advance(one, e, one, None, None, False, False)
         return np.asarray(m)

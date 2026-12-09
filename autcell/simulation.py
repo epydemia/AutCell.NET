@@ -7,7 +7,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import dynamics, noise
+from . import dynamics, noise, populations
 from .config import Config
 from .plasticity import apply_delta, hebb, kandel, retro
 from .probes import Recorder
@@ -30,6 +30,16 @@ class Simulation:
         # fra un ciclo e l'altro. Array con la forma della griglia.
         self.gain_map: np.ndarray | None = None
         self.th_rate_map: np.ndarray | None = None
+        # scala della corrente esterna per neurone (None = 1): la moltiplica in _ext
+        self.input_scale: np.ndarray | None = None
+        # tipi di neurone dalla configurazione ([[populations]], §5.1): riempiono le mappe;
+        # su uno stato nuovo riestraggono anche i segni e tagliano le connessioni lontane
+        self.populations = populations.build(config, self.topo, self.state, new_state=state is None)
+        if self.populations is not None:
+            pm = self.populations
+            self.gain_map, self.th_rate_map, self.input_scale = pm.gain, pm.th_rate, pm.input_scale
+            if pm.alpha is not None:
+                self.alpha = pm.alpha
         self._stepper = None
         if config.run.backend == "numba":
             from .numba_backend import NumbaStepper
@@ -113,6 +123,8 @@ class Simulation:
         ext = np.asarray(self.ext, dtype=np.float32)
         if ext.shape != self.topo.shape:
             raise ValueError(f"Simulation.ext deve avere forma {self.topo.shape}, non {ext.shape}")
+        if self.input_scale is not None:
+            ext = (ext * self.input_scale).astype(np.float32)
         return ext if z is None else (ext + z).astype(np.float32)
 
     def run(

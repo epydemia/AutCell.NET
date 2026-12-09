@@ -1,0 +1,102 @@
+# Baseline 5, completa: le due popolazioni dalla configurazione ([[populations]], docs/model.md §5.1).
+# Rifà bit per bit la costruzione con la classe Mista degli esperimenti (SPEC = ("moduli", 0.5)),
+# controllato in tests/test_populations.py e, su questa configurazione, nel README del passo M2.
+# Commento originale della configurazione della sola lenta:
+#
+# Baseline 5 (8 dicembre 2026, docs/esperimenti/2026-12-08-conferma-moduli): "moduli 50/50".
+#
+# ATTENZIONE: questo file descrive SOLO LA POPOLAZIONE LENTA (la rete "lunga" del GA della prova 29,
+# 52d21b97b9: guadagno 6,43, inibizione 0,50, α 0,039–0,494, η 0,58, J 4, M 5), a 32³.
+# La baseline 5 è una rete a due popolazioni, che la configurazione toml non sa ancora esprimere:
+# la popolazione veloce si aggiunge da codice, con la classe Mista di
+#   docs/esperimenti/2026-12-08-due-popolazioni/popolazioni.py   (SPEC = ("moduli", 0.5))
+# Nei primi 16 piani lungo x (metà del cubo) i neuroni prendono i geni della rete "breve"
+# (feb3ad04b4): guadagno 3,882, η della soglia 0,635, α log-uniforme in 0,36–1, frazione inibitoria
+# 0,579 (segni riestratti per popolazione, principio di Dale), solo 2 delle 5 connessioni lontane
+# entranti, corrente d'ingresso proporzionale al guadagno. Dettagli nel README della prova 31.
+#
+# Batteria (S v2 + L)/2 a 32³: moduli 50/50 0,894 su 4 semi (0,890–0,900); questa rete da sola
+# (autcell run su questo file) è la "lenta pura", 0,816; la baseline 4 0,789.
+# Stessi parametri dei run degli esperimenti (ga9.to_ind + ritardi_var.config, seme 0), verificati
+# campo per campo. Negli esperimenti l'ingresso del compito è sul 20% dei neuroni (docs/model.md §7.2).
+
+[grid]
+shape = [32, 32, 32]
+levels = 1
+boundary = "periodic"
+delays = "level"
+long_range = 5
+long_min = 4
+long_max = 7
+long_delays = "distance"
+long_seed = 0
+delay_jitter = 4
+delay_seed = 0
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [0.4981, 0.5019]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 6.4309
+slope = 3.2690923794719184
+refractory = 2.609070212686757
+threshold_rule = "multiplicative"
+threshold_step = 0.1
+threshold_rate = 0.5787
+threshold_leak = 0.0
+membrane_alpha = 0.4943
+membrane_alpha_min = 0.0394
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.4169995573277647
+rate = 0.01
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = []
+backend = "numba"
+weight_stats_every = 1000
+
+# --- due popolazioni (docs/model.md §5.1): la configurazione sopra è la popolazione lenta; qui i
+# valori esatti dei geni (sopra sono arrotondati a 4 cifre, come nei run) e la veloce.
+[[populations]]
+name = "veloce"
+region = "slab"
+axis = 0
+start = 0.0
+stop = 0.5
+gain = 3.8820829500620544
+threshold_rate = 0.6354398976205279
+membrane_alpha = 1.0
+membrane_alpha_min = 0.3602252485691377
+inhibitory_fraction = 0.5791230733059838
+long_range = 2
+input_scale = "gain"
+
+[[populations]]
+name = "lenta"
+region = "slab"
+axis = 0
+start = 0.5
+stop = 1.0
+gain = 6.430921085169969
+threshold_rate = 0.5786900782991263
+inhibitory_fraction = 0.5018975247440031
+input_scale = "gain"
