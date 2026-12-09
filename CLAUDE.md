@@ -95,7 +95,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   (due popolazioni, baseline 5: 4,6 ms/ciclo a 32³ contro 6,5 di Numba) e il batch i ritardi
   eterogenei e le mappe per neurone: `BatchSimulation.from_simulations(sims)` parte da reti
   costruite a mano (classe `Mista`); l'ampiezza d'ingresso per neurone va messa nelle maschere
-  (B × C × N). JAX non aggiornato. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
+  (B × C × N). Dal 9 dicembre lo stesso in JAX (`jax_batch.py`): baseline 4 e 5 su Nvidia;
+  notebook `colab_jax.ipynb` pronto anche per Kaggle (due T4), con baseline ed esp. 36. Misure sul Mac (6 dicembre, `efe5d6a`): con chunk 64 una
   rete sola batte Numba anche a 16³ (0,14 contro 0,22 ms/ciclo) e 32³ (0,86 contro 1,11);
   il batch satura a B ≈ 8 (~11.000 reti·cicli/s a 16³, ~1.550 a 32³, +20% su 8 Numba);
   **batch MLX + 5 Numba × 1 thread: ~17.200 a 16³ (×1,9), ~2.240 a 32³ (×1,75)**.
@@ -321,7 +322,7 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 ## Ambiente e trappole note
 
 - Setup: `python -m venv .venv && .venv/bin/pip install -e '.[dev,fast]' matplotlib`
-  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (198
+  (sul Mac `'.[dev,fast,gpu]'` per MLX); test con `.venv/bin/python -m pytest -q` (202
   test; quelli Numba, MLX e JAX si saltano se manca il pacchetto). Serve Python ≥ 3.11: sul Mac il Python di sistema è 3.9, usa
   `/opt/homebrew/bin/python3.13 -m venv .venv`.
 - Per run lunghi e sweep: `run.backend = "numba"` e `run.weight_stats_every = 100`; con
