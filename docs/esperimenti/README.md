@@ -62,6 +62,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 37 | 9 dic | [`2026-12-09-ga-popolazioni`](2026-12-09-ga-popolazioni/README.md) | Kaggle (2 × T4, JAX) | evolvendo insieme i geni delle due popolazioni e la quota si batte la baseline 5? |
 | 38 | 9 dic | [`2026-12-09-rumore`](2026-12-09-rumore/README.md) | Pi 4 (Numba, 16³) | un rumore di fondo per neurone fa muovere la baseline 6 a riposo, e a che prezzo? |
 | 39 | 9 dic | [`2026-12-10-varianti`](2026-12-10-varianti/README.md) | Pi 4 (Numba, 16³) | che cosa fa ciascuna aggiunta del modello (STP, normalizzazione, lontane per neurone, NMDA) da sola alla baseline 6? |
+| 41 | 10 dic | [`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md) | Pi 4 (Numba, 16³) | la STP serve, se si riporta il guadagno effettivo a quello della baseline 6? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -701,6 +702,19 @@ a 0,62 (memoria di lavoro 0,99) e abbassa MC300 a 52 (0,752). **NMDA** porta MC3
 memoria di lavoro a 0,72 (0,709). Le **lontane per neurone** fanno +0,005–0,009 su entrambi i semi.
 Prossimo: STP con il guadagno compensato.
 
+### 41. STP compensata ([`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md))
+
+**Perché**: verificare la spiegazione della prova 39. La STP con i valori della letteratura cambia
+il guadagno effettivo (×0,14 o ×1,5); qui il guadagno **solo ricorrente** viene moltiplicato per k
+≈ 1/efficacia (ingresso dei compiti invariato), con tre valori di k per tipo.
+
+**Risultati**: la **facilitazione** compensata torna a 0,62–0,66 (contro 0,147), con **MC300 74,5**
+(record) ma memoria di lavoro 0,92 → 0,20–0,42, e a riposo si congela di nuovo. Con k 0,80 compare
+un'**oscillazione propria senza rumore**: quasi periodica, periodo 6–10 cicli, EEG 0,19. È la prima
+senza talamo, ma la rete ignora l'ingresso (0,30). Fra k 0,66 e 0,80 c'è una biforcazione. La
+**depressione** resta a 0,18–0,19 per ogni k: con u·y·τ_d ≈ 7 la sinapsi trasmette i cambiamenti e
+non i livelli, e k non lo corregge.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -988,6 +1002,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    anche a σ 0,01 e la lascia contrattiva (m 0,32); resta spento. Prova 39 (M2–M8 sulla
    baseline 6) fatta: nessuna aggiunta batte la baseline 6 da sola; la STP che facilita dà
    attività spontanea ma caotica, la normalizzazione il massimo di L, NMDA il massimo di MC300.
+   Prova 41 (STP compensata) fatta: la facilitazione compensata dà MC300 74,5 ma costa memoria di
+   lavoro (0,66); con un guadagno un po' più alto oscilla da sola (EEG 0,19) e ignora i compiti; la
+   depressione resta dannosa.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

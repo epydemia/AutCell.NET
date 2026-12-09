@@ -813,6 +813,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   prova: STP con il guadagno compensato, per vedere se l'attività spontanea può convivere con la
   memoria.
 
+### 41. STP compensata
+
+- **Obiettivo**: capire se la plasticità a breve termine serve quando il suo effetto sul guadagno
+  viene tolto.
+- **Perché**: la prova 39 l'aveva bocciata, ma con una spiegazione di scala (efficacia a regime
+  0,14 o 1,5) che andava verificata prima di scartarla.
+- **Come**: guadagno solo ricorrente × k e ingresso dei compiti ÷ k, con k attorno a 1/efficacia;
+  baseline 6 a 16³ sul Pi, semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - la facilitazione compensata torna a 0,62–0,66 (da 0,147) e porta **MC300 a 74,5**, il massimo
+    finora, ma la memoria di lavoro scende (0,20–0,42) e a riposo la rete si congela di nuovo;
+  - un po' sopra la compensazione (k 0,80) la rete **oscilla da sola, senza rumore**, con righe
+    spettrali nette (periodo 6–10 cicli, EEG 0,19), ma ignora l'ingresso e la batteria crolla;
+  - la depressione resta dannosa per ogni k: con questi tempi la sinapsi trasmette solo i
+    cambiamenti di attività, non i livelli.
+- **Conseguenza**: la facilitazione è un magazzino di memoria breve vero, e vicino alla
+  biforcazione dà un ritmo proprio. k, U e τ_f vanno al GA, cercando un ritmo debole con la memoria
+  intatta. La depressione si mette da parte.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

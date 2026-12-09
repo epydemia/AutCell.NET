@@ -262,6 +262,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   0,14 depressione → 0,185; 1,5 facilitazione → 0,147, caotica ma **attiva senza rumore**, Δ 0,10, m 0);
   normalizzazione L 0,62 / MC300 52 (0,752); NMDA MC300 69,6 / wm 0,72 (0,709); lontane per neurone
   +0,005–0,009. Attenzione: tempi della letteratura in ms presi come cicli.
+- **STP compensata** (esp. 41, `docs/esperimenti/2026-12-10-stp-compensata/`, Pi 16³): guadagno
+  ricorrente × k (ingresso ÷ k, in `stp.py`). Facilitazione k 0,55–0,66 → 0,62–0,66, MC300 **74,5**
+  (record), wm 0,20–0,42, ferma a riposo; k 0,80 → oscillazione propria quasi periodica (6–10 cicli,
+  EEG 0,19) ma batteria 0,30. Depressione 0,18–0,19 per ogni k (u·y·τ_d ≈ 7: trasmette solo i cambiamenti).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
