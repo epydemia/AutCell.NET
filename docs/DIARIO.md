@@ -792,6 +792,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   cercata in un meccanismo interno (prova 39: STP, NMDA, normalizzazione, connessioni per
   neurone).
 
+### 39. Una aggiunta alla volta
+
+- **Obiettivo**: vedere che cosa fa ciascuna aggiunta del modello (STP, normalizzazione,
+  connessioni lontane per neurone, NMDA) da sola alla baseline 6.
+- **Perché**: prima di un GA sui geni nuovi serve sapere quali aggiunte cambiano qualcosa e in
+  che direzione.
+- **Come**: baseline 6 a 16³ sul Pi, semi 0–1, valori tipici della letteratura (tempi presi come
+  cicli), batteria v2 più 15.000 cicli di riposo.
+- **Risultato**:
+  - nessuna aggiunta batte la baseline 6 (0,766) in modo netto;
+  - le due STP distruggono la batteria, perché con l'attività della rete (~0,27 per ciclo) le
+    sinapsi vanno a regime e cambiano il guadagno effettivo (×0,14 depressione, ×1,5
+    facilitazione);
+  - la STP che facilita dà la **prima attività spontanea senza rumore**, asincrona e irregolare,
+    ma caotica;
+  - la normalizzazione porta L a 0,62 (record con il ritmo v2) a spese della memoria breve; NMDA
+    fa il contrario (MC300 69,6); le lontane per neurone aiutano appena.
+- **Conseguenza**: i valori della letteratura vanno riportati alla scala di AutCell. Prossima
+  prova: STP con il guadagno compensato, per vedere se l'attività spontanea può convivere con la
+  memoria.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

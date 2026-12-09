@@ -257,6 +257,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Pi 16³): `neuron.noise_sigma` distrugge le capacità della baseline 6 anche a σ 0,01 (0,766 →
   0,431; L per prima), a riposo m ≈ 0,32 (contrattiva), CV piatto, nessun EEG. Senza rumore
   m ≈ 1 è un artefatto della deriva verso il punto fisso. Tenere il rumore spento.
+- **Una aggiunta alla volta** (esp. 39, `docs/esperimenti/2026-12-10-varianti/`, Pi 16³): nessuna batte la
+  baseline 6 (0,766). STP con i valori della letteratura cambia il guadagno effettivo (efficacia a regime
+  0,14 depressione → 0,185; 1,5 facilitazione → 0,147, caotica ma **attiva senza rumore**, Δ 0,10, m 0);
+  normalizzazione L 0,62 / MC300 52 (0,752); NMDA MC300 69,6 / wm 0,72 (0,709); lontane per neurone
+  +0,005–0,009. Attenzione: tempi della letteratura in ms presi come cicli.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
