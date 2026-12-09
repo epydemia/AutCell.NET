@@ -813,6 +813,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   prova: STP con il guadagno compensato, per vedere se l'attività spontanea può convivere con la
   memoria.
 
+### 40. Imparare da un premio
+
+- **Obiettivo**: vedere se la regola a tre fattori (M6) fa imparare alla rete un compito solo con il
+  premio, senza un lettore addestrato.
+- **Perché**: è il pezzo che manca perché la rete *impari* e non solo ricordi; è il modo in cui la
+  dopamina guida l'apprendimento.
+- **Come**: un'associazione A→X, B→Y (due stimoli, due gruppi d'uscita nella rete), premio ±1 meno
+  l'atteso per stimolo, esplorazione sulle uscite o rumore intrinseco, 400 prove, semi 0–1, 16³.
+  Aggiunta la traccia `"noise"` (perturbazione dei nodi). Più una diagnosi con pesi cambiati a mano.
+- **Risultato**:
+  - nessuna condizione impara: le sonde restano al livello del controllo;
+  - il premio segue l'esplorazione (il segnale c'è), ma i pesi si muovono nella direzione sbagliata
+    o si svuotano;
+  - anche la soluzione ideale messa a mano sposta la risposta di poco (0,006), e Hebb con l'oblio la
+    cancella in 500–2.000 cicli.
+- **Conseguenza**: M6 nella rete così com'è non basta. **Proposta da decidere con Daniele**:
+  1. uno strato d'uscita piccolo, fuori dal cubo, con sinapsi plastiche dal cubo e senza soglia
+     omeostatica, dove la regola ha leva (Hoerzer e colleghi 2014);
+  2. sulle sinapsi modulate la regola a tre fattori al posto di Hebb, o un oblio più lento;
+  3. passi che non svuotino i pesi (normalizzazione M4, o segno libero sulle sinapsi modulate).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
