@@ -56,6 +56,8 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 32 | 8 dic | [`2026-12-08-moduli-scala`](2026-12-08-moduli-scala/README.md) | Pi 4 | come cambiano i moduli con la quota di neuroni veloci, e reggono a 32³? |
 | 33 | 8 dic | [`2026-12-08-conferma-moduli`](2026-12-08-conferma-moduli/README.md) | Pi 4 | i moduli 50/50 a 32³ reggono su semi nuovi? E i moduli 25? |
 | — | 8 dic | [**baseline 5**](#la-baseline-5-8-dicembre-2026) | Pi 4 | cosa sa fare la rete a due popolazioni in moduli |
+| 34 | 8–9 dic | [`2026-12-08-moduli-isolati`](2026-12-08-moduli-isolati/README.md) | Pi 4 | i due moduli si aiutano attraverso il confine? Che cosa porta ciascuno? |
+| 35 | 9 dic | [`2026-12-09-moduli-piccoli`](2026-12-09-moduli-piccoli/README.md) | Pi 4 | contano il numero e la forma dei moduli, a parità di quota? |
 
 ## L'obiettivo
 
@@ -104,6 +106,8 @@ Poi verificare che queste reti sappiano davvero apprendere.
 | esperimento 31 (bRain fase B, due popolazioni) | la rete breve e la rete lunga del GA nello stesso cubo, con un solo lettore: **ogni miscela batte entrambe le reti pure** (moduli 50/50 **0,856**, mista 25% veloci 0,847, contro 0,80). Con il 25% di neuroni veloci la memoria breve sale (S2 0,66 → 0,75) e la lunga resta 0,94. La frazione veloce è una manopola fra breve e lunga; due moduli separati rendono più dell'impasto. La miscela spegne le oscillazioni della rete lenta. EEG 0 |
 | esperimento 32 (bRain fase B, moduli e scala) | **a 32³ i moduli 50/50 fanno 0,893**, record della batteria (S2 0,86, L 0,93, MC300 64), contro 0,818 della rete lunga pura e 0,789 della baseline 4. Con la scala i moduli guadagnano il doppio delle reti pure. I moduli battono i neuroni sparsi a ogni quota; fra 25 e 75% di veloci la quota conta poco (moduli 25 il più stabile a 16³, 0,864). Nessuna oscillazione, EEG 0 |
 | esperimento 33 (bRain fase B, conferma dei moduli) | **moduli 50/50 confermati a 32³**: 0,900 e 0,891 sui semi nuovi, **0,894 su 4 semi** (tutti fra 0,890 e 0,900), +0,074–0,083 sulla rete lunga pura a ogni seme. Il guadagno è nella memoria breve (S2 0,69 → 0,86, L 0,95 → 0,93). A 32³ i moduli 25 fanno peggio (0,857) e su un seme oscillano (periodo ~120, 53% della potenza). Candidata baseline 5: moduli 50/50 |
+| esperimento 34 (bRain fase B, moduli isolati) | **il confine conta poco**: isolare i moduli (tagliare tutte le sinapsi fra veloce e lenta) costa 0,010 (0,893 → 0,883), non più che tagliare lo stesso numero di sinapsi a caso (0,878). Letti da soli, il modulo veloce ha la memoria breve migliore (S2 0,91, L 0,77) e quello lento la lunga (S2 0,75, L 0,95); insieme fanno 0,893. Il guadagno viene da due magazzini letti insieme. Il confine passa il ritmo alla lastra veloce e memoria breve a quella lenta, ma pesa poco sul punteggio |
+| esperimento 35 (bRain fase B, moduli piccoli) | a parità di quota (50%) **la forma dei moduli conta poco**: 2 lastre 0,893, 4 lastre 0,889, 8 cubi 16³ 0,883, 64 cubi 8³ 0,883. Più contatto fra veloce e lenta (4% → 22%) non aiuta; cala appena la memoria lunga. Le 2 lastre restano la baseline 5 |
 
 ## Prima parte: il modello originale
 
@@ -612,6 +616,29 @@ veloci non basta: i moduli 25 perdono memoria breve e su un seme hanno un'oscill
 collettiva (periodo ~120 cicli, 53% della potenza). Nessuna deriva, EEG 0. Baseline 5:
 moduli 50/50.
 
+### 34. bRain fase B, moduli isolati e lettura per modulo ([`2026-12-08-moduli-isolati`](2026-12-08-moduli-isolati/README.md))
+
+**Perché**: capire da dove viene il guadagno della baseline 5: dalle sinapsi fra i due moduli
+o dal lettore che li legge entrambi? E che cosa porta ciascun modulo?
+
+**Risultati**: a 32³, semi 0–1, i moduli isolati (64.512 sinapsi fra veloce e lenta azzerate)
+fanno 0,883 contro 0,893 degli intatti. Lo stesso numero di sinapsi tagliate a caso dentro i
+moduli fa 0,878: il confine non vale più delle altre sinapsi. Letto da solo, il modulo veloce
+ha S2 0,91 e L 0,77, quello lento S2 0,75 e L 0,95; insieme 0,893. Isolato, il modulo veloce
+perde il ritmo (0,71 → 0,45) e quello lento un po' di memoria breve (0,75 → 0,66), ma nel
+lettore unico i due effetti si compensano. Nessuna oscillazione, EEG 0.
+
+### 35. bRain fase B, moduli più piccoli e numerosi ([`2026-12-09-moduli-piccoli`](2026-12-09-moduli-piccoli/README.md))
+
+**Perché**: a parità di quota di neuroni veloci e di geni, contano il numero e la forma dei
+moduli? Più moduli vuol dire più contatto fra veloce e lenta.
+
+**Risultati**: a 32³, semi 0–1: 2 lastre 0,893, 4 lastre 0,889, scacchiera di 8 cubi 16³
+0,883, scacchiera di 64 cubi 8³ 0,883. Il contatto sale dal 4% al 22% delle coppie di vicini
+e il punteggio scende appena: la memoria breve è la stessa (S2 0,86), quella lunga cala di
+0,02. Differenze vicine al rumore fra semi. Con la prova 34: la disposizione dei moduli è una
+manopola poco utile; il guadagno viene dalle due popolazioni lette insieme.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -843,8 +870,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    breve v2, GA con i geni dei ritardi, tre famiglie che battono la baseline 4 su semi nuovi
    (a 32³ 0,818). Prova 31 fatta (fase B, due popolazioni: ogni miscela batte le reti
    pure, moduli 50/50 0,856). Prova 32 fatta (moduli a 32³ 0,893, record). Prova 33 fatta
-   (moduli 50/50 confermati su 4 semi, 0,894). Seguono: baseline 5, prova 34 (moduli
-   isolati, in corso), GA sulle due popolazioni, moduli più piccoli, fibre fra i moduli.
+   (moduli 50/50 confermati su 4 semi, 0,894; baseline 5). Prove 34–35 fatte: il confine fra i
+   moduli e la loro forma contano poco, il guadagno viene dalle due popolazioni lette insieme.
+   Seguono: GA sui geni delle due popolazioni e sulla quota, fibre fra i moduli solo con compiti
+   di coordinazione.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

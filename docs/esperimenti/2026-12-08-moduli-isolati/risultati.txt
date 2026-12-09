@@ -1,0 +1,32 @@
+Esperimento 34: moduli 50/50 a 32³, semi 0–1. Punteggio (S v2 + L)/2 per lettore.
+
+rete             lettore  (S+L)/2    S2     L   acc    wm ritmo   per seme
+intatti          tutti      0.893  0.86  0.93  0.88  0.91  0.99   s0 0.897 s1 0.890
+intatti          veloce     0.839  0.91  0.77  0.80  0.80  0.71   s0 0.828 s1 0.850
+intatti          lenta      0.850  0.75  0.95  0.91  0.96  0.99   s0 0.852 s1 0.849
+
+isolati          tutti      0.883  0.85  0.91  0.86  0.94  0.93   s0 0.885 s1 0.881
+isolati          veloce     0.804  0.90  0.70  0.78  0.87  0.45   s0 0.800 s1 0.807
+isolati          lenta      0.802  0.66  0.94  0.89  0.96  0.98   s0 0.807 s1 0.797
+
+taglio casuale   tutti      0.878  0.83  0.92  0.87  0.93  0.98   s0 0.869 s1 0.888
+taglio casuale   veloce     0.814  0.87  0.76  0.80  0.84  0.65   s0 0.795 s1 0.833
+taglio casuale   lenta      0.821  0.70  0.94  0.89  0.95  0.98   s0 0.806 s1 0.837
+
+Compito base, lettore 'tutti'
+intatti          MC300  64.0 C2  156 NARMA 0.20  sinapsi azzerate 0
+isolati          MC300  62.5 C2  153 NARMA 0.20  sinapsi azzerate 64512
+taglio casuale   MC300  59.3 C2  144 NARMA 0.21  sinapsi azzerate 64512
+
+Controllo: i moduli intatti, lettore 'tutti', ridanno la prova 32 (0,897 e 0,890): s0 0.897 s1 0.890
+
+Differenze dagli intatti, stesso seme e lettore
+isolati          tutti    -0.011 -0.009
+isolati          veloce   -0.028 -0.043
+isolati          lenta    -0.045 -0.051
+taglio casuale   tutti    -0.028 -0.002
+taglio casuale   veloce   -0.033 -0.017
+taglio casuale   lenta    -0.047 -0.012
+
+Tracce: 24; riga spettrale più forte 0.14 della potenza; tracce con deriva: []
+neuroni letti fermi al massimo 0.000, vivi al minimo 1.000, EEG massimo 0.00
