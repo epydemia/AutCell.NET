@@ -257,7 +257,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `[popolazioni]` in config è rimandata. Prove 34–35 fatte (9 dicembre): il confine fra i moduli e la loro forma contano
   poco. Poi un GA sui due insiemi di geni più la quota; fibre fra i moduli solo con compiti di coordinazione. La misura delle oscillazioni (quota della riga spettrale più forte) è in
   `2026-12-08-due-popolazioni/grafici.py`.
-- **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (più attuale di tutto quanto
+- **Il piano attuale è `docs/proposte/2026-12-05-piano.md`** (dal 9 dicembre con la fase B2,
+  "come andare oltre"; più attuale di tutto quanto
   segue).
 - **Dopo l'esp. 19**: serve una sorgente **interna** di
   fluttuazioni lente correlate, perché con un talamo esterno l'EEG copia l'ingresso.
