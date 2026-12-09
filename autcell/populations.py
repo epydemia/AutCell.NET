@@ -30,6 +30,7 @@ class PopulationMaps:
     th_rate: np.ndarray | None
     alpha: np.ndarray | None
     input_scale: np.ndarray | None
+    stp: tuple | None = None      # (U, τ_f, τ_d) per neurone presinaptico, se qualche popolazione li fissa
 
 
 def _region(p, shape, seed, taken):
@@ -77,6 +78,9 @@ def build(cfg, topo, state=None, new_state: bool = False) -> PopulationMaps | No
     inh = np.full(shape, ic.inhibitory_fraction, np.float64)
     longr = np.full(shape, g.long_range, np.int64)
     scale = np.ones(shape, np.float64)
+    sy = cfg.synapse
+    stp = [np.full(shape, v, np.float64) for v in (sy.U, sy.tau_f, sy.tau_d)]
+    any_stp = False
     any_gain = any_rate = any_scale = False
     taken = np.zeros(shape, bool)
     masks = []
@@ -99,6 +103,10 @@ def build(cfg, topo, state=None, new_state: bool = False) -> PopulationMaps | No
             inh = np.where(m, 1.0 if p.sign == "inhibitory" else 0.0, inh)
         if p.long_range is not None:
             longr = np.where(m, np.rint(lin(g.long_range, p.long_range)).astype(np.int64), longr)
+        for k, name in enumerate(("stp_U", "stp_tau_f", "stp_tau_d")):
+            v = getattr(p, name)
+            if v is not None:
+                stp[k] = np.where(m, lin((sy.U, sy.tau_f, sy.tau_d)[k], v), stp[k]); any_stp = True
         if p.input_scale is not None and p.input_scale != "gain":
             scale = np.where(m, float(p.input_scale), scale); any_scale = True
     gain32 = gain.astype(np.float32)
@@ -146,4 +154,5 @@ def build(cfg, topo, state=None, new_state: bool = False) -> PopulationMaps | No
     return PopulationMaps(index=index,
                           gain=gain.astype(np.float32) if any_gain else None,
                           th_rate=rate.astype(np.float32) if any_rate else None,
-                          alpha=alpha, input_scale=scale.astype(np.float32) if any_scale else None)
+                          alpha=alpha, input_scale=scale.astype(np.float32) if any_scale else None,
+                          stp=tuple(a.astype(np.float32) for a in stp) if any_stp else None)

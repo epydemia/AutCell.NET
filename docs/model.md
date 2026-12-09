@@ -340,6 +340,62 @@ C(i)     ← (C(i) + y(i)) / der                       (der > 1: decadimento)
 > aveva indici con assi invertiti e un `GOTO` che usciva dai loop. Qui è
 > riformulata come diffusione esplicita del campo `C`.
 
+### 4.4 Plasticità a breve termine (`[synapse]`, 9 dicembre 2026)
+
+Facilitazione e depressione di Tsodyks e Markram (1997), per neurone presinaptico: tutte le
+sinapsi in uscita da `j` condividono la facilitazione `u(j)` (calcio residuo) e le risorse
+`x(j)`. Dopo il calcolo di `y(j, t)`:
+
+```
+u⁺ = u + (U − u) / τ_f + U · (1 − u) · y          facilitazione
+r  = u⁺ · x · y                                   risorse usate
+x⁺ = x + (1 − x) / τ_d − r                        depressione
+s(j, t) = r / U                                   segnale trasmesso
+```
+
+I postsinaptici leggono `s` al posto di `y`, con gli stessi ritardi (§2): `p[a, i] = s(i + d_a,
+t − ℓ_a)`. La divisione per U fa sì che a riposo (u = U, x = 1) arrivi `y` come senza STP, così il
+punto di lavoro della rete resta vicino a quello di oggi. Anche Hebb (§4.1) vede `p`, cioè il
+segnale trasmesso.
+
+Parametri: `synapse.stp` (default `false`, simulazione identica bit per bit), `U` (0,2),
+`tau_f` (150 cicli) e `tau_d` (20 cicli). Con `[[populations]]` (§5.1) ogni tipo può avere i suoi
+`stp_U`, `stp_tau_f` e `stp_tau_d`: nella corteccia le sinapsi fra eccitatori deprimono, quelle
+verso alcuni interneuroni facilitano.
+
+**Perché.** È il meccanismo noto che mancava di più. Mongillo, Barak e Tsodyks (2008) mostrano
+che la facilitazione basta a tenere una memoria di lavoro **senza attività persistente**: è un
+terzo magazzino, fra la membrana (veloce) e soglia e Hebb (lenti). Passo M3 della
+[proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md).
+
+**Stato e backend.** Nello stato ci sono `sbuf` (il segnale trasmesso, stessi slot di `buf`),
+`stp_u` e `stp_x`, salvati nei checkpoint. `buf` resta l'attività `y`, quindi lettori e misure
+non cambiano. Backend: NumPy, Numba e JAX (`BatchSimulation`); MLX per ora rifiuta
+`synapse.stp`.
+
+### 4.5 Normalizzazione omeostatica (`plasticity.normalize`, 9 dicembre 2026)
+
+Ogni `every` cicli, dopo le altre leggi, le afferenze di ogni neurone vivo vengono riscalate,
+separatamente per segno:
+
+```
+w[a, i] ← w[a, i] · W_E / Σ_{a: w > 0} w[a, i]        (eccitatorie)
+w[a, i] ← w[a, i] · W_I / Σ_{a: w < 0} |w[a, i]|      (inibitorie)
+```
+
+poi limitate a ±`w_max`. Un peso nullo resta nullo e il segno non cambia. `target_e` e
+`target_i` a 0 (default) valgono il totale atteso all'inizio: `weight_mean · K · (1 − quota
+inibitoria)` e `weight_mean · K · quota inibitoria`. `enabled = false` (default) non cambia nulla.
+
+**Perché.** SORN (Lazar e colleghi 2009) trova che plasticità intrinseca, Hebb e normalizzazione
+servono tutte e tre; noi avevamo le prime due. Lo scaling omeostatico (Turrigiano e colleghi 1998)
+tiene costante l'ingresso totale di un neurone. Senza normalizzazione il limite di Hebb è la
+dimenticanza (`|w| = ⟨p·y⟩/λ`), che lega la forza delle sinapsi all'attività media; con la
+normalizzazione Hebb **ridistribuisce** i pesi invece di gonfiarli o spegnerli, e la
+dimenticanza si può spegnere. È il presupposto delle regole che imparano (M6, M7). Passo M4.
+
+Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
+
 ---
 
 ## 5. Inizializzazione
@@ -742,6 +798,8 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **normalizzazione omeostatica** `plasticity.normalize` (§4.5) | Hebb lega la forza dei pesi all'attività media; SORN usa intrinseca + Hebb + normalizzazione; passo M4 | convalida da fare |
+| 9 dic 2026 | **plasticità a breve termine** `[synapse]` (§4.4) | manca un magazzino di memoria intermedio (Mongillo e colleghi 2008); passo M3 | convalida da fare |
 | 9 dic 2026 | **tipi di neurone** `[[populations]]` (§5.1) | le due popolazioni (prove 31–37) vivevano in uno script; passo M2 della proposta del 9 dicembre | baseline 5 e 6 dalla configurazione, identiche bit per bit |
 | 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
 
@@ -768,7 +826,7 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   2ª ed., LNCS 7700, Springer, pp. 659–686. La ricetta che seguiamo: stati normalizzati,
   regressione ridge, test su un tratto di tempo successivo a quello di allenamento.
 
-**Rumore e regime riverberante (§3.6, §7.4)**
+**Rumore, regime riverberante e plasticità a breve termine (§3.6, §4.4, §7.4)**
 - J. Wilting, V. Priesemann (2018), *Inferring collective dynamical states from widely
   unobserved systems*, Nature Communications 9: 2325. Lo stimatore MR.
 - J. Wilting, V. Priesemann (2019), *Between perfectly critical and fully irregular: a
@@ -777,6 +835,16 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
 - J. Zierenberg, J. Wilting, V. Priesemann (2018), *Homeostatic plasticity and external input
   shape neural network dynamics*, Physical Review X 8: 031018. L'ingresso esterno decide il
   regime.
+- M. Tsodyks, H. Markram (1997), *The neural code between neocortical pyramidal neurons
+  depends on neurotransmitter release probability*, PNAS 94(2): 719–723. Facilitazione e
+  depressione (§4.4).
+- G. Mongillo, O. Barak, M. Tsodyks (2008), *Synaptic theory of working memory*, Science
+  319(5869): 1543–1546. Memoria di lavoro dalla facilitazione.
+- G. G. Turrigiano, K. R. Leslie, N. S. Desai, L. C. Rutherford, S. B. Nelson (1998),
+  *Activity-dependent scaling of quantal amplitude in neocortical neurons*, Nature 391:
+  892–896. Lo scaling omeostatico (§4.5).
+- A. Lazar, G. Pipa, J. Triesch (2009), *SORN: a self-organizing recurrent neural network*,
+  Frontiers in Computational Neuroscience 3: 23.
 - C. Wellons (2018), *Prospecting for hash functions*, nullprogram.com. L'hash `lowbias32`.
 
 (Scritti a memoria come gli altri; volumi e pagine da verificare.)

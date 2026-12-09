@@ -64,7 +64,7 @@ if numba is not None:
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
               ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
-              gain_arr, has_gain, rate_arr, has_rate):
+              gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -74,6 +74,7 @@ if numba is not None:
         K = off.shape[0]
         slot_w = t % L
         two_pi = 2.0 * math.pi
+        rb = sbuf if stp else buf      # buffer letto dai postsinaptici: segnale trasmesso con la STP
         for i in prange(n0):
             net = np.zeros((n1, n2))
             # 1. ingresso sinaptico del piano
@@ -93,7 +94,7 @@ if numba is not None:
                         s2 = src
                         if has_dmap:
                             s2 = (t - dmap[a, i, j, k]) % L
-                        pa = float(buf[s2, ii, jj, kk])
+                        pa = float(rb[s2, ii, jj, kk])
                         if freq:
                             pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
                         net[j, k] += float(w[a, i, j, k]) * pa
@@ -148,6 +149,15 @@ if numba is not None:
                                 y = 0.0
                     # slot non letto in questo ciclo: nessuna interferenza tra thread
                     buf[slot_w, i, j, k] = y
+                    if stp:
+                        Uk = float(sU[i, j, k])
+                        uo = float(su[i, j, k])
+                        xo = float(sx[i, j, k])
+                        un = uo + (Uk - uo) * float(sitf[i, j, k]) + Uk * (1.0 - uo) * y
+                        r = un * xo * y
+                        su[i, j, k] = un
+                        sx[i, j, k] = xo + (1.0 - xo) * float(sitd[i, j, k]) - r
+                        sbuf[slot_w, i, j, k] = r / Uk
                     ys[j, k] = y
                     am[j, k] = 1.0 if al else 0.0
             # 5. Hebb sui pesi entranti del piano
@@ -164,7 +174,7 @@ if numba is not None:
                                 s2 = src
                                 if has_dmap:
                                     s2 = (t - dmap[a, i, j, k]) % L
-                                pa = float(buf[s2, ii, jj, kk])
+                                pa = float(rb[s2, ii, jj, kk])
                             wa = float(w[a, i, j, k])
                             sg = 0.0
                             if wa > 0.0:
@@ -180,6 +190,26 @@ if numba is not None:
                             else:
                                 nw = min(max(nw, -w_max), w_max)
                             w[a, i, j, k] = nw
+            # 6. normalizzazione omeostatica delle afferenze (§4.5)
+            if norm_on:
+                for j in range(n1):
+                    for k in range(n2):
+                        if am[j, k] == 0.0:
+                            continue
+                        se = 0.0
+                        si = 0.0
+                        for a in range(K):
+                            wa = float(w[a, i, j, k])
+                            if wa > 0.0:
+                                se += wa
+                            elif wa < 0.0:
+                                si -= wa
+                        fe = n_te / se if se > 0.0 else 1.0
+                        fi = n_ti / si if si > 0.0 else 1.0
+                        for a in range(K):
+                            wa = float(w[a, i, j, k])
+                            nw = wa * fe if wa > 0.0 else wa * fi
+                            w[a, i, j, k] = min(max(nw, -w_max), w_max)
 
 
 class NumbaStepper:
@@ -204,6 +234,18 @@ class NumbaStepper:
         self.dmap = (np.ascontiguousarray(topo.delay_map, dtype=np.int64) if topo.delay_map is not None
                      else np.zeros((1, 1, 1, 1), np.int64))  # ritardi eterogenei, o segnaposto
         self._one = np.ones((1, 1, 1), np.float32)  # segnaposto per guadagno e η per neurone
+
+    def _stp(self, sim):
+        """Argomenti della plasticità a breve termine: (sbuf, attiva, u, x, U, 1/τ_f, 1/τ_d)."""
+        if sim.stp is None:
+            z = self._one
+            return (np.zeros((1, 1, 1, 1), np.float32), False, z, z, z, z, z)
+        s = sim.state
+        for name in ("sbuf", "stp_u", "stp_x"):
+            if not getattr(s, name).flags.c_contiguous:
+                setattr(s, name, np.ascontiguousarray(getattr(s, name)))
+        U, itf, itd = (np.ascontiguousarray(a) for a in sim.stp)
+        return (s.sbuf, True, s.stp_u, s.stp_x, U, itf, itd)
 
     def _map(self, m):
         return self._one if m is None else np.ascontiguousarray(m, dtype=np.float32)
@@ -235,6 +277,7 @@ class NumbaStepper:
               float(nc.threshold_rate), float(nc.threshold_leak),
               math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0,
               self.dmap, sim.topo.delay_map is not None,
-              self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None)
+              self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None,
+              *self._stp(sim), pc.normalize.enabled and t % pc.normalize.every == 0, *sim._norm_targets)
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

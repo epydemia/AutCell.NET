@@ -21,6 +21,11 @@ class State:
     conc: np.ndarray  # (*shape) f32: concentrazione del fattore di retrodiffusione
     w: np.ndarray  # (K, *shape) f32: w[a, i] peso dal neurone i + d_a al neurone i
     v: np.ndarray | None = None  # (*shape) f32: potenziale di membrana integrato (§3.2)
+    # plasticità a breve termine (§4.4), solo con synapse.stp: segnale trasmesso y·u·x/U nello
+    # stesso schema di slot di buf, facilitazione u e risorse x per neurone presinaptico
+    sbuf: np.ndarray | None = None
+    stp_u: np.ndarray | None = None
+    stp_x: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         # checkpoint precedenti alla membrana con memoria: potenziale nullo
@@ -28,7 +33,7 @@ class State:
             self.v = np.zeros(self.theta.shape, dtype=np.float32)
 
     def arrays(self) -> dict[str, np.ndarray]:
-        return {f.name: getattr(self, f.name) for f in fields(self) if f.name != "t"}
+        return {f.name: getattr(self, f.name) for f in fields(self) if f.name != "t" and getattr(self, f.name) is not None}
 
     def copy(self) -> "State":
         return State(t=self.t, **{k: v.copy() for k, v in self.arrays().items()})
@@ -80,7 +85,12 @@ def init_state(config: Config, topo: Topology) -> State:
         # (con sign_mode = "neuron" il loro segno è già 0)
         w *= np.stack([topo.shift(np.ones(shape, np.float32), d) for d in topo.offsets])
 
+    stp = {}
+    if config.synapse.stp:
+        stp = dict(sbuf=buf.copy(), stp_u=np.full(shape, config.synapse.U, np.float32),
+                   stp_x=np.ones(shape, np.float32))
     return State(
+        **stp,
         t=0,
         buf=buf,
         theta=np.full(shape, ic.theta0, dtype=np.float32),

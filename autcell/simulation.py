@@ -9,7 +9,7 @@ import numpy as np
 
 from . import dynamics, noise, populations
 from .config import Config
-from .plasticity import apply_delta, hebb, kandel, retro
+from .plasticity import apply_delta, hebb, kandel, normalize, retro
 from .probes import Recorder
 from .state import State, init_state
 from .topology import Topology
@@ -40,6 +40,21 @@ class Simulation:
             self.gain_map, self.th_rate_map, self.input_scale = pm.gain, pm.th_rate, pm.input_scale
             if pm.alpha is not None:
                 self.alpha = pm.alpha
+        self._norm_targets = normalize.targets(config, self.topo.K)
+        # plasticità a breve termine (§4.4): U, 1/τ_f, 1/τ_d per neurone presinaptico (float32)
+        self.stp = None
+        if config.synapse.stp:
+            sy = config.synapse
+            U, tf, td = (self.populations.stp if self.populations is not None and self.populations.stp is not None
+                         else tuple(np.full(self.topo.shape, v, np.float32) for v in (sy.U, sy.tau_f, sy.tau_d)))
+            self.stp = (U.astype(np.float32), (np.float32(1.0) / tf).astype(np.float32),
+                        (np.float32(1.0) / td).astype(np.float32))
+            s = self.state
+            if s.sbuf is None:            # checkpoint senza STP: parte da riposo
+                s.sbuf, s.stp_x = s.buf.copy(), np.ones(self.topo.shape, np.float32)
+                s.stp_u = U.copy()
+            elif state is None:
+                s.stp_u = U.copy()        # stato nuovo: u a riposo con la U di ogni neurone
         self._stepper = None
         if config.run.backend == "numba":
             from .numba_backend import NumbaStepper
@@ -74,7 +89,7 @@ class Simulation:
             return
 
         # 1. attività presinaptiche ritardate
-        p = dynamics.presynaptic(topo, s.buf, t, out=self._p)
+        p = dynamics.presynaptic(topo, s.sbuf if self.stp is not None else s.buf, t, out=self._p)
         counts = dynamics.presynaptic_counts(topo, s.active_count) if nc.mode == "frequency" else None
 
         # 2. attivazione
@@ -94,8 +109,10 @@ class Simulation:
             s.alive = s.alive & ~dying
             y = np.where(dying, np.float32(0.0), y)
 
-        # 4. scrittura nel buffer dei ritardi
+        # 4. scrittura nel buffer dei ritardi (e plasticità a breve termine, §4.4)
         s.buf[t % s.buf.shape[0]] = y
+        if self.stp is not None:
+            s.stp_u, s.stp_x, s.sbuf[t % s.buf.shape[0]] = dynamics.stp_step(s.stp_u, s.stp_x, y, *self.stp)
 
         # 5. plasticità
         dw = None
@@ -110,6 +127,8 @@ class Simulation:
                 dw = _acc(dw, retro.delta(p, s.w, c_hat, pc.retro.rate * pc.retro.every))
         if dw is not None:
             s.w = apply_delta(s.w, dw, s.alive, pc.w_max, pc.preserve_sign)
+        if pc.normalize.enabled and t % pc.normalize.every == 0:
+            s.w = normalize.normalize(s.w, s.alive, *self._norm_targets, pc.w_max)
 
         # 6. misure
         self.recorder.record(t, y, s.theta, s.alive, s.w)

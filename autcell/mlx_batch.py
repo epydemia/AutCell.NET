@@ -110,6 +110,10 @@ class BatchSimulation:
             raise ImportError("BatchSimulation richiede il pacchetto mlx (pip install mlx; su Linux 'mlx[cpu]')")
         su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps,
                         input_scales=input_scales)
+        if su.normalize is not None:
+            raise ValueError("mlx_batch non supporta ancora plasticity.normalize (usa jax_batch o Simulation)")
+        if su.stp is not None:
+            raise ValueError("mlx_batch non supporta ancora synapse.stp (usa jax_batch o Simulation)")
         if su.noise_kind is not None:
             raise ValueError("mlx_batch non supporta ancora neuron.noise_sigma > 0 (usa jax_batch o Simulation)")
         dev = os.environ.get("AUTCELL_MLX_DEVICE")

@@ -200,14 +200,48 @@ class RetroConfig:
 
 
 @dataclass
+class NormalizeConfig:
+    """Normalizzazione omeostatica delle afferenze (docs/model.md §4.5); target 0 = automatico."""
+    enabled: bool = False
+    every: int = 1
+    target_e: float = 0.0
+    target_i: float = 0.0
+
+
+@dataclass
+class SynapseConfig:
+    """Plasticità a breve termine di Tsodyks e Markram (docs/model.md §4.4).
+
+    Per neurone presinaptico: facilitazione u (calcio residuo) e risorse x (depressione). Il
+    segnale trasmesso è y·u·x/U, quindi a riposo (u = U, x = 1) vale y come senza STP. Tempi
+    in cicli. stp = false (default): nessun effetto, simulazione identica bit per bit.
+    """
+    stp: bool = False
+    U: float = 0.2
+    tau_f: float = 150.0
+    tau_d: float = 20.0
+
+    def validate(self) -> None:
+        if not 0 < self.U <= 1:
+            raise ConfigError("synapse.U deve essere in (0, 1]")
+        if self.tau_f < 1 or self.tau_d < 1:
+            raise ConfigError("synapse.tau_f e synapse.tau_d devono essere >= 1 (cicli)")
+
+
+@dataclass
 class PlasticityConfig:
     w_max: float = 1.0
     preserve_sign: bool = True
     hebb: HebbConfig = field(default_factory=HebbConfig)
     kandel: KandelConfig = field(default_factory=KandelConfig)
     retro: RetroConfig = field(default_factory=RetroConfig)
+    normalize: NormalizeConfig = field(default_factory=NormalizeConfig)
 
     def validate(self) -> None:
+        if self.normalize.every < 1:
+            raise ConfigError("plasticity.normalize.every deve essere >= 1")
+        if self.normalize.target_e < 0 or self.normalize.target_i < 0:
+            raise ConfigError("plasticity.normalize.target_e e target_i devono essere >= 0 (0 = automatico)")
         if self.w_max <= 0:
             raise ConfigError("plasticity.w_max deve essere > 0")
         for name in ("hebb", "kandel", "retro"):
@@ -247,6 +281,10 @@ class PopulationConfig:
     membrane_alpha_min: float | None = None
     inhibitory_fraction: float | None = None
     long_range: int | None = None
+    # plasticità a breve termine delle sinapsi in uscita da questi neuroni (§4.4)
+    stp_U: float | None = None
+    stp_tau_f: float | None = None
+    stp_tau_d: float | None = None
     # ampiezza della corrente esterna (Simulation.ext) su questi neuroni: un numero, oppure
     # "gain" = gain / neuron.gain (corrente proporzionale al guadagno, come nelle prove 31–37)
     input_scale: float | str | None = None
@@ -265,7 +303,13 @@ class PopulationConfig:
             raise ConfigError(f"{w}.sign deve essere 'mixed', 'excitatory' o 'inhibitory'")
         if self.sign != "mixed" and self.inhibitory_fraction is not None:
             raise ConfigError(f"{w}: inhibitory_fraction vale solo con sign = 'mixed'")
-        for k in ("gain", "threshold_rate", "membrane_alpha", "membrane_alpha_min", "inhibitory_fraction"):
+        if self.stp_U is not None and not 0 < self.stp_U <= 1:
+            raise ConfigError(f"{w}.stp_U deve essere in (0, 1]")
+        for k in ("stp_tau_f", "stp_tau_d"):
+            if getattr(self, k) is not None and getattr(self, k) < 1:
+                raise ConfigError(f"{w}.{k} deve essere >= 1")
+        for k in ("gain", "threshold_rate", "membrane_alpha", "membrane_alpha_min", "inhibitory_fraction",
+                  "stp_U", "stp_tau_f", "stp_tau_d"):
             v = getattr(self, k)
             if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))):
                 raise ConfigError(f"{w}.{k} deve essere un numero")
@@ -329,6 +373,7 @@ class Config:
     neuron: NeuronConfig = field(default_factory=NeuronConfig)
     apoptosis: ApoptosisConfig = field(default_factory=ApoptosisConfig)
     plasticity: PlasticityConfig = field(default_factory=PlasticityConfig)
+    synapse: SynapseConfig = field(default_factory=SynapseConfig)
     run: RunConfig = field(default_factory=RunConfig)
     # tipi di neurone (docs/model.md §5.1); lista vuota = una sola popolazione, come sempre
     populations: list[PopulationConfig] = field(default_factory=list)
@@ -341,6 +386,7 @@ class Config:
             raise ConfigError("neuron.threshold_leak > 0 richiede init.theta0 > 0 (la perdita tira log θ verso log θ0)")
         self.apoptosis.validate()
         self.plasticity.validate()
+        self.synapse.validate()
         if self.grid.long_range > 0 and self.plasticity.kandel.enabled:
             raise ConfigError("grid.long_range non è compatibile con la legge di Kandel (usa le sinapsi opposte)")
         self.run.validate(self.grid.shape)
@@ -348,6 +394,8 @@ class Config:
                             for i, p in enumerate(self.populations)]
         for i, p in enumerate(self.populations):
             p.validate(self.grid, i)
+            if not self.synapse.stp and any(x is not None for x in (p.stp_U, p.stp_tau_f, p.stp_tau_d)):
+                raise ConfigError(f"populations[{i}].stp_* richiede synapse.stp = true")
             if p.threshold_rate is not None and self.neuron.threshold_rule != "multiplicative":
                 raise ConfigError(f"populations[{i}].threshold_rate vale solo con threshold_rule = 'multiplicative'")
         if self.populations and self.init.sign_mode != "neuron":

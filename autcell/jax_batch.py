@@ -44,10 +44,12 @@ def available() -> bool:
     return jax is not None
 
 
-def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None):
+def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=None):
     """Un ciclo di tutto il batch: (stato, P, t, corrente esterna o None) -> (stato, y).
 
-    ``noise``: None oppure (tipo, σ B×1, probabilità B×1, seme B×1) del rumore intrinseco (§3.6)."""
+    ``noise``: None oppure (tipo, σ B×1, probabilità B×1, seme B×1) del rumore intrinseco (§3.6).
+    ``stp``: None oppure (U, 1/τ_f, 1/τ_d) B×N della plasticità a breve termine (§4.4); lo stato
+    ha allora in coda (sbuf, u, x)."""
     K, L, N = S["K"], S["L"], S["N"]
     f32 = jnp.float32
     phase = jnp.asarray(S["level_phase"], f32)[None, :, None] if S["freq"] else None
@@ -56,13 +58,15 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None):
     G = jnp.asarray(G)
 
     def cycle(st, P, t, ext):
-        buf, w, theta, v, ac, qc, alive, alpha = st
+        buf, w, theta, v, ac, qc, alive, alpha = st[:8]
+        sbuf, su, sx = st[8:] if stp is not None else (None, None, None)
         (gain, slope, _, spike, refr, theta_min, th_step, theta0, th_rate, th_leak, log_theta0, fm_level,
          net_level, theta_level, apo_cycles, rate, lam, w_max) = P
         B = buf.shape[0]
         # 1. presinaptici ritardati: una lettura indicizzata del buffer, stesso indice per tutte le reti
         slotoff = ((t - delay) % L) * N
-        bflat = jnp.concatenate([buf.reshape(B, L * N), jnp.zeros((B, 1), f32)], axis=1)
+        rb = sbuf if stp is not None else buf          # con la STP si legge il segnale trasmesso
+        bflat = jnp.concatenate([rb.reshape(B, L * N), jnp.zeros((B, 1), f32)], axis=1)
         idx = jnp.minimum(G + slotoff, L * N).reshape(-1)         # slotoff (K, 1) o (K, N) con i ritardi eterogenei
         p = jnp.take(bflat, idx, axis=1, mode="clip").reshape(B, K, N)
         uu = p
@@ -100,7 +104,15 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None):
             alive_new = alive & ~dying
             y = jnp.where(dying, 0.0, y)
         # 4. buffer dei ritardi
-        buf_new = jnp.where(jnp.arange(L)[None, :, None] == t % L, y[:, None, :], buf)
+        slot = jnp.arange(L)[None, :, None] == t % L
+        buf_new = jnp.where(slot, y[:, None, :], buf)
+        extra = ()
+        if stp is not None:
+            sU, sitf, sitd = stp
+            un = su + (sU - su) * sitf + sU * (1.0 - su) * y
+            r = un * sx * y
+            xn = sx + (1.0 - sx) * sitd - r
+            extra = (jnp.where(slot, (r / sU)[:, None, :], sbuf), un, xn)
         # 5. Hebb, solo nei cicli multipli di ``every``
         w_new = w
         if hebb_every:
@@ -112,7 +124,19 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None):
                     return jnp.where(w >= 0, jnp.clip(nw, 0.0, wm), jnp.clip(nw, -wm, 0.0))
                 return jnp.minimum(jnp.maximum(nw, -wm), wm)
             w_new = hebb(w) if hebb_every == 1 else lax.cond(t % hebb_every == 0, hebb, lambda w: w, w)
-        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha), y
+        if norm is not None:                       # normalizzazione omeostatica (§4.5)
+            n_every, n_te, n_ti = norm
+
+            def normalize(w):
+                pos, neg = jnp.maximum(w, 0.0), jnp.minimum(w, 0.0)
+                se, si = pos.sum(axis=1), -neg.sum(axis=1)                     # (B, N)
+                fe = jnp.where(se > 0, n_te / jnp.where(se > 0, se, 1.0), 1.0)
+                fi = jnp.where(si > 0, n_ti / jnp.where(si > 0, si, 1.0), 1.0)
+                fe, fi = jnp.where(alive_new, fe, 1.0), jnp.where(alive_new, fi, 1.0)
+                wm = w_max[:, :, None]
+                return jnp.clip(pos * fe[:, None, :] + neg * fi[:, None, :], -wm, wm)
+            w_new = normalize(w_new) if n_every == 1 else lax.cond(t % n_every == 0, normalize, lambda w: w, w_new)
+        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha) + extra, y
 
     return cycle
 
@@ -142,7 +166,9 @@ class BatchSimulation:
         self._P = tuple(jnp.asarray(p) for p in su.params)
         every = su.hebb.every if su.hebb.enabled else 0
         nz = None if su.noise_kind is None else (su.noise_kind, *(jnp.asarray(a) for a in su.noise))
-        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz)
+        sp = None if su.stp is None else tuple(jnp.asarray(a) for a in su.stp)
+        nm = None if su.normalize is None else (su.normalize[0], *(jnp.asarray(a) for a in su.normalize[1:]))
+        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm)
         # sulla GPU lo stato vecchio si riusa in posto (donazione); sulla CPU JAX lo ignora con un avviso
         self._donate = (0,) if jax.default_backend() != "cpu" else ()
         self._fns = {}

@@ -117,6 +117,19 @@ def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0
     return np.maximum(new, cfg.theta_min).astype(np.float32)
 
 
+def stp_step(u, x, y, U, itf, itd):
+    """Plasticità a breve termine di Tsodyks e Markram per neurone presinaptico (§4.4).
+
+    u⁺ = u + (U − u)/τ_f + U·(1 − u)·y ;  r = u⁺·x·y ;  x⁺ = x + (1 − x)/τ_d − r.
+    Restituisce (u⁺, x⁺, segnale trasmesso r/U), tutto float32.
+    """
+    one = np.float32(1.0)
+    un = (u + (U - u) * itf + U * (one - u) * y).astype(np.float32)
+    r = (un * x * y).astype(np.float32)
+    xn = (x + (one - x) * itd - r).astype(np.float32)
+    return un, xn, (r / U).astype(np.float32)
+
+
 def apoptosis_step(
     net: np.ndarray, theta: np.ndarray, quiet_count: np.ndarray, cfg: ApoptosisConfig
 ) -> tuple[np.ndarray, np.ndarray]:

@@ -127,6 +127,10 @@ class MLXStepper:
         if mx is None:
             raise ImportError("run.backend = 'mlx' richiede il pacchetto mlx (pip install mlx; su Linux 'mlx[cpu]')")
         missing = unsupported(sim.config)
+        if sim.config.synapse.stp:
+            missing = missing + ["synapse.stp"]
+        if sim.config.plasticity.normalize.enabled:
+            missing = missing + ["plasticity.normalize"]
         if missing:
             raise ValueError("il backend mlx non supporta: " + ", ".join(missing) + " (usa run.backend = 'numpy')")
         dev = os.environ.get("AUTCELL_MLX_DEVICE")
