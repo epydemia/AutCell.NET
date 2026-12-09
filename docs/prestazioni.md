@@ -261,8 +261,8 @@ sparisce: la banda di memoria condivisa limita tutti, e JAX muove più dati per 
 fatta con l'esperimento 25 in corso (JAX 11,8 ms su un core già occupato, e 3,0 ms
 lasciando a XLA tutti i core) era falsata dal carico.
 
-**Su GPU Nvidia, Kaggle** (misura di Daniele, 9 dicembre 2026). Due GPU, presumibilmente
-l'offerta "GPU T4 × 2" di Kaggle (da confermare, come versione del pacchetto e di JAX), un
+**Su GPU Nvidia, Kaggle** (misura di Daniele, 9 dicembre 2026). Due GPU T4 (l'offerta
+"GPU T4 × 2" di Kaggle; versione del pacchetto e di JAX non registrate), un
 processo `batch.py jax 32 1 4 8` per GPU con `BATCH_T=3200`; nelle condizioni di un compito
 vero (2 canali d'ingresso, 500 neuroni letti). Le due GPU danno gli stessi numeri al
 centesimo: la misura è stabile.
