@@ -113,6 +113,26 @@ Righe per seme in `batteria_v2.jsonl` e `batteria_v2.txt`. Il vantaggio della ba
 intatto (+0,08 sulla lenta pura, +0,11 sulla baseline 4) perché viene dalla memoria breve (S),
 non dal ritmo.
 
+## Ripetizione su JAX (Kaggle, due T4)
+
+La rivalutazione (`rivaluta.py`) rifatta da Daniele il 9 dicembre su Kaggle, con il notebook
+`colab_jax.ipynb` (master `9ebc51e`, `AUTCELL_BATCH=jax`, una GPU T4, JAX 0.11.1): stesse 5 reti,
+stessi 4 semi. Uscita a schermo in `rivaluta_jax.txt`.
+
+| rete (semi 0–3) | v1 MLX → JAX | v2 MLX → JAX |
+|---|---|---|
+| baseline 3 α 0,1–1 | 0,99 → 0,99 | 0,08 → 0,09 |
+| baseline 3 prestazioni α 0,91 | 0,21 → 0,21 | 0,00 → 0,00 |
+| baseline 4 α J2 | 0,99 → 0,99 | 0,03 → 0,03 |
+| baseline 5 lenta pura | 0,99 → 0,99 | 0,01 → 0,01 |
+| baseline 5 moduli 50/50 | 0,98 → 0,98 | 0,00 → 0,00 |
+
+La v1 coincide al centesimo in tutti i 20 run; nella v2 la differenza media è 0,003 e solo 3
+run differiscono di più di 0,015 (al massimo 0,04: baseline 3, seme 3, 0,19 → 0,23), come ci
+si aspetta da float32 su hardware diverso. Anche il congelamento della baseline 5 senza
+ingresso si ripete (Δ ~10⁻⁸). Il risultato non dipende dal backend, e il backend JAX su GPU
+Nvidia è verificato sulle baseline nuove (due popolazioni, ritardi eterogenei).
+
 ## Che cosa vuol dire
 
 1. **Nessuna baseline tiene un ritmo nel silenzio.** Con la v2 il massimo per seme è 0,19
@@ -158,6 +178,7 @@ non dal ritmo.
 - `sintetici.py` → `sintetici.json`: calibrazione della v2.
 - `rivaluta.py` → `rivaluta.jsonl`: rivalutazione delle baseline (riprende da sola).
 - `batteria_v2.py` → `batteria_v2.jsonl`, `batteria_v2.txt`: batteria delle baseline 4 e 5 con il ritmo v2.
+- `rivaluta_jax.txt`: la stessa rivalutazione su JAX (Kaggle, T4).
 - `grafici.py` → `ritmo_v1_v2.png`, `ritmo_rumore.png`.
 
 ```
