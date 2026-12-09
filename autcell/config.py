@@ -34,6 +34,11 @@ class GridConfig:
     long_max: int = 7
     long_delays: str = "distance"
     long_seed: int = 0
+    # "shared": gli stessi offset lontani per tutti i neuroni (l'originale delle prove 26–37);
+    # "per_neuron": ogni neurone ha i suoi, estratti con probabilità ∝ exp(−distanza / long_lambda)
+    # (long_lambda = 0: uniforme nell'intervallo di distanze). docs/model.md §1.1.
+    long_mode: str = "shared"
+    long_lambda: float = 0.0
     # Ritardi eterogenei (docs/model.md §2): ogni sinapsi di ogni neurone ha ritardo
     # = ritardo di base + un intero a caso in [0, delay_jitter] (fisso, da ``delay_seed``).
     # 0 = nessuna variazione, come l'originale.
@@ -62,6 +67,10 @@ class GridConfig:
                 raise ConfigError(f"grid.long_max deve essere < {lim:g} (metà del lato con bordi periodici)")
             if self.long_delays not in ("distance", "unit"):
                 raise ConfigError("grid.long_delays deve essere 'distance' o 'unit'")
+        if self.long_mode not in ("shared", "per_neuron"):
+            raise ConfigError("grid.long_mode deve essere 'shared' o 'per_neuron'")
+        if self.long_lambda < 0:
+            raise ConfigError("grid.long_lambda deve essere >= 0 (0 = uniforme)")
 
 
 @dataclass

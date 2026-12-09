@@ -76,14 +76,14 @@ def init_state(config: Config, topo: Topology) -> State:
         if ic.sign_mode == "synapse":
             sign2 = np.where(rng2.random((len(far), *shape)) < r, -1.0, 1.0).astype(np.float32)
         else:
-            sign2 = np.stack([topo.shift(neuron_sign, d) for d in far])
+            sign2 = np.stack([topo.presyn(neuron_sign, a) for a in range(K, topo.K)])
         sign = np.concatenate([sign, sign2])
 
     w = (magnitude * sign).astype(np.float32)
     if not topo.periodic:
         # con bordi aperti le sinapsi da fuori griglia non esistono: peso 0
         # (con sign_mode = "neuron" il loro segno è già 0)
-        w *= np.stack([topo.shift(np.ones(shape, np.float32), d) for d in topo.offsets])
+        w *= np.stack([topo.presyn(np.ones(shape, np.float32), a) for a in range(topo.K)])
 
     stp = {}
     if config.synapse.stp:

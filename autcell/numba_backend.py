@@ -64,7 +64,8 @@ if numba is not None:
               periodic, freq, gain, slope, alpha, mult, spike, refr, theta_min, th_step, theta0,
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
               ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
-              gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti):
+              gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti,
+              lsrc, has_lsrc, n_loc):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -75,10 +76,24 @@ if numba is not None:
         slot_w = t % L
         two_pi = 2.0 * math.pi
         rb = sbuf if stp else buf      # buffer letto dai postsinaptici: segnale trasmesso con la STP
+        KL = n_loc if has_lsrc else K  # sinapsi con offset uguale per tutti; le altre da lsrc (§1.1)
+        n12 = n1 * n2
         for i in prange(n0):
             net = np.zeros((n1, n2))
             # 1. ingresso sinaptico del piano
-            for a in range(K):
+            for a in range(KL, K):     # connessioni lontane per neurone
+                for j in range(n1):
+                    for k in range(n2):
+                        idx = lsrc[a - KL, i, j, k]
+                        if idx < 0:
+                            continue
+                        ii, rem = idx // n12, idx % n12
+                        jj, kk = rem // n2, rem % n2
+                        pa = float(rb[(t - dmap[a, i, j, k]) % L, ii, jj, kk])
+                        if freq:
+                            pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
+                        net[j, k] += float(w[a, i, j, k]) * pa
+            for a in range(KL):
                 ii = _wrap(i + off[a, 0], n0, periodic)
                 if ii < 0:
                     continue
@@ -163,14 +178,19 @@ if numba is not None:
             # 5. Hebb sui pesi entranti del piano
             if hebb_on:
                 for a in range(K):
-                    ii = _wrap(i + off[a, 0], n0, periodic)
+                    ii = _wrap(i + off[a, 0], n0, periodic) if a < KL else 0
                     src = (t - lvl[a]) % L
                     for j in range(n1):
-                        jj = _wrap(j + off[a, 1], n1, periodic)
+                        jj = _wrap(j + off[a, 1], n1, periodic) if a < KL else 0
                         for k in range(n2):
-                            kk = _wrap(k + off[a, 2], n2, periodic)
+                            kk = _wrap(k + off[a, 2], n2, periodic) if a < KL else 0
                             pa = 0.0
-                            if ii >= 0 and jj >= 0 and kk >= 0:
+                            if a >= KL:
+                                idx = lsrc[a - KL, i, j, k]
+                                if idx >= 0:
+                                    ii2, rem = idx // n12, idx % n12
+                                    pa = float(rb[(t - dmap[a, i, j, k]) % L, ii2, rem // n2, rem % n2])
+                            elif ii >= 0 and jj >= 0 and kk >= 0:
                                 s2 = src
                                 if has_dmap:
                                     s2 = (t - dmap[a, i, j, k]) % L
@@ -234,6 +254,8 @@ class NumbaStepper:
         self.dmap = (np.ascontiguousarray(topo.delay_map, dtype=np.int64) if topo.delay_map is not None
                      else np.zeros((1, 1, 1, 1), np.int64))  # ritardi eterogenei, o segnaposto
         self._one = np.ones((1, 1, 1), np.float32)  # segnaposto per guadagno e η per neurone
+        self.lsrc = (np.ascontiguousarray(topo.long_src, dtype=np.int64) if topo.long_src is not None
+                     else np.zeros((1, 1, 1, 1), np.int64))  # connessioni lontane per neurone, o segnaposto
 
     def _stp(self, sim):
         """Argomenti della plasticità a breve termine: (sbuf, attiva, u, x, U, 1/τ_f, 1/τ_d)."""
@@ -278,6 +300,7 @@ class NumbaStepper:
               math.log(cfg.init.theta0) if nc.threshold_leak > 0 else 0.0,
               self.dmap, sim.topo.delay_map is not None,
               self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None,
-              *self._stp(sim), pc.normalize.enabled and t % pc.normalize.every == 0, *sim._norm_targets)
+              *self._stp(sim), pc.normalize.enabled and t % pc.normalize.every == 0, *sim._norm_targets,
+              self.lsrc, sim.topo.long_src is not None, int(sim.topo.n_local))
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

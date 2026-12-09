@@ -47,6 +47,10 @@ def neighbor_index(topo) -> np.ndarray:
     coords = np.stack(np.unravel_index(np.arange(N), topo.shape), axis=1)   # (N, 3)
     G = np.empty((topo.K, N), np.int64)
     for a, d in enumerate(topo.offsets):
+        if topo.long_src is not None and a >= topo.n_local:      # connessioni lontane per neurone
+            s = topo.long_src[a - topo.n_local].reshape(-1)
+            G[a] = np.where(s >= 0, s, 1 << 30)
+            continue
         c = coords + d
         if topo.periodic:
             c %= shape
@@ -62,7 +66,8 @@ def structure(cfg: Config) -> dict:
     """Le scelte che devono coincidere in tutto il batch."""
     g, nc, pc = cfg.grid, cfg.neuron, cfg.plasticity
     return dict(shape=tuple(g.shape), levels=g.levels, boundary=g.boundary, delays=g.delays, mode=nc.mode,
-                long_range=(g.long_range, g.long_min, g.long_max, g.long_delays, g.long_seed),
+                long_range=(g.long_range, g.long_min, g.long_max, g.long_delays, g.long_seed, g.long_mode,
+                            g.long_lambda),
                 delay_jitter=(g.delay_jitter, g.delay_seed if g.delay_jitter else 0),
                 threshold_rule=nc.threshold_rule, apoptosis=cfg.apoptosis.cycles > 0, hebb=pc.hebb.enabled,
                 hebb_every=pc.hebb.every if pc.hebb.enabled else 0, preserve_sign=pc.preserve_sign,

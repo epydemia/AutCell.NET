@@ -144,8 +144,8 @@ def build(cfg, topo, state=None, new_state: bool = False) -> PopulationMaps | No
             raise ValueError("new_state richiede lo stato")
         sign = np.where(rng.random(shape) < inh, -1.0, 1.0).astype(np.float32)
         w = state.w
-        for a, d in enumerate(topo.offsets):
-            w[a] = np.abs(w[a]) * topo.shift(sign, d)
+        for a in range(topo.K):
+            w[a] = np.abs(w[a]) * topo.presyn(sign, a)
         n_local = topo.n_local if topo.n_local >= 0 else topo.K
         for a in range(n_local, topo.K):
             cut = longr <= a - n_local                  # il neurone tiene solo le prime long_range lontane

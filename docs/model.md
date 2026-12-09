@@ -56,6 +56,20 @@ Perché: nelle prove 23–24 un intorno denso più grande (2–3 livelli) produc
 peggiora i compiti; nel cervello le connessioni sono dense vicino e rade lontano, con
 ritardi lunghi (bRain, fase A punto 4).
 
+**Per neurone** (`grid.long_mode = "per_neuron"`, 9 dicembre 2026). Con `"shared"` (default)
+gli offset lontani sono gli stessi per tutti i neuroni: è una scelta di comodo che rende la rete
+un reticolo regolare anche sulle lunghe distanze, e potrebbe essere la causa delle oscillazioni
+collettive viste con M = 5 (prove 29 e 32). Con `"per_neuron"` ogni neurone sceglie i suoi
+`long_range` presinaptici, distinti, a distanza di Chebyshev `long_min`–`long_max`, con
+probabilità ∝ exp(−d / `long_lambda`) (`long_lambda` = 0, default: uniforme). È così nel cervello e
+nella LSM (Maass 2002). La scelta usa il trucco di Gumbel, dal generatore `[long_seed, 0x10A7]`;
+le sinapsi di ogni neurone sono in ordine di distanza, quindi `long_range` di una popolazione
+(§5.1) tiene le più vicine. Il ritardo è la distanza di ogni sinapsi, più il jitter (§2), in
+`Topology.delay_map`. Il presinaptico è un indice in `Topology.long_src` (M × griglia, −1 fuori
+griglia con bordi aperti). `Topology.presyn` legge un campo al presinaptico di una sinapsi in
+entrambi i modi. Backend: tutti (in JAX e MLX è la tabella dei presinaptici `G`). Passo M5 della
+[proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md).
+
 ---
 
 ## 2. Ritardi assonali
@@ -798,6 +812,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **connessioni lontane per neurone** `grid.long_mode` (§1.1) | gli offset condivisi fanno un reticolo regolare, forse la causa delle oscillazioni con M = 5; passo M5 | convalida da fare |
 | 9 dic 2026 | **normalizzazione omeostatica** `plasticity.normalize` (§4.5) | Hebb lega la forza dei pesi all'attività media; SORN usa intrinseca + Hebb + normalizzazione; passo M4 | convalida da fare |
 | 9 dic 2026 | **plasticità a breve termine** `[synapse]` (§4.4) | manca un magazzino di memoria intermedio (Mongillo e colleghi 2008); passo M3 | convalida da fare |
 | 9 dic 2026 | **tipi di neurone** `[[populations]]` (§5.1) | le due popolazioni (prove 31–37) vivevano in uno script; passo M2 della proposta del 9 dicembre | baseline 5 e 6 dalla configurazione, identiche bit per bit |

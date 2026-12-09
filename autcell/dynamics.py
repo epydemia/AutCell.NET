@@ -22,8 +22,18 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
     n0, n1, n2 = buf.shape[1:]
     mode = "wrap" if topo.periodic else "constant"
     padded = {}
+    if topo.long_src is not None:
+        flat = buf.reshape(L, -1)
+        N = flat.shape[1]
     for a, (d, lvl) in enumerate(zip(topo.offsets, topo.delay_of)):
         lvl = int(lvl)
+        if topo.long_src is not None and a >= topo.n_local:
+            # connessioni lontane per neurone: lettura indicizzata (slot del ritardo, presinaptico)
+            src = topo.long_src[a - topo.n_local].reshape(-1)
+            slot = ((t - topo.delay_map[a].reshape(-1)) % L).astype(np.int64)
+            v = flat.reshape(-1)[slot * N + np.maximum(src, 0)]
+            out[a] = np.where(src < 0, np.float32(0.0), v).reshape(out.shape[1:])
+            continue
         if lvl not in padded:
             padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)
         x, y, z = (lv + int(c) for c in d)
@@ -42,7 +52,7 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
 
 def presynaptic_counts(topo: Topology, counts: np.ndarray) -> np.ndarray:
     """c(i + d_a) per ogni sinapsi: contatori di attività dei presinaptici."""
-    return np.stack([topo.shift(counts, d) for d in topo.offsets])
+    return np.stack([topo.presyn(counts, a) for a in range(topo.K)])
 
 
 def effective_input(
