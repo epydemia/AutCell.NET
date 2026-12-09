@@ -751,6 +751,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   cambia. Il ritmo nel silenzio diventa un obiettivo vero, non raggiunto da nessuna rete; come
   l'EEG, richiede attività propria della rete.
 
+### 37. GA sulle due popolazioni
+
+- **Obiettivo**: evolvere insieme i geni della popolazione veloce, della lenta e la quota,
+  invece di accostare due reti evolute ciascuna da sola (baseline 5).
+- **Perché**: le prove 34–35 hanno mostrato che conta leggere le due popolazioni insieme; i loro
+  geni però non erano mai stati scelti per stare insieme. Con il ritmo v2 (prova 36) la
+  batteria non premia più l'orologio.
+- **Come**: GA a 14 geni, 32³, semi 0–1, 8 generazioni da 14 reti. Il primo giro sul Pi a 16³
+  (con il ritmo v1) è stato fermato; il GA è passato su **Kaggle** con JAX
+  (`BatchSimulation.from_simulations`), 2 T4: 672 run in 49 minuti.
+- **Risultato**:
+  - controllo: la baseline 5 rifà 0,733 e 0,725, come su MLX nella prova 36;
+  - il vincitore fa 0,767 e 0,768 (+0,034), tutto in memoria breve (S v2 0,92, MC300 74);
+  - direzione comune: popolazione lenta con guadagno più basso, quota intorno a 0,5;
+  - L ferma a 0,61: il ritmo v2 vale 0 in tutte le reti buone;
+  - due reti fra le prime sette oscillano sul seme 1, scartate guardando le tracce.
+- **Conseguenza**: il vincitore diventa la **baseline 6** (provvisoria fino alla conferma sui
+  semi 2–5). Vicino alla baseline 5 lo spazio dei geni è piatto: per andare oltre serve
+  cambiare il modello, non i geni. Daniele decide di portare nel modello quello che si conosce
+  in letteratura ([proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md)).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

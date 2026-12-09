@@ -98,6 +98,14 @@ peggiore mostra le oscillazioni.
   propria irregolare, non un ritmo.
 - EEG: massimo 0,62, su reti scadenti (fitness ≤ 0,51).
 
+## Baseline 6
+
+Il vincitore è la **baseline 6** (sezione "La baseline 6" in
+[`docs/esperimenti/README.md`](../README.md#la-baseline-6-9-dicembre-2026)), provvisoria finché
+la conferma qui sotto non è fatta. La popolazione lenta è in
+[`configs/baseline6-popolazioni-lenta.toml`](../../../configs/baseline6-popolazioni-lenta.toml);
+la veloce si aggiunge con `Mista`, come per la baseline 5.
+
 ## Conferma su semi nuovi
 
 `conferma10.py`: vincitore, secondo, terzo, quarto e baseline 5 sui semi 2–5, 32³, stessa
