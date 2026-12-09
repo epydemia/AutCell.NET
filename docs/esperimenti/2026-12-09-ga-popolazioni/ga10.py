@@ -1,8 +1,9 @@
 """Esperimento 37, "GA sulle due popolazioni" (bRain, fase B, giro 10).
 
 Uso: python ga10.py CARTELLA_OUT [processi] [generazioni]   (riprende da sola)
-     GA10_BACKEND=mlx|numba (default numba), GA10_LATO=16|32 (default 16);
+     GA10_BACKEND=jax|mlx|numba (default numba), GA10_LATO=16|32 (default 16);
      GA9_T=N: prova rapida (compiti accorciati a N cicli).
+Su Kaggle (GPU Nvidia): kaggle_ga10.ipynb (GA10_BACKEND=jax, un processo per GPU).
 Sul Mac: GA10_BACKEND=mlx caffeinate -is .venv/bin/python ga10.py ga10v2 3 8
 
 Ritmo: la fitness usa ``score_rhythm_v2`` (esperimento 36, il ritmo v1 è un orologio);
@@ -85,7 +86,7 @@ def _both(S, phase, part, t0, **kw):
 
 
 def _config(ind, seed):
-    c = _cfg(ind, seed); c.run.backend = BACKEND; return c.validate()
+    c = _cfg(ind, seed); c.run.backend = BACKEND if BACKEND in ("numba", "mlx") else "numpy"; return c.validate()
 
 
 LT.score_rhythm = _both
@@ -104,6 +105,76 @@ REF = [join(P.FAST, P.SLOW, q) for q in (0.5, 0.25, 0.75)] + [
     join(dict(P.FAST, long=P.SLOW["long"]), P.SLOW, 0.5),          # veloce con tutte le lontane
     join(P.FAST, dict(P.SLOW, eta=P.FAST["eta"]), 0.375)]          # stessa η, quota 3/8
 
+# --- backend JAX (GPU Nvidia, Kaggle): stessi compiti con BatchSimulation B 1 e chunk 64 ---------------
+# Con Simulation un ciclo alla volta JAX pagherebbe ~2,7 ms di lancio per ciclo; a blocchi di 64 una
+# rete 32³ costa ~0,15 ms/ciclo su una T4. La rete è costruita come sempre (Mista, rv.config) e poi
+# copiata nel batch (from_simulations); l'ampiezza per neurone di Mista va nelle maschere.
+
+def _gpu_init(q):
+    """Un processo per GPU: ogni worker prende un indice dalla coda prima di importare JAX."""
+    os.environ["CUDA_VISIBLE_DEVICES"] = q.get()
+    os.environ.setdefault("XLA_PYTHON_CLIENT_MEM_FRACTION", "0.85")
+
+
+def _jax_net(ind, seed):
+    from autcell.jax_batch import BatchSimulation
+    sim = ga9.Simulation(_cfg(ind, seed))                # Mista, backend della configurazione (numpy)
+    amp = sim._amp.reshape(-1) if getattr(sim, "_amp", None) is not None else 1.0
+    return sim, BatchSimulation.from_simulations([sim]), amp
+
+
+def jax_base(ind, seed, out, gk):
+    """Come ga9.run_base, con il ciclo sulla GPU."""
+    sim, bs, amp = _jax_net(ind, seed); shape = sim.topo.shape; n_all = int(np.prod(shape))
+    win = ga9.input_weights(shape, ga9.FRAC, 0); quiet = np.flatnonzero(win.reshape(-1) == 0)
+    pick = np.random.default_rng(1).permutation(n_all)[:ga9.N_READ]
+    u, shift = ga9.safe_input(seed, LEN["base"])
+    res = bs.run(LEN["base"], u[:, None].astype(np.float32), [win.reshape(-1) * amp], [ga9.C_IN * ind["gain"]],
+                 pick=pick, quiet=quiet, chunk=64)
+    X = np.ascontiguousarray(res["states"][0, ga9.WARM:]); mq = res["mean_q"][0, ga9.WARM:]; T = len(X)
+    frozen = float((X.std(axis=0) < 1e-6).mean()); alive = float(bs.state(0).alive.mean())
+    c = ga9.capacity_scores(X, u[ga9.WARM:], 0, max_delay=min(300, T // 10), nl_delay=20)
+    del X
+    x = mq[-ga9.EEG_N:]
+    np.save(os.path.join(out, "tracce", f"{gk}_s{seed}_base.npy"), x)
+    e = eeg(x.astype(float))
+    return dict({k: v for k, v in c.items() if k != "r2"}, r2=[round(v, 4) for v in c["r2"]], S2=ga9.short_score_v2(c),
+                u_shift=shift, frozen=frozen, alive=alive, bianco=e, eeg=e["eeg"], cv=float(x.std() / max(x.mean(), 1e-12)),
+                act=float(x.mean()))
+
+
+def jax_task(task, ind, seed):
+    """Come lunghi.run_task (senza riscaldamento), con il ciclo sulla GPU."""
+    LTk = lunghi.LT
+    sim, bs, amp = _jax_net(ind, seed); shape = sim.topo.shape; g = ind["gain"]
+    T = lunghi.length(task); rng = np.random.default_rng(seed + 1000 + lunghi.TASKS.index(task))
+    white = lambda: rng.uniform(-1, 1, (T, 1)).astype(np.float32)
+    if task == "accumulo":
+        fr, sg, amps = (0.1, 0.1), (False, False), (lunghi.EV * g, lunghi.EV * g)
+        U = LTk.clicks(T, rng)
+    elif task == "memoria":
+        fr, sg, amps = (0.2, .05, .05, .05, .05), (True,) + (False,) * 4, (lunghi.C_IN * g,) + (lunghi.EV * g,) * 4
+        Uc, label, since = LTk.cues(T, rng); U = np.concatenate([white(), Uc], axis=1)
+    elif task.startswith("ritmo"):
+        fr, sg, amps = (0.1,), (False,), (lunghi.EV * g,)
+        U, phase, part = LTk.rhythm(T, int(task[5:]), rng)
+    else:
+        raise ValueError(task)
+    masks = LTk.channel_masks(shape, fr, 0, signed=sg)
+    quiet = np.flatnonzero(sum((m != 0) for m in masks).reshape(-1) == 0)
+    pick = np.random.default_rng(1).permutation(quiet)[:lunghi.N_READ]
+    res = bs.run(T, np.asarray(U, np.float32), [m.reshape(-1) * amp for m in masks], list(amps), pick=pick, quiet=quiet, chunk=64)
+    states, mq = res["states"][0], res["mean_q"][0]
+
+    def score(S):
+        if task == "accumulo": return LTk.score_accumulation(S, U, lunghi.T0)
+        if task == "memoria": return LTk.score_working_memory(S, label, since, lunghi.T0)
+        return LTk.score_rhythm(S, phase, part, lunghi.T0)
+    sc = score(states)
+    sc["controllo"] = score(np.roll(states, T // 2, axis=0))
+    x = mq[-lunghi.EEG_N:].astype(float)
+    return sc, x, dict(alive=float(bs.state(0).alive.mean()), frozen=float((states[lunghi.T0:].std(axis=0) < 1e-6).mean()))
+
 
 def run_job(j):
     t0 = time.time(); g, s, task, out = j["genes"], j["seed"], j["task"], j["out"]
@@ -111,9 +182,9 @@ def run_job(j):
     ind = dict(ga9.to_ind(P.SLOW), lato=LATO)
     r = dict(gk=j["gk"], genes=g, seed=s, task=task)
     if task == "base":
-        r.update(ga9.run_base(ind, s, out, j["gk"]))
+        r.update((jax_base if BACKEND == "jax" else ga9.run_base)(ind, s, out, j["gk"]))
     else:
-        sc, x, extra = lunghi.run_task(task, ind, s)
+        sc, x, extra = (jax_task if BACKEND == "jax" else lunghi.run_task)(task, ind, s)
         np.save(os.path.join(out, "tracce", f"{j['gk']}_s{s}_{task}.npy"), x.astype(np.float32))
         e = eeg(x)
         r.update(sc, **extra, bianco=e, eeg=e["eeg"], cv=float(x.std() / max(x.mean(), 1e-12)), act=float(x.mean()))
@@ -136,7 +207,17 @@ if __name__ == "__main__":
     OUT = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     NGEN = int(sys.argv[3]) if len(sys.argv) > 3 else 8
-    if BACKEND == "mlx":
+    if BACKEND == "jax":
+        import subprocess
+        try:
+            gpus = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True, text=True).stdout.split("\n")
+        except FileNotFoundError:
+            gpus = []
+        gpus = [x for x in gpus if x.strip()] or ["cpu"]
+        nproc = len(gpus) if len(sys.argv) <= 2 else nproc
+        import importlib.metadata as im
+        hw = f"{len(gpus)} × {gpus[0]}, JAX {im.version('jax')}, {nproc} processi (uno per GPU), BatchSimulation B 1 chunk 64"
+    elif BACKEND == "mlx":
         import platform, mlx.core as mx
         hw = f"Mac ({platform.machine()}), MLX {mx.__version__}, {nproc} processi sulla GPU"
     else:
@@ -160,7 +241,14 @@ if __name__ == "__main__":
     random.seed(3610)
     pop = [x["genes"] for x in gens[-1]["pop"]] if gens else REF + [fix({k: rnd(k) for k in GENES}) for _ in range(POP - len(REF))]
     t_start = time.time()
-    with Pool(nproc) as pool, open(cpath, "a") as fc, open(gpath, "a") as fg:
+    if BACKEND == "jax":
+        import multiprocessing as mp
+        q = mp.Manager().Queue()
+        for i in range(nproc): q.put(str(i % max(1, len(gpus))))
+        pool_args = dict(initializer=_gpu_init, initargs=(q,))
+    else:
+        pool_args = {}
+    with Pool(nproc, **pool_args) as pool, open(cpath, "a") as fc, open(gpath, "a") as fg:
         for gen in range(len(gens), NGEN):
             random.seed(5361 + gen)
             if gen > 0:
