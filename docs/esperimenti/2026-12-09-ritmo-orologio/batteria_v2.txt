@@ -1,0 +1,16 @@
+baseline 4 α J2            s0: v1 vecchio 0.99 v1 MLX 0.99 v2 0.00 | (S+L)/2 0.775 → 0.610
+baseline 4 α J2            s1: v1 vecchio 1.00 v1 MLX 1.00 v2 0.00 | (S+L)/2 0.803 → 0.636
+baseline 5 lenta pura      s0: v1 vecchio 0.99 v1 MLX 0.99 v2 0.03 | (S+L)/2 0.820 → 0.659
+baseline 5 lenta pura      s1: v1 vecchio 1.00 v1 MLX 1.00 v2 0.00 | (S+L)/2 0.816 → 0.650
+baseline 5 lenta pura      s2: v1 vecchio 0.99 v1 MLX 0.99 v2 0.00 | (S+L)/2 0.817 → 0.651
+baseline 5 lenta pura      s3: v1 vecchio 0.99 v1 MLX 0.99 v2 0.00 | (S+L)/2 0.812 → 0.648
+baseline 5 moduli 50/50    s0: v1 vecchio 0.98 v1 MLX 0.98 v2 0.00 | (S+L)/2 0.897 → 0.733
+baseline 5 moduli 50/50    s1: v1 vecchio 0.99 v1 MLX 0.99 v2 0.00 | (S+L)/2 0.890 → 0.725
+baseline 5 moduli 50/50    s2: v1 vecchio 0.99 v1 MLX 0.99 v2 0.00 | (S+L)/2 0.900 → 0.736
+baseline 5 moduli 50/50    s3: v1 vecchio 0.97 v1 MLX 0.97 v2 0.00 | (S+L)/2 0.891 → 0.728
+
+| rete | semi | S v2 | accumulo | mem. lavoro | ritmo v1 (prove 30–33) | ritmo v1 (MLX, ora) | ritmo v2 | L v1 → v2 | (S+L)/2 v1 → **v2** | seme peggiore v2 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 4 α J2 | 2 | 0.67 | 0.79 | 0.92 | 0.99 | 0.99 | 0.00 | 0.90 → 0.57 | 0.789 → **0.623** | 0.610 |
+| baseline 5 lenta pura | 4 | 0.69 | 0.92 | 0.93 | 0.99 | 0.99 | 0.01 | 0.95 → 0.62 | 0.816 → **0.652** | 0.648 |
+| baseline 5 moduli 50/50 | 4 | 0.86 | 0.91 | 0.91 | 0.98 | 0.98 | 0.00 | 0.93 → 0.61 | 0.894 → **0.730** | 0.725 |

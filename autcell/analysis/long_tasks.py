@@ -18,7 +18,8 @@ ricevono ingressi, allenamento sul primo 70% del tempo e prova sul restante 30%)
 - **ritmo con continuazione** (:func:`rhythm`, :func:`score_rhythm`): blocchi con un
   battito di periodo P per alcuni periodi, poi silenzio; il lettore stima la fase del
   ritmo (seno e coseno) anche nel silenzio. Misura: aggancio di fase
-  R = |media(exp(i·Δφ))| (1 = perfetto, 0 = nessuna informazione), con e senza battito;
+  R = |media(exp(i·Δφ))| (1 = perfetto, 0 = nessuna informazione), con e senza battito.
+  **Usare** :func:`score_rhythm_v2`: la v1 si aggira con un orologio (esperimento 36);
 - **contesto nascosto** (:func:`context`, :func:`score_context`): clic con frequenza
   bassa o alta che cambia ogni 200–800 cicli; il lettore deve dire in quale regime si è.
   Accuratezza bilanciata per tempo trascorso dal cambio (0,5 = caso).
@@ -210,6 +211,41 @@ def score_rhythm(states: np.ndarray, phase: np.ndarray, part: np.ndarray, t0: in
     p = part[keep][_test_index(len(keep), 0)]
     R = lambda sel: float(np.abs(z[sel].mean())) if sel.any() else float("nan")
     return {"rhythm_R_on": R(p == 1), "rhythm_R_off": R(p == 2)}
+
+
+def score_rhythm_v2(states: np.ndarray, phase: np.ndarray, part: np.ndarray, t0: int, ridge: float = 1e-4,
+                    noise: float = 3e-3, fakes=(1.37, 0.73), seed: int = 0) -> dict:
+    """Ritmo con continuazione, versione 2 (esperimento 36, docs/esperimenti/2026-12-09-ritmo-orologio).
+
+    La v1 (:func:`score_rhythm`) si aggira con un **orologio**: nel silenzio la rete si ferma
+    lentamente e il lettore, che normalizza ogni neurone, ricava da variazioni di 10⁻⁵ il tempo
+    trascorso dall'ultimo battito e da quello la fase di qualunque periodo. Due correzioni:
+
+    1. **rumore di lettura** assoluto ``noise`` (deviazione standard, attività in [0, 1])
+       aggiunto agli stati prima del lettore: sotto quella risoluzione non c'è informazione;
+    2. **periodi finti**: lo stesso lettore deve stimare la fase di un ritmo di periodo
+       ``P · f`` per ogni ``f`` in ``fakes``, che nell'ingresso non c'è. Un oscillatore vero
+       non ci riesce, un orologio sì.
+
+    ``rhythm_R_off_v2 = max(0, R_off − max R_finto)`` (entrambi con il rumore). Calibrazione
+    sui sintetici: oscillatori 0,90–0,93, orologi (anche grandi) e rumore 0.
+    """
+    X = np.asarray(states, np.float32)
+    if noise > 0:
+        X = X + np.random.default_rng(seed).normal(0.0, noise, X.shape).astype(np.float32)
+    keep = np.flatnonzero(part[t0:] > 0) + t0
+    p = part[keep][_test_index(len(keep), 0)]
+
+    def lock(ph):
+        Y = np.stack([np.sin(ph[keep]), np.cos(ph[keep])], axis=1)
+        _, pred, Yte = ridge_r2(X[keep], Y, 0, TRAIN_FRAC, ridge)
+        z = np.exp(1j * (np.arctan2(pred[:, 0], pred[:, 1]) - np.arctan2(Yte[:, 0], Yte[:, 1])))
+        return {k: (float(np.abs(z[p == k].mean())) if (p == k).any() else float("nan")) for k in (1, 2)}
+
+    true = lock(phase)
+    fake = max(lock(phase / f)[2] for f in fakes)
+    return {"rhythm_R_on_v2": true[1], "rhythm_R_off_noisy": true[2], "rhythm_R_off_fake": fake,
+            "rhythm_R_off_v2": max(0.0, true[2] - fake)}
 
 
 # --- 4. contesto nascosto ----------------------------------------------------------------------------
