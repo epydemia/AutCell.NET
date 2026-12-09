@@ -1,7 +1,13 @@
-"""Esperimento 36, "GA sulle due popolazioni" (bRain, fase B, giro 10).
+"""Esperimento 37, "GA sulle due popolazioni" (bRain, fase B, giro 10).
 
 Uso: python ga10.py CARTELLA_OUT [processi] [generazioni]   (riprende da sola)
+     GA10_BACKEND=mlx|numba (default numba), GA10_LATO=16|32 (default 16);
      GA9_T=N: prova rapida (compiti accorciati a N cicli).
+Sul Mac: GA10_BACKEND=mlx caffeinate -is .venv/bin/python ga10.py ga10v2 3 8
+
+Ritmo: la fitness usa ``score_rhythm_v2`` (esperimento 36, il ritmo v1 è un orologio);
+ogni run di ritmo60 salva anche la v1 (``rhythm_R_off``). Un primo giro sul Pi con la v1
+(cartella ga10, 2 generazioni) è stato fermato e non è riusato.
 
 Perché: la baseline 5 (prove 31–35) mette nello stesso cubo due lastre, una con i geni della
 rete "breve" del GA della prova 29 e una con quelli della "lunga". Le prove 34–35 mostrano che
@@ -43,7 +49,8 @@ ga7.GENES.update({"jitter": ("f", 0.0, 6.0), "quota": ("f", 0.25, 0.75)})
 GENES = ga7.GENES
 SEEDS = (0, 1)
 POP, ELITE, TOUR = 14, 4, 3
-LATO = 16
+LATO = int(os.environ.get("GA10_LATO", 16))
+BACKEND = os.environ.get("GA10_BACKEND", "numba")
 
 
 def fix(g):
@@ -65,6 +72,32 @@ def split(g):
 def join(fast, slow, quota):
     return fix({**{f"f_{k}": fast[k] for k in BASE}, **{f"s_{k}": slow[k] for k in BASE},
                 "jitter": slow["jitter"], "quota": quota})
+
+
+import autcell.analysis.long_tasks as LT
+rv = ga9.rv
+_v1, _cfg = LT.score_rhythm, rv.config
+
+
+def _both(S, phase, part, t0, **kw):
+    """Ritmo v1 (come le prove 29–35) più la v2 sugli stessi stati."""
+    return dict(_v1(S, phase, part, t0, **kw), **LT.score_rhythm_v2(S, phase, part, t0))
+
+
+def _config(ind, seed):
+    c = _cfg(ind, seed); c.run.backend = BACKEND; return c.validate()
+
+
+LT.score_rhythm = _both
+rv.config = lunghi.alfa.config = _config
+
+
+def seed_score(rr):
+    """(S v2 + L)/2 come ga9.seed_score, ma con il ritmo v2 in L."""
+    _, S, _, p = ga9.seed_score(rr)
+    p = dict(p, ritmo_v1=p["ritmo"], ritmo=min(max(rr["ritmo60"]["rhythm_R_off_v2"], 0.0), 1.0))
+    L = (p["acc400"] + p["wm"] + p["ritmo"]) / 3
+    return (S + L) / 2, S, L, p
 
 
 REF = [join(P.FAST, P.SLOW, q) for q in (0.5, 0.25, 0.75)] + [
@@ -103,8 +136,13 @@ if __name__ == "__main__":
     OUT = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
     nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 3
     NGEN = int(sys.argv[3]) if len(sys.argv) > 3 else 8
-    meta = dict(versione=versione(), hardware=hardware(nproc), backend="numba", lato=LATO, moduli="2 lastre lungo x",
-                cicli=LEN, fitness="media − dev. std su 2 semi di (S v2 + L)/2", eeg_fn="eegscore4.py (solo misura)")
+    if BACKEND == "mlx":
+        import platform, mlx.core as mx
+        hw = f"Mac ({platform.machine()}), MLX {mx.__version__}, {nproc} processi sulla GPU"
+    else:
+        hw = hardware(nproc)
+    meta = dict(versione=versione(), hardware=hw, backend=BACKEND, lato=LATO, moduli="2 lastre lungo x",
+                cicli=LEN, fitness="media − dev. std su 2 semi di (S v2 + L)/2, ritmo v2", eeg_fn="eegscore4.py (solo misura)")
     cpath, gpath = os.path.join(OUT, "run.jsonl"), os.path.join(OUT, "generazioni.jsonl")
     cache = {}
     if os.path.exists(cpath):
@@ -116,7 +154,7 @@ if __name__ == "__main__":
     def rr(g, s): return {t: cache[(gkey(g), s, t)] for t in TASKS}
 
     def fitness(g):
-        p = [ga9.seed_score(rr(g, s))[0] for s in SEEDS]
+        p = [seed_score(rr(g, s))[0] for s in SEEDS]
         return float(np.mean(p) - np.std(p))
 
     random.seed(3610)
@@ -138,7 +176,7 @@ if __name__ == "__main__":
                 fc.write(json.dumps(r, default=str, ensure_ascii=False) + "\n"); fc.flush()
             rows = []
             for g in pop:
-                sc = [ga9.seed_score(rr(g, s)) for s in SEEDS]
+                sc = [seed_score(rr(g, s)) for s in SEEDS]
                 rows.append(dict(genes=g, gk=gkey(g), fitness=fitness(g), punteggio=[round(x[0], 4) for x in sc],
                                  S=[round(x[1], 4) for x in sc], L=[round(x[2], 4) for x in sc], parti=[x[3] for x in sc],
                                  mc300=[rr(g, s)["base"]["mc300"] for s in SEEDS], c2=[rr(g, s)["base"]["c2"] for s in SEEDS],
