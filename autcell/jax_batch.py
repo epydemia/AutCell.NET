@@ -1,7 +1,8 @@
 """Più reti insieme sulla GPU con JAX (Nvidia/CUDA, anche TPU e CPU): ``BatchSimulation``.
 
-Stessa interfaccia e stesso modello di :mod:`autcell.mlx_batch` (vedi lì il perché),
-scritta con JAX (https://github.com/jax-ml/jax) per le GPU Nvidia:
+Stessa interfaccia e stesso modello di :mod:`autcell.mlx_batch` (vedi lì il perché), con
+connessioni lontane, ritardi eterogenei e guadagno, η e α per neurone
+(:meth:`BatchSimulation.from_simulations`), scritta con JAX (https://github.com/jax-ml/jax) per le GPU Nvidia:
 
 - B reti con la stessa griglia e parametri diversi avanzano insieme (i parametri numerici
   sono vettori B × 1, una sola compilazione per tutto il batch);
@@ -59,7 +60,7 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay):
         # 1. presinaptici ritardati: una lettura indicizzata del buffer, stesso indice per tutte le reti
         slotoff = ((t - delay) % L) * N
         bflat = jnp.concatenate([buf.reshape(B, L * N), jnp.zeros((B, 1), f32)], axis=1)
-        idx = jnp.minimum(G + slotoff[:, None], L * N).reshape(-1)
+        idx = jnp.minimum(G + slotoff, L * N).reshape(-1)         # slotoff (K, 1) o (K, N) con i ritardi eterogenei
         p = jnp.take(bflat, idx, axis=1, mode="clip").reshape(B, K, N)
         uu = p
         if S["freq"]:
@@ -120,20 +121,32 @@ def _ext(u, M, A, shared):
 class BatchSimulation:
     """B reti con la stessa griglia, avanzate insieme con JAX (GPU Nvidia, o CPU)."""
 
-    def __init__(self, configs, states=None):
+    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None):
+        """``alphas``, ``gain_maps``, ``th_rate_maps``: mappe per neurone per ogni rete (vedi
+        :class:`~autcell.batch_common.BatchSetup`); più comodo :meth:`from_simulations`."""
         if jax is None:
             raise ImportError("jax_batch richiede JAX (pip install 'jax[cuda12]' con GPU Nvidia, 'jax' per la CPU)")
-        su = BatchSetup(configs, states)
+        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps)
         self._su = su
         self.configs, self.topo, self.shape = su.configs, su.topo, su.shape
         self.B, self.N, self.K, self.L, self.t = su.B, su.N, su.K, su.L, su.t
         self._st = tuple(jnp.asarray(a) for a in su.arrays)
         self._P = tuple(jnp.asarray(p) for p in su.params)
         every = su.hebb.every if su.hebb.enabled else 0
-        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay.astype(np.int32)))
+        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)))
         # sulla GPU lo stato vecchio si riusa in posto (donazione); sulla CPU JAX lo ignora con un avviso
         self._donate = (0,) if jax.default_backend() != "cpu" else ()
         self._fns = {}
+
+    @classmethod
+    def from_simulations(cls, sims) -> "BatchSimulation":
+        """Batch da simulazioni già costruite, con il loro stato e le loro mappe per neurone
+        (``alpha``, ``gain_map``, ``th_rate_map``): per esempio le reti a due popolazioni
+        (baseline 5). Gli stati vengono copiati. La corrente esterna non passa: in :meth:`run`
+        le ampiezze per neurone vanno messe nelle maschere (B × C × N)."""
+        return cls([s.config for s in sims], [s.state.copy() for s in sims],
+                   alphas=[s.alpha for s in sims], gain_maps=[s.gain_map for s in sims],
+                   th_rate_maps=[s.th_rate_map for s in sims])
 
     @property
     def device(self) -> str:
