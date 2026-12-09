@@ -4,7 +4,7 @@ import pytest
 
 from autcell import Simulation
 from autcell.analysis.long_tasks import (channel_masks, clicks, context, cues, drive_channels, rhythm,
-                                         score_accumulation, score_context, score_rhythm,
+                                         score_accumulation, score_context, score_rhythm, score_rhythm_v2,
                                          score_working_memory, window_sum, sequence_order,
                                          score_sequence_order, second_order, score_second_order)
 
@@ -63,6 +63,27 @@ def test_rhythm_ideal_vs_noise():
     assert r["rhythm_R_on"] > 0.95 and r["rhythm_R_off"] > 0.95
     r = score_rhythm(_noise(T), phase, part, 500)
     assert r["rhythm_R_off"] < 0.3
+
+
+def test_rhythm_v2_oscillator_passes_clocks_fail():
+    """Calibrazione della v2 (esperimento 36): un oscillatore vero passa; un orologio del tempo
+    trascorso dall'ultimo battito (cellule del tempo), piccolo o grande, no; il rumore no."""
+    T, P, n = 13200, 60, 200
+    U, phase, part = rhythm(T, P, np.random.default_rng(1003))
+    since = np.zeros(T); last = -10**6
+    for t in range(T):
+        last = t if U[t, 0] > 0 else last
+        since[t] = t - last
+    rng = np.random.default_rng(0)
+    osc = 0.3 + 0.02 * np.cos(phase[:, None] + rng.uniform(0, 2 * np.pi, n))
+    c, w, sg = rng.uniform(0, 260, n), rng.uniform(5, 30, n), rng.choice([-1, 1], n)
+    clock = lambda A: 0.3 + A * sg * np.tanh((since[:, None] - c) / w)
+    r = score_rhythm_v2(osc, phase, part, 2000)
+    assert r["rhythm_R_off_v2"] > 0.8 and r["rhythm_R_on_v2"] > 0.95
+    for A in (1e-3, 0.05):
+        assert score_rhythm(clock(A), phase, part, 2000)["rhythm_R_off"] > 0.9      # la v1 ci casca
+        assert score_rhythm_v2(clock(A), phase, part, 2000)["rhythm_R_off_v2"] < 0.15
+    assert score_rhythm_v2(0.3 + 0.05 * rng.standard_normal((T, n)), phase, part, 2000)["rhythm_R_off_v2"] < 0.1
 
 
 def test_context_ideal_vs_noise():

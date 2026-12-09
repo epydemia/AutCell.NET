@@ -62,11 +62,13 @@ def structure(cfg: Config) -> dict:
     g, nc, pc = cfg.grid, cfg.neuron, cfg.plasticity
     return dict(shape=tuple(g.shape), levels=g.levels, boundary=g.boundary, delays=g.delays, mode=nc.mode,
                 long_range=(g.long_range, g.long_min, g.long_max, g.long_delays, g.long_seed),
+                delay_jitter=(g.delay_jitter, g.delay_seed if g.delay_jitter else 0),
                 threshold_rule=nc.threshold_rule, apoptosis=cfg.apoptosis.cycles > 0, hebb=pc.hebb.enabled,
                 hebb_every=pc.hebb.every if pc.hebb.enabled else 0, preserve_sign=pc.preserve_sign)
 
 
-def check_compatible(configs) -> None:
+def check_compatible(configs, jitter: bool = False) -> None:
+    """``jitter``: il backend sa fare i ritardi eterogenei (grid.delay_jitter)."""
     s0 = structure(configs[0])
     for i, c in enumerate(configs[1:], 1):
         s = structure(c)
@@ -75,7 +77,7 @@ def check_compatible(configs) -> None:
             raise ValueError(f"la rete {i} differisce dalla 0 in: {', '.join(diff)} (devono coincidere nel batch)")
     for i, c in enumerate(configs):
         missing = unsupported(c)
-        if c.grid.delay_jitter > 0:
+        if c.grid.delay_jitter > 0 and not jitter:
             missing = missing + ["grid.delay_jitter"]
         if missing:
             raise ValueError(f"rete {i}: il batch non supporta " + ", ".join(missing))
@@ -95,11 +97,14 @@ def params(cfg: Config) -> dict:
 class BatchSetup:
     """Tutto ciò che serve a un backend a batch, in NumPy: lo converte poi nei suoi array."""
 
-    def __init__(self, configs, states=None):
+    def __init__(self, configs, states=None, jitter: bool = False, alphas=None, gain_maps=None, th_rate_maps=None):
+        """``alphas``, ``gain_maps``, ``th_rate_maps``: liste di B mappe per neurone (o None per
+        rete, o None per tutte), come ``Simulation.alpha``, ``gain_map`` e ``th_rate_map``: se
+        date sostituiscono α, guadagno ed η della configurazione di quella rete."""
         configs = [c.validate() for c in configs]
         if not configs:
             raise ValueError("serve almeno una configurazione")
-        check_compatible(configs)
+        check_compatible(configs, jitter)
         self.configs = configs
         c0 = configs[0]
         g = c0.grid
@@ -121,13 +126,20 @@ class BatchSetup:
         self.arrays = [np.stack([np.asarray(getattr(s, f), dtypes[f]) for s in states]).reshape(B, *lead.get(f, ()), N)
                        for f in FIELDS]
         al = []
-        for c in configs:
-            a = alpha_map(c.neuron, g.shape, c.init.seed)
-            al.append(np.full(N, c.neuron.membrane_alpha, np.float32) if a is None else a.reshape(N))
+        for i, c in enumerate(configs):
+            a = alphas[i] if alphas is not None and alphas[i] is not None else alpha_map(c.neuron, g.shape, c.init.seed)
+            al.append(np.full(N, c.neuron.membrane_alpha, np.float32) if a is None
+                      else np.asarray(a, np.float32).reshape(N))
         self.arrays.append(np.stack(al))
         par = [params(c) for c in configs]
         self.params = [np.array([[p[k]] for p in par], np.int32 if k == "apo_cycles" else np.float32)
                        for k in PARAMS]
+        # guadagno ed η per neurone: il parametro diventa B × N invece di B × 1
+        for name, maps in (("gain", gain_maps), ("th_rate", th_rate_maps)):
+            if maps is not None and any(m is not None for m in maps):
+                k = PARAMS.index(name)
+                self.params[k] = np.stack([np.full(N, par[i][name], np.float32) if m is None
+                                           else np.asarray(m, np.float32).reshape(N) for i, m in enumerate(maps)])
         nc = c0.neuron
         self.static = dict(K=self.K, L=self.L, N=N, freq=nc.mode == "frequency",
                            level_phase=tuple((self.topo.level_of * (2.0 * np.pi / self.topo.levels)).tolist()),
@@ -137,6 +149,9 @@ class BatchSetup:
         self.hebb = c0.plasticity.hebb
         self.G = neighbor_index(self.topo).astype(np.int32)
         self.delay = np.asarray(self.topo.delay_of, np.int64)
+        # ritardo per sinapsi (K, 1), o per sinapsi e neurone (K, N) con i ritardi eterogenei
+        self.delay_kn = (np.asarray(self.topo.delay_map, np.int64).reshape(self.K, N)
+                         if self.topo.delay_map is not None else self.delay.reshape(-1, 1))
 
     def inputs(self, U, masks, amps):
         """Normalizza l'ingresso di ``run``: (U T×B×C, maschere C×N o B×C×N, ampiezze B×C, condivise?)."""

@@ -15,7 +15,8 @@ perde contro Numba (``docs/prestazioni.md``). Qui le due cose si tolgono così:
    riportano a NumPy solo le attività dei neuroni letti e la media dei neuroni "quieti".
 
 Stesso modello del backend MLX a una rete (``mlx_backend.py``) e quindi di
-docs/model.md, non identico bit per bit al backend NumPy (float32). Come ``MLXStepper``
+docs/model.md, con connessioni lontane, ritardi eterogenei e guadagno, η e α per neurone
+(:meth:`BatchSimulation.from_simulations`), non identico bit per bit al backend NumPy (float32). Come ``MLXStepper``
 supporta solo la legge di Hebb. Non c'è il ``Recorder``: le misure sono quelle che
 restituisce ``run``; lo stato di una rete si legge con :meth:`BatchSimulation.state`.
 """
@@ -46,7 +47,7 @@ def _build(S: dict, hebb_on: bool, has_in: bool, shared_masks: bool, rec: bool):
         B = buf.shape[0]
         # 1. presinaptici ritardati: una lettura indicizzata per rete, stesso indice per tutte
         bflat = mx.concatenate([buf.reshape(B, L * N), mx.zeros((B, 1), f32)], axis=1)
-        idx = mx.minimum(G + slotoff[:, None], L * N).reshape(-1)
+        idx = mx.minimum(G + slotoff, L * N).reshape(-1)
         p = mx.take(bflat, idx, axis=1).reshape(B, K, N)
         uu = p
         if S["freq"]:
@@ -102,10 +103,12 @@ def _build(S: dict, hebb_on: bool, has_in: bool, shared_masks: bool, rec: bool):
 class BatchSimulation:
     """B reti con la stessa griglia, avanzate insieme sulla GPU (o sulla CPU con mlx[cpu])."""
 
-    def __init__(self, configs, states=None):
+    def __init__(self, configs, states=None, alphas=None, gain_maps=None, th_rate_maps=None):
+        """``alphas``, ``gain_maps``, ``th_rate_maps``: mappe per neurone per ogni rete (vedi
+        :class:`~autcell.batch_common.BatchSetup`); più comodo :meth:`from_simulations`."""
         if mx is None:
             raise ImportError("BatchSimulation richiede il pacchetto mlx (pip install mlx; su Linux 'mlx[cpu]')")
-        su = BatchSetup(configs, states)
+        su = BatchSetup(configs, states, jitter=True, alphas=alphas, gain_maps=gain_maps, th_rate_maps=th_rate_maps)
         dev = os.environ.get("AUTCELL_MLX_DEVICE")
         if dev:
             mx.set_default_device(mx.gpu if dev == "gpu" else mx.cpu)
@@ -117,8 +120,18 @@ class BatchSimulation:
         self._S = su.static
         self._hebb = su.hebb
         self._G = mx.array(su.G)
-        self._delay = su.delay
+        self._delay = su.delay_kn
         self._fns = {}
+
+    @classmethod
+    def from_simulations(cls, sims) -> "BatchSimulation":
+        """Batch da simulazioni già costruite, con il loro stato e le loro mappe per neurone
+        (``alpha``, ``gain_map``, ``th_rate_map``): per esempio le reti a due popolazioni.
+        Gli stati vengono copiati. La corrente esterna non passa: in :meth:`run` le ampiezze
+        per neurone vanno messe nelle maschere (B × C × N)."""
+        return cls([s.config for s in sims], [s.state.copy() for s in sims],
+                   alphas=[s.alpha for s in sims], gain_maps=[s.gain_map for s in sims],
+                   th_rate_maps=[s.th_rate_map for s in sims])
 
     # ------------------------------------------------------------------ ciclo
     def _fn(self, hebb_on, has_in, shared, rec):

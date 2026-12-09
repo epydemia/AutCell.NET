@@ -131,3 +131,58 @@ def test_incompatible_configs_rejected(BatchSimulation):
         BatchSimulation([_config(1), _config(2, grid={"levels": 2})])
     with pytest.raises(ValueError, match="kandel"):
         BatchSimulation([_config(1, plasticity={"kandel": {"enabled": True}})])
+
+
+# --- solo MLX: ritardi eterogenei, mappe per neurone, reti costruite a mano ---------------------
+
+@pytest.fixture
+def MLXBatch():
+    pytest.importorskip("mlx")
+    from autcell.mlx_batch import BatchSimulation
+    return BatchSimulation
+
+
+@pytest.mark.parametrize("grid", [{"delay_jitter": 3},
+                                  {"delay_jitter": 2, "long_range": 3, "long_min": 2, "long_max": 3}])
+def test_mlx_delay_jitter_matches_numpy(MLXBatch, grid):
+    cfgs = [_config(seed, grid=dict(grid, delay_seed=1)) for seed in (5, 6)]
+    sims = [Simulation(c) for c in cfgs]
+    bs = MLXBatch(cfgs)
+    for _ in range(8):
+        bs.step()
+        for s in sims:
+            s.step()
+    _compare(bs, sims)
+
+
+def test_mlx_jitter_seeds_must_match(MLXBatch):
+    with pytest.raises(ValueError, match="delay_jitter"):
+        MLXBatch([_config(1, grid={"delay_jitter": 2}), _config(2, grid={"delay_jitter": 2, "delay_seed": 9})])
+
+
+def test_mlx_from_simulations_with_maps_matches_numpy(MLXBatch):
+    """Due popolazioni a mano (guadagno, η, α per neurone, pesi cambiati), con ingresso a canali
+    scalato per neurone nelle maschere: come drive_channels sulle simulazioni NumPy."""
+    rng = np.random.default_rng(4)
+    cfgs = [MIXED[1], MIXED[2]]
+    sims = []
+    for c in cfgs:
+        s = Simulation(c)
+        half = np.zeros(s.topo.shape, bool); half[:3] = True
+        s.gain_map = np.where(half, 2.5, c.neuron.gain).astype(np.float32)
+        s.th_rate_map = np.where(half, 0.3, c.neuron.threshold_rate).astype(np.float32)
+        s.alpha = rng.uniform(0.1, 1, s.topo.shape).astype(np.float32)
+        s.state.w[-1][half] = 0.0
+        sims.append(s)
+    bs = MLXBatch.from_simulations(sims)
+    T, N = 15, int(np.prod(SHAPE))
+    U = rng.uniform(-1, 1, (T, 1)).astype(np.float32)
+    m = channel_masks(tuple(SHAPE), [0.3], seed=2, signed=[True])[0]
+    scale = [s.gain_map / np.float32(s.config.neuron.gain) for s in sims]
+    M = np.stack([(m * sc).reshape(1, N) for sc in scale])
+    pick = np.arange(0, N, 7)
+    out = bs.run(T, U, M, [1.2], pick=pick, chunk=4)
+    for b, s in enumerate(sims):
+        states, _ = drive_channels(s, U, [m * scale[b]], [1.2], pick, pick[:3])
+        np.testing.assert_allclose(out["states"][b], states, atol=1e-4)
+    _compare(bs, sims, 1e-4)
