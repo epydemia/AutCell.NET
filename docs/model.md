@@ -410,6 +410,36 @@ dimenticanza si può spegnere. È il presupposto delle regole che imparano (M6, 
 
 Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
 
+### 4.6 Hebb a tre fattori (`plasticity.three_factor`, 9 dicembre 2026)
+
+Il modello ricordava ma non imparava da un risultato: tutto l'apprendimento era nel lettore
+esterno. Con questa regola ogni sinapsi tiene una **traccia di eleggibilità** della coincidenza
+fra presinaptico e deviazione del postsinaptico dalla sua media, e i pesi cambiano solo quando
+arriva un **neuromodulatore globale** M(t) (il ruolo della dopamina: premio meno la sua media):
+
+```
+e[a, i] ← (1 − 1/τ_e) · e[a, i] + f(p[a, i] · (y(i) − ȳ(i)))
+ȳ(i)    ← ȳ(i) + (y(i) − ȳ(i)) / τ_y
+Δw[a, i] = η₃ · M(t) · e[a, i] · sgn(w[a, i])
+```
+
+`f` è cubica (`trace = "cubic"`, default; Miconi 2017: esalta le coincidenze forti e rende la
+regola robusta a un premio raro e ritardato) oppure lineare. `M(t)` è `Simulation.modulator`
+(default 0, nessun effetto sui pesi), impostato da chi usa la simulazione ciclo per ciclo come
+`Simulation.ext`; in `BatchSimulation` di JAX è l'argomento `modulator` di `step` (scalare o B) e
+di `run` (T o T × B). Δw si somma alle altre leggi e si applica con gli stessi limiti
+(`preserve_sign`, `w_max`).
+
+Parametri: `enabled` (default `false`, simulazione identica bit per bit), `rate` η₃ (0,01),
+`tau_e` (20 cicli), `tau_y` (50 cicli), `trace`. La traccia ha la stessa forma dei pesi, quindi
+la memoria dei pesi raddoppia: su GPU va bene, sul Pi a 32³ pesa. Traccia e ȳ sono nello stato
+(`elig`, `ybar`) e nei checkpoint.
+
+**Perché.** È la [proposta del 5 dicembre](proposte/2026-12-05-tre-fattori.md), che diventa
+parte del modello (passo M6): imparare per tentativi ed errori senza retropropagazione (Frémaux
+e Gerstner 2016; e-prop, Bellec e colleghi 2020). Il rumore intrinseco (§3.6) fa da
+esplorazione. Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
+
 ---
 
 ## 5. Inizializzazione
@@ -812,6 +842,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 6 dic 2026 | **backend MLX** (§6.1) | reti più grandi (bRain) sulla GPU del Mac | stesso modello entro gli arrotondamenti (test contro NumPy); sulla GPU dell'M1 pari a Numba a 32³, +20% da 48³, con Numba insieme +50% di throughput; `BatchSimulation` per più reti insieme |
 | 6 dic 2026 | **connessioni lontane** `grid.long_range` (§1.1) | un intorno denso più grande peggiora i compiti (prove 23–24); bRain chiede poche fibre lunghe con ritardo | esperimento 26 |
 | 6 dic 2026 | **ritardi eterogenei** `grid.delay_jitter` (§2) | il ritmo con i ritardi uguali per livello è un orologio (prova 23); la memoria dell'ordine richiede linee di ritardo diverse | esperimento 27 |
+| 9 dic 2026 | **Hebb a tre fattori** `plasticity.three_factor` (§4.6) | il modello non impara da un risultato (proposta del 5 dicembre); passo M6 | convalida da fare |
 | 9 dic 2026 | **connessioni lontane per neurone** `grid.long_mode` (§1.1) | gli offset condivisi fanno un reticolo regolare, forse la causa delle oscillazioni con M = 5; passo M5 | convalida da fare |
 | 9 dic 2026 | **normalizzazione omeostatica** `plasticity.normalize` (§4.5) | Hebb lega la forza dei pesi all'attività media; SORN usa intrinseca + Hebb + normalizzazione; passo M4 | convalida da fare |
 | 9 dic 2026 | **plasticità a breve termine** `[synapse]` (§4.4) | manca un magazzino di memoria intermedio (Mongillo e colleghi 2008); passo M3 | convalida da fare |
@@ -860,6 +891,13 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   892–896. Lo scaling omeostatico (§4.5).
 - A. Lazar, G. Pipa, J. Triesch (2009), *SORN: a self-organizing recurrent neural network*,
   Frontiers in Computational Neuroscience 3: 23.
+- N. Frémaux, W. Gerstner (2016), *Neuromodulated spike-timing-dependent plasticity, and theory
+  of three-factor learning rules*, Frontiers in Neural Circuits 9: 85.
+- T. Miconi (2017), *Biologically plausible learning in recurrent neural networks reproduces
+  neural dynamics observed during cognitive tasks*, eLife 6: e20899. Traccia con f cubica e
+  premio raro (§4.6).
+- G. Bellec e colleghi (2020), *A solution to the learning dilemma for recurrent networks of
+  spiking neurons*, Nature Communications 11: 3625. e-prop.
 - C. Wellons (2018), *Prospecting for hash functions*, nullprogram.com. L'hash `lowbias32`.
 
 (Scritti a memoria come gli altri; volumi e pagine da verificare.)

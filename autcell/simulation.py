@@ -9,7 +9,7 @@ import numpy as np
 
 from . import dynamics, noise, populations
 from .config import Config
-from .plasticity import apply_delta, hebb, kandel, normalize, retro
+from .plasticity import apply_delta, hebb, kandel, normalize, retro, three_factor
 from .probes import Recorder
 from .state import State, init_state
 from .topology import Topology
@@ -68,6 +68,12 @@ class Simulation:
         # della griglia, sommato all'ingresso sinaptico nel ciclo successivo. Lo imposta chi
         # usa la simulazione (es. analysis.memory), ciclo per ciclo; non fa parte dello stato.
         self.ext: np.ndarray | None = None
+        # neuromodulatore globale M(t) per Hebb a tre fattori (§4.6): premio meno la sua media,
+        # impostato da chi usa la simulazione, ciclo per ciclo; 0 = i pesi non cambiano per questa via
+        self.modulator: float = 0.0
+        if config.plasticity.three_factor.enabled and self.state.elig is None:    # checkpoint vecchio
+            self.state.elig = np.zeros_like(self.state.w)
+            self.state.ybar = np.zeros(self.topo.shape, np.float32)
         # buffer dei presinaptici, riusato a ogni ciclo
         self._p = np.empty((self.topo.K, *self.topo.shape), np.float32)
         r = config.run
@@ -125,6 +131,11 @@ class Simulation:
             if t % pc.retro.every == 0:
                 c_hat = retro.diffuse(topo, s.conc)
                 dw = _acc(dw, retro.delta(p, s.w, c_hat, pc.retro.rate * pc.retro.every))
+        if pc.three_factor.enabled:
+            tf = pc.three_factor
+            s.elig, s.ybar = three_factor.trace_step(s.elig, s.ybar, p, y, tf.tau_e, tf.tau_y, tf.trace)
+            if self.modulator != 0.0:
+                dw = _acc(dw, three_factor.delta(s.elig, s.w, tf.rate, float(self.modulator)))
         if dw is not None:
             s.w = apply_delta(s.w, dw, s.alive, pc.w_max, pc.preserve_sign)
         if pc.normalize.enabled and t % pc.normalize.every == 0:

@@ -209,6 +209,16 @@ class RetroConfig:
 
 
 @dataclass
+class ThreeFactorConfig:
+    """Hebb a tre fattori (docs/model.md §4.6): traccia per sinapsi × neuromodulatore globale."""
+    enabled: bool = False
+    rate: float = 0.01
+    tau_e: float = 20.0
+    tau_y: float = 50.0
+    trace: str = "cubic"
+
+
+@dataclass
 class NormalizeConfig:
     """Normalizzazione omeostatica delle afferenze (docs/model.md §4.5); target 0 = automatico."""
     enabled: bool = False
@@ -245,8 +255,14 @@ class PlasticityConfig:
     kandel: KandelConfig = field(default_factory=KandelConfig)
     retro: RetroConfig = field(default_factory=RetroConfig)
     normalize: NormalizeConfig = field(default_factory=NormalizeConfig)
+    three_factor: ThreeFactorConfig = field(default_factory=ThreeFactorConfig)
 
     def validate(self) -> None:
+        tf = self.three_factor
+        if tf.rate < 0 or tf.tau_e < 1 or tf.tau_y < 1:
+            raise ConfigError("plasticity.three_factor: rate >= 0, tau_e e tau_y >= 1")
+        if tf.trace not in ("cubic", "linear"):
+            raise ConfigError("plasticity.three_factor.trace deve essere 'cubic' o 'linear'")
         if self.normalize.every < 1:
             raise ConfigError("plasticity.normalize.every deve essere >= 1")
         if self.normalize.target_e < 0 or self.normalize.target_i < 0:

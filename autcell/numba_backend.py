@@ -65,7 +65,7 @@ if numba is not None:
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
               ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
               gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti,
-              lsrc, has_lsrc, n_loc):
+              lsrc, has_lsrc, n_loc, tf_on, elig, ybar, tf_decay, tf_rm, tf_ity, tf_cubic):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -175,8 +175,9 @@ if numba is not None:
                         sbuf[slot_w, i, j, k] = r / Uk
                     ys[j, k] = y
                     am[j, k] = 1.0 if al else 0.0
-            # 5. Hebb sui pesi entranti del piano
-            if hebb_on:
+            # 5. Hebb (e tre fattori, §4.6) sui pesi entranti del piano
+            w_upd = hebb_on or (tf_on and tf_rm != 0.0)
+            if hebb_on or tf_on:
                 for a in range(K):
                     ii = _wrap(i + off[a, 0], n0, periodic) if a < KL else 0
                     src = (t - lvl[a]) % L
@@ -201,7 +202,19 @@ if numba is not None:
                                 sg = 1.0
                             elif wa < 0.0:
                                 sg = -1.0
-                            nw = wa + rate * (pa * ys[j, k] * sg - lam * wa) * am[j, k]
+                            d = 0.0
+                            if hebb_on:
+                                d = rate * (pa * ys[j, k] * sg - lam * wa)
+                            if tf_on:
+                                x = pa * (ys[j, k] - float(ybar[i, j, k]))
+                                if tf_cubic:
+                                    x = x * x * x
+                                e = tf_decay * float(elig[a, i, j, k]) + x
+                                elig[a, i, j, k] = e
+                                d += tf_rm * e * sg
+                            if not w_upd:
+                                continue
+                            nw = wa + d * am[j, k]
                             if preserve:
                                 if wa >= 0.0:
                                     nw = min(max(nw, 0.0), w_max)
@@ -210,6 +223,11 @@ if numba is not None:
                             else:
                                 nw = min(max(nw, -w_max), w_max)
                             w[a, i, j, k] = nw
+            if tf_on:
+                for j in range(n1):
+                    for k in range(n2):
+                        yb = float(ybar[i, j, k])
+                        ybar[i, j, k] = yb + (ys[j, k] - yb) * tf_ity
             # 6. normalizzazione omeostatica delle afferenze (§4.5)
             if norm_on:
                 for j in range(n1):
@@ -269,6 +287,18 @@ class NumbaStepper:
         U, itf, itd = (np.ascontiguousarray(a) for a in sim.stp)
         return (s.sbuf, True, s.stp_u, s.stp_x, U, itf, itd)
 
+    def _tf(self, sim):
+        """Argomenti di Hebb a tre fattori: (attiva, traccia, ȳ, decadimento, η₃·M, 1/τ_y, cubica)."""
+        tf = sim.config.plasticity.three_factor
+        if not tf.enabled:
+            return (False, np.zeros((1, 1, 1, 1), np.float32), self._one, 0.0, 0.0, 0.0, False)
+        s = sim.state
+        for name in ("elig", "ybar"):
+            if not getattr(s, name).flags.c_contiguous:
+                setattr(s, name, np.ascontiguousarray(getattr(s, name)))
+        return (True, s.elig, s.ybar, 1.0 - 1.0 / tf.tau_e, float(tf.rate * sim.modulator), 1.0 / tf.tau_y,
+                tf.trace == "cubic")
+
     def _map(self, m):
         return self._one if m is None else np.ascontiguousarray(m, dtype=np.float32)
 
@@ -301,6 +331,6 @@ class NumbaStepper:
               self.dmap, sim.topo.delay_map is not None,
               self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None,
               *self._stp(sim), pc.normalize.enabled and t % pc.normalize.every == 0, *sim._norm_targets,
-              self.lsrc, sim.topo.long_src is not None, int(sim.topo.n_local))
+              self.lsrc, sim.topo.long_src is not None, int(sim.topo.n_local), *self._tf(sim))
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

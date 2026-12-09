@@ -44,12 +44,13 @@ def available() -> bool:
     return jax is not None
 
 
-def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=None):
+def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=None, tf=None):
     """Un ciclo di tutto il batch: (stato, P, t, corrente esterna o None) -> (stato, y).
 
     ``noise``: None oppure (tipo, σ B×1, probabilità B×1, seme B×1) del rumore intrinseco (§3.6).
     ``stp``: None oppure (U, 1/τ_f, 1/τ_d) B×N della plasticità a breve termine (§4.4); lo stato
-    ha allora in coda (sbuf, u, x)."""
+    ha allora in coda (sbuf, u, x). ``tf``: None oppure (η₃, decadimento, 1/τ_y, cubica) di Hebb a
+    tre fattori (§4.6); lo stato ha in coda anche (traccia, ȳ), e ``cycle`` riceve il modulatore (B,)."""
     K, L, N = S["K"], S["L"], S["N"]
     f32 = jnp.float32
     phase = jnp.asarray(S["level_phase"], f32)[None, :, None] if S["freq"] else None
@@ -57,9 +58,10 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
     Gc = jnp.minimum(G, N)                     # per i contatori: bordi aperti → cella nulla
     G = jnp.asarray(G)
 
-    def cycle(st, P, t, ext):
+    def cycle(st, P, t, ext, mod=None):
         buf, w, theta, v, ac, qc, alive, alpha = st[:8]
-        sbuf, su, sx = st[8:] if stp is not None else (None, None, None)
+        sbuf, su, sx = st[8:11] if stp is not None else (None, None, None)
+        elig, ybar = st[-2:] if tf is not None else (None, None)
         (gain, slope, _, spike, refr, theta_min, th_step, theta0, th_rate, th_leak, log_theta0, fm_level,
          net_level, theta_level, apo_cycles, rate, lam, w_max) = P
         B = buf.shape[0]
@@ -113,17 +115,40 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
             r = un * sx * y
             xn = sx + (1.0 - sx) * sitd - r
             extra = (jnp.where(slot, (r / sU)[:, None, :], sbuf), un, xn)
-        # 5. Hebb, solo nei cicli multipli di ``every``
+        # 5. Hebb, solo nei cicli multipli di ``every``, e Hebb a tre fattori (§4.6): le variazioni
+        # si sommano e si applicano una volta sola, come nel backend NumPy
+        am = alive_new.astype(f32)[:, None, :]
+        wm = w_max[:, :, None]
+
+        def clip(w, nw):
+            if S["preserve"]:
+                return jnp.where(w >= 0, jnp.clip(nw, 0.0, wm), jnp.clip(nw, -wm, 0.0))
+            return jnp.minimum(jnp.maximum(nw, -wm), wm)
+
+        tail = ()
+        dtf = None
+        if tf is not None:
+            tf_rate, tf_decay, tf_ity, cubic = tf
+            x = p * (y - ybar)[:, None, :]
+            if cubic:
+                x = x * x * x
+            elig_n = tf_decay * elig + x
+            tail = (elig_n, ybar + (y - ybar) * tf_ity)
+            if mod is not None:
+                dtf = (tf_rate * mod)[:, None, None] * elig_n * jnp.sign(w)
         w_new = w
         if hebb_every:
             def hebb(w):
-                nw = w + rate[:, :, None] * (p * y[:, None, :] * jnp.sign(w) - lam[:, :, None] * w) \
-                    * alive_new.astype(f32)[:, None, :]
-                wm = w_max[:, :, None]
-                if S["preserve"]:
-                    return jnp.where(w >= 0, jnp.clip(nw, 0.0, wm), jnp.clip(nw, -wm, 0.0))
-                return jnp.minimum(jnp.maximum(nw, -wm), wm)
-            w_new = hebb(w) if hebb_every == 1 else lax.cond(t % hebb_every == 0, hebb, lambda w: w, w)
+                d = rate[:, :, None] * (p * y[:, None, :] * jnp.sign(w) - lam[:, :, None] * w)
+                if dtf is not None:
+                    d = d + dtf
+                return clip(w, w + d * am)
+
+            def no_hebb(w):
+                return w if dtf is None else jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
+            w_new = hebb(w) if hebb_every == 1 else lax.cond(t % hebb_every == 0, hebb, no_hebb, w)
+        elif dtf is not None:
+            w_new = jnp.where((mod != 0)[:, None, None], clip(w, w + dtf * am), w)
         if norm is not None:                       # normalizzazione omeostatica (§4.5)
             n_every, n_te, n_ti = norm
 
@@ -136,7 +161,7 @@ def _cycle_fn(S: dict, hebb_every: int, G, delay, noise=None, stp=None, norm=Non
                 wm = w_max[:, :, None]
                 return jnp.clip(pos * fe[:, None, :] + neg * fi[:, None, :], -wm, wm)
             w_new = normalize(w_new) if n_every == 1 else lax.cond(t % n_every == 0, normalize, lambda w: w, w_new)
-        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha) + extra, y
+        return (buf_new, w_new, th_new, v_new, ac_new, qc_new, alive_new, alpha) + extra + tail, y
 
     return cycle
 
@@ -168,7 +193,10 @@ class BatchSimulation:
         nz = None if su.noise_kind is None else (su.noise_kind, *(jnp.asarray(a) for a in su.noise))
         sp = None if su.stp is None else tuple(jnp.asarray(a) for a in su.stp)
         nm = None if su.normalize is None else (su.normalize[0], *(jnp.asarray(a) for a in su.normalize[1:]))
-        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm)
+        tc = su.three_factor
+        tfa = None if tc is None else (float(tc.rate), float(1.0 - 1.0 / tc.tau_e), float(1.0 / tc.tau_y),
+                                       tc.trace == "cubic")
+        self._cycle = _cycle_fn(su.static, every, su.G, jnp.asarray(su.delay_kn.astype(np.int32)), nz, sp, nm, tfa)
         # sulla GPU lo stato vecchio si riusa in posto (donazione); sulla CPU JAX lo ignora con un avviso
         self._donate = (0,) if jax.default_backend() != "cpu" else ()
         self._fns = {}
@@ -190,45 +218,57 @@ class BatchSimulation:
         return str(jax.devices()[0])
 
     # ------------------------------------------------------------------ ciclo
-    def _step_fn(self, has_ext):
-        key = ("step", has_ext)
+    def _step_fn(self, has_ext, has_mod=False):
+        key = ("step", has_ext, has_mod)
         if key not in self._fns:
             cycle = self._cycle
 
-            def f(st, P, t, ext):
-                st, y = cycle(st, P, t, ext if has_ext else None)
+            def f(st, P, t, ext, mod):
+                st, y = cycle(st, P, t, ext if has_ext else None, mod if has_mod else None)
                 return st, y.mean(axis=1)
             self._fns[key] = jax.jit(f, donate_argnums=self._donate)
         return self._fns[key]
 
-    def _run_fn(self, has_in, shared, rec):
-        key = ("run", has_in, shared, rec)
+    def _run_fn(self, has_in, shared, rec, has_mod=False):
+        key = ("run", has_in, shared, rec, has_mod)
         if key not in self._fns:
             cycle = self._cycle
 
-            def f(st, P, t0, ts, U, M, A, pick, qm):
+            def f(st, P, t0, ts, U, M, A, pick, qm, MD):
                 def body(st, x):
-                    t, u = x
-                    st, y = cycle(st, P, t0 + t, _ext(u, M, A, shared) if has_in else None)
+                    t, u, md = x
+                    st, y = cycle(st, P, t0 + t, _ext(u, M, A, shared) if has_in else None, md if has_mod else None)
                     m = y.mean(axis=1)
                     if rec:
                         return st, (jnp.take(y, pick, axis=1), (y * qm).sum(axis=1), m)
                     return st, m
-                return lax.scan(body, st, (ts, U))
+                return lax.scan(body, st, (ts, U, MD))
             self._fns[key] = jax.jit(f, donate_argnums=self._donate)
         return self._fns[key]
 
-    def step(self, ext: np.ndarray | None = None) -> np.ndarray:
-        """Un ciclo; ``ext`` (B × N, o B × griglia) è la corrente esterna. Restituisce l'attività media (B,)."""
+    def _mod(self, modulator, T=None):
+        """Neuromodulatore per Hebb a tre fattori: scalare, (B,), (T,) o (T, B) → (B,) o (T, B)."""
+        m = np.asarray(modulator, np.float32)
+        if T is None:
+            return np.broadcast_to(m, (self.B,)).copy()
+        return np.broadcast_to(m[:, None] if m.ndim == 1 else m, (T, self.B)).copy()
+
+    def step(self, ext: np.ndarray | None = None, modulator=None) -> np.ndarray:
+        """Un ciclo; ``ext`` (B × N, o B × griglia) è la corrente esterna, ``modulator`` il
+        neuromodulatore M(t) di Hebb a tre fattori (scalare o B). Restituisce l'attività media (B,)."""
         has_ext = ext is not None
+        has_mod = modulator is not None and self._su.three_factor is not None
         e = jnp.asarray(self._su.scale_ext(ext)) if has_ext else jnp.zeros((1,), jnp.float32)
-        self._st, m = self._step_fn(has_ext)(self._st, self._P, jnp.int32(self.t), e)
+        md = jnp.asarray(self._mod(modulator)) if has_mod else jnp.zeros((1,), jnp.float32)
+        self._st, m = self._step_fn(has_ext, has_mod)(self._st, self._P, jnp.int32(self.t), e, md)
         self.t += 1
         return np.asarray(m)
 
-    def run(self, steps: int, U=None, masks=None, amps=None, pick=None, quiet=None, chunk: int = 64) -> dict:
+    def run(self, steps: int, U=None, masks=None, amps=None, pick=None, quiet=None, chunk: int = 64,
+            modulator=None) -> dict:
         """Come :meth:`autcell.mlx_batch.BatchSimulation.run`: ``steps`` cicli con la corrente
         ``Σ_c amps[c] · U[t, c] · masks[c]``, eseguiti a blocchi di ``chunk`` con ``lax.scan``.
+        ``modulator``: M(t) di Hebb a tre fattori, (T,) o (T × B).
 
         Restituisce ``mean`` (B × T) e, se dati ``pick`` e ``quiet``, ``states`` (B × T × n) e
         ``mean_q`` (B × T).
@@ -244,13 +284,16 @@ class BatchSimulation:
         rec = pick is not None or quiet is not None
         pk = jnp.asarray(np.asarray(pick if pick is not None else [0], np.int32))
         qm = jnp.asarray(self._su.quiet_mask(quiet))
+        has_mod = modulator is not None and self._su.three_factor is not None
+        MDn = self._mod(modulator, steps) if has_mod else None
         means, st, mq = [], [], []
         for s0 in range(0, steps, chunk):
             n = min(chunk, steps - s0)
             ts = jnp.arange(n, dtype=jnp.int32)
             Uc = jnp.asarray(np.ascontiguousarray(Un[s0:s0 + n])) if has_in else jnp.zeros((n,), jnp.float32)
-            self._st, out = self._run_fn(has_in, shared, rec)(self._st, self._P, jnp.int32(self.t), ts, Uc, M, A,
-                                                               pk, qm)
+            MDc = jnp.asarray(MDn[s0:s0 + n]) if has_mod else jnp.zeros((n,), jnp.float32)
+            self._st, out = self._run_fn(has_in, shared, rec, has_mod)(self._st, self._P, jnp.int32(self.t), ts, Uc,
+                                                                        M, A, pk, qm, MDc)
             self.t += n
             if rec:
                 r, q_, m_ = (np.asarray(o) for o in out)

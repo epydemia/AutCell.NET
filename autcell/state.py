@@ -26,6 +26,9 @@ class State:
     sbuf: np.ndarray | None = None
     stp_u: np.ndarray | None = None
     stp_x: np.ndarray | None = None
+    # Hebb a tre fattori (§4.6), solo con plasticity.three_factor: traccia per sinapsi e media ȳ
+    elig: np.ndarray | None = None
+    ybar: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         # checkpoint precedenti alla membrana con memoria: potenziale nullo
@@ -89,6 +92,8 @@ def init_state(config: Config, topo: Topology) -> State:
     if config.synapse.stp:
         stp = dict(sbuf=buf.copy(), stp_u=np.full(shape, config.synapse.U, np.float32),
                    stp_x=np.ones(shape, np.float32))
+    if config.plasticity.three_factor.enabled:
+        stp.update(elig=np.zeros_like(w), ybar=np.zeros(shape, np.float32))
     return State(
         **stp,
         t=0,
