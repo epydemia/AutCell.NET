@@ -244,8 +244,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   con guadagno 4,77. **Baseline 6** (provvisoria, conferma `conferma10.py` sui semi 2–5 da fare;
   tag `baseline-2026-12-09` al merge): `configs/baseline6-popolazioni-lenta.toml` (sola lenta) +
   `Mista`, sezione "La baseline 6" in `docs/esperimenti/README.md`.
-- **Prossimo lavoro sul modello**: `docs/proposte/2026-12-09-modello-completo.md` (PR #49),
-  M1–M8, ognuna spenta per default e bit-identica.
+- **Modello completo M1–M8** (9 dicembre, PR #51, proposta `docs/proposte/2026-12-09-modello-completo.md`):
+  tutto spento per default e bit-identico, test di confronto Numba/JAX con NumPy, sezioni in `docs/model.md`
+  ("Il modello in breve" e tabella dei backend in §6.1). M1 rumore `neuron.noise_sigma` (hash a contatore,
+  `autcell/noise.py`) + misura m (`autcell/analysis/branching.py`, stimatore MR); M2 `[[populations]]`
+  (`autcell/populations.py`; **`configs/baseline5.toml` e `baseline6.toml` sono le reti complete**, identiche
+  bit per bit a `Mista`); M3 STP `[synapse] stp`; M4 `plasticity.normalize`; M5 `grid.long_mode =
+  "per_neuron"`; M6 `plasticity.three_factor` + `Simulation.modulator`; M7 `plasticity.temporal`; M8
+  `synapse.nmda`. MLX rifiuta M3, M4, M6–M8 (e M1 nel batch). Convalide: esp. 38 (rumore, Pi 16³), esp. 39
+  (una aggiunta alla volta sulla baseline 6, `docs/esperimenti/2026-12-10-varianti/varianti.py`).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
