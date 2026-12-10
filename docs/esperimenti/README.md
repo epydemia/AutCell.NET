@@ -736,7 +736,8 @@ propria (k 0,80); qui si cerca il passaggio a passi fini e un eventuale ritmo de
 **MC300 81,7** (record, bordo del caos). La memoria di lavoro però scende già prima (0,14) ed è zero
 dopo, e il totale cala in modo monotono (0,58 → 0,34). Non c'è una finestra con un ritmo debole e
 la memoria intatta. A k 0,72 c'è bistabilità: a riposo la rete è ferma, ma l'ingresso accende un
-ciclo con periodo 5.
+ciclo con periodo 5. Conferma sui semi 2–5: baseline 6 0,766, k 0,69 MC300
+76,9 (contro 62,3) e totale 0,586.
 
 ## La baseline 2 (5 dicembre 2026)
 

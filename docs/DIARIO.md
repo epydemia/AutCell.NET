@@ -865,6 +865,9 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la facilitazione porta la rete al bordo dell'instabilità, ma l'oscillazione che
   nasce è troppo forte. Per un ritmo di fondo che conviva con i compiti serve qualcosa che la tenga
   piccola (retroazione lenta, STP solo su una parte delle sinapsi).
+- **Conferma (43b, semi 2–5)**: baseline 6 0,766, confermata; k 0,69 MC300 76,9 (contro 62,3) ma
+  memoria di lavoro 0,11 e totale 0,586. Su due semi su quattro lo stimolo accende già il ciclo: la
+  biforcazione cambia da rete a rete.
 
 ## Lezioni di metodo, in ordine di apparizione
 

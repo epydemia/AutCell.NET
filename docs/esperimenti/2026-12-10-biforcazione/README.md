@@ -89,10 +89,32 @@ essere un raddoppio di periodo, ma due punti non bastano a dirlo.
 - Per il GA: k e U della STP sono geni utili se l'obiettivo pesa la memoria breve. Il punteggio
   attuale invece pesa allo stesso modo S e L, quindi il GA probabilmente spegnerebbe la STP.
 
+## Conferma sui semi 2–5 (prova 43b)
+
+Versione `55e0a7e` (cambia solo lo script `conferma.py`), stesso hardware; 32 run, baseline 6 e
+k 0,69 sui semi 2–5 con la batteria v2 (senza riposo). La sessione si è interrotta a 29 run su 32;
+lo script riprende da solo e gli ultimi 3 sono stati completati la mattina dopo.
+
+| variante | (S v2 + L)/2 | semi 2 / 3 / 4 / 5 | S v2 | L | MC300 | accumulo | mem. lavoro |
+|---|---|---|---|---|---|---|---|
+| baseline 6 | **0,766** | 0,767 / 0,755 / 0,771 / 0,773 | 0,92 | 0,61 | 62,3 | 0,92 | 0,90 |
+| facilita ×0,69 | 0,586 | 0,536 / 0,647 / 0,594 / 0,566 | 0,88 | 0,29 | **76,9** | 0,75 | 0,11 |
+
+- **La baseline 6 è confermata**: 0,766 sui semi nuovi come sui semi 0–1.
+- **Il vantaggio di memoria breve della facilitazione regge, ma è più piccolo**: MC300 82,1 / 77,0 /
+  74,3 / 74,0 (media 76,9 contro 62,3). L'81,7 dei semi 0–1 era il lato alto.
+- **Il costo in memoria di lavoro è confermato** (0,11 contro 0,90), e il totale resta molto sotto.
+- Nei semi 2 e 4 le tracce dei compiti hanno già una riga netta (periodo 2,5 e 4 cicli, fino a 0,36
+  della potenza). A k 0,69 alcune reti sono già nella zona bistabile: lo stimolo accende il ciclo.
+  La posizione della biforcazione varia da rete a rete. Per usare la facilitazione bisognerebbe
+  regolare k per ogni rete, per esempio con un'omeostasi lenta del guadagno.
+
 ## Rigenerare
 
 ```
 # Pi 4, ~1 ora e 10 minuti
 PYTHONPATH=../../.. GA10_LATO=16 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python biforcazione.py bif16 3
 PYTHONPATH=../../.. GA10_LATO=16 python grafici.py > risultati.txt
+# conferma (43b), ~1 ora
+PYTHONPATH=../../.. GA10_LATO=16 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python conferma.py conferma16 3
 ```
