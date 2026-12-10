@@ -67,6 +67,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 42 | 10 dic | [`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md) | Pi 4 (Numba, 16³) | normalizzazione, NMDA e lontane per neurone insieme sommano i vantaggi? |
 | 43 | 10 dic | [`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md) | Pi 4 (Numba, 16³) | dove nasce l'oscillazione propria della STP che facilita, e c'è un ritmo debole con la memoria intatta? |
 | 44 | 10 dic | [`2026-12-10-uscita`](2026-12-10-uscita/README.md) | Pi 4 (Numba, 16³) | uno strato d'uscita plastico fuori dal cubo (M6b) fa imparare alla baseline 6 da un premio? |
+| 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -764,6 +765,22 @@ controllo η 0 al caso). Hebb nel cubo non serve; il premio ritardato di 20 cicl
 con la decisione 30 o 100 cicli dopo lo stimolo impara in ~230 e ~540 prove (il cubo conserva lo
 stimolo). L'inversione alla prova 500 riesce su 3 semi su 4: se la rete sbaglia sempre, M va a 0
 e la regola si ferma. Prossimo: esplorazione che cresce con gli errori o un limite al margine.
+### 45. Rigidità ([`2026-12-10-rigidita`](2026-12-10-rigidita/README.md))
+
+**Perché**: nella prova 44, dopo un'inversione della regola, un seme su quattro resta bloccato.
+Due rimedi nuovi in `RewardOutput` (model.md §4.8): esplorazione che cresce con il premio medio
+negativo ("frustrazione") e decadimento dei pesi a ogni premio.
+
+**Risultati**: con due inversioni su 6 semi, la frustrazione (κ 4, 10) non cambia nulla (11
+inversioni riprese su 12, come il riferimento): il passo va come 1/σ. Il decadimento λ 0,01 le
+riprende tutte (12 su 12), quelle difficili di colpo dopo 200–300 prove. Il blocco nasce nella fase
+cieca dopo l'inversione (M ≈ −2 ma passi casuali). Il decadimento costa con la decisione 100 cicli
+dopo lo stimolo (κ 4 + λ 0,003: 0,70 contro 0,98).
+
+**45b**: una media del premio più rapida (τ 5) peggiora (7 inversioni su 12): la fase cieca è una
+ricerca casuale che di solito funziona. Il decadimento da solo con la decisione 100 cicli dopo: λ
+0,003 0,87, λ 0,01 0,71. Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo per la
+memoria lunga.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -1064,6 +1081,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 44 (uscita plastica, M6b) fatta: uno strato d'uscita a tre fattori fuori dal cubo fa
    imparare alla baseline 6 un'associazione dal premio in 60–100 prove, anche con il premio
    ritardato e la decisione 100 cicli dopo; l'inversione riesce su 3 semi su 4.
+   Prova 45 (rigidità) fatta: il decadimento dei pesi λ 0,01 riprende tutte le inversioni, la
+   frustrazione no, e nemmeno una media del premio più rapida (45b); il decadimento costa quando
+   il segnale è debole.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

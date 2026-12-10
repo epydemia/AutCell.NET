@@ -910,6 +910,31 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   rigidità dopo l'apprendimento (esplorazione che cresce con gli errori, o un limite al margine),
   poi compiti più difficili (più stimoli, sequenze, premio raro).
 
+### 45. Rigidità
+
+- **Obiettivo**: rendere l'uscita plastica capace di cambiare idea quando la regola cambia.
+- **Perché**: nella prova 44, dopo un'inversione, un seme su quattro sbaglia sempre e la regola
+  si ferma.
+- **Come**: due rimedi nuovi in `RewardOutput`: esplorazione che cresce quando il premio medio è
+  negativo ("frustrazione", κ 4 e 10) e decadimento dei pesi a ogni premio (λ 0,003 e 0,01). Due
+  inversioni (prove 400 e 700), baseline 6 a 16³ sul Pi, semi 0–5; più un controllo del costo con
+  la decisione 100 cicli dopo lo stimolo.
+- **Risultato**:
+  - la frustrazione non cambia nulla: più esplorazione dà più risposte giuste ma passi più
+    piccoli (il passo va come 1/σ);
+  - il decadimento λ 0,01 riprende 12 inversioni su 12 (il riferimento 11), anche quelle bloccate,
+    di colpo dopo 200–300 prove;
+  - il blocco nasce nella fase cieca subito dopo l'inversione: M ≈ −2 per una ventina di prove, ma
+    i passi sono casuali; a volte spingono il margine dalla parte sbagliata;
+  - il decadimento costa quando il segnale è debole: decisione 100 cicli dopo, 0,70 contro 0,98.
+- **Conseguenza**: stabilità e flessibilità sono in conflitto; λ si sceglie per compito. Da provare
+  una media del premio più rapida per accorciare la fase cieca.
+- **45b**: la media del premio più rapida (τ 5) peggiora: 7 inversioni su 12. La fase cieca è una
+  ricerca casuale con passi grandi che di solito riporta la rete alla soluzione; accorciarla la
+  toglie. Il decadimento da solo, con la decisione 100 cicli dopo, costa in proporzione a λ (λ 0,003
+  0,87, λ 0,01 0,71, contro 0,98). Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo
+  per la memoria lunga; in futuro un decadimento legato alla sicurezza o λ come gene.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
