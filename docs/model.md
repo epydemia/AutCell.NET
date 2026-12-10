@@ -553,8 +553,11 @@ e quando arriva il neuromodulatore M (premio meno la sua media):
 W ← W + η · M · e / (σ² · s)  s = media mobile di |x|² nei cicli con esplorazione
 ```
 
+Nel codice la traccia somma già ξ/σ_c² (σ_c = σ · scala, vedi sotto) e il passo è η · M · e / s:
+con σ fisso è la stessa cosa.
+
 Parametri di `RewardOutput(n_in, n_out, rate=0,05, sigma=0,5, tau_e=10, tau_x=1000, hold=1,
-seed=0)`; `step(y, explore)` restituisce a, `reward(M)` applica il premio, `reset_trace()` azzera
+decay=0, seed=0)`; `step(y, explore, scala=1)` restituisce a, `reward(M)` applica il premio, `reset_trace()` azzera
 la traccia all'inizio di una prova. Non è nella configurazione TOML: lo usa lo script del compito,
 come `Simulation.ext`.
 
@@ -572,6 +575,21 @@ semi su 4, anche con il premio ritardato di 20 cicli (τ_e 30) e con la decision
 lo stimolo (~540 prove). Il limite: quando la rete sbaglia sempre (inversione della regola con un
 margine grande) M va a 0 e la regola si ferma; l'inversione riesce su 3 semi su 4. Vedi
 `docs/esperimenti/2026-12-10-uscita/README.md`.
+
+**Contro la rigidità (prova 45, 10 dicembre 2026).** Due rimedi, spenti per default:
+
+- `scala` in `step` moltiplica σ per il prossimo ξ; chi chiama può alzarla quando il premio
+  medio è negativo ("frustrazione", scala = 1 + κ · max(0, −R̄)), così ξ torna confrontabile con
+  il margine;
+- `decay` λ: a ogni premio W ← (1 − λ) · W, così il margine resta dell'ordine dell'esplorazione e
+  un cambio di regola si vede nel premio.
+
+Con due inversioni su 6 semi, λ 0,01 riprende 12 inversioni su 12 (il riferimento 11), mentre la
+frustrazione da sola non cambia nulla, perché il passo va come 1/σ_c. Il decadimento però costa
+quando il segnale è debole: con la decisione 100 cicli dopo lo stimolo κ 4 + λ 0,003 arriva a 0,70
+contro 0,98. Il blocco nasce nella "fase cieca" subito dopo l'inversione: R̄ è ancora alto, M ≈ −2,
+ma il premio non dipende da ξ e i passi grandi sono casuali. Vedi
+`docs/esperimenti/2026-12-10-rigidita/README.md`.
 
 ---
 
@@ -1036,6 +1054,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 9 dic 2026 | **tipi di neurone** `[[populations]]` (§5.1) | le due popolazioni (prove 31–37) vivevano in uno script; passo M2 della proposta del 9 dicembre | baseline 5 e 6 dalla configurazione, identiche bit per bit |
 | 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
 | 10 dic 2026 | **strato d'uscita plastico** `autcell.output_layer` (§4.8) | la regola a tre fattori nel cubo non impara da un premio (prova 40: poca leva, oblio di Hebb, zero assorbente); passo M6b | prova 44: impara in 60–100 prove, anche con premio ritardato e decisione 100 cicli dopo; inversione su 3 semi su 4 |
+| 10 dic 2026 | uscita plastica: `scala` dell'esplorazione e `decay` dei pesi (§4.8) | dopo un'inversione la regola si ferma se la rete sbaglia sempre (prova 44) | prova 45: λ 0,01 riprende 12 inversioni su 12, la frustrazione da sola no; il decadimento costa con la decisione 100 cicli dopo (0,70 contro 0,98) |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

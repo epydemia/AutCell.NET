@@ -1,0 +1,104 @@
+Esperimento 45: rigidità dell'uscita plastica, baseline 6, 16³ (40 run)
+Versione: 7f16d2a (branch claude/m6-rigidita)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| condizione | semi | prove al 90% | ripresa dopo la 1ª inversione | dopo la 2ª | ultime 50 | margine finale | |W| |
+|---|---|---|---|---|---|---|---|
+| riferimento (prova 44) | 6 | 79 / 58 / 99 / 63 / 73 / 80 | 58 / 52 / 68 / 86 / 50 / 94 | 87 / 68 / 77 / 57 / mai / 94 | 0.83 | +2.11 | 8.5 |
+   s0 acc: 0.68 0.96 0.98 1.00 1.00 1.00 1.00 1.00 0.74 1.00 1.00 1.00 1.00 1.00 0.28 0.94 1.00 0.98 1.00 1.00
+   s1 acc: 0.82 0.96 1.00 0.98 1.00 1.00 1.00 1.00 0.86 1.00 1.00 1.00 1.00 1.00 0.56 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.34 0.92 0.98 0.98 1.00 1.00 1.00 1.00 0.54 1.00 1.00 1.00 1.00 1.00 0.60 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 1.00 1.00 1.00 1.00 1.00 0.40 1.00 1.00 0.98 1.00 1.00 0.76 0.98 1.00 1.00 1.00 1.00
+   s4 acc: 0.70 0.96 1.00 1.00 1.00 1.00 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00
+   s5 acc: 0.62 0.98 0.98 1.00 1.00 1.00 1.00 0.98 0.16 0.98 1.00 1.00 1.00 1.00 0.04 0.98 1.00 1.00 1.00 1.00
+| frustrazione κ 4 | 6 | 91 / 58 / 68 / 63 / 84 / 98 | 58 / 52 / 68 / 84 / 50 / 86 | 87 / 68 / 77 / 57 / mai / 99 | 0.83 | +2.43 | 7.0 |
+   s0 acc: 0.64 0.94 0.98 1.00 1.00 1.00 1.00 1.00 0.74 1.00 1.00 1.00 1.00 1.00 0.28 0.94 0.98 1.00 1.00 1.00
+   s1 acc: 0.82 0.96 1.00 0.98 1.00 1.00 1.00 1.00 0.86 1.00 1.00 1.00 1.00 1.00 0.56 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.74 0.96 1.00 0.98 1.00 1.00 1.00 1.00 0.56 0.98 1.00 1.00 1.00 1.00 0.58 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 1.00 1.00 1.00 1.00 1.00 0.42 1.00 0.98 0.98 1.00 1.00 0.76 0.98 1.00 1.00 1.00 1.00
+   s4 acc: 0.62 0.96 0.98 1.00 1.00 1.00 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.02 0.02 0.00 0.00
+   s5 acc: 0.60 0.90 0.98 1.00 1.00 1.00 1.00 0.98 0.26 0.98 1.00 1.00 1.00 1.00 0.02 0.92 0.96 1.00 1.00 1.00
+| frustrazione κ 10 | 6 | 96 / 58 / 70 / 63 / 101 / 108 | 58 / 52 / 68 / 80 / 50 / 53 | 91 / 69 / 77 / 56 / mai / 50 | 0.84 | +2.66 | 6.0 |
+   s0 acc: 0.62 0.90 1.00 1.00 1.00 1.00 1.00 1.00 0.74 1.00 1.00 1.00 1.00 1.00 0.20 0.92 1.00 1.00 1.00 1.00
+   s1 acc: 0.82 0.94 1.00 0.98 1.00 1.00 1.00 1.00 0.86 1.00 1.00 1.00 1.00 1.00 0.56 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.74 0.96 1.00 0.98 1.00 1.00 1.00 1.00 0.56 0.98 1.00 1.00 1.00 1.00 0.58 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 1.00 1.00 1.00 1.00 1.00 0.44 1.00 0.98 0.98 1.00 1.00 0.78 0.98 1.00 1.00 1.00 1.00
+   s4 acc: 0.56 0.88 0.98 1.00 1.00 1.00 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.10 0.06 0.14 0.06
+   s5 acc: 0.60 0.86 0.96 1.00 1.00 1.00 1.00 1.00 0.84 1.00 1.00 1.00 1.00 1.00 0.90 1.00 1.00 1.00 1.00 1.00
+| decadimento λ 0,003 | 6 | 79 / 58 / 104 / 63 / 73 / 82 | mai / 51 / 67 / 84 / mai / 86 | 50 / 55 / 66 / 54 / 50 / 85 | 1.00 | +2.88 | 3.0 |
+   s0 acc: 0.68 0.94 0.98 1.00 0.98 1.00 1.00 0.98 0.00 0.00 0.00 0.00 0.00 0.00 1.00 0.98 1.00 1.00 1.00 1.00
+   s1 acc: 0.82 0.94 1.00 0.98 0.98 1.00 1.00 1.00 0.88 1.00 1.00 1.00 1.00 1.00 0.80 0.98 1.00 1.00 1.00 1.00
+   s2 acc: 0.34 0.88 0.98 0.96 1.00 1.00 1.00 1.00 0.56 1.00 1.00 1.00 0.98 1.00 0.62 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 0.98 1.00 0.98 1.00 1.00 0.42 1.00 1.00 0.98 1.00 1.00 0.82 0.98 1.00 1.00 1.00 1.00
+   s4 acc: 0.70 0.96 0.98 1.00 0.98 1.00 0.98 1.00 0.02 0.00 0.00 0.00 0.00 0.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s5 acc: 0.62 0.96 0.98 0.98 1.00 1.00 1.00 0.98 0.24 0.98 1.00 1.00 0.98 1.00 0.36 1.00 1.00 1.00 1.00 1.00
+| decadimento λ 0,01 | 6 | 84 / 61 / 98 / 77 / 77 / 87 | 58 / 50 / 67 / 70 / 282 / 73 | 70 / 53 / 55 / 50 / 223 / 55 | 0.99 | +2.44 | 2.1 |
+   s0 acc: 0.68 0.90 0.98 0.98 0.96 0.98 1.00 0.98 0.74 0.98 1.00 1.00 1.00 0.98 0.50 0.98 0.98 0.98 1.00 0.98
+   s1 acc: 0.80 0.92 0.98 0.98 0.96 0.98 1.00 1.00 0.90 1.00 1.00 1.00 0.98 1.00 0.84 1.00 0.98 1.00 0.98 1.00
+   s2 acc: 0.36 0.92 0.98 0.92 1.00 0.98 0.98 1.00 0.56 1.00 0.98 1.00 1.00 0.98 0.80 1.00 0.98 1.00 1.00 0.98
+   s3 acc: 0.74 0.96 0.96 0.96 0.98 0.98 1.00 0.98 0.58 1.00 0.98 0.98 1.00 0.98 0.90 0.98 1.00 1.00 0.98 1.00
+   s4 acc: 0.70 0.94 0.98 0.96 0.98 1.00 0.96 0.98 0.00 0.00 0.00 0.00 0.26 0.98 0.00 0.00 0.00 0.44 1.00 1.00
+   s5 acc: 0.60 0.94 0.96 0.98 0.98 1.00 0.98 0.98 0.52 1.00 1.00 0.98 1.00 0.98 0.80 1.00 1.00 1.00 0.98 1.00
+| κ 4 + λ 0,003 | 6 | 92 / 58 / 68 / 63 / 89 / 98 | 249 / 51 / 58 / 84 / 171 / 51 | 85 / 55 / 76 / 51 / 285 / 52 | 0.99 | +2.82 | 2.8 |
+   s0 acc: 0.64 0.92 0.98 1.00 0.98 1.00 1.00 0.98 0.00 0.00 0.10 0.32 0.92 1.00 0.22 0.98 0.98 1.00 1.00 1.00
+   s1 acc: 0.82 0.94 1.00 0.98 0.98 1.00 1.00 1.00 0.88 1.00 1.00 1.00 1.00 1.00 0.80 0.98 1.00 1.00 1.00 1.00
+   s2 acc: 0.74 0.96 0.98 0.98 1.00 1.00 1.00 1.00 0.76 1.00 1.00 0.98 1.00 1.00 0.56 1.00 1.00 1.00 1.00 0.98
+   s3 acc: 0.76 0.98 0.98 0.98 1.00 0.98 1.00 1.00 0.42 1.00 0.98 0.98 1.00 1.00 0.88 1.00 1.00 1.00 1.00 0.98
+   s4 acc: 0.56 0.94 0.98 1.00 0.98 1.00 0.98 1.00 0.02 0.06 0.66 1.00 0.98 1.00 0.00 0.00 0.02 0.06 0.40 0.96
+   s5 acc: 0.60 0.90 0.94 1.00 1.00 0.98 1.00 1.00 0.88 1.00 1.00 0.98 1.00 1.00 0.86 1.00 1.00 1.00 1.00 1.00
+| decisione 100 cicli, κ 4 + λ 0,003 | 4 | 598 / 608 / 540 / 529 | — / — / — / — | — / — / — / — | 0.70 | +1.34 | 52.6 |
+   s0 acc: 0.48 0.52 0.48 0.54 0.64 0.52 0.78 0.74 0.68 0.78 0.76 0.90 0.74 0.92 0.86 0.86 0.90 0.98 0.92 0.66
+   s1 acc: 0.56 0.56 0.48 0.54 0.66 0.62 0.62 0.68 0.66 0.70 0.74 0.84 0.78 0.78 0.92 0.92 0.72 0.70 0.96 0.76
+   s2 acc: 0.36 0.46 0.46 0.42 0.54 0.72 0.74 0.74 0.74 0.76 0.86 0.84 0.88 0.94 0.84 0.96 0.96 0.86 0.96 0.94
+   s3 acc: 0.48 0.54 0.48 0.54 0.66 0.64 0.70 0.80 0.70 0.78 0.90 0.92 0.90 0.84 0.88 0.98 1.00 0.96 0.68 0.46
+
+== Accuratezza per blocchi di 100 prove (media dei semi)
+riferimento (prova 44)                 0.81 0.99 1.00 1.00 0.80 1.00 1.00 0.59 0.83 0.83
+frustrazione κ 4                       0.82 0.99 1.00 1.00 0.81 1.00 1.00 0.59 0.83 0.83
+frustrazione κ 10                      0.80 0.99 1.00 1.00 0.86 1.00 1.00 0.66 0.85 0.85
+decadimento λ 0,003                    0.80 0.98 0.99 0.99 0.51 0.67 0.66 0.88 1.00 1.00
+decadimento λ 0,01                     0.79 0.97 0.98 0.99 0.69 0.83 0.93 0.73 0.86 0.99
+κ 4 + λ 0,003                          0.81 0.98 0.99 1.00 0.58 0.83 0.99 0.69 0.84 0.94
+decisione 100 cicli, κ 4 + λ 0,003     0.49 0.49 0.62 0.72 0.72 0.84 0.85 0.90 0.89 0.79
+
+== Tracce dell'attività media del cubo (ultimi 20.000 cicli): media, dev. std, riga spettrale più forte
+decadimento_λ_0_003_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+decadimento_λ_0_003_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+decadimento_λ_0_003_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+decadimento_λ_0_003_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+decadimento_λ_0_003_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+decadimento_λ_0_003_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+decadimento_λ_0_01_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+decadimento_λ_0_01_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+decadimento_λ_0_01_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+decadimento_λ_0_01_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+decadimento_λ_0_01_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+decadimento_λ_0_01_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+decisione_100_cicli__κ_4___λ_0_003_s0.npy: media 0.283, dev. std 1.6e-03, picco 0.26 al periodo 139.9 cicli
+decisione_100_cicli__κ_4___λ_0_003_s1.npy: media 0.281, dev. std 1.5e-03, picco 0.30 al periodo 139.9 cicli
+decisione_100_cicli__κ_4___λ_0_003_s2.npy: media 0.299, dev. std 1.3e-03, picco 0.21 al periodo 139.9 cicli
+decisione_100_cicli__κ_4___λ_0_003_s3.npy: media 0.284, dev. std 1.5e-03, picco 0.27 al periodo 139.9 cicli
+frustrazione_κ_10_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+frustrazione_κ_10_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+frustrazione_κ_10_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+frustrazione_κ_10_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+frustrazione_κ_10_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+frustrazione_κ_10_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+frustrazione_κ_4_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+frustrazione_κ_4_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+frustrazione_κ_4_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+frustrazione_κ_4_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+frustrazione_κ_4_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+frustrazione_κ_4_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+riferimento__prova_44__s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+riferimento__prova_44__s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+riferimento__prova_44__s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+riferimento__prova_44__s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+riferimento__prova_44__s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+riferimento__prova_44__s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+κ_4___λ_0_003_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+κ_4___λ_0_003_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+κ_4___λ_0_003_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+κ_4___λ_0_003_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+κ_4___λ_0_003_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+κ_4___λ_0_003_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
