@@ -491,6 +491,25 @@ parte del modello (passo M6): imparare per tentativi ed errori senza retropropag
 e Gerstner 2016; e-prop, Bellec e colleghi 2020). Il rumore intrinseco (§3.6) fa da
 esplorazione. Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
 
+**Traccia sul rumore (`trace = "noise"`, 10 dicembre 2026).** La deviazione y − ȳ mescola lo
+stimolo, la dinamica della rete e l'esplorazione, e solo l'ultima dice quale variazione ha portato
+al premio. Con `"noise"` la traccia usa il rumore intrinseco del neurone postsinaptico (§3.6), noto
+esattamente perché il generatore è a contatore:
+
+```
+e[a, i] ← (1 − 1/τ_e) · e[a, i] + p[a, i] · z(i)      z(i) = σ_n · ξ(i, t), lo stesso sommato a net
+```
+
+È la perturbazione dei nodi (Williams 1992, REINFORCE; Fiete e Seung 2006): in media Δw segue il
+gradiente del premio atteso. Il prezzo è la varianza, che cresce con il numero di sinapsi plastiche
+(Werfel, Xie e Seung 2005). Richiede `neuron.noise_sigma > 0` (la configurazione lo controlla).
+
+**Che cosa si sa (prova 40).** Sulla baseline 6, con un'associazione A→X, B→Y e il solo premio,
+nessuna variante impara in 400 prove: la soluzione ideale sposta la risposta di poco (0,006), Hebb
+con l'oblio la cancella in 500–2.000 cicli, e i passi casuali portano i pesi a 0 (zero assorbente
+con `preserve_sign`). Con τ_y breve la traccia y − ȳ misura soprattutto le *variazioni* di y,
+non i livelli. Vedi `docs/esperimenti/2026-12-10-premio/README.md`.
+
 ### 4.7 Hebb temporale (`plasticity.temporal`, 9 dicembre 2026)
 
 Una regola asimmetrica nel tempo, l'equivalente a tasso della STDP: rinforza "prima il
@@ -897,7 +916,7 @@ troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) co
 | `plasticity.three_factor` | `enabled` | — | `false` | Hebb a tre fattori (§4.6) |
 | | `rate` | — | 0,01 | η₃ |
 | | `tau_e`, `tau_y` | — | 20, 50 | cicli: traccia e media del postsinaptico |
-| | `trace` | — | `"cubic"` | o `"linear"` |
+| | `trace` | — | `"cubic"` | o `"linear"`, o `"noise"` (perturbazione dei nodi, richiede `noise_sigma` > 0) |
 | `plasticity.temporal` | `enabled` | — | `false` | Hebb temporale (§4.7) |
 | | `rate` | — | 0,01 | η_T |
 | `synapse` | `stp` | — | `false` | plasticità a breve termine (§4.4) |

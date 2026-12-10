@@ -148,7 +148,8 @@ class Simulation:
             dw = _acc(dw, temporal.delta(p, p_prev, y, y_prev, s.w, pc.temporal.rate))
         if pc.three_factor.enabled:
             tf = pc.three_factor
-            s.elig, s.ybar = three_factor.trace_step(s.elig, s.ybar, p, y, tf.tau_e, tf.tau_y, tf.trace)
+            s.elig, s.ybar = three_factor.trace_step(s.elig, s.ybar, p, y, tf.tau_e, tf.tau_y, tf.trace,
+                                                        self._z)
             if self.modulator != 0.0:
                 dw = _acc(dw, three_factor.delta(s.elig, s.w, tf.rate, float(self.modulator)))
         if dw is not None:
@@ -163,6 +164,7 @@ class Simulation:
     def _ext(self) -> np.ndarray | None:
         """Corrente esterna del ciclo corrente più il rumore intrinseco (§3.5–3.6), o None."""
         z = noise.for_config(self.config, self.state.t, self.topo.shape)
+        self._z = z         # per la traccia "noise" di Hebb a tre fattori (§4.6)
         if self.ext is None:
             return z
         ext = np.asarray(self.ext, dtype=np.float32)

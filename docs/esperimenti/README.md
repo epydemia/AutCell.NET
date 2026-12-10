@@ -62,6 +62,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 37 | 9 dic | [`2026-12-09-ga-popolazioni`](2026-12-09-ga-popolazioni/README.md) | Kaggle (2 × T4, JAX) | evolvendo insieme i geni delle due popolazioni e la quota si batte la baseline 5? |
 | 38 | 9 dic | [`2026-12-09-rumore`](2026-12-09-rumore/README.md) | Pi 4 (Numba, 16³) | un rumore di fondo per neurone fa muovere la baseline 6 a riposo, e a che prezzo? |
 | 39 | 9 dic | [`2026-12-10-varianti`](2026-12-10-varianti/README.md) | Pi 4 (Numba, 16³) | che cosa fa ciascuna aggiunta del modello (STP, normalizzazione, lontane per neurone, NMDA) da sola alla baseline 6? |
+| 40 | 9–10 dic | [`2026-12-10-premio`](2026-12-10-premio/README.md) | Pi 4 (Numba, 16³) | la regola a tre fattori (M6) fa imparare alla baseline 6 un'associazione solo con il premio? |
 | 41 | 10 dic | [`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md) | Pi 4 (Numba, 16³) | la STP serve, se si riporta il guadagno effettivo a quello della baseline 6? |
 | 42 | 10 dic | [`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md) | Pi 4 (Numba, 16³) | normalizzazione, NMDA e lontane per neurone insieme sommano i vantaggi? |
 | 43 | 10 dic | [`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md) | Pi 4 (Numba, 16³) | dove nasce l'oscillazione propria della STP che facilita, e c'è un ritmo debole con la memoria intatta? |
@@ -704,6 +705,19 @@ a 0,62 (memoria di lavoro 0,99) e abbassa MC300 a 52 (0,752). **NMDA** porta MC3
 memoria di lavoro a 0,72 (0,709). Le **lontane per neurone** fanno +0,005–0,009 su entrambi i semi.
 Prossimo: STP con il guadagno compensato.
 
+### 40. Imparare da un premio ([`2026-12-10-premio`](2026-12-10-premio/README.md))
+
+**Perché**: convalida di M6. La rete finora non impara da un risultato; la regola a tre fattori
+con un neuromodulatore globale (premio meno l'atteso) è il modo biologico di farlo.
+
+**Risultati**: compito nuovo, un'associazione A→X, B→Y con due gruppi d'uscita nella rete e il solo
+premio (il README spiega ogni scelta: soglia mobile, premio atteso per stimolo, esplorazione, sonde).
+Aggiunta al modello la traccia `"noise"` (perturbazione dei nodi, Fiete e Seung 2006). **Nessuna
+condizione impara** in 400 prove (sonde entro ±0,002, accuratezza al caso). La diagnosi trova tre
+ostacoli: la soluzione ideale, messa a mano nei pesi, sposta la risposta di solo 0,006; Hebb con
+l'oblio la cancella in 500–2.000 cicli; i passi casuali portano i pesi a 0 (zero assorbente con
+`preserve_sign`, |w| 0,48 → 0,22). Servono scelte di modello (strato d'uscita plastico fuori dal
+cubo, tre fattori al posto di Hebb sulle sinapsi modulate).
 ### 41. STP compensata ([`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md))
 
 **Perché**: verificare la spiegazione della prova 39. La STP con i valori della letteratura cambia
@@ -1026,6 +1040,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    anche a σ 0,01 e la lascia contrattiva (m 0,32); resta spento. Prova 39 (M2–M8 sulla
    baseline 6) fatta: nessuna aggiunta batte la baseline 6 da sola; la STP che facilita dà
    attività spontanea ma caotica, la normalizzazione il massimo di L, NMDA il massimo di MC300.
+   Prova 40 fatta (M6): la regola a tre fattori non fa imparare la baseline 6 da un premio; tre
+   ostacoli misurati, decisioni di modello da prendere.
    Prova 41 (STP compensata) fatta: la facilitazione compensata dà MC300 74,5 ma costa memoria di
    lavoro (0,66); con un guadagno un po' più alto oscilla da sola (EEG 0,19) e ignora i compiti; la
    depressione resta dannosa.

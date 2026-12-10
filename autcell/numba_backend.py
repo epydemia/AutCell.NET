@@ -65,7 +65,7 @@ if numba is not None:
               fm_level, apo_cycles, net_level, theta_level, hebb_on, rate, lam, w_max, preserve,
               ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
               gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti,
-              lsrc, has_lsrc, n_loc, tf_on, elig, ybar, tf_decay, tf_rm, tf_ity, tf_cubic, tm_on, tm_rate,
+              lsrc, has_lsrc, n_loc, tf_on, elig, ybar, tf_decay, tf_rm, tf_ity, tf_cubic, tf_noise, zarr, tm_on, tm_rate,
               nm_on, nmda, nm_rho, nm_alpha):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
@@ -229,7 +229,10 @@ if numba is not None:
                             if tm_on:
                                 d += tm_rate * sg * (pp * ys[j, k] - pa * float(buf[(t - 1) % L, i, j, k]))
                             if tf_on:
-                                x = pa * (ys[j, k] - float(ybar[i, j, k]))
+                                if tf_noise:
+                                    x = pa * float(zarr[i, j, k])
+                                else:
+                                    x = pa * (ys[j, k] - float(ybar[i, j, k]))
                                 if tf_cubic:
                                     x = x * x * x
                                 e = tf_decay * float(elig[a, i, j, k]) + x
@@ -314,13 +317,14 @@ class NumbaStepper:
         """Argomenti di Hebb a tre fattori: (attiva, traccia, ȳ, decadimento, η₃·M, 1/τ_y, cubica)."""
         tf = sim.config.plasticity.three_factor
         if not tf.enabled:
-            return (False, np.zeros((1, 1, 1, 1), np.float32), self._one, 0.0, 0.0, 0.0, False)
+            return (False, np.zeros((1, 1, 1, 1), np.float32), self._one, 0.0, 0.0, 0.0, False, False, self._one)
         s = sim.state
         for name in ("elig", "ybar"):
             if not getattr(s, name).flags.c_contiguous:
                 setattr(s, name, np.ascontiguousarray(getattr(s, name)))
         return (True, s.elig, s.ybar, 1.0 - 1.0 / tf.tau_e, float(tf.rate * sim.modulator), 1.0 / tf.tau_y,
-                tf.trace == "cubic")
+                tf.trace == "cubic", tf.trace == "noise",
+                self._one if tf.trace != "noise" else np.ascontiguousarray(sim._z, dtype=np.float32))
 
     def _nmda(self, sim):
         sy = sim.config.synapse

@@ -262,6 +262,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   0,14 depressione → 0,185; 1,5 facilitazione → 0,147, caotica ma **attiva senza rumore**, Δ 0,10, m 0);
   normalizzazione L 0,62 / MC300 52 (0,752); NMDA MC300 69,6 / wm 0,72 (0,709); lontane per neurone
   +0,005–0,009. Attenzione: tempi della letteratura in ms presi come cicli.
+- **Imparare da un premio** (esp. 40, `docs/esperimenti/2026-12-10-premio/`, branch `claude/convalida-m6`, Pi 16³):
+  compito A→X, B→Y con premio, sonde d_A−d_B. Nuova `plasticity.three_factor.trace = "noise"` (perturbazione dei
+  nodi, e += p·z, richiede noise_sigma). **Nessuna condizione impara.** Diagnosi: soluzione ideale a mano sposta d
+  di 0,006; Hebb con oblio la cancella in 500–2.000 cicli; passi casuali svuotano i pesi (zero assorbente, |w|
+  0,48 → 0,22). Proposta (da decidere): strato d'uscita plastico fuori dal cubo, tre fattori al posto di Hebb.
 - **STP compensata** (esp. 41, `docs/esperimenti/2026-12-10-stp-compensata/`, Pi 16³): guadagno
   ricorrente × k (ingresso ÷ k, in `stp.py`). Facilitazione k 0,55–0,66 → 0,62–0,66, MC300 **74,5**
   (record), wm 0,20–0,42, ferma a riposo; k 0,80 → oscillazione propria quasi periodica (6–10 cicli,

@@ -278,8 +278,8 @@ class PlasticityConfig:
         tf = self.three_factor
         if tf.rate < 0 or tf.tau_e < 1 or tf.tau_y < 1:
             raise ConfigError("plasticity.three_factor: rate >= 0, tau_e e tau_y >= 1")
-        if tf.trace not in ("cubic", "linear"):
-            raise ConfigError("plasticity.three_factor.trace deve essere 'cubic' o 'linear'")
+        if tf.trace not in ("cubic", "linear", "noise"):
+            raise ConfigError("plasticity.three_factor.trace deve essere 'cubic', 'linear' o 'noise'")
         if self.normalize.every < 1:
             raise ConfigError("plasticity.normalize.every deve essere >= 1")
         if self.normalize.target_e < 0 or self.normalize.target_i < 0:
@@ -431,6 +431,9 @@ class Config:
         self.synapse.validate()
         if self.grid.long_range > 0 and self.plasticity.kandel.enabled:
             raise ConfigError("grid.long_range non è compatibile con la legge di Kandel (usa le sinapsi opposte)")
+        if self.plasticity.three_factor.enabled and self.plasticity.three_factor.trace == "noise" \
+                and not self.neuron.has_noise:
+            raise ConfigError("plasticity.three_factor.trace = 'noise' richiede il rumore intrinseco (neuron.noise_sigma > 0)")
         self.run.validate(self.grid.shape)
         self.populations = [p if isinstance(p, PopulationConfig) else _build(PopulationConfig, p, f"populations[{i}]")
                             for i, p in enumerate(self.populations)]
