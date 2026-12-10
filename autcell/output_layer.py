@@ -28,7 +28,8 @@ un margine grande sbaglia sempre: il premio non dipende più da ξ, il premio me
   per esempio scala = 1 + κ · max(0, −R̄)), così ξ torna confrontabile con il margine;
 - `decay` λ: a ogni premio W si accorcia un poco; quando la rete ha imparato (M ≈ 0) il margine
   scende finché tornano errori rari, quindi resta dell'ordine dell'esplorazione e un cambio di
-  regola viene notato.
+  regola viene notato. `reward(M, gate)` scala il decadimento di quel premio: la prova 46 lo
+  accende solo quando il premio è prevedibile (|R̄| alto), cioè quando la regola non impara più.
 
 Non c'è un termine costante: l'ingresso è centrato, e un termine costante imparato con passi grandi
 quanto quelli di W va alla deriva più in fretta di W e decide da solo (provato il 10 dicembre).
@@ -101,10 +102,13 @@ class RewardOutput:
             self.e += np.outer(xi / (self.sigma * self._sc) ** 2, x)
         return self.a
 
-    def reward(self, M: float) -> None:
-        """Applica il neuromodulatore M ai pesi (una volta per premio)."""
-        if self.decay:
-            self.W *= 1.0 - self.decay
+    def reward(self, M: float, gate: float = 1.0) -> None:
+        """Applica il neuromodulatore M ai pesi (una volta per premio).
+
+        `gate` (0–1) moltiplica il decadimento di questo premio: chi chiama può decadere solo quando
+        il premio è prevedibile (prova 46), default 1 = sempre."""
+        if self.decay and gate:
+            self.W *= 1.0 - self.decay * float(gate)
         if M == 0.0:
             return
         self.W += self.rate * M * self.e / max(self.s or 0.0, 1e-12)

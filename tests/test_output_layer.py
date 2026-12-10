@@ -48,6 +48,10 @@ def test_scala_e_decay():
     o.W[:] = 1.0
     o.reward(0.0)
     np.testing.assert_allclose(o.W, 0.9)                      # decay anche senza premio
+    o.reward(0.0, gate=0.0)
+    np.testing.assert_allclose(o.W, 0.9)                      # gate 0: niente decadimento
+    o.reward(0.0, gate=0.5)
+    np.testing.assert_allclose(o.W, 0.9 * 0.95)
     with pytest.raises(ValueError):
         RewardOutput(3, 2, decay=1.0)
 
