@@ -35,6 +35,7 @@ lontani. Tutto quello che va oltre il nucleo dell'originale si accende da config
 | normalizzazione | afferenze riscalate a un totale fisso | §4.5 | `plasticity.normalize` | spenta |
 | tre fattori | traccia di eleggibilità × neuromodulatore globale | §4.6 | `plasticity.three_factor` | spenta |
 | Hebb temporale | prima il pre, poi il post | §4.7 | `plasticity.temporal` | spento |
+| uscita plastica | unità d'uscita fuori dal cubo, pesi a tre fattori (perturbazione dei nodi) | §4.8 | `autcell.output_layer.RewardOutput` (non in TOML) | non usata |
 | inizializzazione | pesi casuali, segno per neurone (Dale) | §5 | `init` | — |
 | tipi di neurone | popolazioni (lastre, a caso, gradiente, interneuroni) con parametri propri | §5.1 | `[[populations]]` | una sola |
 | misure | attività, Lyapunov, compiti e lettore, rapporto di ramificazione m | §7 | — | — |
@@ -509,6 +510,8 @@ nessuna variante impara in 400 prove: la soluzione ideale sposta la risposta di 
 con l'oblio la cancella in 500–2.000 cicli, e i passi casuali portano i pesi a 0 (zero assorbente
 con `preserve_sign`). Con τ_y breve la traccia y − ȳ misura soprattutto le *variazioni* di y,
 non i livelli. Vedi `docs/esperimenti/2026-12-10-premio/README.md`.
+Per questo l'apprendimento da premio è passato a uno strato d'uscita fuori dal cubo (§4.8), che
+nella prova 44 impara.
 
 ### 4.7 Hebb temporale (`plasticity.temporal`, 9 dicembre 2026)
 
@@ -527,6 +530,48 @@ ha uno slot in più quando la regola è accesa. Si somma alle altre leggi a ogni
 con i ritardi non l'ha migliorata. Izhikevich (2006) ottiene i gruppi "policroni" proprio da
 ritardi più una plasticità asimmetrica nel tempo. Passo M7. Backend: NumPy, Numba e JAX; MLX per
 ora la rifiuta.
+
+### 4.8 Strato d'uscita plastico (`autcell/output_layer.py`, 10 dicembre 2026)
+
+Un piccolo gruppo di unità d'uscita lineari **fuori dal cubo** legge l'attività di tutti i neuroni
+e la traduce in una risposta; i suoi pesi W imparano da un premio. Il cubo non ne è influenzato:
+l'uscita non gli manda nulla e nessun'altra legge tocca W. È il passo M6b, che prende il posto
+della regola a tre fattori dentro il cubo (§4.6) per l'apprendimento da premio.
+
+A ogni ciclo, con y l'attività del cubo:
+
+```
+x  = y − ȳ                    ingresso centrato; ȳ media mobile lenta per neurone (τ_x)
+a  = W · x + ξ                ξ ~ N(0, σ²) per unità se l'esplorazione è accesa, sennò 0;
+                              lo stesso ξ resta per `hold` cicli
+e  ← (1 − 1/τ_e) · e + ξ ⊗ x  traccia di eleggibilità
+```
+
+e quando arriva il neuromodulatore M (premio meno la sua media):
+
+```
+W ← W + η · M · e / (σ² · s)  s = media mobile di |x|² nei cicli con esplorazione
+```
+
+Parametri di `RewardOutput(n_in, n_out, rate=0,05, sigma=0,5, tau_e=10, tau_x=1000, hold=1,
+seed=0)`; `step(y, explore)` restituisce a, `reward(M)` applica il premio, `reset_trace()` azzera
+la traccia all'inizio di una prova. Non è nella configurazione TOML: lo usa lo script del compito,
+come `Simulation.ext`.
+
+**Perché così.** È la perturbazione dei nodi (Williams 1992; Fiete e Seung 2006), come nei
+reservoir con apprendimento per rinforzo (Legenstein e colleghi 2010; Hoerzer e colleghi 2014).
+Fuori dal cubo i tre ostacoli della prova 40 spariscono: W legge tutto lo stato, nessun oblio lo
+cancella, può avere qualunque segno; e la varianza della regola cresce con le poche unità
+perturbate, non con le migliaia di sinapsi. La normalizzazione per σ² · s rende η indipendente da
+n e da σ. `hold` serve quando la decisione è la somma di più cicli: con ξ nuovo a ogni ciclo
+l'esplorazione si riduce di √hold e l'apprendimento si ferma. Non c'è un termine costante: con
+l'ingresso centrato non serve, e uno imparato va alla deriva e decide da solo.
+
+**Che cosa si sa (prova 44).** Sulla baseline 6 a 16³ impara A → X, B → Y in 60–100 prove su 4
+semi su 4, anche con il premio ritardato di 20 cicli (τ_e 30) e con la decisione 100 cicli dopo
+lo stimolo (~540 prove). Il limite: quando la rete sbaglia sempre (inversione della regola con un
+margine grande) M va a 0 e la regola si ferma; l'inversione riesce su 3 semi su 4. Vedi
+`docs/esperimenti/2026-12-10-uscita/README.md`.
 
 ---
 
@@ -990,6 +1035,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 9 dic 2026 | **plasticità a breve termine** `[synapse]` (§4.4) | manca un magazzino di memoria intermedio (Mongillo e colleghi 2008); passo M3 | convalida da fare |
 | 9 dic 2026 | **tipi di neurone** `[[populations]]` (§5.1) | le due popolazioni (prove 31–37) vivevano in uno script; passo M2 della proposta del 9 dicembre | baseline 5 e 6 dalla configurazione, identiche bit per bit |
 | 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
+| 10 dic 2026 | **strato d'uscita plastico** `autcell.output_layer` (§4.8) | la regola a tre fattori nel cubo non impara da un premio (prova 40: poca leva, oblio di Hebb, zero assorbente); passo M6b | prova 44: impara in 60–100 prove, anche con premio ritardato e decisione 100 cicli dopo; inversione su 3 semi su 4 |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

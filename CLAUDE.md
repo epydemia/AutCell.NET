@@ -277,6 +277,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - **Biforcazione** (esp. 43, `docs/esperimenti/2026-12-10-biforcazione/`, Pi 16³): facilitazione k 0,69–0,78;
   biforcazione fra 0,69 e 0,75, **MC300 81,7 a k 0,69** (record), wm già 0,14 e poi 0; totale monotono
   in calo; bistabilità a k 0,72 (riposo fermo, compiti con ciclo periodo 5). Nessun ritmo debole con memoria. Conferma semi 2–5 (43b): baseline 6 0,766; k 0,69 MC300 76,9, totale 0,586.
+- **Uscita plastica M6b** (esp. 44, `docs/esperimenti/2026-12-10-uscita/`, branch `claude/m6-uscita`, Pi 16³):
+  `autcell/output_layer.py` `RewardOutput` (model.md §4.8): 2 unità fuori dal cubo, perturbazione dei nodi,
+  x = y − ȳ, ξ tenuto `hold` cicli, ΔW = η·M·e/(σ²·s), niente bias. **Impara**: 60–100 prove su 4/4 semi; anche
+  senza Hebb, premio ritardato 20 (τ_e 30), decisione 30/100 cicli dopo (~230/~540 prove). Inversione 3/4: se sbaglia
+  sempre M → 0 e si ferma. Prossimo: esplorazione che cresce con gli errori o limite al margine.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
