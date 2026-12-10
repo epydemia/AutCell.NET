@@ -30,10 +30,26 @@ def test_formula_esatta_di_un_passo():
     x1 = y1 - y0                                        # ȳ dopo il primo passo è ancora y0
     np.testing.assert_allclose(a, xi1)                  # W e b ancora nulli
     e = 0.75 * np.outer(xi0, np.zeros(3)) + np.outer(xi1, x1)
-    np.testing.assert_allclose(o.e, e)
+    np.testing.assert_allclose(o.e, e / 0.25)                # traccia già divisa per σ²
     s = 0.0 + (x1 @ x1 - 0.0) / 2.0
     o.reward(2.0)
     np.testing.assert_allclose(o.W, 0.1 * 2.0 / 0.25 * e / s)
+
+
+def test_scala_e_decay():
+    o = RewardOutput(3, 2, rate=0.1, sigma=0.5, decay=0.1, seed=3)
+    xi_rng = np.random.default_rng(3)
+    o.step(np.zeros(3)); xi_rng.normal(0, 0.5, 2)
+    y = np.array([1.0, 0.0, 0.0])
+    a = o.step(y, scala=4.0); xi = xi_rng.normal(0, 2.0, 2)
+    np.testing.assert_allclose(a, xi)                         # σ_c = σ · scala
+    x = y - np.zeros(3)
+    np.testing.assert_allclose(o.e, np.outer(xi / 4.0, x))    # ξ / σ_c², σ_c² = 4
+    o.W[:] = 1.0
+    o.reward(0.0)
+    np.testing.assert_allclose(o.W, 0.9)                      # decay anche senza premio
+    with pytest.raises(ValueError):
+        RewardOutput(3, 2, decay=1.0)
 
 
 def test_hold_tiene_lo_stesso_rumore():

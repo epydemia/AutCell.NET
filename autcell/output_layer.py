@@ -8,14 +8,27 @@ colleghi 2014), e il cubo resta com'è (con i suoi Hebb, soglia e ritardi).
 A ogni ciclo, con y l'attività del cubo:
 
     x  = y − ȳ                         ingresso centrato (ȳ media mobile lenta per neurone, τ_x)
-    a  = W · x + ξ                     ξ ~ N(0, σ²) per unità se l'esplorazione è accesa, sennò 0;
+    a  = W · x + ξ                     ξ ~ N(0, σ_c²) per unità se l'esplorazione è accesa, sennò 0;
+                                       σ_c = σ · scala (scala data da chi chiama, default 1);
                                        lo stesso ξ resta per `hold` cicli (1: nuovo a ogni ciclo)
-    e  ← (1 − 1/τ_e) · e + ξ ⊗ x        traccia di eleggibilità (stessa forma di W)
+    e  ← (1 − 1/τ_e) · e + (ξ / σ_c²) ⊗ x   traccia di eleggibilità (stessa forma di W)
 
 Quando arriva il neuromodulatore M (premio meno la sua media):
 
-    W ← W + η · M · e / (σ² · s)        s = media mobile di |x|² nei cicli con esplorazione, così η
-                                       non dipende da n e da σ
+    W ← (1 − λ) · W + η · M · e / s      s = media mobile di |x|² nei cicli con esplorazione, così η
+                                       non dipende da n e da σ; λ = `decay` (default 0)
+
+La traccia è divisa per σ_c² ciclo per ciclo, così il passo resta quello della perturbazione dei
+nodi anche quando l'esplorazione cambia ampiezza (con σ_c fisso è identico a dividere W per σ²).
+
+**Contro la rigidità (prova 45).** Nella prova 44, dopo un'inversione della regola, una rete con
+un margine grande sbaglia sempre: il premio non dipende più da ξ, il premio meno la sua media va a
+0 e la regola si ferma. Due rimedi, spenti per default:
+- `scala` in `step`: chi chiama può alzare l'esplorazione quando le cose vanno male ("frustrazione",
+  per esempio scala = 1 + κ · max(0, −R̄)), così ξ torna confrontabile con il margine;
+- `decay` λ: a ogni premio W si accorcia un poco; quando la rete ha imparato (M ≈ 0) il margine
+  scende finché tornano errori rari, quindi resta dell'ordine dell'esplorazione e un cambio di
+  regola viene notato.
 
 Non c'è un termine costante: l'ingresso è centrato, e un termine costante imparato con passi grandi
 quanto quelli di W va alla deriva più in fretta di W e decide da solo (provato il 10 dicembre).
@@ -38,11 +51,16 @@ class RewardOutput:
     """Unità d'uscita lineari con pesi plastici a tre fattori (perturbazione dei nodi)."""
 
     def __init__(self, n_in: int, n_out: int, *, rate: float = 0.05, sigma: float = 0.5,
-                 tau_e: float = 10.0, tau_x: float = 1000.0, hold: int = 1, seed: int = 0):
+                 tau_e: float = 10.0, tau_x: float = 1000.0, hold: int = 1, decay: float = 0.0,
+                 seed: int = 0):
         if n_in <= 0 or n_out <= 0:
             raise ValueError("n_in e n_out devono essere positivi")
         if sigma <= 0 or tau_e < 1 or tau_x < 1 or hold < 1:
             raise ValueError("sigma > 0, tau_e ≥ 1, tau_x ≥ 1, hold ≥ 1")
+        if not 0.0 <= decay < 1.0:
+            raise ValueError("0 ≤ decay < 1")
+        self.decay = float(decay)
+        self._sc = 1.0                     # σ_c / σ del ξ in uso
         self.hold = int(hold)
         self._k = 0                        # cicli con esplorazione dall'ultimo reset_trace
         self._xi = np.zeros(n_out)
@@ -55,8 +73,10 @@ class RewardOutput:
         self.rng = np.random.default_rng(seed)
         self.a = np.zeros(n_out)
 
-    def step(self, y: np.ndarray, explore: bool = True) -> np.ndarray:
-        """Legge l'attività del cubo (qualunque forma, n_in valori) e restituisce le uscite a."""
+    def step(self, y: np.ndarray, explore: bool = True, scala: float = 1.0) -> np.ndarray:
+        """Legge l'attività del cubo (qualunque forma, n_in valori) e restituisce le uscite a.
+
+        `scala` moltiplica σ per il ξ estratto a questo ciclo (vale fino al prossimo ξ nuovo)."""
         y = np.asarray(y, dtype=float).reshape(-1)
         if self.xbar is None:
             self.xbar = y.copy()
@@ -67,21 +87,27 @@ class RewardOutput:
             self.s = q if self.s is None else self.s + (q - self.s) / self.tau_x
         if explore:
             if self._k % self.hold == 0:
-                self._xi = self.rng.normal(0.0, self.sigma, self.n_out)
+                if scala <= 0:
+                    raise ValueError("scala > 0")
+                self._sc = float(scala)
+                self._xi = self.rng.normal(0.0, self.sigma * self._sc, self.n_out)
             self._k += 1
             xi = self._xi
         else:
             xi = np.zeros(self.n_out)
         self.a = self.W @ x + xi
         self.e *= 1.0 - 1.0 / self.tau_e
-        self.e += np.outer(xi, x)
+        if explore:
+            self.e += np.outer(xi / (self.sigma * self._sc) ** 2, x)
         return self.a
 
     def reward(self, M: float) -> None:
         """Applica il neuromodulatore M ai pesi (una volta per premio)."""
+        if self.decay:
+            self.W *= 1.0 - self.decay
         if M == 0.0:
             return
-        self.W += self.rate * M * self.e / (self.sigma ** 2 * max(self.s or 0.0, 1e-12))
+        self.W += self.rate * M * self.e / max(self.s or 0.0, 1e-12)
 
     def reset_trace(self) -> None:
         self.e[:] = 0.0
