@@ -68,6 +68,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 43 | 10 dic | [`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md) | Pi 4 (Numba, 16³) | dove nasce l'oscillazione propria della STP che facilita, e c'è un ritmo debole con la memoria intatta? |
 | 44 | 10 dic | [`2026-12-10-uscita`](2026-12-10-uscita/README.md) | Pi 4 (Numba, 16³) | uno strato d'uscita plastico fuori dal cubo (M6b) fa imparare alla baseline 6 da un premio? |
 | 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
+| 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -781,6 +782,16 @@ dopo lo stimolo (κ 4 + λ 0,003: 0,70 contro 0,98).
 ricerca casuale che di solito funziona. Il decadimento da solo con la decisione 100 cicli dopo: λ
 0,003 0,87, λ 0,01 0,71. Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo per la
 memoria lunga.
+### 46. Decadimento legato alla sicurezza ([`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md))
+
+**Perché**: nella prova 45 il decadimento dei pesi sblocca le inversioni ma costa sulla memoria
+lunga. Qui i pesi decadono solo quando il premio è prevedibile (|R̄| ≥ 0,9), con il nuovo
+argomento `gate` di `RewardOutput.reward`.
+
+**Risultati**: λ 0,03 con il cancello riprende 12 inversioni su 12, quasi tutte in 50–75 prove (il
+migliore finora). Sulla decisione 100 cicli dopo l'accuratezza sale a 0,92–0,95 e poi crolla
+(0,62–0,66) appena il cancello si apre: il decadimento è più rapido dell'apprendimento di quel
+compito. Prossimo: pesi a due scale di tempo.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -1083,7 +1094,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    ritardato e la decisione 100 cicli dopo; l'inversione riesce su 3 semi su 4.
    Prova 45 (rigidità) fatta: il decadimento dei pesi λ 0,01 riprende tutte le inversioni, la
    frustrazione no, e nemmeno una media del premio più rapida (45b); il decadimento costa quando
-   il segnale è debole.
+   il segnale è debole. Prova 46 fatta: il decadimento solo con il premio prevedibile (λ 0,03)
+   è il più flessibile, ma sulla memoria lunga crolla appena si accende.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

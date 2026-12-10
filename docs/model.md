@@ -593,6 +593,15 @@ più rapida (τ 5) peggiora (45b: 7 inversioni su 12): di solito quella ricerca 
 rete alla soluzione. Il λ adatto dipende dal compito (decisione 100 cicli dopo: λ 0,003 0,87, λ
 0,01 0,71). Vedi `docs/esperimenti/2026-12-10-rigidita/README.md`.
 
+**Decadimento con un cancello (prova 46).** `reward(M, gate)` moltiplica il decadimento di quel
+premio per `gate` (0–1, default 1). Con gate = 1 solo se |R̄_s| ≥ 0,9 (premio prevedibile: la rete
+ha sempre ragione o sbaglia sempre, e la regola non impara), λ 0,03 riprende 12 inversioni su 12,
+quasi tutte in 50–75 prove: il migliore trovato per i compiti che cambiano. Sulla decisione 100
+cicli dopo lo stimolo però l'accuratezza sale a 0,92–0,95 e poi crolla (0,62–0,66) appena il
+cancello si apre: il decadimento è più rapido dell'apprendimento di quel compito. Prossima idea:
+pesi a due scale di tempo, con il decadimento solo sulla parte rapida. Vedi
+`docs/esperimenti/2026-12-10-sicurezza/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1057,6 +1066,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 9 dic 2026 | **rumore intrinseco** `neuron.noise_sigma` (§3.6) e misura **m** (§7.4) | la baseline 5 senza ingresso si congela (prova 36); passo M1 della proposta `2026-12-09-modello-completo.md` | convalida in corso |
 | 10 dic 2026 | **strato d'uscita plastico** `autcell.output_layer` (§4.8) | la regola a tre fattori nel cubo non impara da un premio (prova 40: poca leva, oblio di Hebb, zero assorbente); passo M6b | prova 44: impara in 60–100 prove, anche con premio ritardato e decisione 100 cicli dopo; inversione su 3 semi su 4 |
 | 10 dic 2026 | uscita plastica: `scala` dell'esplorazione e `decay` dei pesi (§4.8) | dopo un'inversione la regola si ferma se la rete sbaglia sempre (prova 44) | prova 45: λ 0,01 riprende 12 inversioni su 12, la frustrazione da sola no; il decadimento costa con la decisione 100 cicli dopo (0,70 contro 0,98) |
+| 10 dic 2026 | uscita plastica: `gate` del decadimento in `reward` (§4.8) | decadere solo quando il premio è prevedibile, per non ostacolare l'apprendimento | prova 46: λ 0,03 se \|R̄\| ≥ 0,9 riprende 12 inversioni su 12 in 50–75 prove; sulla memoria lunga crolla appena il cancello si apre |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
