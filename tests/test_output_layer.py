@@ -90,3 +90,25 @@ def _associazione(rate, prove=600):
 def test_impara_una_associazione_da_un_premio():
     assert _associazione(0.05)[-200:].mean() > 0.95
     assert 0.35 < _associazione(0.0)[-200:].mean() < 0.65        # senza η resta al caso
+
+
+def test_due_scale():
+    o = RewardOutput(3, 2, rate=0.1, sigma=0.5, decay=0.1, rate_lento=0.05, seed=3)
+    o.step(np.zeros(3)); o.step(np.array([1.0, 0.0, 0.0]))
+    e, s = o.e.copy(), o.s
+    o.reward(1.0, gate=0.0)
+    np.testing.assert_allclose(o.W, 0.1 * e / s)
+    np.testing.assert_allclose(o.W_lento, 0.05 * e / s)        # la lenta impara con η_lento
+    W, L = o.W.copy(), o.W_lento.copy()
+    o.reward(0.0, gate=1.0)                                       # decade solo la rapida
+    np.testing.assert_allclose(o.W, 0.9 * W); np.testing.assert_allclose(o.W_lento, L)
+    o.reward(0.0, gate=0.0, gate_lento=1.0)
+    np.testing.assert_allclose(o.W_lento, 0.9 * L)
+    W, L = o.W.copy(), o.W_lento.copy()
+    o.reward(0.0, gate=0.0, consolida=0.5)                        # sposta, la somma non cambia
+    np.testing.assert_allclose(o.W + o.W_lento, W + L)
+    np.testing.assert_allclose(o.W, 0.5 * W)
+    y = np.array([0.0, 1.0, 0.0]); x = y - o.xbar
+    np.testing.assert_allclose(o.step(y, explore=False), (o.W + o.W_lento) @ x)   # l'uscita usa la somma
+    with pytest.raises(ValueError):
+        o.reward(0.0, consolida=2.0)
