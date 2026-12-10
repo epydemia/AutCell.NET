@@ -66,6 +66,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 41 | 10 dic | [`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md) | Pi 4 (Numba, 16³) | la STP serve, se si riporta il guadagno effettivo a quello della baseline 6? |
 | 42 | 10 dic | [`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md) | Pi 4 (Numba, 16³) | normalizzazione, NMDA e lontane per neurone insieme sommano i vantaggi? |
 | 43 | 10 dic | [`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md) | Pi 4 (Numba, 16³) | dove nasce l'oscillazione propria della STP che facilita, e c'è un ritmo debole con la memoria intatta? |
+| 44 | 10 dic | [`2026-12-10-uscita`](2026-12-10-uscita/README.md) | Pi 4 (Numba, 16³) | uno strato d'uscita plastico fuori dal cubo (M6b) fa imparare alla baseline 6 da un premio? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -752,6 +753,17 @@ dopo, e il totale cala in modo monotono (0,58 → 0,34). Non c'è una finestra c
 la memoria intatta. A k 0,72 c'è bistabilità: a riposo la rete è ferma, ma l'ingresso accende un
 ciclo con periodo 5. Conferma sui semi 2–5: baseline 6 0,766, k 0,69 MC300
 76,9 (contro 62,3) e totale 0,586.
+### 44. Uscita plastica ([`2026-12-10-uscita`](2026-12-10-uscita/README.md))
+
+**Perché**: nella prova 40 la regola a tre fattori dentro il cubo non impara. Qui l'apprendimento
+da premio passa a due unità d'uscita fuori dal cubo (`autcell/output_layer.py`, model.md §4.8),
+con la perturbazione dei nodi: rumore noto sulle uscite, traccia ξ ⊗ x, passo η·M·e/(σ²·s).
+
+**Risultati**: la baseline 6 impara A → X, B → Y in 60–100 prove su 4 semi su 4 (sonde al 100%;
+controllo η 0 al caso). Hebb nel cubo non serve; il premio ritardato di 20 cicli non costa nulla;
+con la decisione 30 o 100 cicli dopo lo stimolo impara in ~230 e ~540 prove (il cubo conserva lo
+stimolo). L'inversione alla prova 500 riesce su 3 semi su 4: se la rete sbaglia sempre, M va a 0
+e la regola si ferma. Prossimo: esplorazione che cresce con gli errori o un limite al margine.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -1049,6 +1061,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    0,08); nessuna combinazione batte la baseline 6. Prossimo: GA sui geni nuovi.
    Prova 43 (biforcazione) fatta: appena sotto l'oscillazione propria MC300 81,7 (record), ma
    nessuna finestra con un ritmo debole e la memoria di lavoro intatta.
+   Prova 44 (uscita plastica, M6b) fatta: uno strato d'uscita a tre fattori fuori dal cubo fa
+   imparare alla baseline 6 un'associazione dal premio in 60–100 prove, anche con il premio
+   ritardato e la decisione 100 cicli dopo; l'inversione riesce su 3 semi su 4.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

@@ -1,0 +1,80 @@
+Esperimento 44: uscita plastica a tre fattori sulla baseline 6, 16³, semi [0, 1, 2, 3] (32 run)
+Versione: aca2c8d (branch claude/m6-uscita)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| condizione | semi | accuratezza: prove 1–50 → ultime 50 | sonda finale | margine finale | prove al 90% | |W| |
+|---|---|---|---|---|---|---|
+| controllo (η 0) | 4 | 0.44 → 0.46 | 0.50 | +0.000 | — / — / — / — | 0.0 |
+   s0 acc: 0.44 0.52 0.44 0.50 0.58 0.42 0.68 0.44 0.42 0.44 0.48 0.48 0.48 0.58 0.48 0.44 0.48 0.44 0.60 0.32
+   s1 acc: 0.54 0.56 0.48 0.54 0.52 0.54 0.40 0.48 0.44 0.46 0.46 0.52 0.46 0.34 0.46 0.56 0.46 0.48 0.58 0.42
+   s2 acc: 0.36 0.46 0.44 0.42 0.42 0.66 0.58 0.52 0.56 0.48 0.60 0.44 0.50 0.54 0.52 0.56 0.46 0.50 0.50 0.54
+   s3 acc: 0.42 0.54 0.48 0.44 0.54 0.50 0.54 0.58 0.44 0.38 0.52 0.58 0.46 0.52 0.50 0.52 0.40 0.52 0.58 0.54
+| uscita plastica η 0,05 | 4 | 0.65 → 1.00 | 1.00 | +4.728 | 79 / 58 / 99 / 63 | 4.1 |
+   s0 acc: 0.68 0.96 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.82 0.96 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.34 0.92 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00
+| uscita plastica η 0,2 | 4 | 0.63 → 1.00 | 1.00 | +8.655 | 66 / 97 / 126 / 56 | 10.0 |
+   s0 acc: 0.78 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.52 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.38 0.54 0.98 0.94 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.84 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+| cubo senza Hebb | 4 | 0.60 → 1.00 | 1.00 | +4.967 | 93 / 82 / 125 / 78 | 4.9 |
+   s0 acc: 0.62 0.90 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.76 0.94 1.00 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.34 0.76 0.98 0.96 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.68 0.98 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00
+| inversione alla prova 500 | 4 | 0.65 → 0.75 | 0.75 | +2.218 | 79 / 58 / 99 / 63 | 5.6 |
+   s0 acc: 0.68 0.96 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.84 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.82 0.96 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+   s2 acc: 0.34 0.92 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 0.12 0.44 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.76 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.86 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+| premio ritardato di 20 cicli | 4 | 0.71 → 1.00 | 1.00 | +4.108 | 77 / 82 / 70 / 77 | 3.5 |
+   s0 acc: 0.66 0.94 0.98 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.76 0.94 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.70 0.96 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.72 0.98 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00
+| decisione 30 cicli dopo lo stimolo | 4 | 0.47 → 1.00 | 1.00 | +3.798 | 211 / 266 / 230 / 227 | 15.5 |
+   s0 acc: 0.46 0.58 0.60 0.88 0.94 0.94 1.00 0.96 0.96 1.00 1.00 1.00 1.00 1.00 0.98 0.98 1.00 1.00 1.00 1.00
+   s1 acc: 0.62 0.56 0.74 0.80 0.84 0.96 0.98 1.00 1.00 1.00 0.96 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.30 0.50 0.70 0.68 0.94 0.92 0.98 1.00 0.98 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.50 0.60 0.66 0.84 0.94 0.94 0.98 1.00 0.98 0.98 1.00 1.00 1.00 1.00 0.96 0.98 1.00 1.00 1.00 1.00
+| decisione 100 cicli dopo lo stimolo | 4 | 0.47 → 0.98 | 1.00 | +2.489 | 530 / 608 / 520 / 507 | 66.9 |
+   s0 acc: 0.46 0.52 0.48 0.56 0.66 0.56 0.82 0.74 0.70 0.84 0.86 0.92 0.80 0.98 0.94 0.90 0.98 0.98 0.94 0.92
+   s1 acc: 0.56 0.56 0.48 0.54 0.66 0.62 0.64 0.86 0.70 0.78 0.86 0.84 0.80 0.88 0.92 0.94 0.90 1.00 1.00 1.00
+   s2 acc: 0.38 0.46 0.48 0.46 0.60 0.74 0.78 0.76 0.80 0.80 0.94 0.84 0.90 0.94 0.92 0.96 1.00 0.96 1.00 1.00
+   s3 acc: 0.48 0.56 0.50 0.56 0.66 0.72 0.70 0.84 0.74 0.86 0.98 0.94 0.98 0.92 0.84 1.00 1.00 1.00 1.00 1.00
+
+== Tracce dell'attività media del cubo (ultimi 20.000 cicli): media, dev. std, riga spettrale più forte
+controllo__η_0__s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+controllo__η_0__s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+controllo__η_0__s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+controllo__η_0__s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+cubo_senza_Hebb_s0.npy: media 0.265, dev. std 2.2e-03, picco 0.78 al periodo 40.0 cicli
+cubo_senza_Hebb_s1.npy: media 0.264, dev. std 2.0e-03, picco 0.77 al periodo 40.0 cicli
+cubo_senza_Hebb_s2.npy: media 0.288, dev. std 2.0e-03, picco 0.75 al periodo 40.0 cicli
+cubo_senza_Hebb_s3.npy: media 0.270, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+decisione_100_cicli_dopo_lo_stimolo_s0.npy: media 0.283, dev. std 1.6e-03, picco 0.26 al periodo 139.9 cicli
+decisione_100_cicli_dopo_lo_stimolo_s1.npy: media 0.281, dev. std 1.5e-03, picco 0.30 al periodo 139.9 cicli
+decisione_100_cicli_dopo_lo_stimolo_s2.npy: media 0.299, dev. std 1.3e-03, picco 0.21 al periodo 139.9 cicli
+decisione_100_cicli_dopo_lo_stimolo_s3.npy: media 0.284, dev. std 1.5e-03, picco 0.27 al periodo 139.9 cicli
+decisione_30_cicli_dopo_lo_stimolo_s0.npy: media 0.284, dev. std 2.1e-03, picco 0.41 al periodo 69.9 cicli
+decisione_30_cicli_dopo_lo_stimolo_s1.npy: media 0.281, dev. std 1.9e-03, picco 0.43 al periodo 69.9 cicli
+decisione_30_cicli_dopo_lo_stimolo_s2.npy: media 0.300, dev. std 1.7e-03, picco 0.39 al periodo 69.9 cicli
+decisione_30_cicli_dopo_lo_stimolo_s3.npy: media 0.285, dev. std 2.0e-03, picco 0.46 al periodo 69.9 cicli
+inversione_alla_prova_500_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+inversione_alla_prova_500_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+inversione_alla_prova_500_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+inversione_alla_prova_500_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+premio_ritardato_di_20_cicli_s0.npy: media 0.284, dev. std 2.2e-03, picco 0.20 al periodo 59.7 cicli
+premio_ritardato_di_20_cicli_s1.npy: media 0.282, dev. std 2.0e-03, picco 0.22 al periodo 59.7 cicli
+premio_ritardato_di_20_cicli_s2.npy: media 0.300, dev. std 1.8e-03, picco 0.21 al periodo 59.7 cicli
+premio_ritardato_di_20_cicli_s3.npy: media 0.285, dev. std 2.1e-03, picco 0.23 al periodo 59.7 cicli
+uscita_plastica_η_0_05_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+uscita_plastica_η_0_05_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+uscita_plastica_η_0_05_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+uscita_plastica_η_0_05_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+uscita_plastica_η_0_2_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+uscita_plastica_η_0_2_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+uscita_plastica_η_0_2_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+uscita_plastica_η_0_2_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli

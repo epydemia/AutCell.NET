@@ -889,6 +889,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   memoria di lavoro 0,11 e totale 0,586. Su due semi su quattro lo stimolo accende già il ciclo: la
   biforcazione cambia da rete a rete.
 
+### 44. Uscita plastica
+
+- **Obiettivo**: far imparare alla baseline 6 un'associazione dal solo premio, con
+  l'apprendimento spostato su uno strato d'uscita fuori dal cubo (passo M6b).
+- **Perché**: la prova 40 aveva mostrato che la regola a tre fattori dentro il cubo non può
+  funzionare (poca leva, Hebb con l'oblio, zero assorbente dei pesi).
+- **Come**: nuovo `autcell/output_layer.py`: due unità d'uscita leggono tutto il cubo con pesi a
+  tre fattori nella forma della perturbazione dei nodi (rumore noto sulle uscite, tenuto per i 10
+  cicli della decisione; ingresso centrato; passi normalizzati). Stesso compito della prova 40,
+  1.000 prove, 8 condizioni, baseline 6 a 16³ sul Pi, semi 0–3.
+- **Risultato**:
+  - impara su 4 semi su 4 in 60–100 prove, sonde al 100%; il controllo con η 0 resta al caso;
+  - funziona anche senza Hebb nel cubo, con il premio ritardato di 20 cicli e con la decisione
+    30 o 100 cicli dopo lo stimolo (~230 e ~540 prove): il cubo tiene lo stimolo per 100 cicli
+    in forma leggibile;
+  - l'inversione della regola alla prova 500 riesce su 3 semi su 4: quando la rete sbaglia
+    sempre, premio meno media va a 0 e la regola si ferma.
+- **Conseguenza**: il modello ha la prima capacità di apprendimento da premio. Da correggere la
+  rigidità dopo l'apprendimento (esplorazione che cresce con gli errori, o un limite al margine),
+  poi compiti più difficili (più stimoli, sequenze, premio raro).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
