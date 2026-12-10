@@ -58,6 +58,9 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | — | 8 dic | [**baseline 5**](#la-baseline-5-8-dicembre-2026) | Pi 4 | cosa sa fare la rete a due popolazioni in moduli |
 | 34 | 8–9 dic | [`2026-12-08-moduli-isolati`](2026-12-08-moduli-isolati/README.md) | Pi 4 | i due moduli si aiutano attraverso il confine? Che cosa porta ciascuno? |
 | 35 | 9 dic | [`2026-12-09-moduli-piccoli`](2026-12-09-moduli-piccoli/README.md) | Pi 4 | contano il numero e la forma dei moduli, a parità di quota? |
+| 36 | 9 dic | [`2026-12-09-ritmo-orologio`](2026-12-09-ritmo-orologio/README.md) | Mac (MLX) | come fa una rete ferma a tenere un ritmo? |
+| 37 | 9 dic | [`2026-12-09-ga-popolazioni`](2026-12-09-ga-popolazioni/README.md) | Kaggle (2 × T4, JAX) | evolvendo insieme i geni delle due popolazioni e la quota si batte la baseline 5? |
+| — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
 
@@ -653,6 +656,21 @@ su MLX, 4 semi: tutte le baseline 3–5 passano da 0,98–0,99 a 0,00–0,08. Le
 senza ingresso si muovono ancora, la 5 si congela del tutto. Batteria con la v2: baseline 5 da
 0,894 a 0,730, lenta pura 0,652, baseline 4 0,623; l'ordine fra le reti non cambia. Sesto imbroglio, il primo su un compito.
 
+### 37. GA sulle due popolazioni ([`2026-12-09-ga-popolazioni`](2026-12-09-ga-popolazioni/README.md))
+
+**Perché**: i due insiemi di geni della baseline 5 erano stati evoluti ciascuno per lavorare da
+solo. Qui il GA li evolve insieme (14 geni, quota compresa), a 32³, con la batteria che usa il
+ritmo v2.
+
+**Risultati**: primo GA su Kaggle con JAX: 672 run a 32³ in 49 minuti su 2 T4 (sul Pi a 16³
+circa 16 ore). La baseline 5 rifà 0,733 e 0,725, come la prova 36 su MLX. Il vincitore
+(`cb5bc76a56`) fa **0,767 e 0,768** (+0,034), tutto in memoria breve: S v2 0,92, MC300 74, C2
+186; L resta 0,61 perché il ritmo v2 vale 0 in tutte le reti buone (tetto 2/3). Direzione
+comune delle prime quattro: popolazione lenta con guadagno più basso (4,8–5,7 invece di 6,4),
+quota intorno a 0,5; il vincitore ha anche una veloce più uniforme (α 0,67–0,98). La quinta e
+la settima rete oscillano sul seme 1 e sono scartate. È la baseline 6, provvisoria finché la
+conferma sui semi 2–5 non è fatta.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -804,6 +822,44 @@ Le due popolazioni sono state ottimizzate ciascuna da sola, non per stare insiem
 quarto di neuroni veloci a 32³ l'oscillazione collettiva torna su un seme. Non sappiamo
 ancora quanto conti il dialogo fra i moduli (prova 34, in corso).
 
+## La baseline 6 (9 dicembre 2026)
+
+Lo stato del modello dopo gli esperimenti 34–37 (moduli, ritmo v2, GA sulle due popolazioni),
+da fissare con il tag `baseline-2026-12-09` al merge della prova 37. È la prima baseline con la
+batteria che usa il **ritmo v2** (prova 36): i numeri non sono confrontabili con lo 0,894 della
+baseline 5 sulla v1.
+
+**Il modello**: lo stesso della baseline 5. Cambiano i geni e il metro.
+
+**La rete di riferimento**: il vincitore del GA della prova 37 (`cb5bc76a56`), moduli 50/50 a 32³:
+- la **lenta** (16 piani): guadagno 4,77, inibizione 0,55, α 0,042–0,52, η 0,58, 5 connessioni
+  lontane;
+- la **veloce** (16 piani): guadagno 3,88, inibizione 0,58, α 0,67–0,98, η 0,64, 3 connessioni
+  lontane;
+- ritardi J 3 comuni.
+
+**Come si costruisce**: come la baseline 5.
+[`configs/baseline6-popolazioni-lenta.toml`](../../configs/baseline6-popolazioni-lenta.toml) è la
+sola popolazione lenta, e la veloce si aggiunge con `Mista` (`SPEC = ("moduli", 0.5)`); i geni
+completi sono in `2026-12-09-ga-popolazioni/ga10v2/generazioni.jsonl`. La sezione
+`[popolazioni]` arriva con il passo M2 della
+[proposta del 9 dicembre](../proposte/2026-12-09-modello-completo.md).
+
+| rete | lato | semi | (S v2 + L)/2 | S v2 | L | MC300 | C2 | ritmo v2 | EEG |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline 5 | 32³ | 0–1 | 0,729 | 0,86 | 0,60 | 64,0 | 156 | 0,00 | 0 |
+| **baseline 6** | **32³** | 0–1 | **0,767** | **0,92** | 0,61 | 74,3 | 186 | 0,00 | 0 |
+
+(Prova 37, Kaggle, JAX. Provvisoria: i semi 0–1 sono quelli su cui il GA ha scelto; la conferma
+sui semi 2–5 con `conferma10.py` è da fare.)
+
+**Cosa sa fare in più**: memoria breve più lunga e più ricca (MC300 74, C2 186) a parità di
+memoria lunga.
+
+**Cosa non sa ancora fare**: continuare un ritmo da sola (ritmo v2 0), produrre un segnale da EEG
+(0), restare attiva senza ingresso. Sono i buchi che la proposta del 9 dicembre (rumore
+intrinseco, plasticità a breve termine, tre fattori) vuole chiudere.
+
 ## Come si è evoluta la fitness
 
 | versione | dove | cosa cambia | perché |
@@ -890,8 +946,15 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    pure, moduli 50/50 0,856). Prova 32 fatta (moduli a 32³ 0,893, record). Prova 33 fatta
    (moduli 50/50 confermati su 4 semi, 0,894; baseline 5). Prove 34–35 fatte: il confine fra i
    moduli e la loro forma contano poco, il guadagno viene dalle due popolazioni lette insieme.
-   Seguono: GA sui geni delle due popolazioni e sulla quota, fibre fra i moduli solo con compiti
+   Prova 36 fatta (il ritmo nel silenzio era un orologio; ritmo v2). Prova 37 fatta: GA sulle due
+   popolazioni a 32³ su Kaggle, vincitore 0,767 contro 0,729 della baseline 5, tutto in memoria
+   breve; è la baseline 6 (conferma sui semi 2–5 da fare). Fibre fra i moduli solo con compiti
    di coordinazione.
+5. **Portare nel modello quello che si conosce**
+   ([proposta del 9 dicembre](../proposte/2026-12-09-modello-completo.md)): M1 rumore intrinseco
+   e misura m, M2 popolazioni nel nucleo, M3 plasticità a breve termine, M4 normalizzazione, M5
+   connessioni lontane per neurone, M6 tre fattori; ognuna spenta per default, poi un GA sui
+   geni nuovi.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

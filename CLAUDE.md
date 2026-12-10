@@ -237,6 +237,15 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   punteggi (S+L)/2 delle prove 21–35 gonfiati di ~0,16 (`batteria_v2.py`: baseline 5 0,894 → **0,730**, lenta pura 0,652, baseline 4 0,623), ordine invariato.
   **La baseline 5 senza ingresso si congela** a un punto fisso (attività 0,29, Δ ~10⁻⁸), le
   baseline 3–4 no (Δ ~10⁻³). Usare la v2 da qui in avanti.
+- **GA sulle due popolazioni** (esp. 37, `docs/esperimenti/2026-12-09-ga-popolazioni/`, branch
+  `claude/ga-popolazioni`): primo GA su **Kaggle** (2 × T4, JAX, `GA10_BACKEND=jax`, notebook
+  `kaggle_ga10.ipynb`), 672 run a 32³ in 49 minuti. Vincitore `cb5bc76a56` 0,767/0,768 sui semi
+  0–1 contro 0,733/0,725 della baseline 5 (batteria con ritmo v2), tutto in memoria breve; lenta
+  con guadagno 4,77. **Baseline 6** (provvisoria, conferma `conferma10.py` sui semi 2–5 da fare;
+  tag `baseline-2026-12-09` al merge): `configs/baseline6-popolazioni-lenta.toml` (sola lenta) +
+  `Mista`, sezione "La baseline 6" in `docs/esperimenti/README.md`.
+- **Prossimo lavoro sul modello**: `docs/proposte/2026-12-09-modello-completo.md` (PR #49),
+  M1–M8, ognuna spenta per default e bit-identica.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
