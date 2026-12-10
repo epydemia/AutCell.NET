@@ -33,7 +33,7 @@ WARM = 1000
 C_IN, FRAC = 0.3, 0.1
 SEEDS = (0, 1, 2, 3, 4, 5)
 BASE = dict(rate=0.05, sigma=0.5, tau_e=10.0, hebb=True, rit=0, ritardo_premio=0, inverti=(400, 700),
-            kappa=0.0, decay=0.0, semi=SEEDS)
+            kappa=0.0, decay=0.0, semi=SEEDS, tau_R=20.0)
 CONDS = {
     "riferimento (prova 44)": dict(),
     "frustrazione κ 4": dict(kappa=4.0),
@@ -110,7 +110,7 @@ class Compito:
             R = 1.0 if scelta == giusta[s] else -1.0
             for _ in range(c["ritardo_premio"]):
                 self._ciclo(None, False)
-            self.out.reward(R - self.Rbar[s]); self.Rbar[s] += (R - self.Rbar[s]) / 20
+            self.out.reward(R - self.Rbar[s]); self.Rbar[s] += (R - self.Rbar[s]) / c["tau_R"]
         for _ in range(GAP):
             self._ciclo(None, False)
         return scelta == giusta[s], float(margine), R
@@ -166,7 +166,7 @@ def tabella(out):
             print(f"   s{x['seed']} acc:", " ".join(f"{v:.2f}" for v in x["acc"]))
 
 
-if __name__ == "__main__":
+def main():
     OUT = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
     if "--tabella" in sys.argv:
         tabella(OUT); sys.exit()
@@ -186,3 +186,7 @@ if __name__ == "__main__":
             print(f"[{(time.time() - t0) / 60:.1f} min] {r['nome']} s{r['seed']}: acc {r['acc'][0]:.2f} → {r['acc'][-1]:.2f}, "
                   f"sonda {r['sonde_acc'][-1]:.2f} ({r['secs']:.0f} s)", flush=True)
     tabella(OUT)
+
+
+if __name__ == "__main__":
+    main()
