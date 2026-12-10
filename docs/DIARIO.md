@@ -832,6 +832,21 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   biforcazione dà un ritmo proprio. k, U e τ_f vanno al GA, cercando un ritmo debole con la memoria
   intatta. La depressione si mette da parte.
 
+### 42. Combinazioni
+
+- **Obiettivo**: vedere se le aggiunte che nella prova 39 migliorano qualcosa sommano i vantaggi.
+- **Perché**: normalizzazione (memoria lunga) e NMDA (memoria breve) tirano in direzioni opposte;
+  insieme potevano dare entrambe le cose.
+- **Come**: sei combinazioni di normalizzazione, NMDA (ρ 0,2 e 0,1) e lontane per neurone λ 2,
+  baseline 6 a 16³ sul Pi, semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - normalizzazione + NMDA si danneggiano: memoria di lavoro 0,08, totale 0,497;
+  - NMDA a metà forza è meglio di quella piena (0,744 contro 0,709);
+  - le lontane λ 2 non cambiano nulla nelle combinazioni;
+  - nessuna batte la baseline 6; la migliore resta lontane λ 2 da sola (0,773).
+- **Conseguenza**: le prove a mano con i valori della letteratura sono finite. Le intensità vanno
+  cercate dal GA, sui geni nuovi.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

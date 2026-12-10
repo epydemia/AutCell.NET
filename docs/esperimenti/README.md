@@ -63,6 +63,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 38 | 9 dic | [`2026-12-09-rumore`](2026-12-09-rumore/README.md) | Pi 4 (Numba, 16³) | un rumore di fondo per neurone fa muovere la baseline 6 a riposo, e a che prezzo? |
 | 39 | 9 dic | [`2026-12-10-varianti`](2026-12-10-varianti/README.md) | Pi 4 (Numba, 16³) | che cosa fa ciascuna aggiunta del modello (STP, normalizzazione, lontane per neurone, NMDA) da sola alla baseline 6? |
 | 41 | 10 dic | [`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md) | Pi 4 (Numba, 16³) | la STP serve, se si riporta il guadagno effettivo a quello della baseline 6? |
+| 42 | 10 dic | [`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md) | Pi 4 (Numba, 16³) | normalizzazione, NMDA e lontane per neurone insieme sommano i vantaggi? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -715,6 +716,16 @@ senza talamo, ma la rete ignora l'ingresso (0,30). Fra k 0,66 e 0,80 c'è una bi
 **depressione** resta a 0,18–0,19 per ogni k: con u·y·τ_d ≈ 7 la sinapsi trasmette i cambiamenti e
 non i livelli, e k non lo corregge.
 
+### 42. Combinazioni ([`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md))
+
+**Perché**: nella prova 39 la normalizzazione alza la memoria lunga e NMDA la memoria breve;
+insieme (e con le lontane λ 2) potrebbero sommare i vantaggi.
+
+**Risultati**: non si sommano. Normalizzazione + NMDA fa crollare la memoria di lavoro (0,08) e il
+totale (0,497); con NMDA ρ 0,1 il totale è 0,695. NMDA ρ 0,1 da sola fa 0,744 (meglio di ρ 0,2, 0,709).
+Le lontane λ 2 sono neutre in ogni combinazione (lontane + NMDA: MC300 70,3). Nessuna batte la
+baseline 6; la migliore resta lontane λ 2 da sola (0,773). Prossimo: un GA sui geni nuovi.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1005,6 +1016,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 41 (STP compensata) fatta: la facilitazione compensata dà MC300 74,5 ma costa memoria di
    lavoro (0,66); con un guadagno un po' più alto oscilla da sola (EEG 0,19) e ignora i compiti; la
    depressione resta dannosa.
+   Prova 42 (combinazioni) fatta: normalizzazione e NMDA insieme si danneggiano (memoria di lavoro
+   0,08); nessuna combinazione batte la baseline 6. Prossimo: GA sui geni nuovi.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
