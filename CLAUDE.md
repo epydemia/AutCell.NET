@@ -267,6 +267,16 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   nodi, e += p·z, richiede noise_sigma). **Nessuna condizione impara.** Diagnosi: soluzione ideale a mano sposta d
   di 0,006; Hebb con oblio la cancella in 500–2.000 cicli; passi casuali svuotano i pesi (zero assorbente, |w|
   0,48 → 0,22). Proposta (da decidere): strato d'uscita plastico fuori dal cubo, tre fattori al posto di Hebb.
+- **STP compensata** (esp. 41, `docs/esperimenti/2026-12-10-stp-compensata/`, Pi 16³): guadagno
+  ricorrente × k (ingresso ÷ k, in `stp.py`). Facilitazione k 0,55–0,66 → 0,62–0,66, MC300 **74,5**
+  (record), wm 0,20–0,42, ferma a riposo; k 0,80 → oscillazione propria quasi periodica (6–10 cicli,
+  EEG 0,19) ma batteria 0,30. Depressione 0,18–0,19 per ogni k (u·y·τ_d ≈ 7: trasmette solo i cambiamenti).
+- **Combinazioni** (esp. 42, `docs/esperimenti/2026-12-10-combinazioni/`, Pi 16³): normalizzazione + NMDA
+  si annullano (wm 0,08, totale 0,497; con ρ 0,1 0,695); NMDA ρ 0,1 da sola 0,744; lontane λ 2 neutre
+  ovunque. Nessuna batte la baseline 6; migliore resta lontane λ 2 da sola (0,773). Prossimo: GA sui geni nuovi.
+- **Biforcazione** (esp. 43, `docs/esperimenti/2026-12-10-biforcazione/`, Pi 16³): facilitazione k 0,69–0,78;
+  biforcazione fra 0,69 e 0,75, **MC300 81,7 a k 0,69** (record), wm già 0,14 e poi 0; totale monotono
+  in calo; bistabilità a k 0,72 (riposo fermo, compiti con ciclo periodo 5). Nessun ritmo debole con memoria. Conferma semi 2–5 (43b): baseline 6 0,766; k 0,69 MC300 76,9, totale 0,586.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

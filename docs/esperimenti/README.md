@@ -63,6 +63,9 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 38 | 9 dic | [`2026-12-09-rumore`](2026-12-09-rumore/README.md) | Pi 4 (Numba, 16³) | un rumore di fondo per neurone fa muovere la baseline 6 a riposo, e a che prezzo? |
 | 39 | 9 dic | [`2026-12-10-varianti`](2026-12-10-varianti/README.md) | Pi 4 (Numba, 16³) | che cosa fa ciascuna aggiunta del modello (STP, normalizzazione, lontane per neurone, NMDA) da sola alla baseline 6? |
 | 40 | 9–10 dic | [`2026-12-10-premio`](2026-12-10-premio/README.md) | Pi 4 (Numba, 16³) | la regola a tre fattori (M6) fa imparare alla baseline 6 un'associazione solo con il premio? |
+| 41 | 10 dic | [`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md) | Pi 4 (Numba, 16³) | la STP serve, se si riporta il guadagno effettivo a quello della baseline 6? |
+| 42 | 10 dic | [`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md) | Pi 4 (Numba, 16³) | normalizzazione, NMDA e lontane per neurone insieme sommano i vantaggi? |
+| 43 | 10 dic | [`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md) | Pi 4 (Numba, 16³) | dove nasce l'oscillazione propria della STP che facilita, e c'è un ritmo debole con la memoria intatta? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -715,6 +718,40 @@ ostacoli: la soluzione ideale, messa a mano nei pesi, sposta la risposta di solo
 l'oblio la cancella in 500–2.000 cicli; i passi casuali portano i pesi a 0 (zero assorbente con
 `preserve_sign`, |w| 0,48 → 0,22). Servono scelte di modello (strato d'uscita plastico fuori dal
 cubo, tre fattori al posto di Hebb sulle sinapsi modulate).
+### 41. STP compensata ([`2026-12-10-stp-compensata`](2026-12-10-stp-compensata/README.md))
+
+**Perché**: verificare la spiegazione della prova 39. La STP con i valori della letteratura cambia
+il guadagno effettivo (×0,14 o ×1,5); qui il guadagno **solo ricorrente** viene moltiplicato per k
+≈ 1/efficacia (ingresso dei compiti invariato), con tre valori di k per tipo.
+
+**Risultati**: la **facilitazione** compensata torna a 0,62–0,66 (contro 0,147), con **MC300 74,5**
+(record) ma memoria di lavoro 0,92 → 0,20–0,42, e a riposo si congela di nuovo. Con k 0,80 compare
+un'**oscillazione propria senza rumore**: quasi periodica, periodo 6–10 cicli, EEG 0,19. È la prima
+senza talamo, ma la rete ignora l'ingresso (0,30). Fra k 0,66 e 0,80 c'è una biforcazione. La
+**depressione** resta a 0,18–0,19 per ogni k: con u·y·τ_d ≈ 7 la sinapsi trasmette i cambiamenti e
+non i livelli, e k non lo corregge.
+
+### 42. Combinazioni ([`2026-12-10-combinazioni`](2026-12-10-combinazioni/README.md))
+
+**Perché**: nella prova 39 la normalizzazione alza la memoria lunga e NMDA la memoria breve;
+insieme (e con le lontane λ 2) potrebbero sommare i vantaggi.
+
+**Risultati**: non si sommano. Normalizzazione + NMDA fa crollare la memoria di lavoro (0,08) e il
+totale (0,497); con NMDA ρ 0,1 il totale è 0,695. NMDA ρ 0,1 da sola fa 0,744 (meglio di ρ 0,2, 0,709).
+Le lontane λ 2 sono neutre in ogni combinazione (lontane + NMDA: MC300 70,3). Nessuna batte la
+baseline 6; la migliore resta lontane λ 2 da sola (0,773). Prossimo: un GA sui geni nuovi.
+
+### 43. Biforcazione ([`2026-12-10-biforcazione`](2026-12-10-biforcazione/README.md))
+
+**Perché**: nella prova 41 la STP che facilita passa dalla rete ferma (k 0,66) all'oscillazione
+propria (k 0,80); qui si cerca il passaggio a passi fini e un eventuale ritmo debole con la memoria intatta.
+
+**Risultati**: la biforcazione cade fra k 0,69 e 0,75 (a 0,72 dipende dal seme). Appena sotto,
+**MC300 81,7** (record, bordo del caos). La memoria di lavoro però scende già prima (0,14) ed è zero
+dopo, e il totale cala in modo monotono (0,58 → 0,34). Non c'è una finestra con un ritmo debole e
+la memoria intatta. A k 0,72 c'è bistabilità: a riposo la rete è ferma, ma l'ingresso accende un
+ciclo con periodo 5. Conferma sui semi 2–5: baseline 6 0,766, k 0,69 MC300
+76,9 (contro 62,3) e totale 0,586.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -1004,7 +1041,14 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    baseline 6) fatta: nessuna aggiunta batte la baseline 6 da sola; la STP che facilita dà
    attività spontanea ma caotica, la normalizzazione il massimo di L, NMDA il massimo di MC300.
    Prova 40 fatta (M6): la regola a tre fattori non fa imparare la baseline 6 da un premio; tre
-   ostacoli misurati, decisioni di modello da prendere. Prova 41 (STP compensata) in corso.
+   ostacoli misurati, decisioni di modello da prendere.
+   Prova 41 (STP compensata) fatta: la facilitazione compensata dà MC300 74,5 ma costa memoria di
+   lavoro (0,66); con un guadagno un po' più alto oscilla da sola (EEG 0,19) e ignora i compiti; la
+   depressione resta dannosa.
+   Prova 42 (combinazioni) fatta: normalizzazione e NMDA insieme si danneggiano (memoria di lavoro
+   0,08); nessuna combinazione batte la baseline 6. Prossimo: GA sui geni nuovi.
+   Prova 43 (biforcazione) fatta: appena sotto l'oscillazione propria MC300 81,7 (record), ma
+   nessuna finestra con un ritmo debole e la memoria di lavoro intatta.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

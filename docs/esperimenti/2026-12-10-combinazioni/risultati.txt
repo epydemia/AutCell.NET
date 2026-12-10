@@ -1,0 +1,43 @@
+Esperimento 42: combinazioni sulla baseline 6, 16³, semi 0–1 (60 run)
+Versione: ecef7f5 (branch claude/modello-m2)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| variante | semi | (S v2 + L)/2 | S v2 | L | MC300 | acc | wm | ritmo v2 | riposo: m | Δ | congelati | EEG | picco max |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| normalizzazione + NMDA | 2 | 0.497 | 0.84 | 0.15 | 59.4 | 0.36 | 0.08 | 0.00 | 0.9992 | 3.5e-09 | 0.00 | 0.00 | 0.44 |
+   per seme: s0 0.528 s1 0.465
+| normalizzazione + NMDA ρ 0,1 | 2 | 0.695 | 0.84 | 0.55 | 54.2 | 0.91 | 0.74 | 0.00 | 0.9994 | 3.4e-09 | 0.00 | 0.00 | 0.42 |
+   per seme: s0 0.680 s1 0.710
+| NMDA ρ 0,1 | 2 | 0.744 | 0.92 | 0.57 | 64.9 | 0.84 | 0.85 | 0.00 | 0.9997 | 3.2e-09 | 0.04 | 0.00 | 0.57 |
+   per seme: s0 0.733 s1 0.754
+| lontane λ 2 + normalizzazione | 2 | 0.756 | 0.89 | 0.62 | 54.1 | 0.88 | 0.97 | 0.00 | 0.9997 | 3.9e-09 | 0.01 | 0.00 | 0.75 |
+   per seme: s0 0.751 s1 0.760
+| lontane λ 2 + NMDA | 2 | 0.713 | 0.89 | 0.54 | 70.3 | 0.83 | 0.79 | 0.00 | 0.9996 | 4.0e-09 | 0.04 | 0.00 | 0.53 |
+   per seme: s0 0.706 s1 0.720
+| lontane λ 2 + normalizzazione + NMDA | 2 | 0.506 | 0.85 | 0.16 | 61.3 | 0.41 | 0.07 | 0.00 | 0.9991 | 3.6e-09 | 0.00 | 0.00 | 0.49 |
+   per seme: s0 0.527 s1 0.484
+
+Riferimenti dalla prova 39 (stesso codice del modello, stessi semi):
+| variante | semi | (S v2 + L)/2 | S v2 | L | MC300 | acc | wm | ritmo v2 | riposo: m | Δ | congelati | EEG | picco max |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 6 | 2 | 0.766 | 0.94 | 0.59 | 61.1 | 0.83 | 0.92 | 0.01 | 0.9994 | 2.8e-09 | 0.04 | 0.00 | 0.42 |
+   per seme: s0 0.761 s1 0.771
+| normalizzazione | 2 | 0.752 | 0.88 | 0.62 | 52.5 | 0.88 | 0.99 | 0.00 | 0.9997 | 3.8e-09 | 0.01 | 0.00 | 0.59 |
+   per seme: s0 0.751 s1 0.752
+| NMDA | 2 | 0.709 | 0.89 | 0.53 | 69.6 | 0.86 | 0.72 | 0.00 | 0.9994 | 3.8e-09 | 0.03 | 0.00 | 0.41 |
+   per seme: s0 0.702 s1 0.716
+| lontane per neurone λ 2 | 2 | 0.773 | 0.95 | 0.60 | 62.3 | 0.84 | 0.96 | 0.00 | 0.9994 | 2.8e-09 | 0.03 | 0.00 | 0.43 |
+   per seme: s0 0.770 s1 0.776
+
+== Tracce con una riga spettrale > 0,2 della potenza
+NMDA_ρ_0,1_s0_riposo.npy: picco 0.57 alla frequenza 1/15000, dev. std 6.5e-08
+NMDA_ρ_0,1_s1_riposo.npy: picco 0.43 alla frequenza 1/15000, dev. std 1.5e-07
+lontane_λ_2_+_NMDA_s0_riposo.npy: picco 0.36 alla frequenza 1/15000, dev. std 5.3e-07
+lontane_λ_2_+_NMDA_s1_riposo.npy: picco 0.53 alla frequenza 1/15000, dev. std 3.0e-07
+lontane_λ_2_+_normalizzazione_+_NMDA_s0_riposo.npy: picco 0.49 alla frequenza 1/15000, dev. std 6.5e-08
+lontane_λ_2_+_normalizzazione_s0_riposo.npy: picco 0.60 alla frequenza 1/15000, dev. std 1.6e-07
+lontane_λ_2_+_normalizzazione_s1_riposo.npy: picco 0.75 alla frequenza 1/15000, dev. std 3.6e-08
+normalizzazione_+_NMDA_s0_riposo.npy: picco 0.44 alla frequenza 1/15000, dev. std 4.8e-08
+normalizzazione_+_NMDA_s1_riposo.npy: picco 0.22 alla frequenza 1/15000, dev. std 4.8e-08
+normalizzazione_+_NMDA_ρ_0,1_s0_riposo.npy: picco 0.42 alla frequenza 1/15000, dev. std 3.9e-07
+normalizzazione_+_NMDA_ρ_0,1_s1_riposo.npy: picco 0.40 alla frequenza 1/15000, dev. std 3.6e-07

@@ -1,0 +1,38 @@
+Esperimento 41: STP compensata sulla baseline 6, 16³, semi 0–1 (60 run)
+Versione: 8591853 (branch claude/modello-m2)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| variante | semi | (S v2 + L)/2 | S v2 | L | MC300 | acc | wm | ritmo v2 | riposo: m | Δ | CV | attività | EEG | picco max |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| facilita ×0,55 | 2 | 0.659 | 0.93 | 0.39 | 55.5 | 0.73 | 0.42 | 0.00 | 0.9995 | 1.9e-09 | 0.000 | 0.284 | 0.00 | 0.48 |
+   per seme: s0 0.655 s1 0.664
+| facilita ×0,66 | 2 | 0.617 | 0.94 | 0.29 | 74.5 | 0.66 | 0.20 | 0.01 | 0.9995 | 3.1e-09 | 0.000 | 0.273 | 0.00 | 0.41 |
+   per seme: s0 0.609 s1 0.626
+| facilita ×0,80 | 2 | 0.298 | 0.57 | 0.02 | 59.9 | 0.06 | 0.01 | 0.00 | 0.0000 | 3.6e-02 | 0.007 | 0.264 | 0.19 | 0.30 |
+   per seme: s0 0.324 s1 0.273
+| deprime ×5 | 2 | 0.179 | 0.35 | 0.00 | 23.6 | 0.00 | 0.00 | 0.01 | 0.9980 | 0.0e+00 | 0.000 | 0.345 | 0.00 | 0.12 |
+   per seme: s0 0.179 s1 0.179
+| deprime ×7,35 | 2 | 0.184 | 0.36 | 0.01 | 24.5 | 0.00 | 0.01 | 0.01 | 0.9989 | 0.0e+00 | 0.000 | 0.345 | 0.00 | 0.27 |
+   per seme: s0 0.177 s1 0.190
+| deprime ×10 | 2 | 0.190 | 0.38 | 0.00 | 26.0 | 0.00 | 0.00 | 0.01 | 0.9989 | 1.9e-12 | 0.000 | 0.345 | 0.00 | 0.26 |
+   per seme: s0 0.184 s1 0.197
+
+Riferimento (prova 39): baseline 6 0,766; STP deprime non compensata 0,185; STP facilita non compensata 0,147
+
+== Tracce con una riga spettrale > 0,15 della potenza (periodo = lunghezza / frequenza)
+deprime_x10_s0_riposo.npy: picco 0.24 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 7.9e-07
+deprime_x10_s1_riposo.npy: picco 0.26 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.1e-06
+deprime_x735_s0_riposo.npy: picco 0.24 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.7e-07
+deprime_x735_s1_riposo.npy: picco 0.27 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 2.6e-07
+facilita_x055_s0_riposo.npy: picco 0.42 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.8e-07
+facilita_x055_s1_riposo.npy: picco 0.48 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.8e-07
+facilita_x066_s0_riposo.npy: picco 0.41 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.6e-07
+facilita_x066_s1_riposo.npy: picco 0.38 alla frequenza 1/15000 (periodo 15000.0 cicli), dev. std 1.6e-07
+facilita_x080_s0_accumulo.npy: picco 0.17 alla frequenza 793/5000 (periodo 6.3 cicli), dev. std 1.5e-03
+facilita_x080_s0_riposo.npy: picco 0.18 alla frequenza 2374/15000 (periodo 6.3 cicli), dev. std 1.4e-03
+facilita_x080_s0_ritmo60.npy: picco 0.24 alla frequenza 1938/5000 (periodo 2.6 cicli), dev. std 1.5e-03
+facilita_x080_s1_accumulo.npy: picco 0.16 alla frequenza 497/5000 (periodo 10.1 cicli), dev. std 2.2e-03
+facilita_x080_s1_base.npy: picco 0.18 alla frequenza 496/5000 (periodo 10.1 cicli), dev. std 2.2e-03
+facilita_x080_s1_memoria.npy: picco 0.30 alla frequenza 497/5000 (periodo 10.1 cicli), dev. std 2.3e-03
+facilita_x080_s1_riposo.npy: picco 0.20 alla frequenza 1489/15000 (periodo 10.1 cicli), dev. std 2.1e-03
+facilita_x080_s1_ritmo60.npy: picco 0.24 alla frequenza 496/5000 (periodo 10.1 cicli), dev. std 2.3e-03
