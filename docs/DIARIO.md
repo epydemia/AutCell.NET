@@ -929,6 +929,11 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   - il decadimento costa quando il segnale è debole: decisione 100 cicli dopo, 0,70 contro 0,98.
 - **Conseguenza**: stabilità e flessibilità sono in conflitto; λ si sceglie per compito. Da provare
   una media del premio più rapida per accorciare la fase cieca.
+- **45b**: la media del premio più rapida (τ 5) peggiora: 7 inversioni su 12. La fase cieca è una
+  ricerca casuale con passi grandi che di solito riporta la rete alla soluzione; accorciarla la
+  toglie. Il decadimento da solo, con la decisione 100 cicli dopo, costa in proporzione a λ (λ 0,003
+  0,87, λ 0,01 0,71, contro 0,98). Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo
+  per la memoria lunga; in futuro un decadimento legato alla sicurezza o λ come gene.
 
 ## Lezioni di metodo, in ordine di apparizione
 

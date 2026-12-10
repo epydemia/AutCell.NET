@@ -588,8 +588,10 @@ Con due inversioni su 6 semi, λ 0,01 riprende 12 inversioni su 12 (il riferimen
 frustrazione da sola non cambia nulla, perché il passo va come 1/σ_c. Il decadimento però costa
 quando il segnale è debole: con la decisione 100 cicli dopo lo stimolo κ 4 + λ 0,003 arriva a 0,70
 contro 0,98. Il blocco nasce nella "fase cieca" subito dopo l'inversione: R̄ è ancora alto, M ≈ −2,
-ma il premio non dipende da ξ e i passi grandi sono casuali. Vedi
-`docs/esperimenti/2026-12-10-rigidita/README.md`.
+ma il premio non dipende da ξ e i passi grandi sono casuali. Accorciarla con una media del premio
+più rapida (τ 5) peggiora (45b: 7 inversioni su 12): di solito quella ricerca casuale riporta la
+rete alla soluzione. Il λ adatto dipende dal compito (decisione 100 cicli dopo: λ 0,003 0,87, λ
+0,01 0,71). Vedi `docs/esperimenti/2026-12-10-rigidita/README.md`.
 
 ---
 

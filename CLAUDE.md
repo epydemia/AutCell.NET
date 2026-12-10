@@ -285,7 +285,8 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
 - **Rigidità** (esp. 45, `docs/esperimenti/2026-12-10-rigidita/`, branch `claude/m6-rigidita`, Pi 16³): `RewardOutput`
   ora ha `step(..., scala)` (frustrazione, traccia ξ/σ_c²) e `decay` λ. Due inversioni, 6 semi: frustrazione κ 4/10 inutile
   (passo ∝ 1/σ); **λ 0,01 riprende 12/12** (riferimento 11/12); blocco dalla fase cieca (M ≈ −2, passi casuali). Costo:
-  decisione 100 cicli con κ 4 + λ 0,003 0,70 contro 0,98. Prossimo: R̄ più rapida (τ 5).
+  decisione 100 cicli con κ 4 + λ 0,003 0,70 contro 0,98. **45b**: R̄ rapida (τ_R 5) peggiora (7/12: la fase
+  cieca è una ricerca casuale utile); λ da solo su decisione 100: 0,003 → 0,87, 0,01 → 0,71. λ per compito o gene GA.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

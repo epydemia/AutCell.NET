@@ -1,0 +1,72 @@
+Esperimento 45b: rigidità dell'uscita plastica, baseline 6, 16³ (26 run)
+Versione: 02b6695 (branch claude/m6-rigidita)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| condizione | semi | prove al 90% | ripresa dopo la 1ª inversione | dopo la 2ª | ultime 50 | margine finale | |W| |
+|---|---|---|---|---|---|---|---|
+| R̄ rapida (τ 5) | 6 | 83 / 61 / 98 / 62 / 75 / 82 | 61 / mai / mai / 86 / 54 / 52 | mai / 50 / 50 / mai / mai / 50 | 0.59 | +0.83 | 5.7 |
+   s0 acc: 0.66 0.96 0.98 1.00 1.00 1.00 1.00 1.00 0.68 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00
+   s1 acc: 0.80 0.94 1.00 0.98 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00 0.98 0.98 1.00 1.00 1.00 1.00
+   s2 acc: 0.36 0.92 0.98 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00 0.98 1.00 1.00 1.00 1.00 1.00
+   s3 acc: 0.78 0.96 0.98 1.00 1.00 1.00 1.00 1.00 0.40 1.00 1.00 1.00 1.00 1.00 0.50 0.44 0.42 0.48 0.58 0.54
+   s4 acc: 0.66 0.98 1.00 1.00 1.00 1.00 0.98 1.00 0.82 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.00 0.00 0.00
+   s5 acc: 0.62 0.96 0.98 1.00 1.00 1.00 1.00 1.00 0.86 1.00 1.00 1.00 1.00 1.00 0.90 0.98 1.00 1.00 1.00 1.00
+| R̄ rapida + λ 0,003 | 6 | 84 / 61 / 95 / 62 / 75 / 82 | mai / 51 / 215 / 77 / 50 / 51 | 50 / 65 / 149 / 56 / 238 / 50 | 1.00 | +2.77 | 2.8 |
+   s0 acc: 0.66 0.92 0.98 1.00 0.98 1.00 1.00 0.98 0.00 0.00 0.00 0.00 0.00 0.00 0.98 1.00 1.00 1.00 1.00 1.00
+   s1 acc: 0.80 0.94 1.00 0.98 0.98 1.00 1.00 1.00 0.88 1.00 1.00 1.00 0.98 1.00 0.60 1.00 1.00 1.00 1.00 1.00
+   s2 acc: 0.40 0.92 0.98 0.98 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.60 1.00 1.00 0.00 0.00 0.92 0.98 1.00 1.00
+   s3 acc: 0.78 0.96 0.98 0.98 1.00 0.98 1.00 1.00 0.50 1.00 1.00 1.00 1.00 1.00 0.78 0.98 1.00 1.00 1.00 1.00
+   s4 acc: 0.66 0.96 1.00 1.00 0.98 1.00 0.98 1.00 0.90 1.00 1.00 1.00 1.00 1.00 0.00 0.00 0.00 0.14 1.00 1.00
+   s5 acc: 0.62 0.96 0.96 1.00 1.00 0.98 1.00 1.00 0.88 1.00 1.00 1.00 1.00 1.00 0.92 1.00 1.00 1.00 0.98 1.00
+| R̄ rapida + λ 0,01 | 6 | 92 / 70 / 95 / 63 / 76 / 87 | 149 / 51 / 119 / 193 / 50 / 69 | 184 / 54 / 50 / 50 / 198 / 91 | 1.00 | +2.38 | 2.0 |
+   s0 acc: 0.66 0.90 0.96 0.98 0.96 0.98 1.00 0.96 0.00 0.00 0.92 1.00 1.00 0.96 0.00 0.00 0.40 0.98 1.00 0.98
+   s1 acc: 0.78 0.92 0.98 0.98 0.96 0.98 1.00 1.00 0.88 1.00 1.00 1.00 0.98 1.00 0.82 1.00 0.98 1.00 0.98 1.00
+   s2 acc: 0.38 0.94 0.98 0.94 1.00 0.98 0.98 1.00 0.00 0.52 1.00 0.98 1.00 1.00 0.92 0.98 1.00 1.00 0.98 1.00
+   s3 acc: 0.76 0.94 0.96 0.96 0.98 0.98 1.00 0.98 0.00 0.00 0.12 0.94 1.00 1.00 0.90 0.98 1.00 1.00 0.98 1.00
+   s4 acc: 0.64 0.94 0.96 0.98 0.98 1.00 0.96 0.98 0.92 0.98 1.00 0.98 1.00 0.98 0.00 0.00 0.12 0.90 0.98 1.00
+   s5 acc: 0.60 0.94 0.94 0.98 0.98 1.00 0.98 0.98 0.56 1.00 1.00 0.98 1.00 0.98 0.34 1.00 1.00 0.98 1.00 1.00
+| decisione 100 cicli, λ 0,003 | 4 | 598 / 623 / 540 / 518 | — / — / — / — | — / — / — / — | 0.87 | +1.67 | 45.3 |
+   s0 acc: 0.46 0.54 0.48 0.54 0.64 0.52 0.78 0.74 0.68 0.78 0.76 0.90 0.82 0.94 0.84 0.80 0.94 0.96 0.94 0.88
+   s1 acc: 0.56 0.56 0.48 0.54 0.66 0.58 0.60 0.78 0.68 0.76 0.84 0.82 0.82 0.82 0.80 0.94 0.80 0.86 0.96 0.66
+   s2 acc: 0.38 0.46 0.48 0.46 0.60 0.74 0.74 0.74 0.74 0.76 0.90 0.84 0.86 0.94 0.84 0.96 0.94 0.80 0.96 1.00
+   s3 acc: 0.48 0.56 0.48 0.56 0.66 0.66 0.68 0.80 0.70 0.82 0.94 0.94 0.94 0.84 0.78 1.00 0.96 0.92 0.98 0.94
+| decisione 100 cicli, λ 0,01 | 4 | 622 / 944 / 675 / 647 | — / — / — / — | — / — / — / — | 0.71 | +1.47 | 35.3 |
+   s0 acc: 0.46 0.52 0.46 0.52 0.64 0.44 0.72 0.66 0.56 0.76 0.64 0.82 0.70 0.84 0.76 0.84 0.84 0.76 0.84 0.72
+   s1 acc: 0.56 0.56 0.48 0.54 0.62 0.54 0.58 0.72 0.60 0.68 0.72 0.80 0.76 0.72 0.70 0.78 0.70 0.60 0.92 0.62
+   s2 acc: 0.38 0.46 0.46 0.44 0.56 0.70 0.74 0.66 0.72 0.68 0.78 0.74 0.86 0.68 0.52 0.48 0.68 0.80 0.78 0.90
+   s3 acc: 0.48 0.56 0.48 0.54 0.64 0.62 0.60 0.80 0.64 0.72 0.82 0.84 0.90 0.80 0.72 0.88 0.80 0.80 0.62 0.60
+
+== Accuratezza per blocchi di 100 prove (media dei semi)
+R̄ rapida (τ 5)                        0.80 0.99 1.00 1.00 0.56 0.67 0.67 0.56 0.57 0.59
+R̄ rapida + λ 0,003                    0.80 0.99 0.99 1.00 0.60 0.72 0.83 0.60 0.84 1.00
+R̄ rapida + λ 0,01                     0.78 0.97 0.98 0.98 0.49 0.91 0.99 0.58 0.86 0.99
+decisione 100 cicli, λ 0,003           0.50 0.50 0.63 0.73 0.74 0.87 0.87 0.87 0.90 0.92
+decisione 100 cicli, λ 0,01            0.50 0.49 0.59 0.69 0.67 0.77 0.78 0.71 0.75 0.75
+
+== Tracce dell'attività media del cubo (ultimi 20.000 cicli): media, dev. std, riga spettrale più forte
+R__rapida___λ_0_003_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida___λ_0_003_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida___λ_0_003_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+R__rapida___λ_0_003_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+R__rapida___λ_0_003_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+R__rapida___λ_0_003_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+R__rapida___λ_0_01_s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida___λ_0_01_s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida___λ_0_01_s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+R__rapida___λ_0_01_s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+R__rapida___λ_0_01_s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+R__rapida___λ_0_01_s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+R__rapida__τ_5__s0.npy: media 0.284, dev. std 2.4e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida__τ_5__s1.npy: media 0.282, dev. std 2.2e-03, picco 0.76 al periodo 40.0 cicli
+R__rapida__τ_5__s2.npy: media 0.300, dev. std 2.1e-03, picco 0.75 al periodo 40.0 cicli
+R__rapida__τ_5__s3.npy: media 0.285, dev. std 2.2e-03, picco 0.77 al periodo 40.0 cicli
+R__rapida__τ_5__s4.npy: media 0.289, dev. std 2.5e-03, picco 0.78 al periodo 40.0 cicli
+R__rapida__τ_5__s5.npy: media 0.288, dev. std 2.1e-03, picco 0.77 al periodo 40.0 cicli
+decisione_100_cicli__λ_0_003_s0.npy: media 0.283, dev. std 1.6e-03, picco 0.26 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_003_s1.npy: media 0.281, dev. std 1.5e-03, picco 0.30 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_003_s2.npy: media 0.299, dev. std 1.3e-03, picco 0.21 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_003_s3.npy: media 0.284, dev. std 1.5e-03, picco 0.27 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_01_s0.npy: media 0.283, dev. std 1.6e-03, picco 0.26 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_01_s1.npy: media 0.281, dev. std 1.5e-03, picco 0.30 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_01_s2.npy: media 0.299, dev. std 1.3e-03, picco 0.21 al periodo 139.9 cicli
+decisione_100_cicli__λ_0_01_s3.npy: media 0.284, dev. std 1.5e-03, picco 0.27 al periodo 139.9 cicli

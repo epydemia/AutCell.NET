@@ -1,6 +1,7 @@
 """Esperimento 45 (rigidità dell'uscita plastica): tabella, tracce, grafico.
 
-Uso: PYTHONPATH=../../.. python grafici.py > risultati.txt   (legge rig16/)
+Uso: PYTHONPATH=../../.. python grafici.py > risultati.txt          (prova 45, legge rig16/)
+     PYTHONPATH=../../.. python grafici.py b > risultati_b.txt      (prova 45b, legge rig16b/)
 """
 import os, sys, json
 import numpy as np
@@ -10,11 +11,14 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+B = len(sys.argv) > 1 and sys.argv[1] == "b"
+if B:
+    import rigidita_b                                   # imposta le condizioni della 45b
 import rigidita as U
 
-OUT = os.path.join(HERE, "rig16")
+OUT = os.path.join(HERE, "rig16b" if B else "rig16")
 rows = [json.loads(l) for l in open(os.path.join(OUT, "run.jsonl"))]
-print(f"Esperimento 45: rigidità dell'uscita plastica, baseline 6, 16³ ({len(rows)} run)")
+print(f"Esperimento 45{'b' if B else ''}: rigidità dell'uscita plastica, baseline 6, 16³ ({len(rows)} run)")
 print(f"Versione: {rows[0]['versione']}\nHardware: {rows[0]['hardware']}\n")
 U.tabella(OUT)
 
@@ -53,4 +57,6 @@ if ax is not None:
     ax.set_yscale("log"); ax.set_title("|W|, media dei semi", fontsize=9); ax.legend(frameon=False, fontsize=6)
 for a in axs[4:]:
     a.set_xlabel("prove")
-fig.tight_layout(); fig.savefig(os.path.join(HERE, "rigidita_sintesi.png"), dpi=120)
+for a in axs[len(nomi) + 1:]:
+    a.axis("off")
+fig.tight_layout(); fig.savefig(os.path.join(HERE, "rigidita_b_sintesi.png" if B else "rigidita_sintesi.png"), dpi=120)

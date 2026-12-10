@@ -93,8 +93,8 @@ da ξ (si sbaglia comunque), quindi quei passi sono **casuali** rispetto al comp
 aleatoria con passi grandi. Nel seme 4 ha spinto il margine dalla parte sbagliata, da +3,6 (vecchia
 regola) a −12 (rispetto alla nuova) e |W| da 3 a 9. Poi R̄ arriva a −1, M va a 0 e la rete resta lì.
 Che succeda o no dipende dal caso: lo stesso seme 0 si riprende in 58 prove nel riferimento e mai
-con λ 0,003. Rimedio da provare: una media del premio più rapida (τ 5 invece di 20), che accorcia
-la fase cieca.
+con λ 0,003. Rimedio provato nella 45b: una media del premio più rapida (τ 5 invece di 20), che
+accorcia la fase cieca. Non funziona (punto 7).
 
 **5. Il decadimento costa sulla memoria lunga.** Con la decisione 100 cicli dopo lo stimolo,
 κ 4 + λ 0,003 arriva a 0,70 nelle ultime 50 prove contro 0,98 della prova 44, ed è instabile
@@ -115,8 +115,55 @@ le condizioni con lo stesso seme.
 - Il decadimento però costa quando il segnale è debole (decisione 100 cicli dopo lo stimolo: 0,70
   contro 0,98). Il compromesso fra stabilità e flessibilità è reale; per ora λ resta spento per
   default e si sceglie per compito.
-- Prossimo passo (45b): accorciare la fase cieca dopo un cambio di regola con una media del premio
-  più rapida, e provare λ 0,01 sulla decisione 100 cicli per misurarne il costo da solo.
+- Prossimo passo (45b, sotto): accorciare la fase cieca con una media del premio più rapida, e
+  misurare il costo del decadimento da solo sulla decisione 100 cicli dopo.
+
+## 45b: media del premio più rapida e costo del decadimento da solo
+
+Versione `02b6695`, stesso hardware, 26 run in circa 2 ore. Script `rigidita_b.py` (stesso codice
+della 45, altre condizioni), risultati in [`risultati_b.txt`](risultati_b.txt) e `rig16b/`.
+
+**Perché.** Il punto 4 suggeriva che il blocco nasca nella fase cieca dopo l'inversione, che dura
+quanto la media del premio R̄ impiega a scendere (τ_R 20 prove). Con τ_R 5 la fase cieca è quattro
+volte più corta. Inoltre la 45 misurava il costo sulla decisione 100 cicli dopo con frustrazione e
+decadimento insieme; qui c'è il decadimento da solo.
+
+![sintesi 45b](rigidita_b_sintesi.png)
+
+| condizione | ripresa, 1ª inversione | ripresa, 2ª inversione | inversioni riprese | ultime 50 |
+|---|---|---|---|---|
+| R̄ rapida (τ 5) | 52–86, **mai** (s1, s2) | 50, **mai** (s0, s3, s4) | 7 / 12 (2 solo perché la regola torna quella vecchia) | 0,59 |
+| R̄ rapida + λ 0,003 | 50–77, 215, **mai** (s0) | 50–65, 149, 238 | 11 / 12 | 1,00 |
+| R̄ rapida + λ 0,01 | 50–69, 119–193 | 50–91, 184–198 | 12 / 12, più lenta che con τ_R 20 | 1,00 |
+
+| decisione 100 cicli dopo | ultime 50 | |W| |
+|---|---|---|
+| nessun decadimento (prova 44) | 0,98 | 66,9 |
+| λ 0,003 | 0,87 | 45,3 |
+| λ 0,01 | 0,71 | 35,3 |
+
+**7. La media rapida peggiora, e la previsione era sbagliata.** Con τ_R 5 si riprendono solo 7
+inversioni su 12, contro 11 con τ_R 20. La fase cieca quindi non è solo un danno: le ~20 prove con
+M ≈ −2 sono una **ricerca casuale** con passi grandi, ed è quella che nel riferimento riporta quasi
+sempre la rete vicino alla soluzione in ~50 prove. Il seme 4 della 45 era il caso sfortunato della
+stessa ricerca. Accorciandola si toglie il meccanismo che di solito funziona. Con il decadimento
+la ripresa arriva comunque, ma più tardi (λ 0,01: 119–198 prove nei casi difficili, contro 50–73).
+Il seme 3 dopo la seconda inversione resta al 50%: con R̄ separata per stimolo può succedere che uno
+stimolo sia ripreso e l'altro no.
+
+**8. Il costo del decadimento cresce con λ.** Con la decisione 100 cicli dopo lo stimolo, λ 0,003
+arriva a 0,87 (0,92 nell'ultimo blocco), λ 0,01 a 0,71: il decadimento tiene W più piccolo di
+quello che serve per leggere una traccia debole. λ 0,01 rende flessibile il compito facile ma
+costa nel difficile, λ 0,003 il contrario.
+
+### Conclusione complessiva (45 + 45b)
+
+- Per un compito che cambia regola: **λ 0,01 con τ_R 20** (12 inversioni su 12, quasi tutte in
+  50–73 prove). La frustrazione non serve, una media del premio più rapida peggiora.
+- Per un compito con un segnale debole (memoria lunga): λ piccolo o nullo.
+- Un λ fisso non va bene per tutti i compiti. Due strade: un decadimento che dipende dalla
+  sicurezza (solo quando R̄ è alto da molto, cioè quando non si impara più nulla), oppure λ come
+  gene del GA insieme a η e σ. Per ora `decay` resta 0 per default.
 
 ## Rigenerare
 
@@ -124,4 +171,7 @@ le condizioni con lo stesso seme.
 # Pi 4, ~2 ore e 40 minuti
 PYTHONPATH=../../.. OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python rigidita.py rig16 3
 PYTHONPATH=../../.. python grafici.py > risultati.txt
+# 45b, ~2 ore
+PYTHONPATH=../../.. OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python rigidita_b.py rig16b 3
+PYTHONPATH=../../.. python grafici.py b > risultati_b.txt
 ```

@@ -777,6 +777,11 @@ riprende tutte (12 su 12), quelle difficili di colpo dopo 200–300 prove. Il bl
 cieca dopo l'inversione (M ≈ −2 ma passi casuali). Il decadimento costa con la decisione 100 cicli
 dopo lo stimolo (κ 4 + λ 0,003: 0,70 contro 0,98).
 
+**45b**: una media del premio più rapida (τ 5) peggiora (7 inversioni su 12): la fase cieca è una
+ricerca casuale che di solito funziona. Il decadimento da solo con la decisione 100 cicli dopo: λ
+0,003 0,87, λ 0,01 0,71. Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo per la
+memoria lunga.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1077,7 +1082,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    imparare alla baseline 6 un'associazione dal premio in 60–100 prove, anche con il premio
    ritardato e la decisione 100 cicli dopo; l'inversione riesce su 3 semi su 4.
    Prova 45 (rigidità) fatta: il decadimento dei pesi λ 0,01 riprende tutte le inversioni, la
-   frustrazione no; il decadimento costa quando il segnale è debole.
+   frustrazione no, e nemmeno una media del premio più rapida (45b); il decadimento costa quando
+   il segnale è debole.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
