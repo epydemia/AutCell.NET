@@ -935,6 +935,23 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   0,87, λ 0,01 0,71, contro 0,98). Scelta: λ 0,01 con τ_R 20 per i compiti che cambiano, λ piccolo
   per la memoria lunga; in futuro un decadimento legato alla sicurezza o λ come gene.
 
+### 46. Decadimento legato alla sicurezza
+
+- **Obiettivo**: avere la flessibilità del decadimento senza perdere la memoria lunga.
+- **Perché**: nella prova 45 il decadimento dei pesi sblocca le inversioni ma costa quando servono
+  pesi grandi (decisione 100 cicli dopo lo stimolo).
+- **Come**: i pesi decadono solo quando il premio è prevedibile (|R̄| ≥ 0,9: la rete ha sempre
+  ragione o sbaglia sempre), λ 0,01 e 0,03; nuovo argomento `gate` in `RewardOutput.reward`. Due
+  inversioni (6 semi) e decisione 100 cicli dopo (4 semi), baseline 6 a 16³ sul Pi.
+- **Risultato**:
+  - λ 0,03 con il cancello riprende 12 inversioni su 12, quasi tutte in 50–75 prove, il migliore
+    finora; λ 0,01 con il cancello è troppo debole (10 su 12);
+  - sulla memoria lunga l'accuratezza sale come senza decadimento (0,92–0,95) e poi crolla
+    (0,62–0,66) appena il cancello si apre: λ dimezza i pesi in 25–70 prove, il compito ne chiede
+    500 per costruirli.
+- **Conseguenza**: il problema è la scala dei tempi, non il momento. Prossima prova: pesi a due
+  scale di tempo (lenti stabili più rapidi che decadono).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
