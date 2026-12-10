@@ -847,6 +847,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: le prove a mano con i valori della letteratura sono finite. Le intensità vanno
   cercate dal GA, sui geni nuovi.
 
+### 43. Biforcazione
+
+- **Obiettivo**: trovare dove la rete con la STP che facilita passa da ferma a oscillante, e
+  vedere se appena sopra c'è un ritmo proprio debole con la memoria intatta.
+- **Perché**: la prova 41 aveva trovato il passaggio fra k 0,66 e 0,80, ma a 0,80 l'oscillazione
+  copre l'ingresso.
+- **Come**: stessa compensazione della 41, k 0,69, 0,72, 0,75, 0,78; baseline 6 a 16³ sul Pi,
+  semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - il passaggio cade fra k 0,69 e 0,75, a 0,72 dipende dal seme;
+  - appena sotto, **MC300 81,7**: il record di memoria breve, al bordo dell'instabilità come
+    prevede la letteratura;
+  - la memoria di lavoro scende già prima e dopo è zero: il totale cala sempre con k, e non c'è
+    una finestra con un ritmo debole e la memoria intatta;
+  - a k 0,72 c'è bistabilità: a riposo la rete è ferma, ma lo stimolo accende un ciclo.
+- **Conseguenza**: la facilitazione porta la rete al bordo dell'instabilità, ma l'oscillazione che
+  nasce è troppo forte. Per un ritmo di fondo che conviva con i compiti serve qualcosa che la tenga
+  piccola (retroazione lenta, STP solo su una parte delle sinapsi).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
