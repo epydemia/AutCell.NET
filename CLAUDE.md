@@ -244,8 +244,34 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   con guadagno 4,77. **Baseline 6** (provvisoria, conferma `conferma10.py` sui semi 2–5 da fare;
   tag `baseline-2026-12-09` al merge): `configs/baseline6-popolazioni-lenta.toml` (sola lenta) +
   `Mista`, sezione "La baseline 6" in `docs/esperimenti/README.md`.
-- **Prossimo lavoro sul modello**: `docs/proposte/2026-12-09-modello-completo.md` (PR #49),
-  M1–M8, ognuna spenta per default e bit-identica.
+- **Modello completo M1–M8** (9 dicembre, PR #51, proposta `docs/proposte/2026-12-09-modello-completo.md`):
+  tutto spento per default e bit-identico, test di confronto Numba/JAX con NumPy, sezioni in `docs/model.md`
+  ("Il modello in breve" e tabella dei backend in §6.1). M1 rumore `neuron.noise_sigma` (hash a contatore,
+  `autcell/noise.py`) + misura m (`autcell/analysis/branching.py`, stimatore MR); M2 `[[populations]]`
+  (`autcell/populations.py`; **`configs/baseline5.toml` e `baseline6.toml` sono le reti complete**, identiche
+  bit per bit a `Mista`); M3 STP `[synapse] stp`; M4 `plasticity.normalize`; M5 `grid.long_mode =
+  "per_neuron"`; M6 `plasticity.three_factor` + `Simulation.modulator`; M7 `plasticity.temporal`; M8
+  `synapse.nmda`. MLX rifiuta M3, M4, M6–M8 (e M1 nel batch). Convalide: esp. 38 (rumore, Pi 16³), esp. 39
+  (una aggiunta alla volta sulla baseline 6, `docs/esperimenti/2026-12-10-varianti/varianti.py`).
+- **Rumore intrinseco** (esp. 38, `docs/esperimenti/2026-12-09-rumore/`, branch `claude/modello-m1`,
+  Pi 16³): `neuron.noise_sigma` distrugge le capacità della baseline 6 anche a σ 0,01 (0,766 →
+  0,431; L per prima), a riposo m ≈ 0,32 (contrattiva), CV piatto, nessun EEG. Senza rumore
+  m ≈ 1 è un artefatto della deriva verso il punto fisso. Tenere il rumore spento.
+- **Una aggiunta alla volta** (esp. 39, `docs/esperimenti/2026-12-10-varianti/`, Pi 16³): nessuna batte la
+  baseline 6 (0,766). STP con i valori della letteratura cambia il guadagno effettivo (efficacia a regime
+  0,14 depressione → 0,185; 1,5 facilitazione → 0,147, caotica ma **attiva senza rumore**, Δ 0,10, m 0);
+  normalizzazione L 0,62 / MC300 52 (0,752); NMDA MC300 69,6 / wm 0,72 (0,709); lontane per neurone
+  +0,005–0,009. Attenzione: tempi della letteratura in ms presi come cicli.
+- **STP compensata** (esp. 41, `docs/esperimenti/2026-12-10-stp-compensata/`, Pi 16³): guadagno
+  ricorrente × k (ingresso ÷ k, in `stp.py`). Facilitazione k 0,55–0,66 → 0,62–0,66, MC300 **74,5**
+  (record), wm 0,20–0,42, ferma a riposo; k 0,80 → oscillazione propria quasi periodica (6–10 cicli,
+  EEG 0,19) ma batteria 0,30. Depressione 0,18–0,19 per ogni k (u·y·τ_d ≈ 7: trasmette solo i cambiamenti).
+- **Combinazioni** (esp. 42, `docs/esperimenti/2026-12-10-combinazioni/`, Pi 16³): normalizzazione + NMDA
+  si annullano (wm 0,08, totale 0,497; con ρ 0,1 0,695); NMDA ρ 0,1 da sola 0,744; lontane λ 2 neutre
+  ovunque. Nessuna batte la baseline 6; migliore resta lontane λ 2 da sola (0,773). Prossimo: GA sui geni nuovi.
+- **Biforcazione** (esp. 43, `docs/esperimenti/2026-12-10-biforcazione/`, Pi 16³): facilitazione k 0,69–0,78;
+  biforcazione fra 0,69 e 0,75, **MC300 81,7 a k 0,69** (record), wm già 0,14 e poi 0; totale monotono
+  in calo; bistabilità a k 0,72 (riposo fermo, compiti con ciclo periodo 5). Nessun ritmo debole con memoria. Conferma semi 2–5 (43b): baseline 6 0,766; k 0,69 MC300 76,9, totale 0,586.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

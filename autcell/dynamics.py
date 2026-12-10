@@ -22,8 +22,18 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
     n0, n1, n2 = buf.shape[1:]
     mode = "wrap" if topo.periodic else "constant"
     padded = {}
+    if topo.long_src is not None:
+        flat = buf.reshape(L, -1)
+        N = flat.shape[1]
     for a, (d, lvl) in enumerate(zip(topo.offsets, topo.delay_of)):
         lvl = int(lvl)
+        if topo.long_src is not None and a >= topo.n_local:
+            # connessioni lontane per neurone: lettura indicizzata (slot del ritardo, presinaptico)
+            src = topo.long_src[a - topo.n_local].reshape(-1)
+            slot = ((t - topo.delay_map[a].reshape(-1)) % L).astype(np.int64)
+            v = flat.reshape(-1)[slot * N + np.maximum(src, 0)]
+            out[a] = np.where(src < 0, np.float32(0.0), v).reshape(out.shape[1:])
+            continue
         if lvl not in padded:
             padded[lvl] = np.pad(buf[(t - lvl) % L], lv, mode=mode)
         x, y, z = (lv + int(c) for c in d)
@@ -42,7 +52,7 @@ def presynaptic(topo: Topology, buf: np.ndarray, t: int, out: np.ndarray | None 
 
 def presynaptic_counts(topo: Topology, counts: np.ndarray) -> np.ndarray:
     """c(i + d_a) per ogni sinapsi: contatori di attività dei presinaptici."""
-    return np.stack([topo.shift(counts, d) for d in topo.offsets])
+    return np.stack([topo.presyn(counts, a) for a in range(topo.K)])
 
 
 def effective_input(
@@ -115,6 +125,30 @@ def update_threshold(theta: np.ndarray, y: np.ndarray, cfg: NeuronConfig, theta0
     else:
         new = theta + cfg.threshold_step * y - (theta - theta0) / cfg.refractory
     return np.maximum(new, cfg.theta_min).astype(np.float32)
+
+
+def stp_step(u, x, y, U, itf, itd):
+    """Plasticità a breve termine di Tsodyks e Markram per neurone presinaptico (§4.4).
+
+    u⁺ = u + (U − u)/τ_f + U·(1 − u)·y ;  r = u⁺·x·y ;  x⁺ = x + (1 − x)/τ_d − r.
+    Restituisce (u⁺, x⁺, segnale trasmesso r/U), tutto float32.
+    """
+    one = np.float32(1.0)
+    un = (u + (U - u) * itf + U * (one - u) * y).astype(np.float32)
+    r = (un * x * y).astype(np.float32)
+    xn = (x + (one - x) * itd - r).astype(np.float32)
+    return un, xn, (r / U).astype(np.float32)
+
+
+def nmda_step(s, w, u, v, theta, gain, cfg_syn, slope):
+    """Sinapsi lente NMDA (§3.7). Restituisce (s⁺, corrente aggiunta a net).
+
+    e = g · Σ_{a: w > 0} w·u ;  s⁺ = s + (e − s) · α_s ;  I = ρ · σ((V_prec − θ)/pendenza) · s⁺.
+    """
+    e = (gain * np.einsum("a...,a...->...", np.maximum(w, np.float32(0.0)), u, dtype=np.float32)).astype(np.float32)
+    sn = (s + (e - s) * np.float32(cfg_syn.nmda_alpha)).astype(np.float32)
+    gate = sigmoid((v - theta) / np.float32(slope)).astype(np.float32)
+    return sn, (np.float32(cfg_syn.nmda_fraction) * gate * sn).astype(np.float32)
 
 
 def apoptosis_step(

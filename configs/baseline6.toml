@@ -1,0 +1,100 @@
+# Baseline 6, completa: le due popolazioni dalla configurazione ([[populations]], docs/model.md §5.1).
+# Rifà bit per bit la costruzione con la classe Mista degli esperimenti (SPEC = ("moduli", 0.5)),
+# controllato in tests/test_populations.py e, su questa configurazione, nel README del passo M2.
+# Commento originale della configurazione della sola lenta:
+#
+# Baseline 6 (9 dicembre 2026, docs/esperimenti/2026-12-09-ga-popolazioni): vincitore del GA sulle
+# due popolazioni (prova 37, gk cb5bc76a56).
+#
+# ATTENZIONE: come per la baseline 5, questo file descrive SOLO LA POPOLAZIONE LENTA (guadagno 4,77,
+# inibizione 0,55, α 0,042–0,52, η 0,58, J 3, M 5), a 32³. La popolazione veloce (metà del cubo lungo
+# x, quota 0,5) si aggiunge da codice con la classe Mista di
+#   docs/esperimenti/2026-12-08-due-popolazioni/popolazioni.py   (SPEC = ("moduli", 0.5))
+# con i geni: guadagno 3,882, inibizione 0,579, α log-uniforme in 0,669–0,979, η della soglia 0,635,
+# 3 delle 5 connessioni lontane entranti. Tutti i geni sono in ga10v2/generazioni.jsonl della prova 37;
+# ga10.split() li porta nel formato di Mista.
+#
+# Batteria (S v2 + L)/2 con il ritmo v2, a 32³: 0,767 e 0,768 sui semi 0–1 (baseline 5: 0,733 e
+# 0,725). PROVVISORIA: la conferma sui semi 2–5 (conferma10.py) è ancora da fare.
+# Stessi parametri dei run del GA (ga10._cfg con ga9.to_ind della popolazione lenta, seme 0).
+
+[grid]
+shape = [32, 32, 32]
+levels = 1
+boundary = "periodic"
+delays = "level"
+long_range = 5
+long_min = 4
+long_max = 7
+long_delays = "distance"
+long_seed = 0
+delay_jitter = 3
+delay_seed = 0
+
+[init]
+seed = 0
+weight_mean = 0.5
+weight_spread = 0.5
+excitatory_inhibitory = [0.4519, 0.5481]
+sign_mode = "neuron"
+
+[neuron]
+mode = "amplitude"
+gain = 4.7686
+slope = 3.2690923794719184
+refractory = 2.609070212686757
+threshold_rule = "multiplicative"
+threshold_step = 0.1
+threshold_rate = 0.5787
+threshold_leak = 0.0
+membrane_alpha = 0.5222
+membrane_alpha_min = 0.0416
+
+[apoptosis]
+cycles = 50
+
+[plasticity.hebb]
+enabled = true
+forget = 0.4169995573277647
+rate = 0.01
+
+[plasticity.kandel]
+enabled = false
+
+[plasticity.retro]
+enabled = false
+
+[run]
+steps = 2000
+histogram_every = 100
+checkpoint_every_s = 300
+electrodes = []
+backend = "numba"
+weight_stats_every = 1000
+
+# --- due popolazioni (docs/model.md §5.1): la configurazione sopra è la popolazione lenta; qui i
+# valori esatti dei geni (sopra sono arrotondati a 4 cifre, come nei run) e la veloce.
+[[populations]]
+name = "veloce"
+region = "slab"
+axis = 0
+start = 0.0
+stop = 0.5
+gain = 3.8820829500620544
+threshold_rate = 0.6354398976205279
+membrane_alpha = 0.9785664882180493
+membrane_alpha_min = 0.6686997622090013
+inhibitory_fraction = 0.5791230733059838
+long_range = 3
+input_scale = "gain"
+
+[[populations]]
+name = "lenta"
+region = "slab"
+axis = 0
+start = 0.5
+stop = 1.0
+gain = 4.768564383554223
+threshold_rate = 0.5786900782991263
+inhibitory_fraction = 0.5480797865383373
+input_scale = "gain"

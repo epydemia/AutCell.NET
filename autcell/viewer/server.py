@@ -46,7 +46,7 @@ def neuron_sign(sim: Simulation) -> np.ndarray:
     """
     topo, w = sim.topo, sim.state.w
     acc = np.zeros(topo.shape, np.float32)
-    for a, d in enumerate(topo.offsets):
+    for a, d in enumerate(topo.offsets[: topo.n_local]):     # basta il vicinato locale
         acc += topo.shift(np.sign(w[a]), tuple(-int(x) for x in d))
     return np.sign(acc).astype(np.int8)
 

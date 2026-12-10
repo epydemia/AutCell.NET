@@ -772,6 +772,103 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   cambiare il modello, non i geni. Daniele decide di portare nel modello quello che si conosce
   in letteratura ([proposta del 9 dicembre](proposte/2026-12-09-modello-completo.md)).
 
+### 38. Il rumore intrinseco
+
+- **Obiettivo**: far muovere la rete senza ingresso con un rumore di fondo per neurone (passo
+  M1 della proposta del 9 dicembre) e misurarne il regime con m.
+- **Perché**: la baseline 5 a riposo si congela; in letteratura il rumore di fondo porta la
+  rete nel regime riverberante della corteccia (m ≈ 0,98–0,995).
+- **Come**: baseline 6 a 16³ sul Pi, semi 0–1, σ_n da 0 a 1 (più guadagno ×0,85 e ×1,15),
+  batteria della prova 37 con il rumore acceso più 15.000 cicli di riposo.
+- **Risultato**:
+  - senza rumore 0,766, come a 32³;
+  - con σ 0,01 il punteggio scende a 0,431, con σ 0,1 a 0,192; la memoria lunga sparisce per
+    prima;
+  - a riposo con il rumore m ≈ 0,32 a ogni σ: la rete spegne le perturbazioni in un ciclo e
+    l'attività media resta piatta; nessun EEG;
+  - la m ≈ 1 senza rumore è un artefatto della deriva lenta verso il punto fisso.
+- **Conseguenza**: la baseline 6 calcola con una dinamica deterministica e contrattiva; il
+  rumore additivo la rende sorda, non viva. Il rumore resta spento; l'attività spontanea va
+  cercata in un meccanismo interno (prova 39: STP, NMDA, normalizzazione, connessioni per
+  neurone).
+
+### 39. Una aggiunta alla volta
+
+- **Obiettivo**: vedere che cosa fa ciascuna aggiunta del modello (STP, normalizzazione,
+  connessioni lontane per neurone, NMDA) da sola alla baseline 6.
+- **Perché**: prima di un GA sui geni nuovi serve sapere quali aggiunte cambiano qualcosa e in
+  che direzione.
+- **Come**: baseline 6 a 16³ sul Pi, semi 0–1, valori tipici della letteratura (tempi presi come
+  cicli), batteria v2 più 15.000 cicli di riposo.
+- **Risultato**:
+  - nessuna aggiunta batte la baseline 6 (0,766) in modo netto;
+  - le due STP distruggono la batteria, perché con l'attività della rete (~0,27 per ciclo) le
+    sinapsi vanno a regime e cambiano il guadagno effettivo (×0,14 depressione, ×1,5
+    facilitazione);
+  - la STP che facilita dà la **prima attività spontanea senza rumore**, asincrona e irregolare,
+    ma caotica;
+  - la normalizzazione porta L a 0,62 (record con il ritmo v2) a spese della memoria breve; NMDA
+    fa il contrario (MC300 69,6); le lontane per neurone aiutano appena.
+- **Conseguenza**: i valori della letteratura vanno riportati alla scala di AutCell. Prossima
+  prova: STP con il guadagno compensato, per vedere se l'attività spontanea può convivere con la
+  memoria.
+
+### 41. STP compensata
+
+- **Obiettivo**: capire se la plasticità a breve termine serve quando il suo effetto sul guadagno
+  viene tolto.
+- **Perché**: la prova 39 l'aveva bocciata, ma con una spiegazione di scala (efficacia a regime
+  0,14 o 1,5) che andava verificata prima di scartarla.
+- **Come**: guadagno solo ricorrente × k e ingresso dei compiti ÷ k, con k attorno a 1/efficacia;
+  baseline 6 a 16³ sul Pi, semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - la facilitazione compensata torna a 0,62–0,66 (da 0,147) e porta **MC300 a 74,5**, il massimo
+    finora, ma la memoria di lavoro scende (0,20–0,42) e a riposo la rete si congela di nuovo;
+  - un po' sopra la compensazione (k 0,80) la rete **oscilla da sola, senza rumore**, con righe
+    spettrali nette (periodo 6–10 cicli, EEG 0,19), ma ignora l'ingresso e la batteria crolla;
+  - la depressione resta dannosa per ogni k: con questi tempi la sinapsi trasmette solo i
+    cambiamenti di attività, non i livelli.
+- **Conseguenza**: la facilitazione è un magazzino di memoria breve vero, e vicino alla
+  biforcazione dà un ritmo proprio. k, U e τ_f vanno al GA, cercando un ritmo debole con la memoria
+  intatta. La depressione si mette da parte.
+
+### 42. Combinazioni
+
+- **Obiettivo**: vedere se le aggiunte che nella prova 39 migliorano qualcosa sommano i vantaggi.
+- **Perché**: normalizzazione (memoria lunga) e NMDA (memoria breve) tirano in direzioni opposte;
+  insieme potevano dare entrambe le cose.
+- **Come**: sei combinazioni di normalizzazione, NMDA (ρ 0,2 e 0,1) e lontane per neurone λ 2,
+  baseline 6 a 16³ sul Pi, semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - normalizzazione + NMDA si danneggiano: memoria di lavoro 0,08, totale 0,497;
+  - NMDA a metà forza è meglio di quella piena (0,744 contro 0,709);
+  - le lontane λ 2 non cambiano nulla nelle combinazioni;
+  - nessuna batte la baseline 6; la migliore resta lontane λ 2 da sola (0,773).
+- **Conseguenza**: le prove a mano con i valori della letteratura sono finite. Le intensità vanno
+  cercate dal GA, sui geni nuovi.
+
+### 43. Biforcazione
+
+- **Obiettivo**: trovare dove la rete con la STP che facilita passa da ferma a oscillante, e
+  vedere se appena sopra c'è un ritmo proprio debole con la memoria intatta.
+- **Perché**: la prova 41 aveva trovato il passaggio fra k 0,66 e 0,80, ma a 0,80 l'oscillazione
+  copre l'ingresso.
+- **Come**: stessa compensazione della 41, k 0,69, 0,72, 0,75, 0,78; baseline 6 a 16³ sul Pi,
+  semi 0–1, batteria v2 più riposo.
+- **Risultato**:
+  - il passaggio cade fra k 0,69 e 0,75, a 0,72 dipende dal seme;
+  - appena sotto, **MC300 81,7**: il record di memoria breve, al bordo dell'instabilità come
+    prevede la letteratura;
+  - la memoria di lavoro scende già prima e dopo è zero: il totale cala sempre con k, e non c'è
+    una finestra con un ritmo debole e la memoria intatta;
+  - a k 0,72 c'è bistabilità: a riposo la rete è ferma, ma lo stimolo accende un ciclo.
+- **Conseguenza**: la facilitazione porta la rete al bordo dell'instabilità, ma l'oscillazione che
+  nasce è troppo forte. Per un ritmo di fondo che conviva con i compiti serve qualcosa che la tenga
+  piccola (retroazione lenta, STP solo su una parte delle sinapsi).
+- **Conferma (43b, semi 2–5)**: baseline 6 0,766, confermata; k 0,69 MC300 76,9 (contro 62,3) ma
+  memoria di lavoro 0,11 e totale 0,586. Su due semi su quattro lo stimolo accende già il ciclo: la
+  biforcazione cambia da rete a rete.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
