@@ -1,0 +1,72 @@
+"""Strato d'uscita plastico a tre fattori (autcell/output_layer.py, model.md §4.8)."""
+import numpy as np
+import pytest
+
+from autcell.output_layer import RewardOutput
+
+
+def test_parametri_non_validi():
+    with pytest.raises(ValueError):
+        RewardOutput(0, 2)
+    with pytest.raises(ValueError):
+        RewardOutput(10, 2, sigma=0.0)
+
+
+def test_senza_premio_i_pesi_non_cambiano():
+    o = RewardOutput(20, 2, seed=1)
+    rng = np.random.default_rng(0)
+    for _ in range(50):
+        o.step(rng.random(20))
+    o.reward(0.0)
+    assert not o.W.any()
+
+
+def test_formula_esatta_di_un_passo():
+    o = RewardOutput(3, 2, rate=0.1, sigma=0.5, tau_e=4.0, tau_x=2.0, seed=3)
+    y0, y1 = np.array([1.0, 0.0, 0.5]), np.array([0.0, 1.0, 0.5])
+    xi_rng = np.random.default_rng(3)
+    o.step(y0); xi0 = xi_rng.normal(0, 0.5, 2)          # x = 0 al primo passo (ȳ = y0)
+    a = o.step(y1); xi1 = xi_rng.normal(0, 0.5, 2)
+    x1 = y1 - y0                                        # ȳ dopo il primo passo è ancora y0
+    np.testing.assert_allclose(a, xi1)                  # W e b ancora nulli
+    e = 0.75 * np.outer(xi0, np.zeros(3)) + np.outer(xi1, x1)
+    np.testing.assert_allclose(o.e, e)
+    s = 0.0 + (x1 @ x1 - 0.0) / 2.0
+    o.reward(2.0)
+    np.testing.assert_allclose(o.W, 0.1 * 2.0 / 0.25 * e / s)
+
+
+def test_hold_tiene_lo_stesso_rumore():
+    o = RewardOutput(4, 3, sigma=1.0, hold=3, seed=0)
+    a = [o.step(np.zeros(4)) for _ in range(4)]
+    np.testing.assert_allclose(a[0], a[1]); np.testing.assert_allclose(a[0], a[2])
+    assert not np.allclose(a[0], a[3])
+    o.reset_trace()
+    assert not np.allclose(o.step(np.zeros(4)), a[3])        # dopo il reset, ξ nuovo
+
+
+def _associazione(rate, prove=600):
+    """Due ingressi (A, B) con una piccola differenza su molte componenti; giusto: A→0, B→1."""
+    rng = np.random.default_rng(0)
+    n = 400
+    base = rng.random(n) * 0.3
+    diff = rng.normal(0, 0.01, n)                       # differenza piccola, come nel cubo (prova 40)
+    pat = {"A": base + diff, "B": base - diff}
+    o = RewardOutput(n, 2, rate=rate, sigma=0.5, tau_e=5.0, tau_x=200.0, seed=1)
+    Rbar = {"A": 0.0, "B": 0.0}
+    ok = []
+    for _ in range(prove):
+        s = "AB"[rng.integers(2)]
+        acc = np.zeros(2)
+        o.reset_trace()
+        for _ in range(5):
+            acc += o.step(pat[s] + rng.normal(0, 0.002, n))
+        R = 1.0 if (int(acc[1] > acc[0]) == (s == "B")) else -1.0
+        o.reward(R - Rbar[s]); Rbar[s] += (R - Rbar[s]) / 20
+        ok.append(R > 0)
+    return np.array(ok)
+
+
+def test_impara_una_associazione_da_un_premio():
+    assert _associazione(0.05)[-200:].mean() > 0.95
+    assert 0.35 < _associazione(0.0)[-200:].mean() < 0.65        # senza η resta al caso
