@@ -952,6 +952,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: il problema è la scala dei tempi, non il momento. Prossima prova: pesi a due
   scale di tempo (lenti stabili più rapidi che decadono).
 
+### 47. Pesi a due scale di tempo
+
+- **Obiettivo**: un'uscita plastica flessibile sulle inversioni che non perda la memoria lunga.
+- **Perché**: nella prova 46 il decadimento con il cancello sblocca le inversioni, ma cancella i
+  pesi grandi che servono alla decisione 100 cicli dopo lo stimolo.
+- **Come**: pesi W + W_lento in `RewardOutput` (`rate_lento`, `gate_lento`, `consolida`; default
+  spenti). Quattro varianti: due scale con η_lento 0,01 e 0,02 (decade solo la rapida, se
+  |R̄| ≥ 0,9); un solo W che decade solo se R̄ ≤ −0,9 (controllo); consolidamento quando R̄ ≥ 0,9.
+  Due inversioni (6 semi) e decisione 100 cicli (4 semi), baseline 6 a 16³ sul Pi.
+- **Risultato**:
+  - il controllo vince: **λ 0,03 solo se R̄ ≤ −0,9** riprende 12 inversioni su 12 e tiene 0,98
+    sulla memoria lunga, con il cancello aperto nell'1% delle prove;
+  - le due scale peggiorano (10–11 inversioni su 12): la parte lenta porta il margine vecchio e
+    blocca la rete; sulla memoria lunga 0,68–0,88;
+  - il consolidamento è identico al controllo per costruzione (la somma dei pesi ha la stessa
+    dinamica): un errore di progetto che andava visto prima di lanciare.
+- **Conseguenza**: la regola consigliata è decadere solo quando la rete sbaglia sempre. È la
+  prima che risolve entrambi i compiti; è un po' più lenta a riprendere (50–94 prove contro 50–75).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -974,3 +993,7 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 11. **Anche i compiti si aggirano** (esp. 36): un lettore che normalizza ogni neurone legge
     differenze di 10⁻⁵. Ogni compito va controllato con un rumore di lettura e con un bersaglio
     finto che nell'ingresso non c'è.
+12. **Prima di lanciare una variante, controllare che non sia equivalente a un'altra** (esp. 47):
+    il consolidamento sposta pesi senza cambiarne la somma, e con lo stesso decadimento sulle due
+    parti la dinamica di W + W_lento è identica a quella del W unico. Un minuto di algebra avrebbe
+    risparmiato 10 run.

@@ -602,6 +602,16 @@ cancello si apre: il decadimento è più rapido dell'apprendimento di quel compi
 pesi a due scale di tempo, con il decadimento solo sulla parte rapida. Vedi
 `docs/esperimenti/2026-12-10-sicurezza/README.md`.
 
+**Due scale di tempo e decadimento solo su errore (prova 47).** I pesi possono essere la somma di
+una parte rapida W e una lenta W_lento (Hinton e Plaut 1987; Benna e Fusi 2016). L'uscita legge
+(W + W_lento)·x. La lenta impara con `rate_lento` e decade con λ · `gate_lento`. `consolida` c
+sposta c·W nella lenta senza cambiare la somma. Tutti i default sono 0, quindi lo strato resta
+come prima. Risultato: le due scale peggiorano (dopo un'inversione la parte lenta porta il margine
+vecchio, 10–11 inversioni su 12). Vince il controllo con un solo W e **λ 0,03 solo se R̄_s ≤ −0,9**
+(la rete sbaglia sempre): 12 inversioni su 12 e 0,98 sulla decisione 100 cicli dopo lo stimolo,
+con il cancello aperto nell'1% delle prove. È la regola consigliata: il decadimento serve a
+sbloccare, non a tenere piccolo il margine. Vedi `docs/esperimenti/2026-12-10-due-scale/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1067,6 +1077,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 10 dic 2026 | **strato d'uscita plastico** `autcell.output_layer` (§4.8) | la regola a tre fattori nel cubo non impara da un premio (prova 40: poca leva, oblio di Hebb, zero assorbente); passo M6b | prova 44: impara in 60–100 prove, anche con premio ritardato e decisione 100 cicli dopo; inversione su 3 semi su 4 |
 | 10 dic 2026 | uscita plastica: `scala` dell'esplorazione e `decay` dei pesi (§4.8) | dopo un'inversione la regola si ferma se la rete sbaglia sempre (prova 44) | prova 45: λ 0,01 riprende 12 inversioni su 12, la frustrazione da sola no; il decadimento costa con la decisione 100 cicli dopo (0,70 contro 0,98) |
 | 10 dic 2026 | uscita plastica: `gate` del decadimento in `reward` (§4.8) | decadere solo quando il premio è prevedibile, per non ostacolare l'apprendimento | prova 46: λ 0,03 se \|R̄\| ≥ 0,9 riprende 12 inversioni su 12 in 50–75 prove; sulla memoria lunga crolla appena il cancello si apre |
+| 11 dic 2026 | uscita plastica: pesi a due scale `W_lento` (`rate_lento`, `gate_lento`, `consolida`) (§4.8) | conservare la memoria lunga mentre la parte rapida decade | prova 47: le due scale peggiorano (10–11 inversioni su 12); λ 0,03 solo se R̄ ≤ −0,9 con un solo W: 12 su 12 e 0,98 sulla memoria lunga |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

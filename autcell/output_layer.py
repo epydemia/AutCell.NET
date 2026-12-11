@@ -31,6 +31,17 @@ un margine grande sbaglia sempre: il premio non dipende più da ξ, il premio me
   regola viene notato. `reward(M, gate)` scala il decadimento di quel premio: la prova 46 lo
   accende solo quando il premio è prevedibile (|R̄| alto), cioè quando la regola non impara più.
 
+**Due scale di tempo (prova 47).** Un decadimento abbastanza rapido da sbloccare un'inversione
+distrugge anche i pesi grandi, costruiti in centinaia di prove, che servono a leggere una traccia
+debole (prova 46). Per questo i pesi possono essere la somma di due parti, W_tot = W + W_lento
+(Hinton e Plaut 1987; Benna e Fusi 2016):
+- W, la parte **rapida**: impara con η e decade con λ · gate, come prima;
+- W_lento, la parte **lenta**: impara con η_lento = `rate_lento` (default 0, parte spenta) e decade
+  solo con λ · `gate_lento` (default 0, mai);
+- `consolida` c in `reward`: sposta una frazione c della parte rapida nella lenta,
+  W_lento += c·W, W −= c·W. W_tot non cambia: quello che era rapido diventa stabile.
+Con i default (rate_lento 0, gate_lento 0, consolida 0) W_lento resta 0 e tutto è come prima.
+
 Non c'è un termine costante: l'ingresso è centrato, e un termine costante imparato con passi grandi
 quanto quelli di W va alla deriva più in fretta di W e decide da solo (provato il 10 dicembre).
 `hold` serve quando la decisione è la somma di più cicli: con ξ nuovo a ogni ciclo l'esplorazione
@@ -53,21 +64,25 @@ class RewardOutput:
 
     def __init__(self, n_in: int, n_out: int, *, rate: float = 0.05, sigma: float = 0.5,
                  tau_e: float = 10.0, tau_x: float = 1000.0, hold: int = 1, decay: float = 0.0,
-                 seed: int = 0):
+                 rate_lento: float = 0.0, seed: int = 0):
         if n_in <= 0 or n_out <= 0:
             raise ValueError("n_in e n_out devono essere positivi")
         if sigma <= 0 or tau_e < 1 or tau_x < 1 or hold < 1:
             raise ValueError("sigma > 0, tau_e ≥ 1, tau_x ≥ 1, hold ≥ 1")
         if not 0.0 <= decay < 1.0:
             raise ValueError("0 ≤ decay < 1")
+        if rate_lento < 0:
+            raise ValueError("rate_lento ≥ 0")
         self.decay = float(decay)
+        self.rate_lento = float(rate_lento)
         self._sc = 1.0                     # σ_c / σ del ξ in uso
         self.hold = int(hold)
         self._k = 0                        # cicli con esplorazione dall'ultimo reset_trace
         self._xi = np.zeros(n_out)
         self.n_in, self.n_out = n_in, n_out
         self.rate, self.sigma, self.tau_e, self.tau_x = float(rate), float(sigma), float(tau_e), float(tau_x)
-        self.W = np.zeros((n_out, n_in))
+        self.W = np.zeros((n_out, n_in))            # parte rapida (l'unica, se W_lento resta 0)
+        self.W_lento = np.zeros((n_out, n_in))      # parte lenta (prova 47)
         self.e = np.zeros((n_out, n_in))
         self.xbar: np.ndarray | None = None
         self.s = None                      # media mobile di |x|²
@@ -96,22 +111,34 @@ class RewardOutput:
             xi = self._xi
         else:
             xi = np.zeros(self.n_out)
-        self.a = self.W @ x + xi
+        self.a = (self.W + self.W_lento) @ x + xi if self.W_lento.any() else self.W @ x + xi
         self.e *= 1.0 - 1.0 / self.tau_e
         if explore:
             self.e += np.outer(xi / (self.sigma * self._sc) ** 2, x)
         return self.a
 
-    def reward(self, M: float, gate: float = 1.0) -> None:
+    def reward(self, M: float, gate: float = 1.0, gate_lento: float = 0.0, consolida: float = 0.0) -> None:
         """Applica il neuromodulatore M ai pesi (una volta per premio).
 
-        `gate` (0–1) moltiplica il decadimento di questo premio: chi chiama può decadere solo quando
-        il premio è prevedibile (prova 46), default 1 = sempre."""
+        `gate` (0–1) moltiplica il decadimento della parte rapida in questo premio: chi chiama può
+        decadere solo quando il premio è prevedibile (prova 46), default 1 = sempre. `gate_lento`
+        fa lo stesso per la parte lenta (default 0 = mai). `consolida` (0–1) sposta quella frazione
+        della parte rapida nella lenta prima del decadimento (prova 47)."""
+        if not 0.0 <= consolida <= 1.0:
+            raise ValueError("0 ≤ consolida ≤ 1")
+        if consolida:
+            d = consolida * self.W
+            self.W_lento += d; self.W -= d
         if self.decay and gate:
             self.W *= 1.0 - self.decay * float(gate)
+        if self.decay and gate_lento:
+            self.W_lento *= 1.0 - self.decay * float(gate_lento)
         if M == 0.0:
             return
-        self.W += self.rate * M * self.e / max(self.s or 0.0, 1e-12)
+        g = M * self.e / max(self.s or 0.0, 1e-12)
+        self.W += self.rate * g
+        if self.rate_lento:
+            self.W_lento += self.rate_lento * g
 
     def reset_trace(self) -> None:
         self.e[:] = 0.0
