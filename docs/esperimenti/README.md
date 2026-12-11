@@ -70,6 +70,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
+| 49 | 11 dic | [`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md) | Kaggle (2 × T4, JAX, 32³) | GA sulle aggiunte del modello completo (k, NMDA, normalizzazione, lontane per neurone, STP) sopra la baseline 6; conferma della prova 37 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -678,8 +679,8 @@ circa 16 ore). La baseline 5 rifà 0,733 e 0,725, come la prova 36 su MLX. Il vi
 186; L resta 0,61 perché il ritmo v2 vale 0 in tutte le reti buone (tetto 2/3). Direzione
 comune delle prime quattro: popolazione lenta con guadagno più basso (4,8–5,7 invece di 6,4),
 quota intorno a 0,5; il vincitore ha anche una veloce più uniforme (α 0,67–0,98). La quinta e
-la settima rete oscillano sul seme 1 e sono scartate. È la baseline 6, provvisoria finché la
-conferma sui semi 2–5 non è fatta.
+la settima rete oscillano sul seme 1 e sono scartate. È la baseline 6, confermata l'11 dicembre sui
+semi 2–5: 0,766 contro 0,734 della baseline 5, meglio su tutti e quattro i semi.
 
 ### 38. Il rumore intrinseco ([`2026-12-09-rumore`](2026-12-09-rumore/README.md))
 
@@ -804,6 +805,18 @@ memoria lunga. Qui i pesi d'uscita sono W (rapido) + W_lento (lento), con i nuov
 inversioni su 12 e 0,98 sulla decisione 100 cicli dopo, con il cancello aperto nell'1% delle prove.
 Le due scale peggiorano (10–11 su 12, memoria lunga 0,68–0,88): la parte lenta porta il margine
 vecchio. Il consolidamento è identico al controllo per costruzione.
+
+### 49. GA sui geni nuovi ([`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md))
+
+**Perché**: le aggiunte M2–M5 erano state provate una alla volta (prove 39–43); un GA a 32³ su
+Kaggle cerca le intensità intermedie e le combinazioni. Nello stesso notebook la conferma della
+prova 37.
+
+**Risultati**: la baseline 6 è confermata sui semi 2–5 (0,766, contro 0,734 della baseline 5).
+Il GA tiene solo **normalizzazione + k 1,03**: sui semi nuovi **0,778 contro 0,766**, con il seme
+peggiore 0,773 contro 0,734. È robustezza (pari sugli altri tre semi), al costo di ~9 di MC300.
+La STP è dannosa ovunque, lontane per neurone e NMDA neutre. La popolazione collassa su una rete:
+serve deduplicare sul fenotipo.
 
 ## La baseline 2 (5 dicembre 2026)
 
@@ -984,8 +997,8 @@ completi sono in `2026-12-09-ga-popolazioni/ga10v2/generazioni.jsonl`. La sezion
 | baseline 5 | 32³ | 0–1 | 0,729 | 0,86 | 0,60 | 64,0 | 156 | 0,00 | 0 |
 | **baseline 6** | **32³** | 0–1 | **0,767** | **0,92** | 0,61 | 74,3 | 186 | 0,00 | 0 |
 
-(Prova 37, Kaggle, JAX. Provvisoria: i semi 0–1 sono quelli su cui il GA ha scelto; la conferma
-sui semi 2–5 con `conferma10.py` è da fare.)
+(Prova 37, Kaggle, JAX. Confermata l'11 dicembre sui semi 2–5, mai visti dal GA: 0,766, seme
+peggiore 0,734, contro 0,734 della baseline 5; dettagli nel README della prova 37.)
 
 **Cosa sa fare in più**: memoria breve più lunga e più ricca (MC300 74, C2 186) a parità di
 memoria lunga.
@@ -1082,7 +1095,7 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    moduli e la loro forma contano poco, il guadagno viene dalle due popolazioni lette insieme.
    Prova 36 fatta (il ritmo nel silenzio era un orologio; ritmo v2). Prova 37 fatta: GA sulle due
    popolazioni a 32³ su Kaggle, vincitore 0,767 contro 0,729 della baseline 5, tutto in memoria
-   breve; è la baseline 6 (conferma sui semi 2–5 da fare). Fibre fra i moduli solo con compiti
+   breve; è la baseline 6 (confermata sui semi 2–5: 0,766 contro 0,734). Fibre fra i moduli solo con compiti
    di coordinazione.
 5. **Portare nel modello quello che si conosce**
    ([proposta del 9 dicembre](../proposte/2026-12-09-modello-completo.md)): M1 rumore intrinseco
@@ -1110,6 +1123,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    è il più flessibile, ma sulla memoria lunga crolla appena si accende.
    Prova 47 fatta: decadere solo quando la rete sbaglia sempre (λ 0,03 se R̄ ≤ −0,9) dà 12
    inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
+   Prova 49 fatta (GA sui geni nuovi, Kaggle): solo la normalizzazione con k 1,03 aiuta, 0,778
+   contro 0,766 sui semi nuovi, togliendo il seme cattivo; candidata baseline 7.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

@@ -1,0 +1,96 @@
+Esperimento 49: GA sui geni nuovi, 32³, semi 0–1 (Kaggle, JAX, 2 × T4)
+Versione: 3867f23 (branch claude/ga-geni-nuovi)
+Hardware: 2 × Tesla T4, JAX 0.11.1, 2 processi (uno per GPU), BatchSimulation B 1 chunk 64
+
+== Generazioni (popolazione 14, élite 4)
+gen migliore  mediana  geni accesi nella popolazione (quante reti su 14)   migliore
+  0    0.767    0.600  k  9 NMDA 10 norm  6 lontane  6 STP  5   k 1.00
+  1    0.770    0.755  k  7 NMDA  9 norm  4 lontane  9 STP  1   k 1.03, norm
+  2    0.770    0.765  k  5 NMDA  3 norm  4 lontane  7 STP  0   k 1.03, norm
+  3    0.770    0.767  k  9 NMDA  0 norm  8 lontane  1 STP  0   k 1.03, norm
+  4    0.770    0.768  k 11 NMDA  1 norm 11 lontane  0 STP  0   k 1.03, norm
+  5    0.770    0.770  k 13 NMDA  2 norm 14 lontane  0 STP  0   k 1.03, norm
+  6    0.770    0.770  k 14 NMDA  7 norm 14 lontane  0 STP  0   k 1.03, norm
+  7    0.770    0.765  k 12 NMDA  6 norm 14 lontane  0 STP  0   k 1.03, norm
+  8    0.770    0.770  k 14 NMDA  5 norm 14 lontane  0 STP  0   k 1.03, norm
+  9    0.770    0.770  k 14 NMDA  2 norm 14 lontane  0 STP  0   k 1.03, norm
+ 10    0.770    0.770  k 14 NMDA  2 norm 14 lontane  0 STP  0   k 1.03, norm
+ 11    0.770    0.770  k 14 NMDA  2 norm 14 lontane  0 STP  0   k 1.03, norm
+ 12    0.770    0.769  k 14 NMDA  6 norm 14 lontane  0 STP  0   k 1.03, norm
+ 13    0.770    0.770  k 13 NMDA  2 norm 14 lontane  0 STP  0   k 1.03, norm
+ 14    0.770    0.770  k 14 NMDA  5 norm 14 lontane  0 STP  0   k 1.03, norm
+
+== Riferimenti della generazione 0 e famiglie (153 genomi distinti valutati)
+fitness   n    S2     L  MC300   acc    wm  famiglia (geni accesi)
+  0.770  45  0.91  0.63   59.8  0.89  1.00  k 1.03, norm
+  0.770   5  0.91  0.63   61.9  0.89  0.99  k 1.05, norm
+  0.770   2  0.92  0.63   63.3  0.89  0.99  k 1.07, norm
+  0.770   1  0.92  0.62   67.4  0.90  0.97  k 1.11, norm
+  0.769   2  0.91  0.63   59.3  0.89  1.00  k 1.02, norm
+  0.769   1  0.91  0.63   60.5  0.90  0.99  k 1.03, NMDA ρ 0.02 α 0.061, norm
+  0.769   1  0.91  0.63   60.4  0.90  0.99  k 1.03, NMDA ρ 0.02 α 0.057, norm
+  0.769   1  0.91  0.63   60.4  0.90  0.99  k 1.03, NMDA ρ 0.02 α 0.039, norm
+  0.768   1  0.91  0.62   69.7  0.91  0.96  k 1.13, norm
+  0.768   1  0.91  0.63   60.5  0.90  0.99  k 1.03, NMDA ρ 0.03 α 0.061, norm
+  0.768   1  0.92  0.62   64.8  0.89  0.98  k 1.08, norm
+  0.768   1  0.91  0.62   69.2  0.90  0.96  k 1.12, norm
+  0.768   2  0.92  0.61   72.5  0.87  0.97  k 0.99
+  0.767   5  0.92  0.61   74.3  0.87  0.97  k 1.00
+  0.766   3  0.91  0.63   58.5  0.88  1.00  k 1.01, norm
+  0.765   1  0.90  0.63   60.6  0.90  0.99  k 1.03, NMDA ρ 0.03 α 0.091, norm
+  0.764   1  0.92  0.61   74.2  0.86  0.97  k 1.00, lontane λ 2.0
+  0.764   1  0.90  0.63   63.9  0.90  0.99  k 1.06, NMDA ρ 0.03 α 0.061, norm
+  0.763   1  0.90  0.63   74.3  0.92  0.97  k 1.17, norm
+  0.763   3  0.90  0.63   57.5  0.88  1.00  k 1.00, norm
+
+Per gene, la migliore rete con il gene acceso e con il gene spento:
+  k        acceso: 128 reti, migliore 0.770, mediana 0.763 | spento:  25 reti, migliore 0.768
+  NMDA     acceso:  61 reti, migliore 0.770, mediana 0.754 | spento:  92 reti, migliore 0.770
+  norm     acceso: 124 reti, migliore 0.770, mediana 0.767 | spento:  29 reti, migliore 0.768
+  lontane  acceso:  19 reti, migliore 0.767, mediana 0.739 | spento: 134 reti, migliore 0.770
+  STP      acceso:   6 reti, migliore 0.552, mediana 0.331 | spento: 147 reti, migliore 0.770
+  STP: 0.552 S2 0.81 L 0.31  k 0.69, STP U 0.10 τf 150 τd 20
+  STP: 0.430 S2 0.86 L 0.01  k 0.93, NMDA ρ 0.09 α 0.236, STP U 0.10 τf 136 τd 28, norm, lontane λ 2.2
+  STP: 0.399 S2 0.81 L 0.00  k 1.23, NMDA ρ 0.15 α 0.236, STP U 0.11 τf 125 τd 40, norm
+  STP: 0.264 S2 0.52 L 0.01  k 0.71, NMDA ρ 0.14 α 0.266, STP U 0.23 τf 242 τd 37, norm
+  STP: 0.202 S2 0.40 L 0.00  k 1.10, NMDA ρ 0.26 α 0.018, STP U 0.57 τf 138 τd 50, norm, lontane λ 0.4
+  STP: 0.185 S2 0.37 L 0.01  k 1.16, NMDA ρ 0.21 α 0.061, STP U 0.26 τf 104 τd 93
+
+== Conferma sui semi 2–5 (100 run)
+| rete | semi | (S v2 + L)/2 | seme peggiore | S v2 | L | MC300 | acc | mem. lavoro | ritmo v2 | riposo: m | EEG riposo | geni |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1ª | 4 | 0.778 | 0.773 | 0.92 | 0.64 | 60.8 | 0.95 | 0.98 | 0.00 | 1.000 | 0.00 | k 1.03, norm |
+| 2ª | 4 | 0.778 | 0.773 | 0.92 | 0.64 | 60.8 | 0.95 | 0.98 | 0.00 | 1.000 | 0.00 | k 1.03, norm |
+| 3ª | 4 | 0.778 | 0.773 | 0.92 | 0.64 | 60.8 | 0.95 | 0.98 | 0.00 | 1.000 | 0.00 | k 1.03, norm |
+| 4ª | 4 | 0.778 | 0.773 | 0.92 | 0.64 | 60.8 | 0.95 | 0.98 | 0.00 | 1.000 | 0.00 | k 1.03, norm |
+| baseline 6 | 4 | 0.766 | 0.734 | 0.90 | 0.63 | 69.8 | 0.92 | 0.96 | 0.00 | 0.500 | 0.00 | k 1.00 |
+
+I genomi della conferma (le prime 4 differiscono solo in geni inerti):
+  1ª         714aaaeec9  k 1.03, nmda 0, nmda_a 0.0611, norm 1, lont 0, lont_l 1.05, stp 0, U 0.1, tau_f 150, tau_d 20
+  2ª         f4ab3e147b  k 1.03, nmda 0, nmda_a 0.0611, norm 1, lont 0, lont_l 0.824, stp 0, U 0.1, tau_f 150, tau_d 20
+  3ª         084786bb1f  k 1.03, nmda 0, nmda_a 0.0611, norm 1, lont 0, lont_l 1.05, stp 0, U 0.1, tau_f 129, tau_d 20
+  4ª         0f358219e9  k 1.03, nmda 0, nmda_a 0.0611, norm 0.885, lont 0, lont_l 0.937, stp 0, U 0.1, tau_f 300, tau_d 20
+  baseline 6 399a5b7cf3  k 1, nmda 0, nmda_a 0.05, norm 0, lont 0, lont_l 0, stp 0, U 0.1, tau_f 150, tau_d 20
+
+Per seme, (S v2 + L)/2 (S v2, L, MC300):
+  1ª         s2 0.779 (0.91, 0.65, 61.6)  s3 0.773 (0.91, 0.63, 59.7)  s4 0.778 (0.92, 0.64, 60.1)  s5 0.783 (0.92, 0.65, 61.7)
+  baseline 6 s2 0.775 (0.91, 0.64, 71.1)  s3 0.734 (0.86, 0.60, 69.2)  s4 0.774 (0.92, 0.63, 65.8)  s5 0.780 (0.92, 0.64, 73.1)
+
+Riposo (15.000 cicli senza ingresso):
+  1ª         s2: m 0.999, attività 0.333, cv 2.8e-06, congelati 0.007, congelata o quasi
+  1ª         s3: m 1.000, attività 0.333, cv 2.6e-06, congelati 0.011, congelata o quasi
+  1ª         s4: m 1.000, attività 0.333, cv 2.0e-06, congelati 0.007, congelata o quasi
+  1ª         s5: m 1.000, attività 0.333, cv 2.3e-06, congelati 0.011, congelata o quasi
+  baseline 6 s2: m 0.999, attività 0.281, cv 1.4e-06, congelati 0.038, congelata o quasi
+  baseline 6 s3: m 0.000, attività 0.286, cv 2.6e-03, congelati 0.000, congelata o quasi
+  baseline 6 s4: m 0.000, attività 0.282, cv 9.3e-04, congelati 0.001, congelata o quasi
+  baseline 6 s5: m 1.000, attività 0.285, cv 3.1e-07, congelati 0.032, congelata o quasi
+
+== Tracce (attività media del cubo) delle reti salvate: riga spettrale massima, deriva, vivi
+  1ª        : 20 tracce, picco max 0.44, deriva max 1.30, vivi min 1.000, congelati max 0.011
+  2ª        : 20 tracce, picco max 0.44, deriva max 1.30, vivi min 1.000, congelati max 0.011
+  3ª        : 20 tracce, picco max 0.44, deriva max 1.30, vivi min 1.000, congelati max 0.011
+  4ª        : 20 tracce, picco max 0.44, deriva max 1.30, vivi min 1.000, congelati max 0.011
+  baseline 6: 20 tracce, picco max 0.78, deriva max 1.25, vivi min 1.000, congelati max 0.038
+
+EEG: massimo 0.64 su 1530 run del GA; ritmo v2 > 0,1 in 0 run su 306

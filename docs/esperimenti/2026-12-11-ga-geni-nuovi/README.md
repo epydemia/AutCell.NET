@@ -1,8 +1,11 @@
-# Esperimento 49, "GA sui geni nuovi", 11 dicembre 2026 (pronto, da lanciare su Kaggle)
+# Esperimento 49, "GA sui geni nuovi", 11 dicembre 2026
 
-Versione: branch `claude/ga-geni-nuovi`; il commit esatto è scritto in ogni riga di
-`ga11/run.jsonl`, insieme all'hardware. Backend **JAX** su Kaggle (2 × T4), un processo per GPU,
-`BatchSimulation` B 1 chunk 64. Notebook: [`kaggle_ga11.ipynb`](kaggle_ga11.ipynb).
+Versione: `3867f23` (branch `claude/ga-geni-nuovi`). Backend **JAX**, `BatchSimulation` B 1 chunk 64.
+
+Hardware: Kaggle, 2 × Tesla T4, JAX 0.11.1, un processo per GPU. GA: 15 generazioni, 1.530 run
+a 32³ in 132 minuti; conferma: 100 run. Tutto il notebook (con la conferma della prova 37) in
+8.879 s. Versione e hardware sono in ogni riga di `ga11/run.jsonl`. Notebook:
+[`kaggle_ga11.ipynb`](kaggle_ga11.ipynb).
 
 Il notebook fa anche la **conferma della prova 37** (le prime quattro reti del GA 37 e la baseline
 5 sui semi 2–5, `conferma10.py`), che era rimasta da fare.
@@ -68,7 +71,66 @@ girano fino in fondo.
 
 ## Risultati
 
-Da fare: il notebook va lanciato su Kaggle.
+![sintesi](ga11_sintesi.png)
+
+Tabelle complete, famiglie, riposo e controllo delle tracce in [`risultati.txt`](risultati.txt).
+In `ga11/tracce/` ci sono solo le tracce dei riferimenti e delle reti della conferma; le altre
+(42 MB) sono nell'output del notebook su Kaggle.
+
+**Conferma sui semi 2–5** (mai visti dal GA):
+
+| rete | (S v2 + L)/2 | seme peggiore | S v2 | L | MC300 | acc | mem. lavoro | per seme (2 / 3 / 4 / 5) |
+|---|---|---|---|---|---|---|---|---|
+| **k 1,03 + normalizzazione** | **0,778** | **0,773** | 0,92 | 0,64 | 60,8 | 0,95 | 0,98 | 0,779 / 0,773 / 0,778 / 0,783 |
+| baseline 6 | 0,766 | 0,734 | 0,90 | 0,63 | 69,8 | 0,92 | 0,96 | 0,775 / 0,734 / 0,774 / 0,780 |
+
+**1. Il GA tiene una sola aggiunta: la normalizzazione, con il guadagno ricorrente un po' più
+alto (k 1,03).** Il vincitore compare alla generazione 1 e non viene più superato. Nel GA vale
+0,770 contro 0,767 della baseline 6 (+0,003, dentro il rumore); sui semi nuovi 0,778 contro 0,766.
+
+**2. Il guadagno sui semi nuovi è robustezza, non un picco più alto.** Sui semi 2, 4 e 5 le due
+reti sono pari (+0,003–0,004). Tutta la differenza viene dal seme 3, dove la baseline 6 scende a
+0,734 (era già il suo seme debole nella conferma della prova 37) e il vincitore resta a 0,773. La
+normalizzazione toglie il seme cattivo: dev. std fra i semi 0,004 contro 0,018.
+
+**3. Lo scambio è memoria breve contro stabilità.** Con la normalizzazione la MC300 scende da
+~70 a ~61, mentre S v2 (0,92), accumulo (0,95 contro 0,92) e memoria di lavoro (0,98 contro
+0,96) salgono un po'. È lo stesso segno della prova 39 a 16³ (normalizzazione: L sale, la memoria
+breve scende); qui k 1,03 compensa quasi tutto il costo su S v2. La normalizzazione fissa anche
+l'attività media del cubo a 0,333 in ogni compito (dev. std ~2·10⁻⁴).
+
+**4. Le altre aggiunte non servono a questa fitness.**
+- **STP**: le 6 reti con la STP sono tutte pessime (0,19–0,55; L 0,00–0,31). Sparisce dalla
+  popolazione alla generazione 2. Conferma la prova 39: con l'attività della rete le sinapsi
+  vanno a regime e cambiano il guadagno effettivo.
+- **Connessioni lontane per neurone**: la migliore vale 0,764 (λ 2, come nella prova 39), mediana
+  0,739; spariscono alla generazione 4.
+- **NMDA**: resta solo con ρ 0,02–0,03, cioè quasi spenta, ed è neutra (0,769 contro 0,770).
+
+**5. La popolazione è collassata.** Dalla generazione 5 tutte le 14 reti hanno k > 1 e la
+normalizzazione. 45 dei 153 genomi valutati sono la stessa rete ("k 1,03, norm") con valori
+diversi solo nei geni inerti (λ delle lontane con le lontane spente, τ_f con la STP spenta). Per
+questo le "prime quattro" della conferma sono quattro copie della stessa rete, con numeri
+identici. È la lezione 10 (confermare una rete per famiglia) che si ripresenta: `ga11.py` deve
+deduplicare sul fenotipo, non sul genoma.
+
+**6. Riposo ed EEG: niente di nuovo.** A riposo tutte le reti buone sono "congelate o quasi"
+(cv dell'attività 10⁻⁷–10⁻³). La m vale ~1 quando l'attività è costante, e 0 in due semi della
+baseline 6 (stima che fallisce, non un risultato): su reti ferme non significa nulla. EEG massimo
+0,64 su 1.530 run, su reti scadenti; ritmo v2 > 0,1 in nessuna.
+
+**7. Tracce.** Tutte le reti della conferma vive, al massimo l'1% dei neuroni congelati (3,8%
+la baseline 6 a riposo), deriva ≤ 0,07 nei compiti. La "deriva 1,3" in `risultati.txt` è nelle
+tracce di riposo, dove la dev. std è 10⁻⁷: è rumore numerico, non una deriva.
+
+## Conclusione
+
+- Candidata **baseline 7**: baseline 6 con la normalizzazione e k 1,03. Media 0,778 sui semi
+  2–5 contro 0,766, e nessun seme cattivo; costa ~9 di MC300. Da decidere con Daniele.
+- STP, lontane per neurone e NMDA non aiutano la batteria v2 sulla baseline 6. La STP con i
+  valori della letteratura è dannosa in tutte le combinazioni provate.
+- Prima di un altro GA: deduplicare sul fenotipo (geni inerti) e tenere più diversità
+  (élite per famiglia o MAP-Elites, voce 6 della fase B2).
 
 ## Rigenerare
 

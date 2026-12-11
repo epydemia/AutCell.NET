@@ -296,6 +296,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   con un solo W: λ 0,03 solo se R̄_s ≤ −0,9 → 12/12 inversioni e 0,98 sulla decisione 100 cicli** (cancello aperto 1%).
   Due scale (η_lento 0,01/0,02) peggio: 11/12, 10/12, memoria lunga 0,68/0,88 (la lenta porta il margine vecchio).
   "Consolida" ≡ controllo per costruzione (somma con la stessa dinamica). Regola consigliata per l'uscita: decadere solo su errore.
+- **GA sui geni nuovi** (esp. 49, `docs/esperimenti/2026-12-11-ga-geni-nuovi/`, branch `claude/ga-geni-nuovi`, Kaggle 2×T4 32³):
+  10 geni (k, NMDA ρ/α, norm, lontane/λ, STP U/τ_f/τ_d), 15 gen, 1.530 run in 132 min. Vince **norm + k 1,03**: semi 2–5
+  **0,778 (peggiore 0,773) contro baseline 6 0,766 (0,734)**; pari su 3 semi, salva il seme 3; MC300 61 contro 70. STP
+  dannosa ovunque (≤ 0,55), lontane/NMDA neutre. Popolazione collassata (copie con geni inerti): deduplicare sul fenotipo.
+  Conferma prova 37 fatta: baseline 6 0,766 su semi 2–5 contro baseline 5 0,734. Candidata baseline 7, da decidere.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

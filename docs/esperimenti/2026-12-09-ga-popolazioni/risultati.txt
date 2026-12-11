@@ -28,3 +28,22 @@ fitness seme 0 seme 1    S2     L   acc    wm  r v2  r v1  MC300    C2 picco gen
   0.725  0.733  0.725  0.86  0.60  0.88  0.91  0.00  0.99   64.0   156  0.06   0  veloce g 3.88 inh 0.58 α 0.360–1.000 η 0.64 M 2 | lenta g 6.43 inh 0.50 α 0.039–0.494 η 0.58 M 5 | J 4 quota 0.500 baseline 5
 
 EEG: massimo 0.62 su 672 run; ritmo v2 > 0,1 in 5 run su 168
+
+== Conferma su semi nuovi (2–5), 32³
+| rete | semi | (S v2 + L)/2 | seme peggiore | S v2 | L | MC300 | C2 | accumulo | mem. lavoro | ritmo v2 | ritmo v1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| vincitore | 4 | 0.766 | 0.734 | 0.90 | 0.63 | 69.8 | 179 | 0.92 | 0.96 | 0.00 | 0.63 |
+   per seme: s2 0.775 s3 0.734 s4 0.774 s5 0.780
+| secondo | 4 | 0.757 | 0.746 | 0.90 | 0.61 | 74.5 | 177 | 0.91 | 0.93 | 0.00 | 0.85 |
+   per seme: s2 0.746 s3 0.753 s4 0.762 s5 0.768
+| terzo | 4 | 0.748 | 0.739 | 0.87 | 0.63 | 66.3 | 162 | 0.94 | 0.94 | 0.00 | 0.82 |
+   per seme: s2 0.739 s3 0.747 s4 0.743 s5 0.764
+| quarto | 4 | 0.754 | 0.744 | 0.88 | 0.63 | 70.0 | 170 | 0.94 | 0.93 | 0.01 | 0.97 |
+   per seme: s2 0.763 s3 0.753 s4 0.744 s5 0.758
+| baseline 5 | 4 | 0.734 | 0.728 | 0.85 | 0.62 | 63.9 | 153 | 0.94 | 0.91 | 0.00 | 0.98 |
+   per seme: s2 0.736 s3 0.728 s4 0.735 s5 0.738
+tracce vincitore : picco max 0.56, deriva max 0.03, frozen max 0.000, vivi min 1.000
+tracce secondo   : picco max 0.46, deriva max 0.07, frozen max 0.000, vivi min 1.000
+tracce terzo     : picco max 0.13, deriva max 0.05, frozen max 0.000, vivi min 1.000
+tracce quarto    : picco max 0.08, deriva max 0.07, frozen max 0.000, vivi min 1.000
+tracce baseline 5: picco max 0.47, deriva max 0.05, frozen max 0.000, vivi min 1.000
