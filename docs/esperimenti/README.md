@@ -74,6 +74,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 49 | 11 dic | [`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md) | Kaggle (2 × T4, JAX, 32³) | GA sulle aggiunte del modello completo (k, NMDA, normalizzazione, lontane per neurone, STP) sopra la baseline 6; conferma della prova 37 |
 | 50 | 11 dic | [`2026-12-11-sequenze`](2026-12-11-sequenze/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara una risposta che dipende da due stimoli in fila (secondo, primo, XOR)? |
 | 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
+| 52 | 11 dic | [`2026-12-11-direzioni-deboli`](2026-12-11-direzioni-deboli/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara il primo stimolo e lo XOR con l'ingresso normalizzato, la decisione dopo lo stimolo o R̄ comune? (banco sugli stati registrati) |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -856,6 +857,17 @@ senza normalizzazione peggiora (0,755). Senza normalizzazione alcuni semi hanno 
 spontanea a ~17–18 cicli e fanno peggio; la normalizzazione la spegne. È la **baseline 7**:
 normalizzazione con k 1,12.
 
+### 52. Direzioni deboli ([`2026-12-11-direzioni-deboli`](2026-12-11-direzioni-deboli/README.md))
+
+**Perché**: nella prova 50 l'uscita trovava solo la direzione dominante. Si provano tre rimedi
+(`normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone; decisione dopo
+lo stimolo; R̄ comune) su un banco: stati del cubo registrati una volta e uscita rigiocata sopra.
+
+**Risultati**: il banco ridà la prova 50 sulla baseline 6 e coincide blocco per blocco con
+l'anello chiuso. Sulla baseline 7 la regola del primo stimolo si impara già senza rimedi (6 su 6,
+mediana 319 prove) e con `normalizza` in 115–177 prove; sulla baseline 6 `normalizza` porta da 0 a
+4 su 6. Lo XOR mai: al massimo 3 sequenze su 4, il limite di una lettura lineare.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1201,6 +1213,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    le direzioni deboli (ingresso centrato e normalizzato, prova 52).
    Prova 51 fatta (mappa di k, Kaggle): con la normalizzazione il punteggio è piatto da k 1,03 a
    1,12 e la MC300 risale a 69; è la baseline 7 (normalizzazione con k 1,12, `configs/baseline7.toml`).
+   Prova 52 fatta (direzioni deboli, banco): con la baseline 7 e `normalizza` l'uscita impara la
+   regola del primo stimolo in 115–177 prove; lo XOR resta fuori portata di una lettura lineare
+   (prossimo: strato di espansione fisso).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
