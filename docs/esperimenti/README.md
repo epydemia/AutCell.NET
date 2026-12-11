@@ -69,6 +69,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 44 | 10 dic | [`2026-12-10-uscita`](2026-12-10-uscita/README.md) | Pi 4 (Numba, 16³) | uno strato d'uscita plastico fuori dal cubo (M6b) fa imparare alla baseline 6 da un premio? |
 | 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
+| 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -793,6 +794,17 @@ migliore finora). Sulla decisione 100 cicli dopo l'accuratezza sale a 0,92–0,9
 (0,62–0,66) appena il cancello si apre: il decadimento è più rapido dell'apprendimento di quel
 compito. Prossimo: pesi a due scale di tempo.
 
+### 47. Pesi a due scale di tempo ([`2026-12-10-due-scale`](2026-12-10-due-scale/README.md))
+
+**Perché**: nella prova 46 il decadimento sblocca le inversioni ma cancella i pesi grandi della
+memoria lunga. Qui i pesi d'uscita sono W (rapido) + W_lento (lento), con i nuovi argomenti
+`rate_lento`, `gate_lento` e `consolida` di `RewardOutput`, più un controllo con un solo W.
+
+**Risultati**: vince il controllo, **λ 0,03 solo quando R̄ ≤ −0,9** (la rete sbaglia sempre): 12
+inversioni su 12 e 0,98 sulla decisione 100 cicli dopo, con il cancello aperto nell'1% delle prove.
+Le due scale peggiorano (10–11 su 12, memoria lunga 0,68–0,88): la parte lenta porta il margine
+vecchio. Il consolidamento è identico al controllo per costruzione.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1096,6 +1108,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    frustrazione no, e nemmeno una media del premio più rapida (45b); il decadimento costa quando
    il segnale è debole. Prova 46 fatta: il decadimento solo con il premio prevedibile (λ 0,03)
    è il più flessibile, ma sulla memoria lunga crolla appena si accende.
+   Prova 47 fatta: decadere solo quando la rete sbaglia sempre (λ 0,03 se R̄ ≤ −0,9) dà 12
+   inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

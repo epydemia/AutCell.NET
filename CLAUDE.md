@@ -291,6 +291,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `RewardOutput.reward(M, gate)`; gate = |R̄_s| ≥ 0,9. λ 0,03 con cancello: **12/12 inversioni in 50–75 prove** (migliore);
   λ 0,01 con cancello 10/12. Decisione 100 cicli: sale a 0,92–0,95 poi crolla a 0,62–0,66 quando il cancello si apre
   (decadimento più rapido dell'apprendimento). Prossimo: pesi a due scale di tempo (lenti + rapidi che decadono).
+- **Pesi a due scale** (esp. 47, `docs/esperimenti/2026-12-10-due-scale/`, branch `claude/m6-due-scale`, Pi 16³):
+  `RewardOutput(rate_lento=)`, `reward(M, gate, gate_lento, consolida)`; uscita = (W + W_lento)·x. **Vince il controllo
+  con un solo W: λ 0,03 solo se R̄_s ≤ −0,9 → 12/12 inversioni e 0,98 sulla decisione 100 cicli** (cancello aperto 1%).
+  Due scale (η_lento 0,01/0,02) peggio: 11/12, 10/12, memoria lunga 0,68/0,88 (la lenta porta il margine vecchio).
+  "Consolida" ≡ controllo per costruzione (somma con la stessa dinamica). Regola consigliata per l'uscita: decadere solo su errore.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
