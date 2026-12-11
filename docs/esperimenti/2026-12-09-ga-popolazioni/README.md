@@ -101,8 +101,8 @@ peggiore mostra le oscillazioni.
 ## Baseline 6
 
 Il vincitore è la **baseline 6** (sezione "La baseline 6" in
-[`docs/esperimenti/README.md`](../README.md#la-baseline-6-9-dicembre-2026)), provvisoria finché
-la conferma qui sotto non è fatta. La popolazione lenta è in
+[`docs/esperimenti/README.md`](../README.md#la-baseline-6-9-dicembre-2026)), confermata sui semi
+nuovi (sotto, 11 dicembre). La popolazione lenta è in
 [`configs/baseline6-popolazioni-lenta.toml`](../../../configs/baseline6-popolazioni-lenta.toml);
 la veloce si aggiunge con `Mista`, come per la baseline 5.
 
@@ -111,7 +111,29 @@ la veloce si aggiunge con `Mista`, come per la baseline 5.
 `conferma10.py`: vincitore, secondo, terzo, quarto e baseline 5 sui semi 2–5, 32³, stessa
 batteria. Sui semi 2–3 la baseline 5 deve ridare 0,736 e 0,728 (prova 36).
 
-*In corso su Kaggle (cella 7 di `kaggle_ga10.ipynb`).*
+Fatta l'11 dicembre su Kaggle (2 × T4, JAX, 80 run in ~6 minuti; nel notebook della
+[prova 49](../2026-12-11-ga-geni-nuovi/kaggle_ga11.ipynb)). Il controllo passa: la baseline 5
+ridà 0,736 e 0,728 sui semi 2–3. Dati in `conferma10/`, tabella e tracce in
+[`risultati.txt`](risultati.txt).
+
+| rete | (S v2 + L)/2 | seme peggiore | S v2 | L | MC300 | C2 | per seme (2 / 3 / 4 / 5) |
+|---|---|---|---|---|---|---|---|
+| **vincitore (baseline 6)** | **0,766** | 0,734 | 0,90 | 0,63 | 69,8 | 179 | 0,775 / 0,734 / 0,774 / 0,780 |
+| secondo | 0,757 | 0,746 | 0,90 | 0,61 | 74,5 | 177 | 0,746 / 0,753 / 0,762 / 0,768 |
+| quarto | 0,754 | 0,744 | 0,88 | 0,63 | 70,0 | 170 | 0,763 / 0,753 / 0,744 / 0,758 |
+| terzo | 0,748 | 0,739 | 0,87 | 0,63 | 66,3 | 162 | 0,739 / 0,747 / 0,743 / 0,764 |
+| baseline 5 | 0,734 | 0,728 | 0,85 | 0,62 | 63,9 | 153 | 0,736 / 0,728 / 0,735 / 0,738 |
+
+- Il vincitore ridà sui semi nuovi il punteggio del GA (0,766 contro 0,767): nessun adattamento
+  ai semi 0–1. Batte la baseline 5 su tutti e quattro i semi, di +0,032 in media.
+- Il guadagno resta tutto nella memoria breve (S v2 0,90 contro 0,85, MC300 69,8 contro 63,9,
+  C2 179 contro 153); L, accumulo e memoria di lavoro sono pari.
+- Il seme 3 è il punto debole del vincitore (0,734): il vantaggio non è uniforme. Gli altri tre
+  candidati non lo superano.
+- Il ritmo v1 scende a 0,63 (contro 0,98): la fitness usa il v2, che è 0 per tutti.
+- Tracce: tutti vivi, nessun neurone congelato, deriva ≤ 0,07.
+
+La baseline 6 è confermata.
 
 ## Rigenerare
 
