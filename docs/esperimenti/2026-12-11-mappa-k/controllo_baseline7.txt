@@ -1,0 +1,3 @@
+32³: guadagno, errore relativo massimo 0.0e+00; scala d'ingresso 0.0e+00; pesi iniziali identici True; η della soglia identica True; α identica True
+16³: guadagno, errore relativo massimo 0.0e+00; scala d'ingresso 0.0e+00; pesi iniziali identici True; η della soglia identica True; α identica True
+16³, 600 cicli: attività media A 0.32568, B 0.32568; differenza massima per neurone 0.0e+00; pesi finali, differenza massima 0.0e+00
