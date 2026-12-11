@@ -12,7 +12,7 @@ Varianti (combinabili):
   comune       una sola media del premio R̄ per tutte le sequenze, invece di una per sequenza
   decay        λ del decadimento su errore (prova 48: 0,1 se R̄ ≤ −0,8; 0 = spento)
 
-Uso: python banco.py CARTELLA_STATI CARTELLA_OUT [processi]   |   python banco.py _ CARTELLA_OUT --tabella
+Uso: [BANCO_VARIANTI='a|b'] python banco.py CARTELLA_STATI CARTELLA_OUT [processi]   |   python banco.py _ CARTELLA_OUT --tabella
 """
 import os, sys, json, time, itertools
 import numpy as np
@@ -99,11 +99,12 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     ST = os.path.abspath(sys.argv[1])
     nproc = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+    SCELTE = os.environ.get("BANCO_VARIANTI", "|".join(VARIANTI)).split("|")   # sottoinsieme, separato da |
     cubi = sorted(int(f[7:-4]) for f in os.listdir(ST) if f.startswith("stati_s"))
     path = os.path.join(OUT, "banco.jsonl")
     fatti = {(r["variante"], r["regola"], r["cubo"], r["uscita"]) for r in map(json.loads, open(path))} if os.path.exists(path) else set()
     jobs = [dict(variante=vn, regola=rg, cubo=c, uscita=u, stati=ST) for vn, rg, c, u in
-            itertools.product(VARIANTI, REGOLE, cubi, SEMI_USCITA) if (vn, rg, c, u) not in fatti]
+            itertools.product(VARIANTI, REGOLE, cubi, SEMI_USCITA) if (vn, rg, c, u) not in fatti and vn in SCELTE]
     print(f"{len(jobs)} apprendimenti da fare", flush=True); t0 = time.time()
     with Pool(nproc) as p, open(path, "a") as fh:
         for r in p.imap_unordered(gioca, jobs):

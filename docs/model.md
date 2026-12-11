@@ -633,7 +633,10 @@ x ← x / √(v + 10⁻⁴), prima di calcolare l'uscita e la traccia. Così i n
 (quelli che portano la traccia del primo stimolo) pesano quanto quelli che variano molto (quelli
 che ricevono lo stimolo presente), e la perturbazione dei nodi esplora le direzioni deboli con lo
 stesso passo. È un adattamento locale del guadagno, per neurone, senza informazioni sulle altre
-unità. Spento per default (tutto identico a prima). Esito in
+unità. Spento per default (tutto identico a prima); **consigliato acceso per i compiti nuovi**.
+Esito (prova 52): sulla baseline 7 la regola del primo stimolo si impara in 115–177 prove invece
+che in 200–1.400; sulla baseline 6 passa da 0 a 4 casi su 6. Lo XOR resta fuori portata: con una
+lettura lineare l'uscita si ferma su 3 sequenze giuste su 4. Vedi
 `docs/esperimenti/2026-12-11-direzioni-deboli/README.md`.
 
 ---
@@ -1107,7 +1110,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 10 dic 2026 | uscita plastica: `gate` del decadimento in `reward` (§4.8) | decadere solo quando il premio è prevedibile, per non ostacolare l'apprendimento | prova 46: λ 0,03 se \|R̄\| ≥ 0,9 riprende 12 inversioni su 12 in 50–75 prove; sulla memoria lunga crolla appena il cancello si apre |
 | 11 dic 2026 | uscita plastica: pesi a due scale `W_lento` (`rate_lento`, `gate_lento`, `consolida`) (§4.8) | conservare la memoria lunga mentre la parte rapida decade | prova 47: le due scale peggiorano (10–11 inversioni su 12); λ 0,03 solo se R̄ ≤ −0,9 con un solo W: 12 su 12 e 0,98 sulla memoria lunga |
 | 11 dic 2026 | uscita plastica: nessuna modifica al codice, regola consigliata λ 0,1 se R̄_s ≤ −0,8 (§4.8) | riprendere più in fretta quando la rete è bloccata | prova 48: caso bloccato 166 prove contro 237, nessun costo sulla memoria lunga; con un cambio ogni 150 prove il limite è la latenza di R̄ |
-| 11 dic 2026 | uscita plastica: `normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone (§4.8) | l'uscita trova solo la direzione dominante, lo stimolo presente (prova 50) | prova 52: ESITO |
+| 11 dic 2026 | uscita plastica: `normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone (§4.8) | l'uscita trova solo la direzione dominante, lo stimolo presente (prova 50) | prova 52: primo stimolo 6/6 in 115–177 prove sulla baseline 7 (senza: mediana 319); XOR ancora no |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

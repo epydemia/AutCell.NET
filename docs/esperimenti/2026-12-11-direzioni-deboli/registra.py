@@ -7,7 +7,8 @@ può rigiocare esattamente qualunque variante dell'uscita (`banco.py`) in pochi 
 mezz'ora per run sul Pi. Le varianti migliori si confermano poi ad anello chiuso.
 
 Prova: primo stimolo (20 cicli), pausa (20), secondo stimolo (20), pausa (20), come la prova 50.
-Uso: python registra.py CARTELLA_OUT [semi, es. 0,1,2] [prove]
+Uso: python registra.py CARTELLA_OUT [semi, es. 0,1,2] [prove] [rete, default baseline7]
+(con "baseline6" registra la rete della prova 50: controllo del banco.)
 Salva per seme: stati_sS.npy (prove × 80 × 4096, float16), seq_sS.npy (le sequenze), meta_sS.json.
 """
 import os, sys, json, time, tomllib, platform, subprocess
@@ -35,9 +36,9 @@ def hardware(nproc):
 
 
 def registra(args):
-    out, seed, prove, nproc = args
+    out, seed, prove, nproc, rete = args
     t0 = time.time()
-    d = tomllib.load(open(os.path.join(ROOT, "configs/baseline7.toml"), "rb"))
+    d = tomllib.load(open(os.path.join(ROOT, f"configs/{rete}.toml"), "rb"))
     d["grid"]["shape"] = [LATO] * 3; d["init"]["seed"] = seed; d["run"]["backend"] = "numba"
     sim = Simulation(Config.from_dict(d))
     n = int(np.prod(sim.topo.shape))
@@ -58,7 +59,7 @@ def registra(args):
             X[i, t] = sim.state.last_activity.reshape(-1)
     X.flush()
     np.save(os.path.join(out, f"seq_s{seed}.npy"), np.array(qs))
-    meta = dict(seed=seed, prove=prove, lato=LATO, stim=STIM, pausa=PAUSA, warm=WARM, rete="baseline 7 (configs/baseline7.toml)",
+    meta = dict(seed=seed, prove=prove, lato=LATO, stim=STIM, pausa=PAUSA, warm=WARM, rete=f"{rete} (configs/{rete}.toml)",
                 versione=versione(), hardware=hardware(nproc), secs=round(time.time() - t0, 1),
                 attivita=float(X[-50:].astype(np.float32).mean()), vivi=float(sim.state.alive.mean()))
     json.dump(meta, open(os.path.join(out, f"meta_s{seed}.json"), "w"), ensure_ascii=False)
@@ -70,6 +71,7 @@ if __name__ == "__main__":
     out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
     semi = [int(s) for s in (sys.argv[2] if len(sys.argv) > 2 else "0,1,2").split(",")]
     prove = int(sys.argv[3]) if len(sys.argv) > 3 else 1500
+    rete = sys.argv[4] if len(sys.argv) > 4 else "baseline7"
     with Pool(len(semi)) as p:
-        for m in p.imap_unordered(registra, [(out, s, prove, len(semi)) for s in semi]):
+        for m in p.imap_unordered(registra, [(out, s, prove, len(semi), rete) for s in semi]):
             print(json.dumps(m, ensure_ascii=False), flush=True)
