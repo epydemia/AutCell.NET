@@ -971,6 +971,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la regola consigliata è decadere solo quando la rete sbaglia sempre. È la
   prima che risolve entrambi i compiti; è un po' più lenta a riprendere (50–94 prove contro 50–75).
 
+### 48. Ripresa più rapida
+
+- **Obiettivo**: rendere più rapida la ripresa dopo un'inversione, senza perdere la memoria lunga,
+  e provare la regola con cambi di regola frequenti.
+- **Perché**: la regola della prova 47 (λ 0,03 se R̄ ≤ −0,9) funziona, ma nel caso bloccato
+  impiega 237 prove; e con due inversioni a 300 prove di distanza c'è sempre tempo.
+- **Come**: soglia −0,8 e/o λ 0,1; due inversioni (6 semi), quattro inversioni una ogni 150 prove
+  (6 semi, con i controlli senza decadimento e con la regola della prova 47), decisione 100 cicli
+  (4 semi). Baseline 6 a 16³ sul Pi, 60 run.
+- **Risultato**:
+  - nessun costo: sulla memoria lunga il cancello non si apre mai, 0,98 per tutte;
+  - con due inversioni il cancello si apre solo nel caso bloccato (seme 4), e **λ 0,1 se
+    R̄ ≤ −0,8** lo sblocca in 166 prove contro 237; gli altri 11 casi sono identici;
+  - con quattro inversioni la regola quasi non conta: 19 su 24 anche senza decadimento, 20 con
+    λ 0,1 se R̄ ≤ −0,8; le inversioni perse sono quasi le stesse in tutte le condizioni;
+  - il limite è la latenza del rilevatore: R̄ (τ_R 20 per stimolo) impiega 90–115 prove per
+    accorgersi dell'inversione, e con 150 prove fra un cambio e l'altro non resta tempo.
+- **Conseguenza**: regola consigliata λ 0,1 se R̄ ≤ −0,8 (guadagno piccolo). Per cambi più
+  frequenti servirebbe un rilevatore dell'errore più rapido, separato da R̄. Lo strato d'uscita è
+  pronto per i compiti di capacità.
+
 ### 49. GA sui geni nuovi (Kaggle)
 
 - **Obiettivo**: cercare con un GA la combinazione migliore delle aggiunte del modello completo
@@ -992,6 +1013,26 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     differiscono solo in geni inerti.
 - **Conseguenza**: candidata baseline 7 (baseline 6 + normalizzazione, k 1,03), da decidere. Il
   prossimo GA deve deduplicare sul fenotipo e tenere più diversità.
+
+### 50. Sequenze dal premio
+
+- **Obiettivo**: il primo compito di capacità per lo strato d'uscita, una risposta che dipende da
+  due stimoli in fila (A o B, pausa, A o B).
+- **Perché**: dopo le prove 44–48 l'uscita impara e riprende bene un'associazione semplice; ora
+  deve usare la memoria del cubo.
+- **Come**: Pi 4, 16³, baseline 6; tre regole (secondo stimolo, primo stimolo, XOR), più XOR
+  senza decadimento e con pausa 60; 2.000 prove, 6 semi. Un lettore ideale lineare (ridge con
+  validazione incrociata, più il d′) dice se l'informazione c'è negli stati del cubo.
+- **Risultato**:
+  - la regola del secondo stimolo si impara in 60–103 prove; quella del primo solo in un seme su 6,
+    e poi si perde; lo XOR mai;
+  - il lettore ideale separa tutte e tre le regole: l'informazione c'è;
+  - lungo la direzione semplice (differenza delle medie) il primo stimolo pesa 4–10 volte meno del
+    secondo e lo XOR quasi zero: la regola d'uscita trova solo la direzione dominante, lo stimolo
+    presente, e si blocca su "X se il secondo è A/B" o su una risposta costante.
+- **Conseguenza**: il collo di bottiglia è lo strato d'uscita, non il serbatoio. Prossimo: ingresso
+  dell'uscita centrato e normalizzato, decisione dopo lo stimolo, R̄ comune (prova 52, sulla
+  baseline 7).
 
 ### 51. Mappa di k con la normalizzazione (Kaggle)
 
@@ -1041,3 +1082,10 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     il consolidamento sposta pesi senza cambiarne la somma, e con lo stesso decadimento sulle due
     parti la dinamica di W + W_lento è identica a quella del W unico. Un minuto di algebra avrebbe
     risparmiato 10 run.
+13. **Ogni variante va confrontata con "non fare nulla" nello stesso protocollo** (esp. 48): con
+    quattro inversioni tutte le regole del decadimento danno 19–20 riprese su 24, ma anche senza
+    decadimento sono 19. Senza quel controllo il risultato sarebbe sembrato merito della regola.
+14. **Separare "l'informazione c'è" da "si impara"**: un lettore ideale sugli stessi stati, con un
+    d′ lungo direzioni diverse, dice se un fallimento è del serbatoio o della regola d'uscita
+    (esp. 50). L'accuratezza del lettore da sola non basta: con pochi stati quasi deterministici
+    è sempre 1.

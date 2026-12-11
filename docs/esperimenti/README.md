@@ -70,7 +70,9 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
+| 48 | 11 dic | [`2026-12-11-ripresa`](2026-12-11-ripresa/README.md) | Pi 4 (Numba, 16³) | il decadimento solo su errore si può rendere più rapido? regge con un cambio di regola ogni 150 prove? |
 | 49 | 11 dic | [`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md) | Kaggle (2 × T4, JAX, 32³) | GA sulle aggiunte del modello completo (k, NMDA, normalizzazione, lontane per neurone, STP) sopra la baseline 6; conferma della prova 37 |
+| 50 | 11 dic | [`2026-12-11-sequenze`](2026-12-11-sequenze/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara una risposta che dipende da due stimoli in fila (secondo, primo, XOR)? |
 | 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
@@ -808,6 +810,17 @@ inversioni su 12 e 0,98 sulla decisione 100 cicli dopo, con il cancello aperto n
 Le due scale peggiorano (10–11 su 12, memoria lunga 0,68–0,88): la parte lenta porta il margine
 vecchio. Il consolidamento è identico al controllo per costruzione.
 
+### 48. Ripresa più rapida ([`2026-12-11-ripresa`](2026-12-11-ripresa/README.md))
+
+**Perché**: la regola della prova 47 nel caso bloccato impiega 237 prove a riprendere, e con due
+sole inversioni a 300 prove di distanza non è messa alla prova. Qui soglia −0,8 e λ 0,1, e quattro
+inversioni, una ogni 150 prove, con il controllo senza decadimento.
+
+**Risultati**: **λ 0,1 se R̄ ≤ −0,8** riprende il caso bloccato in 166 prove (contro 237), è
+identica negli altri 11 e non costa nulla sulla memoria lunga (0,98, cancello mai aperto). Con
+quattro inversioni la regola quasi non conta: 20 riprese su 24 contro 19 senza decadimento. Il
+limite è la media del premio, che impiega 90–115 prove ad accorgersi dell'inversione.
+
 ### 49. GA sui geni nuovi ([`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md))
 
 **Perché**: le aggiunte M2–M5 erano state provate una alla volta (prove 39–43); un GA a 32³ su
@@ -819,6 +832,17 @@ Il GA tiene solo **normalizzazione + k 1,03**: sui semi nuovi **0,778 contro 0,7
 peggiore 0,773 contro 0,734. È robustezza (pari sugli altri tre semi), al costo di ~9 di MC300.
 La STP è dannosa ovunque, lontane per neurone e NMDA neutre. La popolazione collassa su una rete:
 serve deduplicare sul fenotipo.
+
+### 50. Sequenze dal premio ([`2026-12-11-sequenze`](2026-12-11-sequenze/README.md))
+
+**Perché**: il primo compito di capacità per lo strato d'uscita: una risposta che dipende da due
+stimoli in fila, con un lettore ideale lineare per sapere se l'informazione c'è nel cubo.
+
+**Risultati**: la regola del secondo stimolo si impara in 60–103 prove; quella del primo in un
+seme su 6, poi persa; lo XOR mai, anche senza decadimento o con pausa 60. Il lettore ideale separa
+tutte e tre le regole, ma lungo la direzione semplice (differenza delle medie) il primo stimolo
+vale d′ 6–8 contro 28–66 del secondo, lo XOR ~0. La regola d'uscita trova solo la direzione
+dominante: il collo di bottiglia è l'uscita, non il serbatoio.
 
 ### 51. Mappa di k con la normalizzazione ([`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md))
 
@@ -1168,8 +1192,13 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    è il più flessibile, ma sulla memoria lunga crolla appena si accende.
    Prova 47 fatta: decadere solo quando la rete sbaglia sempre (λ 0,03 se R̄ ≤ −0,9) dà 12
    inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
+   Prova 48 fatta: λ 0,1 se R̄ ≤ −0,8 riprende più in fretta il caso bloccato (166 prove contro
+   237) senza costi; con un cambio ogni 150 prove il limite è la latenza della media del premio.
    Prova 49 fatta (GA sui geni nuovi, Kaggle): solo la normalizzazione con k 1,03 aiuta, 0,778
    contro 0,766 sui semi nuovi, togliendo il seme cattivo; candidata baseline 7.
+   Prova 50 fatta (sequenze dal premio): l'uscita impara la regola del secondo stimolo ma non
+   quella del primo né lo XOR, anche se il cubo contiene l'informazione; serve un'uscita che veda
+   le direzioni deboli (ingresso centrato e normalizzato, prova 52).
    Prova 51 fatta (mappa di k, Kaggle): con la normalizzazione il punteggio è piatto da k 1,03 a
    1,12 e la MC300 risale a 69; è la baseline 7 (normalizzazione con k 1,12, `configs/baseline7.toml`).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori

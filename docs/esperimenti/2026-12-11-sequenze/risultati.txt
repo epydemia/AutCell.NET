@@ -1,0 +1,121 @@
+Esperimento 50: sequenze di due stimoli dal premio, 16³, baseline 6, uscita plastica
+Versione: c486535 (branch claude/m6-sequenze)
+Hardware: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread Numba; Python 3.14.4, NumPy 2.5.5, Numba 0.68.1
+
+| condizione | semi | prove al 90% (per seme) | ultime 200 | AA / AB / BA / BB (ultime 50 per sequenza) | lettore ideale: secondo / primo / XOR | |W| | prove con cancello |
+|---|---|---|---|---|---|---|---|
+| secondo | 6 | 68 / 71 / 64 / 103 / 60 / 74 | 1.00 | 1.00 / 1.00 / 1.00 / 1.00 | — | 3.6 | 0.0% |
+   s0 acc: 0.76 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 
+   s1 acc: 0.78 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 
+   s2 acc: 0.74 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 
+   s3 acc: 0.78 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 
+   s4 acc: 0.84 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 
+   s5 acc: 0.78 0.98 0.98 1.00 1.00 1.00 0.98 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 
+| primo | 6 | mai / 603 / mai / mai / mai / mai | 0.51 | 0.31 / 0.75 / 0.74 / 0.27 | — | 4.7 | 12.3% |
+   s0 acc: 0.56 0.56 0.40 0.54 0.68 0.56 0.58 0.62 0.56 0.46 0.48 0.46 0.52 0.56 0.80 0.70 0.54 0.56 0.44 0.54 
+   s1 acc: 0.60 0.62 0.66 0.58 0.72 0.74 0.82 0.88 0.94 0.56 0.50 0.46 0.54 0.48 0.54 0.58 0.56 0.46 0.54 0.50 
+   s2 acc: 0.48 0.52 0.48 0.64 0.66 0.56 0.58 0.42 0.52 0.44 0.52 0.60 0.36 0.56 0.58 0.38 0.36 0.54 0.30 0.46 
+   s3 acc: 0.58 0.50 0.64 0.70 0.56 0.54 0.54 0.64 0.36 0.40 0.52 0.46 0.46 0.34 0.60 0.48 0.44 0.56 0.50 0.56 
+   s4 acc: 0.48 0.58 0.60 0.54 0.52 0.56 0.48 0.50 0.60 0.58 0.56 0.54 0.44 0.50 0.52 0.56 0.38 0.72 0.68 0.52 
+   s5 acc: 0.52 0.58 0.52 0.72 0.76 0.50 0.66 0.42 0.58 0.42 0.40 0.58 0.62 0.46 0.54 0.46 0.38 0.46 0.42 0.50 
+| XOR | 6 | mai / mai / mai / mai / mai / mai | 0.51 | 0.54 / 0.66 / 0.48 / 0.28 | 1.00 (d' 9519.4) / 1.00 (d' 3204.2) / 1.00 (d' 232.3) | 3.2 | 13.1% |
+   s0 acc: 0.58 0.54 0.36 0.52 0.56 0.52 0.48 0.44 0.50 0.54 0.56 0.44 0.46 0.52 0.58 0.54 0.44 0.60 0.50 0.54  | lettore secondo 1.00 d' 9514.3 primo 1.00 d' 2941.5 XOR 1.00 d' 218.8
+   s1 acc: 0.54 0.42 0.56 0.64 0.48 0.56 0.46 0.52 0.60 0.70 0.52 0.46 0.48 0.52 0.54 0.40 0.48 0.52 0.60 0.36  | lettore secondo 1.00 d' 7875.6 primo 1.00 d' 2711.3 XOR 1.00 d' 191.1
+   s2 acc: 0.38 0.56 0.42 0.64 0.60 0.62 0.60 0.58 0.46 0.44 0.64 0.68 0.46 0.48 0.50 0.36 0.54 0.54 0.50 0.44  | lettore secondo 1.00 d' 11795.8 primo 1.00 d' 4084.9 XOR 1.00 d' 249.9
+   s3 acc: 0.52 0.38 0.42 0.48 0.50 0.50 0.54 0.54 0.44 0.42 0.54 0.48 0.58 0.58 0.46 0.40 0.56 0.48 0.40 0.46  | lettore secondo 1.00 d' 9549.8 primo 1.00 d' 2885.4 XOR 1.00 d' 173.4
+   s4 acc: 0.40 0.50 0.48 0.38 0.46 0.58 0.40 0.52 0.36 0.56 0.52 0.62 0.54 0.60 0.44 0.44 0.46 0.50 0.56 0.52  | lettore secondo 1.00 d' 10412.3 primo 1.00 d' 3697.9 XOR 1.00 d' 296.6
+   s5 acc: 0.52 0.46 0.42 0.44 0.56 0.46 0.46 0.42 0.50 0.44 0.46 0.64 0.52 0.34 0.48 0.58 0.50 0.36 0.60 0.48  | lettore secondo 1.00 d' 7968.2 primo 1.00 d' 2904.3 XOR 1.00 d' 264.3
+| XOR, nessun decadimento | 6 | mai / mai / mai / mai / mai / mai | 0.48 | 0.50 / 0.33 / 0.50 / 0.67 | — | 4.6 | 41.0% |
+   s0 acc: 0.58 0.54 0.36 0.52 0.62 0.58 0.48 0.56 0.50 0.54 0.56 0.50 0.52 0.48 0.56 0.54 0.44 0.30 0.46 0.46 
+   s1 acc: 0.54 0.42 0.56 0.64 0.54 0.50 0.46 0.56 0.50 0.72 0.48 0.54 0.52 0.50 0.54 0.44 0.36 0.50 0.40 0.52 
+   s2 acc: 0.38 0.56 0.38 0.64 0.60 0.44 0.54 0.44 0.44 0.44 0.64 0.44 0.58 0.56 0.58 0.44 0.42 0.48 0.66 0.54 
+   s3 acc: 0.52 0.38 0.42 0.52 0.40 0.50 0.42 0.54 0.44 0.46 0.40 0.48 0.52 0.46 0.48 0.60 0.56 0.48 0.40 0.50 
+   s4 acc: 0.40 0.50 0.44 0.56 0.56 0.56 0.48 0.50 0.40 0.58 0.46 0.62 0.54 0.64 0.40 0.56 0.54 0.48 0.40 0.48 
+   s5 acc: 0.52 0.46 0.42 0.50 0.64 0.54 0.42 0.42 0.50 0.54 0.50 0.32 0.52 0.44 0.56 0.46 0.50 0.60 0.54 0.52 
+| XOR, pausa 60 | 6 | mai / mai / mai / mai / mai / mai | 0.50 | 0.66 / 0.47 / 0.33 / 0.62 | 1.00 (d' 27844.4) / 1.00 (d' 2220.3) / 1.00 (d' 139.6) | 3.2 | 14.5% |
+   s0 acc: 0.56 0.54 0.40 0.44 0.56 0.56 0.46 0.36 0.36 0.54 0.54 0.48 0.48 0.48 0.56 0.48 0.44 0.52 0.52 0.52  | lettore secondo 1.00 d' 25698.5 primo 1.00 d' 2308.2 XOR 1.00 d' 100.5
+   s1 acc: 0.52 0.44 0.56 0.62 0.48 0.54 0.54 0.50 0.50 0.56 0.44 0.44 0.40 0.48 0.50 0.46 0.48 0.50 0.40 0.44  | lettore secondo 1.00 d' 31426.5 primo 1.00 d' 1929.6 XOR 1.00 d' 72.9
+   s2 acc: 0.42 0.56 0.50 0.64 0.64 0.60 0.58 0.48 0.48 0.58 0.64 0.66 0.54 0.46 0.52 0.48 0.50 0.46 0.54 0.44  | lettore secondo 1.00 d' 27701.7 primo 1.00 d' 2434.8 XOR 1.00 d' 169.1
+   s3 acc: 0.54 0.38 0.44 0.46 0.52 0.50 0.58 0.54 0.44 0.42 0.42 0.46 0.42 0.44 0.52 0.40 0.46 0.48 0.40 0.58  | lettore secondo 1.00 d' 27223.8 primo 1.00 d' 2038.0 XOR 1.00 d' 122.4
+   s4 acc: 0.40 0.50 0.50 0.38 0.54 0.44 0.46 0.38 0.50 0.58 0.54 0.48 0.54 0.64 0.60 0.44 0.42 0.66 0.54 0.52  | lettore secondo 1.00 d' 29247.0 primo 1.00 d' 2363.5 XOR 1.00 d' 231.5
+   s5 acc: 0.48 0.44 0.50 0.44 0.60 0.44 0.58 0.58 0.48 0.40 0.54 0.68 0.50 0.32 0.54 0.52 0.48 0.50 0.56 0.52  | lettore secondo 1.00 d' 25768.9 primo 1.00 d' 2248.0 XOR 1.00 d' 141.1
+
+Ultime 50 prove per sequenza, per seme (risposta giusta: secondo X se AA, BA; primo X se AA, AB; XOR X se AA, BB)
+  secondo                  s0: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 2.9
+  secondo                  s1: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 2.9
+  secondo                  s2: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 2.8
+  secondo                  s3: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 2.7
+  secondo                  s4: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 5.3
+  secondo                  s5: AA 1.00  AB 1.00  BA 1.00  BB 1.00   ultime 200 1.00, cancello aperto 0.0%, |W| 4.8
+  primo                    s0: AA 0.52  AB 0.88  BA 0.54  BB 0.04   ultime 200 0.54, cancello aperto 10.3%, |W| 4.9
+  primo                    s1: AA 0.10  AB 1.00  BA 1.00  BB 0.00   ultime 200 0.51, cancello aperto 8.8%, |W| 1.0
+  primo                    s2: AA 0.22  AB 0.88  BA 0.86  BB 0.06   ultime 200 0.46, cancello aperto 16.0%, |W| 7.1
+  primo                    s3: AA 0.18  AB 0.58  BA 0.92  BB 0.44   ultime 200 0.51, cancello aperto 14.1%, |W| 6.4
+  primo                    s4: AA 0.00  AB 1.00  BA 1.00  BB 0.22   ultime 200 0.56, cancello aperto 10.8%, |W| 6.1
+  primo                    s5: AA 0.82  AB 0.18  BA 0.14  BB 0.88   ultime 200 0.48, cancello aperto 13.6%, |W| 2.7
+  XOR                      s0: AA 0.92  AB 0.96  BA 0.02  BB 0.18   ultime 200 0.54, cancello aperto 14.0%, |W| 1.8
+  XOR                      s1: AA 0.54  AB 0.28  BA 0.52  BB 0.42   ultime 200 0.50, cancello aperto 7.9%, |W| 6.1
+  XOR                      s2: AA 0.38  AB 0.88  BA 0.52  BB 0.12   ultime 200 0.50, cancello aperto 9.2%, |W| 3.0
+  XOR                      s3: AA 0.24  AB 0.04  BA 0.80  BB 0.90   ultime 200 0.47, cancello aperto 15.2%, |W| 2.0
+  XOR                      s4: AA 0.92  AB 0.92  BA 0.12  BB 0.04   ultime 200 0.52, cancello aperto 17.3%, |W| 1.4
+  XOR                      s5: AA 0.24  AB 0.86  BA 0.90  BB 0.02   ultime 200 0.52, cancello aperto 15.2%, |W| 5.1
+  XOR, nessun decadimento  s0: AA 0.00  AB 0.00  BA 1.00  BB 1.00   ultime 200 0.46, cancello aperto 42.8%, |W| 3.4
+  XOR, nessun decadimento  s1: AA 1.00  AB 1.00  BA 0.00  BB 0.00   ultime 200 0.43, cancello aperto 40.3%, |W| 3.9
+  XOR, nessun decadimento  s2: AA 1.00  AB 0.00  BA 0.00  BB 1.00   ultime 200 0.55, cancello aperto 36.9%, |W| 7.5
+  XOR, nessun decadimento  s3: AA 0.00  AB 0.00  BA 1.00  BB 1.00   ultime 200 0.47, cancello aperto 43.2%, |W| 2.7
+  XOR, nessun decadimento  s4: AA 0.00  AB 0.00  BA 1.00  BB 1.00   ultime 200 0.47, cancello aperto 37.6%, |W| 6.6
+  XOR, nessun decadimento  s5: AA 1.00  AB 1.00  BA 0.00  BB 0.00   ultime 200 0.49, cancello aperto 45.2%, |W| 3.3
+  XOR, pausa 60            s0: AA 0.94  AB 0.58  BA 0.00  BB 0.60   ultime 200 0.52, cancello aperto 18.8%, |W| 2.0
+  XOR, pausa 60            s1: AA 0.90  AB 0.50  BA 0.10  BB 0.56   ultime 200 0.47, cancello aperto 14.5%, |W| 3.2
+  XOR, pausa 60            s2: AA 0.20  AB 0.34  BA 0.78  BB 0.80   ultime 200 0.51, cancello aperto 11.2%, |W| 3.5
+  XOR, pausa 60            s3: AA 0.16  AB 0.12  BA 0.92  BB 0.84   ultime 200 0.48, cancello aperto 14.5%, |W| 3.1
+  XOR, pausa 60            s4: AA 0.92  AB 0.36  BA 0.12  BB 0.74   ultime 200 0.51, cancello aperto 12.3%, |W| 3.6
+  XOR, pausa 60            s5: AA 0.86  AB 0.90  BA 0.04  BB 0.16   ultime 200 0.50, cancello aperto 15.7%, |W| 3.7
+
+Lettore ideale (400 sequenze senza apprendimento, fuori campione): media sui semi [min–max]
+  condizione       regola     acc           d′ ridge    d′ differenza delle medie
+  XOR              secondo   1.00     9519 [7876–11796]       27.7 [24.5–32.4]
+  XOR              primo     1.00     3204 [2711–4085]        7.7 [6.3–10.9]
+  XOR              XOR       1.00      232 [173–297]        0.7 [-0.0–2.1]
+  XOR, pausa 60    secondo   1.00    27844 [25699–31426]       65.9 [58.9–80.4]
+  XOR, pausa 60    primo     1.00     2220 [1930–2435]        6.1 [2.9–14.5]
+  XOR, pausa 60    XOR       1.00      140 [73–231]        0.4 [-0.1–1.4]
+
+Risposta per sequenza (media sui semi, ultime 50): quanto spesso dice X
+  secondo                  AA 1.00  AB 0.00  BA 1.00  BB 0.00
+  primo                    AA 0.31  AB 0.75  BA 0.26  BB 0.73
+  XOR                      AA 0.54  AB 0.34  BA 0.52  BB 0.28
+  XOR, nessun decadimento  AA 0.50  AB 0.67  BA 0.50  BB 0.67
+  XOR, pausa 60            AA 0.66  AB 0.53  BA 0.67  BB 0.62
+
+Tracce (attività media del cubo, ultimi 20.000 cicli): media, dev. std, riga spettrale massima @ periodo, deriva (|metà 2 − metà 1| / dev. std), vivi
+  secondo                  s0: media 0.284, dev. std 2.4e-03, riga 0.76 @ 40 cicli, deriva 0.00, vivi 1.000
+  secondo                  s1: media 0.282, dev. std 2.2e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  secondo                  s2: media 0.300, dev. std 2.1e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  secondo                  s3: media 0.285, dev. std 2.2e-03, riga 0.77 @ 40 cicli, deriva 0.01, vivi 1.000
+  secondo                  s4: media 0.289, dev. std 2.5e-03, riga 0.78 @ 40 cicli, deriva 0.00, vivi 1.000
+  secondo                  s5: media 0.288, dev. std 2.1e-03, riga 0.77 @ 40 cicli, deriva 0.00, vivi 1.000
+  primo                    s0: media 0.284, dev. std 2.4e-03, riga 0.76 @ 40 cicli, deriva 0.00, vivi 1.000
+  primo                    s1: media 0.282, dev. std 2.2e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  primo                    s2: media 0.300, dev. std 2.1e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  primo                    s3: media 0.285, dev. std 2.2e-03, riga 0.77 @ 40 cicli, deriva 0.01, vivi 1.000
+  primo                    s4: media 0.289, dev. std 2.5e-03, riga 0.78 @ 40 cicli, deriva 0.00, vivi 1.000
+  primo                    s5: media 0.288, dev. std 2.1e-03, riga 0.77 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR                      s0: media 0.284, dev. std 2.3e-03, riga 0.76 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR                      s1: media 0.282, dev. std 2.2e-03, riga 0.76 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR                      s2: media 0.300, dev. std 2.1e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR                      s3: media 0.285, dev. std 2.2e-03, riga 0.77 @ 40 cicli, deriva 0.01, vivi 1.000
+  XOR                      s4: media 0.289, dev. std 2.5e-03, riga 0.78 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR                      s5: media 0.288, dev. std 2.1e-03, riga 0.77 @ 40 cicli, deriva 0.01, vivi 1.000
+  XOR, nessun decadimento  s0: media 0.284, dev. std 2.4e-03, riga 0.76 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR, nessun decadimento  s1: media 0.282, dev. std 2.2e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR, nessun decadimento  s2: media 0.300, dev. std 2.1e-03, riga 0.75 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR, nessun decadimento  s3: media 0.285, dev. std 2.2e-03, riga 0.77 @ 40 cicli, deriva 0.01, vivi 1.000
+  XOR, nessun decadimento  s4: media 0.289, dev. std 2.5e-03, riga 0.78 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR, nessun decadimento  s5: media 0.288, dev. std 2.1e-03, riga 0.77 @ 40 cicli, deriva 0.00, vivi 1.000
+  XOR, pausa 60            s0: media 0.284, dev. std 2.0e-03, riga 0.49 @ 80 cicli, deriva 0.00, vivi 1.000
+  XOR, pausa 60            s1: media 0.281, dev. std 1.9e-03, riga 0.52 @ 80 cicli, deriva 0.00, vivi 1.000
+  XOR, pausa 60            s2: media 0.300, dev. std 1.7e-03, riga 0.44 @ 80 cicli, deriva 0.00, vivi 1.000
+  XOR, pausa 60            s3: media 0.285, dev. std 1.9e-03, riga 0.54 @ 80 cicli, deriva 0.01, vivi 1.000
+  XOR, pausa 60            s4: media 0.289, dev. std 2.1e-03, riga 0.51 @ 80 cicli, deriva 0.00, vivi 1.000
+  XOR, pausa 60            s5: media 0.288, dev. std 1.8e-03, riga 0.49 @ 80 cicli, deriva 0.01, vivi 1.000
