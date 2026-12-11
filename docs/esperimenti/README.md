@@ -70,6 +70,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 45 | 10 dic | [`2026-12-10-rigidita`](2026-12-10-rigidita/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica riesce a cambiare idea quando la regola si inverte? frustrazione e decadimento dei pesi |
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
+| 48 | 11 dic | [`2026-12-11-ripresa`](2026-12-11-ripresa/README.md) | Pi 4 (Numba, 16³) | il decadimento solo su errore si può rendere più rapido? regge con un cambio di regola ogni 150 prove? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -805,6 +806,17 @@ inversioni su 12 e 0,98 sulla decisione 100 cicli dopo, con il cancello aperto n
 Le due scale peggiorano (10–11 su 12, memoria lunga 0,68–0,88): la parte lenta porta il margine
 vecchio. Il consolidamento è identico al controllo per costruzione.
 
+### 48. Ripresa più rapida ([`2026-12-11-ripresa`](2026-12-11-ripresa/README.md))
+
+**Perché**: la regola della prova 47 nel caso bloccato impiega 237 prove a riprendere, e con due
+sole inversioni a 300 prove di distanza non è messa alla prova. Qui soglia −0,8 e λ 0,1, e quattro
+inversioni, una ogni 150 prove, con il controllo senza decadimento.
+
+**Risultati**: **λ 0,1 se R̄ ≤ −0,8** riprende il caso bloccato in 166 prove (contro 237), è
+identica negli altri 11 e non costa nulla sulla memoria lunga (0,98, cancello mai aperto). Con
+quattro inversioni la regola quasi non conta: 20 riprese su 24 contro 19 senza decadimento. Il
+limite è la media del premio, che impiega 90–115 prove ad accorgersi dell'inversione.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1110,6 +1122,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    è il più flessibile, ma sulla memoria lunga crolla appena si accende.
    Prova 47 fatta: decadere solo quando la rete sbaglia sempre (λ 0,03 se R̄ ≤ −0,9) dà 12
    inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
+   Prova 48 fatta: λ 0,1 se R̄ ≤ −0,8 riprende più in fretta il caso bloccato (166 prove contro
+   237) senza costi; con un cambio ogni 150 prove il limite è la latenza della media del premio.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

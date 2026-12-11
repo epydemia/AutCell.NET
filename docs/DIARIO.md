@@ -971,6 +971,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la regola consigliata è decadere solo quando la rete sbaglia sempre. È la
   prima che risolve entrambi i compiti; è un po' più lenta a riprendere (50–94 prove contro 50–75).
 
+### 48. Ripresa più rapida
+
+- **Obiettivo**: rendere più rapida la ripresa dopo un'inversione, senza perdere la memoria lunga,
+  e provare la regola con cambi di regola frequenti.
+- **Perché**: la regola della prova 47 (λ 0,03 se R̄ ≤ −0,9) funziona, ma nel caso bloccato
+  impiega 237 prove; e con due inversioni a 300 prove di distanza c'è sempre tempo.
+- **Come**: soglia −0,8 e/o λ 0,1; due inversioni (6 semi), quattro inversioni una ogni 150 prove
+  (6 semi, con i controlli senza decadimento e con la regola della prova 47), decisione 100 cicli
+  (4 semi). Baseline 6 a 16³ sul Pi, 60 run.
+- **Risultato**:
+  - nessun costo: sulla memoria lunga il cancello non si apre mai, 0,98 per tutte;
+  - con due inversioni il cancello si apre solo nel caso bloccato (seme 4), e **λ 0,1 se
+    R̄ ≤ −0,8** lo sblocca in 166 prove contro 237; gli altri 11 casi sono identici;
+  - con quattro inversioni la regola quasi non conta: 19 su 24 anche senza decadimento, 20 con
+    λ 0,1 se R̄ ≤ −0,8; le inversioni perse sono quasi le stesse in tutte le condizioni;
+  - il limite è la latenza del rilevatore: R̄ (τ_R 20 per stimolo) impiega 90–115 prove per
+    accorgersi dell'inversione, e con 150 prove fra un cambio e l'altro non resta tempo.
+- **Conseguenza**: regola consigliata λ 0,1 se R̄ ≤ −0,8 (guadagno piccolo). Per cambi più
+  frequenti servirebbe un rilevatore dell'errore più rapido, separato da R̄. Lo strato d'uscita è
+  pronto per i compiti di capacità.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -997,3 +1018,6 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     il consolidamento sposta pesi senza cambiarne la somma, e con lo stesso decadimento sulle due
     parti la dinamica di W + W_lento è identica a quella del W unico. Un minuto di algebra avrebbe
     risparmiato 10 run.
+13. **Ogni variante va confrontata con "non fare nulla" nello stesso protocollo** (esp. 48): con
+    quattro inversioni tutte le regole del decadimento danno 19–20 riprese su 24, ma anche senza
+    decadimento sono 19. Senza quel controllo il risultato sarebbe sembrato merito della regola.

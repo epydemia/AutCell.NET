@@ -612,6 +612,13 @@ vecchio, 10–11 inversioni su 12). Vince il controllo con un solo W e **λ 0,03
 con il cancello aperto nell'1% delle prove. È la regola consigliata: il decadimento serve a
 sbloccare, non a tenere piccolo il margine. Vedi `docs/esperimenti/2026-12-10-due-scale/README.md`.
 
+**Soglia e intensità del decadimento su errore (prova 48).** Con soglia −0,8 e λ 0,1 il cancello
+si apre prima e accorcia W più in fretta: il caso bloccato riprende in 166 prove invece di 237, gli
+altri casi non cambiano (il cancello resta chiuso) e la memoria lunga resta 0,98. È la regola
+consigliata: `reward(M, gate=float(R̄_s <= -0.8))` con `decay=0.1`. Il limite rimasto è la latenza
+di R̄_s: con τ_R 20 servono 90–115 prove perché si accorga di un'inversione completa. Vedi
+`docs/esperimenti/2026-12-11-ripresa/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1078,6 +1085,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 10 dic 2026 | uscita plastica: `scala` dell'esplorazione e `decay` dei pesi (§4.8) | dopo un'inversione la regola si ferma se la rete sbaglia sempre (prova 44) | prova 45: λ 0,01 riprende 12 inversioni su 12, la frustrazione da sola no; il decadimento costa con la decisione 100 cicli dopo (0,70 contro 0,98) |
 | 10 dic 2026 | uscita plastica: `gate` del decadimento in `reward` (§4.8) | decadere solo quando il premio è prevedibile, per non ostacolare l'apprendimento | prova 46: λ 0,03 se \|R̄\| ≥ 0,9 riprende 12 inversioni su 12 in 50–75 prove; sulla memoria lunga crolla appena il cancello si apre |
 | 11 dic 2026 | uscita plastica: pesi a due scale `W_lento` (`rate_lento`, `gate_lento`, `consolida`) (§4.8) | conservare la memoria lunga mentre la parte rapida decade | prova 47: le due scale peggiorano (10–11 inversioni su 12); λ 0,03 solo se R̄ ≤ −0,9 con un solo W: 12 su 12 e 0,98 sulla memoria lunga |
+| 11 dic 2026 | uscita plastica: nessuna modifica al codice, regola consigliata λ 0,1 se R̄_s ≤ −0,8 (§4.8) | riprendere più in fretta quando la rete è bloccata | prova 48: caso bloccato 166 prove contro 237, nessun costo sulla memoria lunga; con un cambio ogni 150 prove il limite è la latenza di R̄ |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

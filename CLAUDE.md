@@ -296,6 +296,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   con un solo W: λ 0,03 solo se R̄_s ≤ −0,9 → 12/12 inversioni e 0,98 sulla decisione 100 cicli** (cancello aperto 1%).
   Due scale (η_lento 0,01/0,02) peggio: 11/12, 10/12, memoria lunga 0,68/0,88 (la lenta porta il margine vecchio).
   "Consolida" ≡ controllo per costruzione (somma con la stessa dinamica). Regola consigliata per l'uscita: decadere solo su errore.
+- **Ripresa più rapida** (esp. 48, `docs/esperimenti/2026-12-11-ripresa/`, branch `claude/m6-ripresa`, Pi 16³):
+  soglia del cancello e λ. **λ 0,1 se R̄_s ≤ −0,8** = regola consigliata: caso bloccato 166 prove (contro 237), altri casi
+  identici, decisione 100 cicli 0,98 (cancello mai aperto). 4 inversioni ogni 150 prove: 20/24, ma 19/24 anche senza
+  decadimento; limite = latenza di R̄ (τ_R 20: 90–115 prove per accorgersi dell'inversione).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
