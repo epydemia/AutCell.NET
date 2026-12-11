@@ -992,6 +992,28 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   frequenti servirebbe un rilevatore dell'errore più rapido, separato da R̄. Lo strato d'uscita è
   pronto per i compiti di capacità.
 
+### 49. GA sui geni nuovi (Kaggle)
+
+- **Obiettivo**: cercare con un GA la combinazione migliore delle aggiunte del modello completo
+  (k, NMDA, normalizzazione, lontane per neurone, STP) sulla baseline 6, a 32³.
+- **Perché**: le prove 39–43 le hanno provate una alla volta o in coppia, con valori fissi; un
+  GA esplora le intensità intermedie. In più la conferma della prova 37 sui semi 2–5.
+- **Come**: Kaggle, 2 × T4, JAX; 10 geni, popolazione 14, 15 generazioni, semi 0–1, fitness
+  media − dev. std di (S v2 + L)/2; conferma delle prime 4 e della baseline 6 sui semi 2–5.
+- **Risultato**:
+  - **conferma della prova 37**: la baseline 6 ridà 0,766 sui semi nuovi (0,767 nel GA) e batte
+    la baseline 5 su tutti e quattro i semi (+0,032);
+  - il GA tiene solo **normalizzazione + k 1,03**: 0,770 contro 0,767 nel GA, **0,778 contro
+    0,766** sui semi nuovi;
+  - il guadagno è robustezza: pari sui semi 2, 4 e 5; sul seme 3 la baseline 6 scende a 0,734,
+    il vincitore resta a 0,773; costa ~9 di MC300 (61 contro 70);
+  - la STP è dannosa in tutte le combinazioni (0,19–0,55), lontane per neurone e NMDA neutre o
+    peggio;
+  - la popolazione collassa su una rete: le "prime 4" della conferma sono copie che
+    differiscono solo in geni inerti.
+- **Conseguenza**: candidata baseline 7 (baseline 6 + normalizzazione, k 1,03), da decidere. Il
+  prossimo GA deve deduplicare sul fenotipo e tenere più diversità.
+
 ### 50. Sequenze dal premio
 
 - **Obiettivo**: il primo compito di capacità per lo strato d'uscita, una risposta che dipende da
@@ -1012,6 +1034,26 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   dell'uscita centrato e normalizzato, decisione dopo lo stimolo, R̄ comune (prova 52, sulla
   baseline 7).
 
+### 51. Mappa di k con la normalizzazione (Kaggle)
+
+- **Obiettivo**: scegliere la baseline 7 misurando, su più semi, la curva del guadagno ricorrente
+  k per la rete con la normalizzazione dei pesi.
+- **Perché**: nella prova 49 normalizzazione + k 1,03 vince per robustezza ma perde ~9 di MC300;
+  i dati del GA suggerivano che con k più alto la MC300 risalga senza perdere punteggio.
+- **Come**: Kaggle, 2 × T4, JAX, 32³; normalizzazione con k 1,00–1,15 a passi di 0,03, più la
+  baseline 6 e k 1,03 senza normalizzazione; semi 2–9, mai visti dal GA; 320 run in 25 minuti.
+- **Risultato**:
+  - con la normalizzazione il punteggio è piatto da k 1,03 a 1,12 (0,772–0,774, contro 0,764
+    della baseline 6) e la MC300 sale di ~3 ogni 0,03 di k: a k 1,12 è 69,2 contro 70,6;
+  - tutte le reti normalizzate sono più robuste (dev. std 0,007–0,012 contro 0,014) e migliori
+    in accumulo e memoria di lavoro; a k 1,15 il punteggio comincia a scendere;
+  - k 1,03 senza normalizzazione peggiora (0,755): il merito è della normalizzazione;
+  - senza normalizzazione 3–4 semi su 8 hanno un'oscillazione spontanea a ~17–18 cicli e in media
+    fanno peggio; la normalizzazione la spegne in tutti i semi.
+- **Conseguenza**: **baseline 7** = baseline 6 + normalizzazione con k 1,12, scelta l'11 dicembre
+  (alternativa scartata: k 1,09, più margine ma MC300 66); è `configs/baseline7.toml`. Con la
+  baseline nuova l'attività media passa da 0,28 a 0,33.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -1030,7 +1072,9 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
    alla zona interessante, prima di spendere ore sulle condizioni più costose (esp. 23).
 10. Confermare un GA con una rete per famiglia, non con le prime N, che spesso sono quasi
     la stessa rete; e guardare il seme peggiore di ognuna, perché lì si vedono le
-    oscillazioni (esp. 30).
+    oscillazioni (esp. 30). Si è ripresentato nella prova 49: le prime 4 erano copie della
+    stessa rete, diverse solo in geni inerti. Un GA con geni che si spengono deve confrontare
+    i genomi sul fenotipo.
 11. **Anche i compiti si aggirano** (esp. 36): un lettore che normalizza ogni neurone legge
     differenze di 10⁻⁵. Ogni compito va controllato con un rumore di lettura e con un bersaglio
     finto che nell'ingresso non c'è.

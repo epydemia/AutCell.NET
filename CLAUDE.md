@@ -300,11 +300,22 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   soglia del cancello e λ. **λ 0,1 se R̄_s ≤ −0,8** = regola consigliata: caso bloccato 166 prove (contro 237), altri casi
   identici, decisione 100 cicli 0,98 (cancello mai aperto). 4 inversioni ogni 150 prove: 20/24, ma 19/24 anche senza
   decadimento; limite = latenza di R̄ (τ_R 20: 90–115 prove per accorgersi dell'inversione).
+- **GA sui geni nuovi** (esp. 49, `docs/esperimenti/2026-12-11-ga-geni-nuovi/`, branch `claude/ga-geni-nuovi`, Kaggle 2×T4 32³):
+  10 geni (k, NMDA ρ/α, norm, lontane/λ, STP U/τ_f/τ_d), 15 gen, 1.530 run in 132 min. Vince **norm + k 1,03**: semi 2–5
+  **0,778 (peggiore 0,773) contro baseline 6 0,766 (0,734)**; pari su 3 semi, salva il seme 3; MC300 61 contro 70. STP
+  dannosa ovunque (≤ 0,55), lontane/NMDA neutre. Popolazione collassata (copie con geni inerti): deduplicare sul fenotipo.
+  Conferma prova 37 fatta: baseline 6 0,766 su semi 2–5 contro baseline 5 0,734. Baseline 7 decisa con la prova 51.
 - **Sequenze dal premio** (esp. 50, `docs/esperimenti/2026-12-11-sequenze/`, branch `claude/m6-sequenze`, Pi 16³, baseline 6):
   A/B, pausa, A/B; regole secondo / primo / XOR; R̄ per sequenza; lettore ideale (ridge CV + d′ ridge e differenza delle medie,
   `lettore_ideale`). **Secondo: 60–103 prove; primo: 1 seme su 6 e poi perso; XOR mai** (anche λ 0, pausa 60). Lettore ideale
   separa tutto (acc 1), ma d′ differenza delle medie secondo 28–66, primo 6–8, XOR ~0: l'uscita trova solo la direzione
   dominante e si blocca su "X se il secondo è A/B" o costante. Collo di bottiglia = uscita. Prossimo: ingresso centrato e normalizzato.
+- **Mappa di k con la normalizzazione** (esp. 51, `docs/esperimenti/2026-12-11-mappa-k/`, branch `claude/mappa-k`, Kaggle 2×T4 32³):
+  norm + k 1,00–1,15, baseline 6, k 1,03 senza norm; semi 2–9, 320 run in 25 min. Con norm il punteggio è **piatto da k 1,03
+  a 1,12 (0,772–0,774 contro 0,764)** e la MC300 sale 60 → 69 (baseline 6 70,6); dev. std 0,007–0,012 contro 0,014; acc e
+  memoria di lavoro meglio. k 1,03 senza norm peggio (0,755). Senza norm 3–4 semi su 8 oscillano a ~17–18 cicli (peggio);
+  la norm lo spegne. **Baseline 7 = baseline 6 + norm, k 1,12** (scelta l'11 dic): `configs/baseline7.toml`, bit-identica alla rete
+  della prova 51 (`controllo_baseline7.py`), tag `baseline-2026-12-11`. Attività 0,28 → 0,33; prove 44–50 sono sulla baseline 6.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
