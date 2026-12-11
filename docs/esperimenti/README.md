@@ -71,6 +71,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
 | 49 | 11 dic | [`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md) | Kaggle (2 × T4, JAX, 32³) | GA sulle aggiunte del modello completo (k, NMDA, normalizzazione, lontane per neurone, STP) sopra la baseline 6; conferma della prova 37 |
+| 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -818,6 +819,18 @@ peggiore 0,773 contro 0,734. È robustezza (pari sugli altri tre semi), al costo
 La STP è dannosa ovunque, lontane per neurone e NMDA neutre. La popolazione collassa su una rete:
 serve deduplicare sul fenotipo.
 
+### 51. Mappa di k con la normalizzazione ([`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md))
+
+**Perché**: il vincitore della prova 49 (normalizzazione + k 1,03) è più robusto della baseline 6
+ma perde ~9 di MC300. Si misura la curva di k con la normalizzazione su 8 semi nuovi.
+
+**Risultati**: con la normalizzazione il punteggio è piatto da k 1,03 a 1,12 (0,772–0,774, contro
+0,764 della baseline 6) e la MC300 sale da 60 a 69 (baseline 6: 70,6). Le reti normalizzate sono
+più robuste (dev. std 0,007–0,012 contro 0,014) e migliori in accumulo e memoria di lavoro. k 1,03
+senza normalizzazione peggiora (0,755). Senza normalizzazione alcuni semi hanno un'oscillazione
+spontanea a ~17–18 cicli e fanno peggio; la normalizzazione la spegne. Proposta per la baseline 7:
+normalizzazione con k 1,12.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1125,6 +1138,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
    Prova 49 fatta (GA sui geni nuovi, Kaggle): solo la normalizzazione con k 1,03 aiuta, 0,778
    contro 0,766 sui semi nuovi, togliendo il seme cattivo; candidata baseline 7.
+   Prova 51 fatta (mappa di k, Kaggle): con la normalizzazione il punteggio è piatto da k 1,03 a
+   1,12 e la MC300 risale a 69; proposta per la baseline 7, normalizzazione con k 1,12.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

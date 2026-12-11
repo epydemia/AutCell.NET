@@ -301,6 +301,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **0,778 (peggiore 0,773) contro baseline 6 0,766 (0,734)**; pari su 3 semi, salva il seme 3; MC300 61 contro 70. STP
   dannosa ovunque (≤ 0,55), lontane/NMDA neutre. Popolazione collassata (copie con geni inerti): deduplicare sul fenotipo.
   Conferma prova 37 fatta: baseline 6 0,766 su semi 2–5 contro baseline 5 0,734. Candidata baseline 7, da decidere.
+- **Mappa di k con la normalizzazione** (esp. 51, `docs/esperimenti/2026-12-11-mappa-k/`, branch `claude/mappa-k`, Kaggle 2×T4 32³):
+  norm + k 1,00–1,15, baseline 6, k 1,03 senza norm; semi 2–9, 320 run in 25 min. Con norm il punteggio è **piatto da k 1,03
+  a 1,12 (0,772–0,774 contro 0,764)** e la MC300 sale 60 → 69 (baseline 6 70,6); dev. std 0,007–0,012 contro 0,014; acc e
+  memoria di lavoro meglio. k 1,03 senza norm peggio (0,755). Senza norm 3–4 semi su 8 oscillano a ~17–18 cicli (peggio);
+  la norm lo spegne. **Proposta baseline 7: baseline 6 + norm, k 1,12** (prudente: 1,09), da decidere. Attività 0,28 → 0,33.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

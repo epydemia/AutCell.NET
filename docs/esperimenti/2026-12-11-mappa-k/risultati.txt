@@ -1,0 +1,79 @@
+Esperimento 51: mappa di k con la normalizzazione, 32³, semi 2–9 (Kaggle, JAX, 2 × T4)
+Versione: 5c4ea9a (branch claude/mappa-k)
+Hardware: 2 × Tesla T4, JAX 0.11.1, 2 processi (uno per GPU), BatchSimulation B 1 chunk 64
+
+| rete | semi | (S v2 + L)/2 | dev. std | seme peggiore | S v2 | L | MC300 | C2 | acc | mem. lavoro | attività |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 6 | 8 | 0.764 | 0.014 | 0.734 (s3) | 0.91 | 0.62 | 70.6 | 181 | 0.92 | 0.94 | 0.284 |
+| k 1,03 senza norm. | 8 | 0.755 | 0.018 | 0.717 (s3) | 0.90 | 0.61 | 74.8 | 177 | 0.92 | 0.90 | 0.282 |
+| norm., k 1,00 | 8 | 0.769 | 0.008 | 0.751 (s6) | 0.90 | 0.63 | 57.7 | 181 | 0.94 | 0.97 | 0.335 |
+| norm., k 1,03 | 8 | 0.774 | 0.009 | 0.753 (s6) | 0.91 | 0.64 | 60.1 | 181 | 0.94 | 0.97 | 0.333 |
+| norm., k 1,06 | 8 | 0.773 | 0.007 | 0.757 (s6) | 0.91 | 0.63 | 63.0 | 182 | 0.94 | 0.96 | 0.331 |
+| norm., k 1,09 | 8 | 0.774 | 0.011 | 0.747 (s6) | 0.91 | 0.63 | 66.0 | 182 | 0.94 | 0.96 | 0.328 |
+| norm., k 1,12 | 8 | 0.772 | 0.012 | 0.742 (s6) | 0.91 | 0.64 | 69.2 | 181 | 0.95 | 0.96 | 0.325 |
+| norm., k 1,15 | 8 | 0.769 | 0.009 | 0.751 (s6) | 0.91 | 0.63 | 72.7 | 179 | 0.95 | 0.95 | 0.322 |
+
+Per seme, (S v2 + L)/2:
+  baseline 6           s2 0.775 s3 0.734 s4 0.774 s5 0.780 s6 0.755 s7 0.769 s8 0.773 s9 0.754
+  k 1,03 senza norm.   s2 0.761 s3 0.717 s4 0.772 s5 0.774 s6 0.758 s7 0.735 s8 0.768 s9 0.755
+  norm., k 1,00        s2 0.776 s3 0.769 s4 0.767 s5 0.777 s6 0.751 s7 0.772 s8 0.775 s9 0.763
+  norm., k 1,03        s2 0.778 s3 0.773 s4 0.778 s5 0.783 s6 0.753 s7 0.778 s8 0.782 s9 0.768
+  norm., k 1,06        s2 0.776 s3 0.770 s4 0.775 s5 0.779 s6 0.757 s7 0.777 s8 0.782 s9 0.771
+  norm., k 1,09        s2 0.776 s3 0.772 s4 0.780 s5 0.782 s6 0.747 s7 0.780 s8 0.781 s9 0.772
+  norm., k 1,12        s2 0.775 s3 0.771 s4 0.776 s5 0.781 s6 0.742 s7 0.778 s8 0.784 s9 0.772
+  norm., k 1,15        s2 0.757 s3 0.770 s4 0.773 s5 0.780 s6 0.751 s7 0.772 s8 0.779 s9 0.771
+
+Per seme, MC300 (compito base):
+  baseline 6           s2  71.1 s3  69.2 s4  65.8 s5  73.1 s6  70.7 s7  68.4 s8  74.8 s9  71.3
+  k 1,03 senza norm.   s2  73.8 s3  72.8 s4  70.2 s5  78.4 s6  76.1 s7  70.6 s8  80.3 s9  76.2
+  norm., k 1,00        s2  58.8 s3  57.5 s4  57.6 s5  59.2 s6  56.6 s7  57.5 s8  57.5 s9  56.8
+  norm., k 1,03        s2  61.6 s3  59.7 s4  60.1 s5  61.8 s6  58.7 s7  59.9 s8  60.0 s9  59.2
+  norm., k 1,06        s2  64.6 s3  62.6 s4  63.0 s5  64.5 s6  61.4 s7  62.7 s8  62.8 s9  62.0
+  norm., k 1,09        s2  67.9 s3  65.7 s4  66.2 s5  67.5 s6  64.5 s7  65.6 s8  65.8 s9  65.0
+  norm., k 1,12        s2  71.3 s3  69.0 s4  69.5 s5  70.6 s6  67.0 s7  68.6 s8  68.9 s9  68.3
+  norm., k 1,15        s2  75.0 s3  72.6 s4  73.3 s5  73.9 s6  70.5 s7  71.9 s8  72.5 s9  71.8
+
+Memoria di lavoro per distanza (media sugli 8 semi, compito memoria):
+  rete                     5-50   50-100  100-200  200-400  400-700
+  baseline 6              0.986    0.998    1.000    0.998    0.908
+  k 1,03 senza norm.      0.982    0.996    1.000    0.998    0.855
+  norm., k 1,00           0.968    0.993    0.996    1.000    0.951
+  norm., k 1,03           0.964    0.996    0.997    0.999    0.956
+  norm., k 1,06           0.969    0.994    1.000    1.000    0.943
+  norm., k 1,09           0.965    0.991    1.000    1.000    0.941
+  norm., k 1,12           0.965    0.985    0.999    1.000    0.941
+  norm., k 1,15           0.950    0.988    0.999    1.000    0.919
+
+Riposo (15.000 cicli senza ingresso): m, attività, cv (massimo sui semi)
+  baseline 6           m 0.625, attività 0.284, cv max 2.6e-03, congelati max 0.038
+  k 1,03 senza norm.   m 0.625, attività 0.282, cv max 2.5e-03, congelati max 0.038
+  norm., k 1,00        m 0.999, attività 0.335, cv max 7.3e-07, congelati max 0.011
+  norm., k 1,03        m 1.000, attività 0.333, cv max 2.8e-06, congelati max 0.017
+  norm., k 1,06        m 1.000, attività 0.331, cv max 4.4e-06, congelati max 0.022
+  norm., k 1,09        m 1.000, attività 0.328, cv max 2.2e-06, congelati max 0.023
+  norm., k 1,12        m 0.999, attività 0.325, cv max 1.5e-06, congelati max 0.022
+  norm., k 1,15        m 0.999, attività 0.322, cv max 1.2e-06, congelati max 0.024
+
+Tracce (attività media del cubo, 5 compiti × 8 semi per rete): media, dev. std, riga spettrale massima, deriva (|metà 2 − metà 1| / dev. std), vivi, congelati
+  baseline 6           40 tracce, media 0.281–0.286, dev. std 2.3e-04, picco max 0.80, deriva max 0.04, vivi min 1.000, congelati max 0.038
+  k 1,03 senza norm.   40 tracce, media 0.279–0.285, dev. std 2.6e-04, picco max 0.81, deriva max 0.05, vivi min 1.000, congelati max 0.038
+  norm., k 1,00        40 tracce, media 0.335–0.336, dev. std 2.1e-04, picco max 0.10, deriva max 0.12, vivi min 1.000, congelati max 0.011
+  norm., k 1,03        40 tracce, media 0.333–0.334, dev. std 2.1e-04, picco max 0.10, deriva max 0.12, vivi min 1.000, congelati max 0.017
+  norm., k 1,06        40 tracce, media 0.330–0.331, dev. std 2.1e-04, picco max 0.10, deriva max 0.13, vivi min 1.000, congelati max 0.022
+  norm., k 1,09        40 tracce, media 0.327–0.329, dev. std 2.1e-04, picco max 0.10, deriva max 0.16, vivi min 1.000, congelati max 0.023
+  norm., k 1,12        40 tracce, media 0.324–0.326, dev. std 2.2e-04, picco max 0.10, deriva max 0.19, vivi min 1.000, congelati max 0.022
+  norm., k 1,15        40 tracce, media 0.321–0.323, dev. std 2.2e-04, picco max 0.10, deriva max 0.22, vivi min 1.000, congelati max 0.024
+
+Oscillazione propria (compito base): quota della riga spettrale più forte @ periodo in cicli, e punteggio del seme
+  baseline 6           s2 0.01@13 (0.775)  s3 0.35@18 (0.734)  s4 0.46@17 (0.774)  s5 0.01@17 (0.780)  s6 0.02@19 (0.755)  s7 0.39@17 (0.769)  s8 0.02@9 (0.773)  s9 0.01@18 (0.754)
+  k 1,03 senza norm.   s2 0.52@15 (0.761)  s3 0.61@18 (0.717)  s4 0.68@17 (0.772)  s5 0.01@17 (0.774)  s6 0.02@19 (0.758)  s7 0.35@17 (0.735)  s8 0.05@15 (0.768)  s9 0.01@18 (0.755)
+  norm., k 1,00        s2 0.01@48 (0.776)  s3 0.03@39 (0.769)  s4 0.02@556 (0.767)  s5 0.02@40 (0.777)  s6 0.03@57 (0.751)  s7 0.02@54 (0.772)  s8 0.01@42 (0.775)  s9 0.02@22 (0.763)
+  norm., k 1,03        s2 0.01@48 (0.778)  s3 0.03@39 (0.773)  s4 0.03@556 (0.778)  s5 0.02@40 (0.783)  s6 0.03@57 (0.753)  s7 0.02@54 (0.778)  s8 0.01@42 (0.782)  s9 0.02@22 (0.768)
+  norm., k 1,06        s2 0.01@48 (0.776)  s3 0.02@39 (0.770)  s4 0.04@556 (0.775)  s5 0.02@40 (0.779)  s6 0.03@57 (0.757)  s7 0.02@54 (0.777)  s8 0.01@42 (0.782)  s9 0.02@22 (0.771)
+  norm., k 1,09        s2 0.01@48 (0.776)  s3 0.02@39 (0.772)  s4 0.04@556 (0.780)  s5 0.02@40 (0.782)  s6 0.03@57 (0.747)  s7 0.02@179 (0.780)  s8 0.01@42 (0.781)  s9 0.02@22 (0.772)
+  norm., k 1,12        s2 0.01@48 (0.775)  s3 0.02@39 (0.771)  s4 0.04@556 (0.776)  s5 0.02@40 (0.781)  s6 0.03@57 (0.742)  s7 0.02@179 (0.778)  s8 0.01@42 (0.784)  s9 0.02@22 (0.772)
+  norm., k 1,15        s2 0.01@17 (0.757)  s3 0.02@39 (0.770)  s4 0.04@556 (0.773)  s5 0.02@40 (0.780)  s6 0.03@57 (0.751)  s7 0.02@179 (0.772)  s8 0.01@42 (0.779)  s9 0.02@22 (0.771)
+  baseline 6: semi con oscillazione (riga > 0,2) 3, punteggio medio 0.759; senza 5, 0.767
+  k 1,03 senza norm.: semi con oscillazione (riga > 0,2) 4, punteggio medio 0.746; senza 4, 0.764
+
+EEG: massimo 0.00 su 320 run; ritmo v2 > 0,1 in 0 run su 64

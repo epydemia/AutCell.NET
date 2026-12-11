@@ -993,6 +993,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: candidata baseline 7 (baseline 6 + normalizzazione, k 1,03), da decidere. Il
   prossimo GA deve deduplicare sul fenotipo e tenere più diversità.
 
+### 51. Mappa di k con la normalizzazione (Kaggle)
+
+- **Obiettivo**: scegliere la baseline 7 misurando, su più semi, la curva del guadagno ricorrente
+  k per la rete con la normalizzazione dei pesi.
+- **Perché**: nella prova 49 normalizzazione + k 1,03 vince per robustezza ma perde ~9 di MC300;
+  i dati del GA suggerivano che con k più alto la MC300 risalga senza perdere punteggio.
+- **Come**: Kaggle, 2 × T4, JAX, 32³; normalizzazione con k 1,00–1,15 a passi di 0,03, più la
+  baseline 6 e k 1,03 senza normalizzazione; semi 2–9, mai visti dal GA; 320 run in 25 minuti.
+- **Risultato**:
+  - con la normalizzazione il punteggio è piatto da k 1,03 a 1,12 (0,772–0,774, contro 0,764
+    della baseline 6) e la MC300 sale di ~3 ogni 0,03 di k: a k 1,12 è 69,2 contro 70,6;
+  - tutte le reti normalizzate sono più robuste (dev. std 0,007–0,012 contro 0,014) e migliori
+    in accumulo e memoria di lavoro; a k 1,15 il punteggio comincia a scendere;
+  - k 1,03 senza normalizzazione peggiora (0,755): il merito è della normalizzazione;
+  - senza normalizzazione 3–4 semi su 8 hanno un'oscillazione spontanea a ~17–18 cicli e in media
+    fanno peggio; la normalizzazione la spegne in tutti i semi.
+- **Conseguenza**: proposta per la baseline 7, baseline 6 + normalizzazione con k 1,12 (alternativa
+  prudente k 1,09), da decidere. Con la baseline nuova l'attività media passa da 0,28 a 0,33.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
