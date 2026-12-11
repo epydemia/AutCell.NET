@@ -992,6 +992,26 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   frequenti servirebbe un rilevatore dell'errore più rapido, separato da R̄. Lo strato d'uscita è
   pronto per i compiti di capacità.
 
+### 50. Sequenze dal premio
+
+- **Obiettivo**: il primo compito di capacità per lo strato d'uscita, una risposta che dipende da
+  due stimoli in fila (A o B, pausa, A o B).
+- **Perché**: dopo le prove 44–48 l'uscita impara e riprende bene un'associazione semplice; ora
+  deve usare la memoria del cubo.
+- **Come**: Pi 4, 16³, baseline 6; tre regole (secondo stimolo, primo stimolo, XOR), più XOR
+  senza decadimento e con pausa 60; 2.000 prove, 6 semi. Un lettore ideale lineare (ridge con
+  validazione incrociata, più il d′) dice se l'informazione c'è negli stati del cubo.
+- **Risultato**:
+  - la regola del secondo stimolo si impara in 60–103 prove; quella del primo solo in un seme su 6,
+    e poi si perde; lo XOR mai;
+  - il lettore ideale separa tutte e tre le regole: l'informazione c'è;
+  - lungo la direzione semplice (differenza delle medie) il primo stimolo pesa 4–10 volte meno del
+    secondo e lo XOR quasi zero: la regola d'uscita trova solo la direzione dominante, lo stimolo
+    presente, e si blocca su "X se il secondo è A/B" o su una risposta costante.
+- **Conseguenza**: il collo di bottiglia è lo strato d'uscita, non il serbatoio. Prossimo: ingresso
+  dell'uscita centrato e normalizzato, decisione dopo lo stimolo, R̄ comune (prova 52, sulla
+  baseline 7).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -1021,3 +1041,7 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 13. **Ogni variante va confrontata con "non fare nulla" nello stesso protocollo** (esp. 48): con
     quattro inversioni tutte le regole del decadimento danno 19–20 riprese su 24, ma anche senza
     decadimento sono 19. Senza quel controllo il risultato sarebbe sembrato merito della regola.
+14. **Separare "l'informazione c'è" da "si impara"**: un lettore ideale sugli stessi stati, con un
+    d′ lungo direzioni diverse, dice se un fallimento è del serbatoio o della regola d'uscita
+    (esp. 50). L'accuratezza del lettore da sola non basta: con pochi stati quasi deterministici
+    è sempre 1.

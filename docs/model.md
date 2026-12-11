@@ -619,6 +619,13 @@ consigliata: `reward(M, gate=float(R̄_s <= -0.8))` con `decay=0.1`. Il limite r
 di R̄_s: con τ_R 20 servono 90–115 prove perché si accorga di un'inversione completa. Vedi
 `docs/esperimenti/2026-12-11-ripresa/README.md`.
 
+**Limite: solo la direzione dominante (prova 50).** Con due stimoli in fila l'uscita impara la
+risposta allo stimolo presente in 60–103 prove, ma non quella al primo stimolo né lo XOR, anche se
+un lettore lineare ottimo sugli stessi stati li separa. Le correzioni di W sono proporzionali agli
+stati del cubo, dominati dallo stimolo presente e dall'attività media comune: le direzioni deboli
+(il primo stimolo, la loro interazione) non vengono trovate. Vedi
+`docs/esperimenti/2026-12-11-sequenze/README.md`.
+
 ---
 
 ## 5. Inizializzazione

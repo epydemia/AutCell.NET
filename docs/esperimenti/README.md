@@ -71,6 +71,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 46 | 10 dic | [`2026-12-10-sicurezza`](2026-12-10-sicurezza/README.md) | Pi 4 (Numba, 16³) | il decadimento dei pesi acceso solo quando il premio è prevedibile dà flessibilità senza costare sulla memoria lunga? |
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
 | 48 | 11 dic | [`2026-12-11-ripresa`](2026-12-11-ripresa/README.md) | Pi 4 (Numba, 16³) | il decadimento solo su errore si può rendere più rapido? regge con un cambio di regola ogni 150 prove? |
+| 50 | 11 dic | [`2026-12-11-sequenze`](2026-12-11-sequenze/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara una risposta che dipende da due stimoli in fila (secondo, primo, XOR)? |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -817,6 +818,17 @@ identica negli altri 11 e non costa nulla sulla memoria lunga (0,98, cancello ma
 quattro inversioni la regola quasi non conta: 20 riprese su 24 contro 19 senza decadimento. Il
 limite è la media del premio, che impiega 90–115 prove ad accorgersi dell'inversione.
 
+### 50. Sequenze dal premio ([`2026-12-11-sequenze`](2026-12-11-sequenze/README.md))
+
+**Perché**: il primo compito di capacità per lo strato d'uscita: una risposta che dipende da due
+stimoli in fila, con un lettore ideale lineare per sapere se l'informazione c'è nel cubo.
+
+**Risultati**: la regola del secondo stimolo si impara in 60–103 prove; quella del primo in un
+seme su 6, poi persa; lo XOR mai, anche senza decadimento o con pausa 60. Il lettore ideale separa
+tutte e tre le regole, ma lungo la direzione semplice (differenza delle medie) il primo stimolo
+vale d′ 6–8 contro 28–66 del secondo, lo XOR ~0. La regola d'uscita trova solo la direzione
+dominante: il collo di bottiglia è l'uscita, non il serbatoio.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1124,6 +1136,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    inversioni su 12 e tiene 0,98 sulla memoria lunga; i pesi a due scale di tempo no.
    Prova 48 fatta: λ 0,1 se R̄ ≤ −0,8 riprende più in fretta il caso bloccato (166 prove contro
    237) senza costi; con un cambio ogni 150 prove il limite è la latenza della media del premio.
+   Prova 50 fatta (sequenze dal premio): l'uscita impara la regola del secondo stimolo ma non
+   quella del primo né lo XOR, anche se il cubo contiene l'informazione; serve un'uscita che veda
+   le direzioni deboli (ingresso centrato e normalizzato, prova 52).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

@@ -300,6 +300,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   soglia del cancello e λ. **λ 0,1 se R̄_s ≤ −0,8** = regola consigliata: caso bloccato 166 prove (contro 237), altri casi
   identici, decisione 100 cicli 0,98 (cancello mai aperto). 4 inversioni ogni 150 prove: 20/24, ma 19/24 anche senza
   decadimento; limite = latenza di R̄ (τ_R 20: 90–115 prove per accorgersi dell'inversione).
+- **Sequenze dal premio** (esp. 50, `docs/esperimenti/2026-12-11-sequenze/`, branch `claude/m6-sequenze`, Pi 16³, baseline 6):
+  A/B, pausa, A/B; regole secondo / primo / XOR; R̄ per sequenza; lettore ideale (ridge CV + d′ ridge e differenza delle medie,
+  `lettore_ideale`). **Secondo: 60–103 prove; primo: 1 seme su 6 e poi perso; XOR mai** (anche λ 0, pausa 60). Lettore ideale
+  separa tutto (acc 1), ma d′ differenza delle medie secondo 28–66, primo 6–8, XOR ~0: l'uscita trova solo la direzione
+  dominante e si blocca su "X se il secondo è A/B" o costante. Collo di bottiglia = uscita. Prossimo: ingresso centrato e normalizzato.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
