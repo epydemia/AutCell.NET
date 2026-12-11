@@ -72,6 +72,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 47 | 10–11 dic | [`2026-12-10-due-scale`](2026-12-10-due-scale/README.md) | Pi 4 (Numba, 16³) | pesi d'uscita a due scale di tempo (lenti + rapidi che decadono) danno flessibilità e memoria lunga insieme? |
 | 49 | 11 dic | [`2026-12-11-ga-geni-nuovi`](2026-12-11-ga-geni-nuovi/README.md) | Kaggle (2 × T4, JAX, 32³) | GA sulle aggiunte del modello completo (k, NMDA, normalizzazione, lontane per neurone, STP) sopra la baseline 6; conferma della prova 37 |
 | 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
+| — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
 ## L'obiettivo
@@ -828,7 +829,7 @@ ma perde ~9 di MC300. Si misura la curva di k con la normalizzazione su 8 semi n
 0,764 della baseline 6) e la MC300 sale da 60 a 69 (baseline 6: 70,6). Le reti normalizzate sono
 più robuste (dev. std 0,007–0,012 contro 0,014) e migliori in accumulo e memoria di lavoro. k 1,03
 senza normalizzazione peggiora (0,755). Senza normalizzazione alcuni semi hanno un'oscillazione
-spontanea a ~17–18 cicli e fanno peggio; la normalizzazione la spegne. Proposta per la baseline 7:
+spontanea a ~17–18 cicli e fanno peggio; la normalizzazione la spegne. È la **baseline 7**:
 normalizzazione con k 1,12.
 
 ## La baseline 2 (5 dicembre 2026)
@@ -981,6 +982,37 @@ popolazione veloce smorza le oscillazioni collettive della lenta.
 Le due popolazioni sono state ottimizzate ciascuna da sola, non per stare insieme. Con un
 quarto di neuroni veloci a 32³ l'oscillazione collettiva torna su un seme. Non sappiamo
 ancora quanto conti il dialogo fra i moduli (prova 34, in corso).
+
+## La baseline 7 (11 dicembre 2026)
+
+Lo stato del modello dopo le prove 49 (GA sui geni nuovi) e 51 (mappa di k), scelta l'11 dicembre;
+tag `baseline-2026-12-11`.
+
+**Il modello**: lo stesso della baseline 6 più la **normalizzazione omeostatica delle afferenze**
+(M4, [model.md §4.5](../model.md)), con il **guadagno ricorrente k = 1,12**. k moltiplica il
+guadagno di ogni popolazione ma non la corrente d'ingresso dei compiti: la scala d'ingresso è
+divisa per k.
+
+**Come si costruisce**: [`configs/baseline7.toml`](../../configs/baseline7.toml), la rete completa
+(due popolazioni). Rifà bit per bit la rete "norm., k 1,12" della prova 51 (che la costruiva
+con una toppa dopo la costruzione): mappe, pesi e 600 cicli di attività identici,
+[`controllo_baseline7.py`](2026-12-11-mappa-k/controllo_baseline7.py).
+
+| rete | lato | semi | (S v2 + L)/2 | dev. std | seme peggiore | S v2 | L | MC300 | acc | mem. lavoro | attività |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline 6 | 32³ | 2–9 | 0,764 | 0,014 | 0,734 | 0,91 | 0,62 | 70,6 | 0,92 | 0,94 | 0,28 |
+| **baseline 7** | **32³** | 2–9 | **0,772** | **0,012** | **0,742** | 0,91 | **0,64** | 69,2 | **0,95** | **0,96** | 0,33 |
+
+(Prova 51, Kaggle, JAX, semi mai visti dal GA.)
+
+**Cosa sa fare in più**: è più robusta (nessun seme crolla: la normalizzazione spegne
+l'oscillazione spontanea a ~17–18 cicli che la baseline 6 ha in 3 semi su 8), accumula meglio e
+tiene meglio la memoria di lavoro alle distanze lunghe (400–700 cicli: 0,94 contro 0,91), con la
+stessa memoria breve.
+
+**Cosa non sa ancora fare**: continuare un ritmo da sola, produrre un segnale da EEG, restare
+attiva senza ingresso (a riposo è ancora più ferma della baseline 6). L'attività media è più alta
+(0,33 contro 0,28): le prove sullo strato d'uscita (44–50) sono sulla baseline 6.
 
 ## La baseline 6 (9 dicembre 2026)
 
@@ -1139,7 +1171,7 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 49 fatta (GA sui geni nuovi, Kaggle): solo la normalizzazione con k 1,03 aiuta, 0,778
    contro 0,766 sui semi nuovi, togliendo il seme cattivo; candidata baseline 7.
    Prova 51 fatta (mappa di k, Kaggle): con la normalizzazione il punteggio è piatto da k 1,03 a
-   1,12 e la MC300 risale a 69; proposta per la baseline 7, normalizzazione con k 1,12.
+   1,12 e la MC300 risale a 69; è la baseline 7 (normalizzazione con k 1,12, `configs/baseline7.toml`).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

@@ -108,7 +108,11 @@ la baseline 6 quasi (cv 3·10⁻³, m 0,63).
   la variazione fra semi), e batte la baseline 6 in media (0,772 contro 0,764), nella dev. std
   (0,012 contro 0,014), nel seme peggiore (0,742 contro 0,734), nell'accumulo e nella memoria di
   lavoro. Alternativa più prudente: k 1,09 (0,774, MC300 66), più lontano dal punto in cui il
-  punteggio comincia a scendere (1,15). La scelta è da fare: questa prova non cambia ancora la baseline.
+  punteggio comincia a scendere (1,15).
+- **Decisione (11 dicembre): baseline 7 = baseline 6 + normalizzazione, k 1,12.** È
+  [`configs/baseline7.toml`](../../../configs/baseline7.toml); [`controllo_baseline7.py`](controllo_baseline7.py)
+  verifica che sia identica bit per bit alla rete di questa prova (esito in
+  [`controllo_baseline7.txt`](controllo_baseline7.txt)).
 - k da solo non serve: senza la normalizzazione peggiora. La normalizzazione è ciò che rende la
   rete robusta, e spegne l'oscillazione spontanea dei semi cattivi.
 - La baseline 7 cambia l'attività media (0,33 invece di 0,28): le prove sullo strato d'uscita

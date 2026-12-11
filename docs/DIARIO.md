@@ -1009,8 +1009,9 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   - k 1,03 senza normalizzazione peggiora (0,755): il merito è della normalizzazione;
   - senza normalizzazione 3–4 semi su 8 hanno un'oscillazione spontanea a ~17–18 cicli e in media
     fanno peggio; la normalizzazione la spegne in tutti i semi.
-- **Conseguenza**: proposta per la baseline 7, baseline 6 + normalizzazione con k 1,12 (alternativa
-  prudente k 1,09), da decidere. Con la baseline nuova l'attività media passa da 0,28 a 0,33.
+- **Conseguenza**: **baseline 7** = baseline 6 + normalizzazione con k 1,12, scelta l'11 dicembre
+  (alternativa scartata: k 1,09, più margine ma MC300 66); è `configs/baseline7.toml`. Con la
+  baseline nuova l'attività media passa da 0,28 a 0,33.
 
 ## Lezioni di metodo, in ordine di apparizione
 

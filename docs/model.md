@@ -41,8 +41,9 @@ lontani. Tutto quello che va oltre il nucleo dell'originale si accende da config
 | misure | attività, Lyapunov, compiti e lettore, rapporto di ramificazione m | §7 | — | — |
 
 Con tutti i default la simulazione è quella della baseline 4 (prima di popolazioni, rumore e
-plasticità nuove). Le reti di riferimento attuali sono in `configs/baseline5.toml` e
-`configs/baseline6.toml` (due popolazioni, §5.1). Quali backend supportano che cosa è nella
+plasticità nuove). Le reti di riferimento sono in `configs/baseline5.toml`,
+`configs/baseline6.toml` e `configs/baseline7.toml` (due popolazioni, §5.1; la 7 è la 6 con la
+normalizzazione §4.5 e il guadagno ricorrente × 1,12). Quali backend supportano che cosa è nella
 tabella di §6.1.
 
 ---
@@ -682,6 +683,10 @@ configurazione; nelle maschere di `run` mette anche la scala d'ingresso.
 **Le baseline come configurazione.** `configs/baseline5.toml` e `configs/baseline6.toml` sono le
 due reti di riferimento complete. Rifanno bit per bit la costruzione con `Mista` (guadagno, η, α,
 pesi e scala d'ingresso, semi 0 e 1 a 32³); il test è `tests/test_populations.py`.
+`configs/baseline7.toml` è la baseline 6 con `plasticity.normalize` e il guadagno ricorrente k =
+1,12: guadagno delle popolazioni × k e `input_scale` numerica = (guadagno / `neuron.gain`) / k, così
+la corrente d'ingresso non cambia. Rifà bit per bit la rete della prova 51
+(`docs/esperimenti/2026-12-11-mappa-k/controllo_baseline7.py`).
 
 ---
 
