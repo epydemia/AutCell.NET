@@ -161,3 +161,59 @@ class RewardOutput:
     def reset_trace(self) -> None:
         self.e[:] = 0.0
         self._k = 0
+
+
+class Espansione:
+    """Strato di espansione fisso fra il cubo e lo strato d'uscita (prova 53, model.md §4.8).
+
+    Una lettura lineare degli stati del cubo non trova lo XOR di due stimoli (prova 52): nella
+    media l'interazione non ha una direzione propria, e un iperpiano separa al più 3 sequenze su 4.
+    Qui, come le cellule dei granuli del cervelletto (Marr 1969; Albus 1971; Litwin-Kumar e
+    colleghi 2017), ogni unità di espansione somma pochi neuroni del cubo presi a caso, con segni
+    casuali, e si accende solo sopra una soglia: un'unità che pesa sia la traccia del primo stimolo
+    sia lo stimolo presente supera la soglia solo quando ci sono tutti e due, e diventa una
+    direzione propria per la loro combinazione.
+
+    A ogni ciclo, con y l'attività del cubo (n_in valori):
+
+        z  = (y − ȳ) / √(v + ε)            ingresso centrato e normalizzato per neurone (τ, ε 10⁻⁴)
+        u  = P · z                          P fissa, n_exp × n_in, `fan_in` ingressi per riga,
+                                            pesi ±1/√fan_in con segno casuale
+        h  = max(u − θ, 0)                  uscita rettificata
+        θ ← θ + η_θ · (1[u > θ] − f)        soglia per unità: resta accesa una frazione f dei cicli
+
+    La soglia è omeostatica e locale (come la soglia adattiva dei neuroni del cubo, §4.2): ogni
+    unità conosce solo la sua attività. Non impara nient'altro: P resta fissa.
+    """
+
+    def __init__(self, n_in: int, n_exp: int, *, fan_in: int = 32, frazione: float = 0.1,
+                 tau: float = 1000.0, eta_soglia: float = 0.01, seed: int = 0):
+        if n_in <= 0 or n_exp <= 0 or not 1 <= fan_in <= n_in:
+            raise ValueError("n_in, n_exp > 0 e 1 ≤ fan_in ≤ n_in")
+        if not 0.0 < frazione < 1.0 or tau < 1 or eta_soglia <= 0:
+            raise ValueError("0 < frazione < 1, tau ≥ 1, eta_soglia > 0")
+        from scipy import sparse
+        rng = np.random.default_rng(seed)
+        cols = np.stack([rng.choice(n_in, fan_in, replace=False) for _ in range(n_exp)]).reshape(-1)
+        vals = rng.choice((-1.0, 1.0), n_exp * fan_in) / np.sqrt(fan_in)
+        rows = np.repeat(np.arange(n_exp), fan_in)
+        self.P = sparse.csr_matrix((vals, (rows, cols)), shape=(n_exp, n_in))
+        self.n_in, self.n_exp, self.fan_in = n_in, n_exp, fan_in
+        self.frazione, self.tau, self.eta = float(frazione), float(tau), float(eta_soglia)
+        from statistics import NormalDist
+        self.theta = np.full(n_exp, NormalDist().inv_cdf(1.0 - frazione))   # giusta se u ~ N(0, 1)
+        self.ybar: np.ndarray | None = None
+        self.v: np.ndarray | None = None
+
+    def step(self, y: np.ndarray) -> np.ndarray:
+        y = np.asarray(y, dtype=float).reshape(-1)
+        if self.ybar is None:
+            self.ybar = y.copy(); self.v = np.full(self.n_in, 0.01)
+        x = y - self.ybar
+        self.ybar += x / self.tau
+        self.v += (x * x - self.v) / self.tau
+        u = self.P @ (x / np.sqrt(self.v + 1e-4))
+        on = u > self.theta
+        h = np.where(on, u - self.theta, 0.0)
+        self.theta += self.eta * (on - self.frazione)
+        return h

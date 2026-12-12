@@ -125,3 +125,29 @@ def test_due_scale():
     np.testing.assert_allclose(o.step(y, explore=False), (o.W + o.W_lento) @ x)   # l'uscita usa la somma
     with pytest.raises(ValueError):
         o.reward(0.0, consolida=2.0)
+
+
+def test_espansione_soglia_omeostatica_e_xor():
+    """La frazione di unità accese va a `frazione`; con due ingressi binari indipendenti l'uscita
+    dell'espansione contiene lo XOR in una direzione lineare (d' alto), l'ingresso no."""
+    import numpy as np
+    from autcell.output_layer import Espansione
+    rng = np.random.default_rng(0)
+    n = 200
+    a, b = rng.normal(size=n), rng.normal(size=n)
+    E = Espansione(n, 2000, fan_in=8, frazione=0.1, tau=200, seed=1)
+    H, Y, lab = [], [], []
+    for t in range(6000):
+        s1, s2 = rng.integers(2), rng.integers(2)
+        y = 0.5 + 0.2 * (s1 - 0.5) * a + 0.2 * (s2 - 0.5) * b + 0.02 * rng.normal(size=n)
+        h = E.step(y)
+        if t >= 3000:
+            H.append(h); Y.append(y); lab.append(s1 == s2)
+    H, Y, lab = np.array(H), np.array(Y), np.array(lab)
+    assert abs((H > 0).mean() - 0.1) < 0.02
+
+    def dp(X):
+        X = X - X.mean(0); d = X[:1500][lab[:1500]].mean(0) - X[:1500][~lab[:1500]].mean(0)
+        p = X[1500:] @ d; l = lab[1500:]
+        return (p[l].mean() - p[~l].mean()) / np.sqrt(0.5 * (p[l].var() + p[~l].var()))
+    assert dp(H) > 3 and abs(dp(Y)) < 1
