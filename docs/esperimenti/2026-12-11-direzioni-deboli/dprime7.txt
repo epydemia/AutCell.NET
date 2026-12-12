@@ -1,0 +1,3 @@
+{"stati": "stati", "cubo": 0, "secondo": {"grezzo": 20.1, "normalizzato": 23.3}, "primo": {"grezzo": 9.5, "normalizzato": 15.2}, "XOR": {"grezzo": 0.4, "normalizzato": 0.5}}
+{"stati": "stati", "cubo": 1, "secondo": {"grezzo": 22.5, "normalizzato": 24.4}, "primo": {"grezzo": 2.1, "normalizzato": 7.3}, "XOR": {"grezzo": 0.2, "normalizzato": 0.3}}
+{"stati": "stati", "cubo": 2, "secondo": {"grezzo": 20.1, "normalizzato": 21.6}, "primo": {"grezzo": 3.1, "normalizzato": 8.8}, "XOR": {"grezzo": 0.2, "normalizzato": 0.4}}

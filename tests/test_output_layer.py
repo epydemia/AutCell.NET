@@ -65,6 +65,19 @@ def test_hold_tiene_lo_stesso_rumore():
     assert not np.allclose(o.step(np.zeros(4)), a[3])        # dopo il reset, ξ nuovo
 
 
+def test_normalizza_divide_per_la_deviazione_standard_mobile():
+    o = RewardOutput(3, 2, sigma=0.5, tau_x=2.0, normalizza=True, seed=3)
+    r = RewardOutput(3, 2, sigma=0.5, tau_x=2.0, seed=3)
+    y0, y1 = np.array([1.0, 0.0, 0.5]), np.array([0.0, 1.0, 0.5])
+    o.step(y0); r.step(y0)
+    a, b = o.step(y1), r.step(y1)
+    np.testing.assert_allclose(a, b)                    # W nullo: solo ξ, lo stesso
+    x1 = y1 - y0
+    v = 0.0 + (x1 * x1 - 0.0) / 2.0                     # al primo passo x = 0, quindi v = 0
+    np.testing.assert_allclose(o.e, r.e / np.sqrt(v + 1e-4))
+    np.testing.assert_allclose(o.v, v)
+
+
 def _associazione(rate, prove=600):
     """Due ingressi (A, B) con una piccola differenza su molte componenti; giusto: A→0, B→1."""
     rng = np.random.default_rng(0)

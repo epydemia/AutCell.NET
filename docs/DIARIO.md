@@ -1054,6 +1054,30 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   (alternativa scartata: k 1,09, più margine ma MC300 66); è `configs/baseline7.toml`. Con la
   baseline nuova l'attività media passa da 0,28 a 0,33.
 
+### 52. Direzioni deboli
+
+- **Obiettivo**: far imparare allo strato d'uscita le regole della prova 50 che non imparava (il
+  primo stimolo, lo XOR).
+- **Perché**: la prova 50 ha mostrato che l'informazione c'è nel cubo, ma la regola d'uscita trova
+  solo la direzione dominante, lo stimolo presente.
+- **Come**: un **banco**: gli stati del cubo (baseline 7, 16³, Pi) registrati una volta per 1.500
+  prove e 3 cubi, poi lo strato d'uscita rigiocato sopra con 8 varianti (`normalizza`, nuovo:
+  ingresso diviso per la deviazione standard mobile di ogni neurone; decisione dopo lo stimolo;
+  R̄ comune; combinazioni), 144 apprendimenti in un'ora. Controlli: lo stesso banco sulla
+  baseline 6 e una conferma ad anello chiuso.
+- **Risultato**:
+  - il banco è fedele: ad anello chiuso le stesse accuratezze blocco per blocco, e sulla
+    baseline 6 ridà la prova 50;
+  - la regola del primo stimolo ora si impara: 6 su 6 sulla baseline 7 anche senza rimedi (mediana
+    319 prove), 6 su 6 in 115–177 con `normalizza`; sulla baseline 6 da 0 su 6 a 4 su 6;
+  - due effetti che si sommano: la baseline 7 tiene più in vista la traccia del primo stimolo
+    (d′ 2–10 contro 0,6–3,4) e `normalizza` la rende visibile alla regola (d′ × 2–7);
+  - lo XOR mai: al massimo 3 sequenze su 4, il limite di una lettura lineare quando
+    l'interazione non ha una direzione propria (d′ 0,2–0,7).
+- **Conseguenza**: `normalizza` accesa per i compiti nuovi; il banco diventa il metodo per lo
+  strato d'uscita. Per lo XOR serve una non linearità fra cubo e uscita (prossimo: strato di
+  espansione fisso, prova 53).
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
@@ -1089,3 +1113,7 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     d′ lungo direzioni diverse, dice se un fallimento è del serbatoio o della regola d'uscita
     (esp. 50). L'accuratezza del lettore da sola non basta: con pochi stati quasi deterministici
     è sempre 1.
+15. **Quando una parte non agisce sull'altra, registrare e rigiocare** (esp. 52): lo strato
+    d'uscita non cambia il cubo, quindi gli stati registrati una volta bastano per provarne molte
+    varianti, esattamente come ad anello chiuso. Prima di fidarsi, due controlli: il banco deve
+    ridare un risultato vecchio e una run ad anello chiuso con gli stessi semi.

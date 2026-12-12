@@ -316,6 +316,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   memoria di lavoro meglio. k 1,03 senza norm peggio (0,755). Senza norm 3–4 semi su 8 oscillano a ~17–18 cicli (peggio);
   la norm lo spegne. **Baseline 7 = baseline 6 + norm, k 1,12** (scelta l'11 dic): `configs/baseline7.toml`, bit-identica alla rete
   della prova 51 (`controllo_baseline7.py`), tag `baseline-2026-12-11`. Attività 0,28 → 0,33; prove 44–50 sono sulla baseline 6.
+- **Direzioni deboli** (esp. 52, `docs/esperimenti/2026-12-11-direzioni-deboli/`, branch `claude/uscita-centrata`, Pi 16³, baseline 7):
+  **banco**: `registra.py` salva gli stati del cubo (1.500 prove × 80 cicli × 4.096, float16, ~1 GB per seme, non nel repo),
+  `banco.py` rigioca `RewardOutput` (8 varianti × 3 regole × 6 = 144 in 1 h), `anello.py` conferma ad anello chiuso (identico
+  blocco per blocco). Nuovo `RewardOutput(normalizza=True)`: x/√(v+1e-4), v media mobile di x². **Primo stimolo: baseline 7
+  6/6 anche senza rimedi (mediana 319), con normalizza 6/6 in 115–177; baseline 6 0/6 → 4/6 con normalizza.** XOR mai (max 3/4
+  sequenze, d′ 0,2–0,7). Normalizza accesa per i compiti nuovi. Prossimo: strato di espansione fisso per lo XOR (prova 53).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

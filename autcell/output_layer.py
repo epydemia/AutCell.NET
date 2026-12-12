@@ -42,6 +42,19 @@ debole (prova 46). Per questo i pesi possono essere la somma di due parti, W_tot
   W_lento += c·W, W −= c·W. W_tot non cambia: quello che era rapido diventa stabile.
 Con i default (rate_lento 0, gate_lento 0, consolida 0) W_lento resta 0 e tutto è come prima.
 
+**Ingresso normalizzato per neurone (prova 52, `normalizza`).** Con due stimoli in fila (prova 50)
+gli stati del cubo nella decisione sono dominati dallo stimolo presente: i neuroni che lo ricevono
+cambiano molto, quelli che portano la traccia del primo stimolo poco. Le correzioni di W sono
+proporzionali a x, quindi quasi tutte vanno lungo la direzione dominante e le direzioni deboli
+(il primo stimolo, l'interazione dei due) vengono trovate troppo lentamente. Con `normalizza`
+ogni componente di x è divisa per la sua deviazione standard mobile:
+
+    v  ← v + (x² − v) / τ_x            varianza mobile per neurone (stessa τ_x della media)
+    x  ← x / √(v + ε)                  ε = 10⁻⁴
+
+così ogni neurone pesa per quanto varia rispetto a sé stesso, non in assoluto (un adattamento
+locale, come il guadagno dei neuroni sensoriali). Spento per default: tutto identico a prima.
+
 Non c'è un termine costante: l'ingresso è centrato, e un termine costante imparato con passi grandi
 quanto quelli di W va alla deriva più in fretta di W e decide da solo (provato il 10 dicembre).
 `hold` serve quando la decisione è la somma di più cicli: con ξ nuovo a ogni ciclo l'esplorazione
@@ -64,7 +77,7 @@ class RewardOutput:
 
     def __init__(self, n_in: int, n_out: int, *, rate: float = 0.05, sigma: float = 0.5,
                  tau_e: float = 10.0, tau_x: float = 1000.0, hold: int = 1, decay: float = 0.0,
-                 rate_lento: float = 0.0, seed: int = 0):
+                 rate_lento: float = 0.0, normalizza: bool = False, seed: int = 0):
         if n_in <= 0 or n_out <= 0:
             raise ValueError("n_in e n_out devono essere positivi")
         if sigma <= 0 or tau_e < 1 or tau_x < 1 or hold < 1:
@@ -74,6 +87,8 @@ class RewardOutput:
         if rate_lento < 0:
             raise ValueError("rate_lento ≥ 0")
         self.decay = float(decay)
+        self.normalizza = bool(normalizza)
+        self.v: np.ndarray | None = None   # varianza mobile per neurone (solo con normalizza)
         self.rate_lento = float(rate_lento)
         self._sc = 1.0                     # σ_c / σ del ξ in uso
         self.hold = int(hold)
@@ -98,6 +113,9 @@ class RewardOutput:
             self.xbar = y.copy()
         x = y - self.xbar
         self.xbar += (y - self.xbar) / self.tau_x
+        if self.normalizza:
+            self.v = x * x if self.v is None else self.v + (x * x - self.v) / self.tau_x
+            x = x / np.sqrt(self.v + 1e-4)
         if explore:                        # |x|² solo nei cicli che scrivono nella traccia
             q = float(x @ x)
             self.s = q if self.s is None else self.s + (q - self.s) / self.tau_x
