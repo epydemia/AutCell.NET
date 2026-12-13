@@ -1,6 +1,6 @@
 # Prova 57: cambio di regola con la lettura pesata (13 dicembre 2026)
 
-**Versione**: branch `claude/cambio-pesato`, da master `d6397d3` (merge della prova 56);
+**Versione**: `a9de8f6` (branch `claude/cambio-pesato`, da master `d6397d3`, merge della prova 56);
 `cambio_pesato.py`, `grafici.py` e i risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. 48 minuti.
