@@ -1,0 +1,31 @@
+# Esperimento 57, cambio di regola con la lettura pesata: risultati
+
+## Cambio di regola ogni 500 prove, lettura cubo ×c + espansione (3 cubi × 2 semi d'uscita)
+
+| ordine | peso del cubo | segmento | regola | al 90% (casi) | prove al 90% (mediana) | (max) | ultime 100 ≥ 0,9 | ultime 100 | cancello |
+|---|---|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 0.5 | 1 | primo | 6 / 6 | 125 | 179 | 6 / 6 | 0.99 | 0.0% |
+| primo → XOR → secondo | 0.5 | 2 | XOR | 1 / 6 | 306 | 306 | 0 / 6 | 0.68 | 9.8% |
+| primo → XOR → secondo | 0.5 | 3 | secondo | 6 / 6 | 53 | 139 | 6 / 6 | 1.00 | 0.6% |
+| primo → XOR → secondo | 0.25 | 1 | primo | 6 / 6 | 159 | 290 | 5 / 6 | 0.97 | 0.9% |
+| primo → XOR → secondo | 0.25 | 2 | XOR | 3 / 6 | 440 | 460 | 2 / 6 | 0.83 | 7.5% |
+| primo → XOR → secondo | 0.25 | 3 | secondo | 6 / 6 | 77 | 353 | 6 / 6 | 1.00 | 0.8% |
+| secondo → primo → XOR | 0.5 | 1 | secondo | 6 / 6 | 51 | 64 | 6 / 6 | 1.00 | 0.0% |
+| secondo → primo → XOR | 0.5 | 2 | primo | 5 / 6 | 164 | 324 | 5 / 6 | 0.89 | 3.4% |
+| secondo → primo → XOR | 0.5 | 3 | XOR | 0 / 6 | — | — | 0 / 6 | 0.65 | 10.4% |
+| secondo → primo → XOR | 0.25 | 1 | secondo | 6 / 6 | 51 | 67 | 6 / 6 | 1.00 | 0.0% |
+| secondo → primo → XOR | 0.25 | 2 | primo | 5 / 6 | 324 | 359 | 5 / 6 | 0.94 | 3.0% |
+| secondo → primo → XOR | 0.25 | 3 | XOR | 6 / 6 | 375 | 466 | 5 / 6 | 0.94 | 5.6% |
+
+## Confronto con le letture della prova 56 (stessi stati, ordini e semi)
+
+| ordine | segmento | regola | cubo (56) | espansione (56) | cubo + espansione, c = 1 (56) | c = 0,5 | c = 0,25 |
+|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 1 | primo | 6/6 al 90%, 6 stabili, 138 | 6/6 al 90%, 4 stabili, 259 | 6/6 al 90%, 6 stabili, 133 | 6/6 al 90%, 6 stabili, 125 | 6/6 al 90%, 5 stabili, 159 |
+| primo → XOR → secondo | 2 | XOR | 0/6 al 90%, 0 stabili, — | 4/6 al 90%, 2 stabili, 441 | 0/6 al 90%, 0 stabili, — | 1/6 al 90%, 0 stabili, 306 | 3/6 al 90%, 2 stabili, 440 |
+| primo → XOR → secondo | 3 | secondo | 6/6 al 90%, 6 stabili, 56 | 6/6 al 90%, 6 stabili, 88 | 6/6 al 90%, 6 stabili, 96 | 6/6 al 90%, 6 stabili, 53 | 6/6 al 90%, 6 stabili, 77 |
+| secondo → primo → XOR | 1 | secondo | 6/6 al 90%, 6 stabili, 52 | 6/6 al 90%, 6 stabili, 116 | 6/6 al 90%, 6 stabili, 51 | 6/6 al 90%, 6 stabili, 51 | 6/6 al 90%, 6 stabili, 51 |
+| secondo → primo → XOR | 2 | primo | 4/6 al 90%, 4 stabili, 183 | 5/6 al 90%, 4 stabili, 329 | 4/6 al 90%, 4 stabili, 103 | 5/6 al 90%, 5 stabili, 164 | 5/6 al 90%, 5 stabili, 324 |
+| secondo → primo → XOR | 3 | XOR | 0/6 al 90%, 0 stabili, — | 6/6 al 90%, 6 stabili, 265 | 0/6 al 90%, 0 stabili, — | 0/6 al 90%, 0 stabili, — | 6/6 al 90%, 5 stabili, 375 |
+
+Celle: casi che toccano il 90% / casi, casi stabili (ultime 100 ≥ 0,9), mediana delle prove al 90% dopo il cambio.

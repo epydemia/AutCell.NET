@@ -337,6 +337,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   Espansione 500 unità basta (XOR 6/6). **Lettura z = [c·y_norm, h_norm] → RewardOutput(normalizza=False)**: con c = 1 XOR 1/6
   (cubo = 80% di |x|², passo η/s), **c 0,5: primo 125, XOR 240; c 0,25: primo 159, XOR 158** (6/6). Consigliata c 0,25–0,5.
   Bilanciare la potenza degli ingressi affiancati. Esp. 55 (Kaggle, `claude/pausa-lunga`) usa c 0,5 e 0,25.
+- **Cambio di regola con la lettura pesata** (esp. 57, `docs/esperimenti/2026-12-13-cambio-pesato/`, branch `claude/cambio-pesato`, Pi 16³, banco della 52):
+  cambio della 56 con z = [c·y_norm, h_norm]. **c 0,5: XOR dopo un cambio 1/6 (seconda regola), 0/6 (terza)**; **c 0,25: 3/6 e 6/6
+  (375 prove; espansione sola 4/6 e 6/6, 265)**. Regole lineari rapide (secondo dopo un cambio 53–77). Lettura di riferimento
+  **cubo ×0,25 + espansione**; più peso al cubo = più rigido verso lo XOR.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

@@ -78,6 +78,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 53 | 12–13 dic | [`2026-12-12-espansione`](2026-12-12-espansione/README.md) | Pi 4 (16³, banco) | uno strato di espansione fisso fra cubo e uscita fa imparare lo XOR? |
 | 54 | 12 dic | [`2026-12-12-sequenze-32`](2026-12-12-sequenze-32/README.md) | Kaggle (2 × T4) | a 32³ la traccia del primo stimolo è più forte e lo XOR prende una direzione propria? |
 | 56 | 13 dic | [`2026-12-13-cambio-regola`](2026-12-13-cambio-regola/README.md) | Pi 4 (16³, banco) | con l'espansione l'uscita sa cambiare regola? quanto piccola può essere? come leggere insieme cubo ed espansione? |
+| 57 | 13 dic | [`2026-12-13-cambio-pesato`](2026-12-13-cambio-pesato/README.md) | Pi 4 (16³, banco) | la lettura cubo ×c + espansione sa cambiare regola? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -902,6 +903,15 @@ una lettura che affianca cubo ed espansione con un peso c sulla parte del cubo.
 non impara lo XOR (il cubo porta l'80% della potenza dell'ingresso); con c = 0,5 primo stimolo in
 125 prove e XOR in 240, con c = 0,25 in 159 e 158: meglio di cubo ed espansione da soli.
 
+### 57. Cambio di regola con la lettura pesata ([`2026-12-13-cambio-pesato`](2026-12-13-cambio-pesato/README.md))
+
+**Perché**: la lettura cubo ×c + espansione è la migliore con la regola fissa (prova 56); serve
+sapere se resta flessibile quando la regola cambia ogni 500 prove.
+
+**Risultati**: con c = 0,5 lo XOR dopo un cambio non si impara più (1 e 0 casi su 6); con
+c = 0,25 sì, quasi come con l'espansione da sola (terza regola 6 su 6 in 375 prove, seconda 3 su
+6). Lettura di riferimento: cubo ×0,25 + espansione.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1258,6 +1268,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 56 fatta (cambio di regola, banco): l'espansione resta flessibile e ne bastano 500
    unità; la lettura cubo ×0,25–0,5 + espansione impara il primo stimolo in 125–159 prove e lo
    XOR in 158–240, meglio di cubo ed espansione da soli.
+   Prova 57 fatta (cambio di regola con la lettura pesata, banco): con c = 0,25 la lettura resta
+   flessibile (XOR dopo un cambio 6 su 6 come terza regola, 3 su 6 come seconda); con c = 0,5 lo
+   XOR dopo un cambio si perde. Lettura di riferimento: cubo ×0,25 + espansione.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

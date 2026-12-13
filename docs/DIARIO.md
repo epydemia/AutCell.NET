@@ -1132,6 +1132,23 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: lettura consigliata cubo ×0,25–0,5 + espansione; quando si affiancano ingressi
   diversi bisogna bilanciarne la potenza. La prova 55 su Kaggle usa già la lettura pesata.
 
+### 57. Cambio di regola con la lettura pesata
+
+- **Obiettivo**: vedere se la lettura cubo ×c + espansione, la migliore con la regola fissa, resta
+  capace di cambiare regola.
+- **Perché**: una lettura che funziona solo con una regola fissa non serve a un agente che deve
+  riadattarsi; nella prova 56 la sola espansione si riadattava, il cubo no.
+- **Come**: il cambio di regola della prova 56 (ogni 500 prove, due ordini, banco della 52, stessi
+  semi) con c = 0,5 e 0,25. 24 apprendimenti, 48 minuti sul Pi.
+- **Risultato**:
+  - con c = 0,5 lo XOR dopo un cambio si perde: 1 caso su 6 come seconda regola, 0 come terza;
+  - con c = 0,25 resta: XOR come terza regola 6 su 6 (375 prove, l'espansione da sola 265), come
+    seconda 3 su 6 (l'espansione 4 su 6);
+  - le regole lineari restano rapide (secondo stimolo dopo un cambio in 53–77 prove).
+- **Conseguenza**: lettura di riferimento cubo ×0,25 + espansione. Più peso al cubo accelera le
+  regole lineari ma irrigidisce il passaggio allo XOR: dopo un cambio la parte del cubo porta
+  ancora la soluzione vecchia.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
