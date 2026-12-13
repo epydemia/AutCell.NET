@@ -328,6 +328,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `RewardOutput(normalizza=True)`. **XOR 6/6 stabili con 1.000 unità, f 20% (286 prove) o 30% (243)**; d′ XOR 0,2–0,7 → 5,3;
   n_exp quasi indifferente, fan_in 8 troppo poco, R̄ comune 0/6. Primo/secondo stimolo ancora 6/6 ma ~2× più lenti.
   Stabile = ultime 200 ≥ 0,9. Anello chiuso identico al banco (90% a 271, 108, 154). Prossimo: uscita su cubo + espansione insieme.
+- **Sequenze a 32³** (esp. 54, `docs/esperimenti/2026-12-12-sequenze-32/`, branch `claude/sequenze-32`, Kaggle 2 × T4):
+  compito della 52 a 32³, 6 cubi; `BatchSimulation` 3 semi per GPU, 18 `RewardOutput` per cubo in parallelo sulla CPU
+  (anello chiuso, niente stati salvati), 68 min. **Uguale a 16³**: secondo 12/12 (50), primo normalizza 11/12 (143),
+  XOR 0/36; d′ non crescono (XOR 0,17–0,35). La scala non sostituisce l'espansione; memoria a 16³ col banco.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

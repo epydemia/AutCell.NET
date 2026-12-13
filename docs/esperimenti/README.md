@@ -76,6 +76,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
 | 52 | 11 dic | [`2026-12-11-direzioni-deboli`](2026-12-11-direzioni-deboli/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara il primo stimolo e lo XOR con l'ingresso normalizzato, la decisione dopo lo stimolo o R̄ comune? (banco sugli stati registrati) |
 | 53 | 12–13 dic | [`2026-12-12-espansione`](2026-12-12-espansione/README.md) | Pi 4 (16³, banco) | uno strato di espansione fisso fra cubo e uscita fa imparare lo XOR? |
+| 54 | 12 dic | [`2026-12-12-sequenze-32`](2026-12-12-sequenze-32/README.md) | Kaggle (2 × T4) | a 32³ la traccia del primo stimolo è più forte e lo XOR prende una direzione propria? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -881,6 +882,15 @@ prove), tutte e quattro le sequenze giuste. Il d′ dello XOR sale da 0,2–0,7 
 unità quasi non conta. R̄ comune no (0 su 6). Le regole del primo e del secondo stimolo restano
 imparate, ma in circa il doppio delle prove.
 
+### 54. Sequenze a 32³ ([`2026-12-12-sequenze-32`](2026-12-12-sequenze-32/README.md))
+
+**Perché**: le prove 50–53 sono a 16³; si controlla se con 8 volte più neuroni la traccia del
+primo stimolo è più forte e lo XOR diventa leggibile senza espansione. Il cubo gira in batch su
+Kaggle, gli strati d'uscita imparano in parallelo ad anello chiuso.
+
+**Risultati**: tutto come a 16³: secondo stimolo 12 su 12 (50 prove), primo 11 su 12 con
+`normalizza` (143 prove), XOR mai; i d′ non crescono con la scala.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1232,6 +1242,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 53 fatta (espansione): uno strato fisso di 1.000 unità rettificate con soglia omeostatica
    (f 20–30%) fa imparare lo XOR in 243–286 prove, 6 casi su 6; le regole facili restano ma sono
    due volte più lente (prossimo: uscita che legge cubo ed espansione insieme).
+   Prova 54 fatta (sequenze a 32³, Kaggle): la scala non cambia nulla (primo stimolo 143 prove,
+   XOR mai, d′ uguali); per lo XOR serve l'espansione.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
