@@ -1078,6 +1078,27 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   strato d'uscita. Per lo XOR serve una non linearità fra cubo e uscita (prossimo: strato di
   espansione fisso, prova 53).
 
+### 53. Espansione
+
+- **Obiettivo**: far imparare all'uscita lo XOR di due stimoli, che nella prova 52 non imparava.
+- **Perché**: lo XOR non ha una direzione propria negli stati del cubo (d′ 0,2–0,7), quindi una
+  lettura lineare si ferma su 3 sequenze su 4. Serve una non linearità fra cubo e uscita.
+- **Come**: uno strato di espansione fisso (`Espansione`, nuovo), come le cellule dei granuli del
+  cervelletto: ogni unità somma 32 neuroni del cubo a caso con segni casuali e si accende sopra una
+  soglia omeostatica che la tiene accesa una frazione f del tempo. Sopra, la stessa uscita della
+  prova 52. Sul banco della prova 52: 1.000–16.000 unità × f 5–40%, fan_in 8–128, R̄ comune, e le
+  regole facili; 138 apprendimenti. Poi conferma ad anello chiuso.
+- **Risultato**:
+  - lo XOR si impara: 6 su 6 stabili con 1.000 unità e f 20% (mediana 286 prove) o 30% (243),
+    tutte e quattro le sequenze giuste; senza espansione 0 su 6;
+  - il d′ dello XOR sull'espansione sale a 5,3 con f 20% (6,9 normalizzato al 30%); il numero di
+    unità quasi non conta, 1.000 bastano;
+  - R̄ comune di nuovo bloccato su 3 sequenze su 4; fan_in 8 troppo poco;
+  - le regole facili restano imparate, ma in circa il doppio delle prove (primo 259 contro 138,
+    secondo 116 contro 52).
+- **Conseguenza**: l'informazione c'è nel cubo, e una non linearità fissa e locale la rende
+  leggibile. Prossimo: uscita che legge sia il cubo sia l'espansione, poi compiti più lunghi.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

@@ -322,6 +322,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   blocco per blocco). Nuovo `RewardOutput(normalizza=True)`: x/√(v+1e-4), v media mobile di x². **Primo stimolo: baseline 7
   6/6 anche senza rimedi (mediana 319), con normalizza 6/6 in 115–177; baseline 6 0/6 → 4/6 con normalizza.** XOR mai (max 3/4
   sequenze, d′ 0,2–0,7). Normalizza accesa per i compiti nuovi. Prossimo: strato di espansione fisso per lo XOR (prova 53).
+- **Espansione** (esp. 53, `docs/esperimenti/2026-12-12-espansione/`, branch `claude/espansione`, Pi 16³, banco della 52):
+  nuovo `Espansione(n_in, n_exp, fan_in=32, frazione, tau=1000, eta_soglia=0.01, seed)` in `autcell/output_layer.py`:
+  P fissa sparsa ±1/√K, ingresso centrato e normalizzato, h = max(u−θ, 0), θ omeostatica (frazione f accesa). Sopra
+  `RewardOutput(normalizza=True)`. **XOR 6/6 stabili con 1.000 unità, f 20% (286 prove) o 30% (243)**; d′ XOR 0,2–0,7 → 5,3;
+  n_exp quasi indifferente, fan_in 8 troppo poco, R̄ comune 0/6. Primo/secondo stimolo ancora 6/6 ma ~2× più lenti.
+  Stabile = ultime 200 ≥ 0,9. Anello chiuso identico al banco (90% a 271, 108, 154). Prossimo: uscita su cubo + espansione insieme.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
