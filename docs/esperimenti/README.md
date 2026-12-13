@@ -77,6 +77,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 52 | 11 dic | [`2026-12-11-direzioni-deboli`](2026-12-11-direzioni-deboli/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara il primo stimolo e lo XOR con l'ingresso normalizzato, la decisione dopo lo stimolo o R̄ comune? (banco sugli stati registrati) |
 | 53 | 12–13 dic | [`2026-12-12-espansione`](2026-12-12-espansione/README.md) | Pi 4 (16³, banco) | uno strato di espansione fisso fra cubo e uscita fa imparare lo XOR? |
 | 54 | 12 dic | [`2026-12-12-sequenze-32`](2026-12-12-sequenze-32/README.md) | Kaggle (2 × T4) | a 32³ la traccia del primo stimolo è più forte e lo XOR prende una direzione propria? |
+| 56 | 13 dic | [`2026-12-13-cambio-regola`](2026-12-13-cambio-regola/README.md) | Pi 4 (16³, banco) | con l'espansione l'uscita sa cambiare regola? quanto piccola può essere? come leggere insieme cubo ed espansione? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -891,6 +892,16 @@ Kaggle, gli strati d'uscita imparano in parallelo ad anello chiuso.
 **Risultati**: tutto come a 16³: secondo stimolo 12 su 12 (50 prove), primo 11 su 12 con
 `normalizza` (143 prove), XOR mai; i d′ non crescono con la scala.
 
+### 56. Cambio di regola e lettura pesata ([`2026-12-13-cambio-regola`](2026-12-13-cambio-regola/README.md))
+
+**Perché**: l'espansione impara lo XOR ma rallenta le regole facili (prova 53). Sul banco della
+prova 52 si prova il cambio di regola ogni 500 prove con tre letture, un'espansione più piccola, e
+una lettura che affianca cubo ed espansione con un peso c sulla parte del cubo.
+
+**Risultati**: l'espansione resta flessibile e 500 unità bastano. Con c = 1 la lettura combinata
+non impara lo XOR (il cubo porta l'80% della potenza dell'ingresso); con c = 0,5 primo stimolo in
+125 prove e XOR in 240, con c = 0,25 in 159 e 158: meglio di cubo ed espansione da soli.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1244,6 +1255,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    due volte più lente (prossimo: uscita che legge cubo ed espansione insieme).
    Prova 54 fatta (sequenze a 32³, Kaggle): la scala non cambia nulla (primo stimolo 143 prove,
    XOR mai, d′ uguali); per lo XOR serve l'espansione.
+   Prova 56 fatta (cambio di regola, banco): l'espansione resta flessibile e ne bastano 500
+   unità; la lettura cubo ×0,25–0,5 + espansione impara il primo stimolo in 125–159 prove e lo
+   XOR in 158–240, meglio di cubo ed espansione da soli.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

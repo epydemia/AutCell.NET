@@ -658,6 +658,17 @@ da 0 a 6 casi su 6 con 1.000 unità e f 20–30% (243–286 prove); il d′ dell
 5,3. Le regole che una lettura lineare già risolve restano imparate, ma in circa il doppio delle
 prove. Vedi `docs/esperimenti/2026-12-12-espansione/README.md`.
 
+**Lettura combinata cubo + espansione (prova 56).** L'uscita può leggere insieme gli stati del cubo
+e l'espansione: z = [c · y_norm, h_norm], ogni componente centrata e divisa per la sua deviazione
+standard mobile, poi `RewardOutput(normalizza=False)`. Il peso c < 1 è necessario: il passo è
+η · M · e / s con s = media di |x|², e con c = 1 i 4.096 ingressi del cubo portano l'80% di s, il
+passo sulle direzioni dell'espansione diventa ~5 volte più piccolo e lo XOR non si impara (1 caso
+su 6). Con c = 0,5 il primo stimolo si impara in 125 prove e lo XOR in 240; con c = 0,25 in 159 e
+158: meglio sia del cubo da solo (138, XOR mai) sia dell'espansione da sola (259 e 286). Lettura
+consigliata: c 0,25–0,5. In generale, ingressi di natura diversa affiancati davanti a
+`RewardOutput` vanno bilanciati in potenza. Per ora è nello script del compito, non nella
+libreria. Vedi `docs/esperimenti/2026-12-13-cambio-regola/README.md`.
+
 ---
 
 ## 5. Inizializzazione

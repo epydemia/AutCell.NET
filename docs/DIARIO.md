@@ -1112,6 +1112,26 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: per lo XOR serve l'espansione, non la scala; i compiti di memoria si studiano a
   16³ sul Pi con il banco.
 
+### 56. Cambio di regola e lettura pesata
+
+- **Obiettivo**: vedere se l'uscita con l'espansione sa ancora cambiare regola, quanto può essere
+  piccola l'espansione, e far funzionare una lettura che usi insieme cubo ed espansione.
+- **Perché**: l'espansione impara lo XOR ma rallenta di due volte le regole facili (prova 53); una
+  lettura combinata potrebbe avere il meglio delle due.
+- **Come**: sul banco della prova 52, regola che cambia ogni 500 prove con tre letture;
+  espansione di 250 e 500 unità; lettura combinata con la parte del cubo pesata da c dopo la
+  normalizzazione. 78 apprendimenti, ~4 ore sul Pi.
+- **Risultato**:
+  - l'espansione resta flessibile: dopo un cambio impara anche lo XOR (6 su 6 come terza regola);
+  - 500 unità bastano (XOR 6 su 6);
+  - con c = 1 la lettura combinata non impara lo XOR: i 4.096 ingressi del cubo portano l'80% della
+    potenza, e il passo, diviso per la potenza totale, diventa 5 volte più piccolo sulle
+    direzioni dell'espansione;
+  - con c = 0,5 primo stimolo in 125 prove e XOR in 240; con c = 0,25 in 159 e 158: meglio sia
+    del cubo da solo sia dell'espansione da sola.
+- **Conseguenza**: lettura consigliata cubo ×0,25–0,5 + espansione; quando si affiancano ingressi
+  diversi bisogna bilanciarne la potenza. La prova 55 su Kaggle usa già la lettura pesata.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

@@ -332,6 +332,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   compito della 52 a 32³, 6 cubi; `BatchSimulation` 3 semi per GPU, 18 `RewardOutput` per cubo in parallelo sulla CPU
   (anello chiuso, niente stati salvati), 68 min. **Uguale a 16³**: secondo 12/12 (50), primo normalizza 11/12 (143),
   XOR 0/36; d′ non crescono (XOR 0,17–0,35). La scala non sostituisce l'espansione; memoria a 16³ col banco.
+- **Cambio di regola e lettura pesata** (esp. 56, `docs/esperimenti/2026-12-13-cambio-regola/`, branch `claude/cambio-regola`, Pi 16³, banco della 52):
+  regola che cambia ogni 500 prove: l'espansione resta flessibile (XOR 6/6 come terza regola, 265 prove); il cubo mai XOR.
+  Espansione 500 unità basta (XOR 6/6). **Lettura z = [c·y_norm, h_norm] → RewardOutput(normalizza=False)**: con c = 1 XOR 1/6
+  (cubo = 80% di |x|², passo η/s), **c 0,5: primo 125, XOR 240; c 0,25: primo 159, XOR 158** (6/6). Consigliata c 0,25–0,5.
+  Bilanciare la potenza degli ingressi affiancati. Esp. 55 (Kaggle, `claude/pausa-lunga`) usa c 0,5 e 0,25.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
