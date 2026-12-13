@@ -71,7 +71,7 @@ Tabelle complete in `risultati.txt`; figura `cambio_regola_sintesi.png`.
    |---|---|---|
    | cubo da solo (prova 52) | 138 | mai |
    | espansione da sola (prova 53) | 259 | 286 |
-   | cubo ×1 + espansione | ~140 (parte 1) | 1 su 6 |
+   | cubo ×1 + espansione | 133 (primo segmento della parte 1) | 1 su 6 |
    | **cubo ×0,5 + espansione** | **125** | **240** |
    | **cubo ×0,25 + espansione** | **159** | **158** |
 
