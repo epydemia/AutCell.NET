@@ -8,13 +8,15 @@ lineare sulle regole facili (prova 52) e lo XOR dell'espansione (prova 53)?
 Come: compito della prova 52 a 16³ (baseline 7): A o B per 20 cicli, pausa P, A o B per 20,
 pausa finale 20 (fissa, così cambia solo il ritardo). Stessi stimoli, sequenze e semi delle prove
 52–54. Il cubo gira sulla GPU (BatchSimulation, i 3 semi di un processo insieme); su ogni cubo
-imparano in parallelo, ad anello chiuso, 12 strati d'uscita: 3 letture × 2 regole (primo, XOR) ×
+imparano in parallelo, ad anello chiuso, 16 strati d'uscita: 4 letture × 2 regole (primo, XOR) ×
 2 semi d'uscita. Letture:
   cubo                 RewardOutput(normalizza=True) sugli stati del cubo (prova 52, "normalizza")
   espansione           Espansione(1.000 unità, fan_in 32, f 20%) → RewardOutput(normalizza=True)
                        (prova 53)
-  cubo + espansione    RewardOutput(normalizza=True) sul vettore [y, h]: stati del cubo e uscita
-                       dell'espansione affiancati (nuovo, vedi README)
+  cubo ×c + espansione  stati del cubo e uscita dell'espansione, ciascuno normalizzato per
+                       componente, la parte del cubo moltiplicata per c (0,5 e 0,25), affiancati:
+                       z = [c · y_norm, h_norm] → RewardOutput(normalizza=False). Con c = 1 lo XOR
+                       non si impara (prova 56: l'espansione porta solo il 20% di |x|²)
 Decisione negli ultimi 10 cicli del secondo stimolo, R̄ per sequenza, decadimento su errore λ 0,1
 se R̄ ≤ −0,8. Semi: uscita 4000 + 10·cubo + uscita, espansione 5000 + 10·cubo + uscita: con P = 20
 "cubo" deve ridare la prova 54 a 16³ (prova 52) ed "espansione" la prova 53, il controllo.
@@ -41,7 +43,8 @@ LATO = int(os.environ.get("PAUSA_LATO", "16"))
 SEMI = tuple(int(s) for s in os.environ.get("PAUSA_SEMI", "0,1,2,3,4,5").split(","))
 PAUSE = tuple(int(s) for s in os.environ.get("PAUSA_LISTA", "20,60,150").split(","))
 STIM, FINE, WARM, C_IN, FRAC = 20, 20, 1000, 0.3, 0.1
-LETTURE = ("cubo", "espansione", "cubo + espansione")
+LETTURE = ("cubo", "espansione", "cubo ×0,5 + espansione", "cubo ×0,25 + espansione")
+PESO = {"cubo ×0,5 + espansione": 0.5, "cubo ×0,25 + espansione": 0.25}
 REG = ("primo", "XOR")
 SEMI_USCITA = (0, 1)
 N_EXP, FAN_IN, F_EXP = 1000, 32, 0.2
@@ -64,6 +67,20 @@ def hardware():
             f"Python {platform.python_version()}, NumPy {np.__version__}, {os.cpu_count()} CPU")
 
 
+class Norma:
+    """Centra e divide per la deviazione standard mobile, come RewardOutput(normalizza=True)."""
+
+    def __init__(self, tau=1000.0):
+        self.tau, self.m, self.v = tau, None, None
+
+    def __call__(self, y):
+        if self.m is None:
+            self.m = y.copy()
+        x = y - self.m; self.m += x / self.tau
+        self.v = x * x if self.v is None else self.v + (x * x - self.v) / self.tau
+        return x / np.sqrt(self.v + 1e-4)
+
+
 class Uscita:
     """Uno strato d'uscita (con la sua espansione, se la lettura la usa) che impara prova per prova."""
 
@@ -72,9 +89,11 @@ class Uscita:
         self.nome = dict(lettura=lettura, regola=regola, cubo=cubo, uscita=uscita, pausa=pausa)
         s = 10 * cubo + uscita
         self.E = Espansione(n, N_EXP, fan_in=FAN_IN, frazione=F_EXP, seed=5000 + s) if lettura != "cubo" else None
-        n_in = {"cubo": n, "espansione": N_EXP, "cubo + espansione": n + N_EXP}[lettura]
-        self.out = RewardOutput(n_in, 2, rate=0.05, sigma=0.5, tau_e=10.0, hold=DEC, decay=0.1, normalizza=True,
-                                seed=4000 + s)
+        self.c = PESO.get(lettura)
+        n_in = n + N_EXP if self.c else (n if lettura == "cubo" else N_EXP)
+        if self.c: self.ny, self.nh = Norma(), Norma()
+        self.out = RewardOutput(n_in, 2, rate=0.05, sigma=0.5, tau_e=10.0, hold=DEC, decay=0.1,
+                                normalizza=not self.c, seed=4000 + s)
         self.a1 = 2 * STIM + pausa; self.a0 = self.a1 - DEC
         self.Rbar, self.ok, self.ngate, self.per = {}, [], 0, {q: [] for q in SEQ}
 
@@ -84,7 +103,7 @@ class Uscita:
             y = Y[t]
             if self.E is not None:
                 h = self.E.step(y)
-                y = h if self.lettura == "espansione" else np.concatenate([y, h])
+                y = np.concatenate([self.c * self.ny(y), self.nh(h)]) if self.c else h
             dec = self.a0 <= t < self.a1
             a = self.out.step(y, dec)
             if dec:
