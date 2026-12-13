@@ -75,6 +75,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 50 | 11 dic | [`2026-12-11-sequenze`](2026-12-11-sequenze/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara una risposta che dipende da due stimoli in fila (secondo, primo, XOR)? |
 | 51 | 11 dic | [`2026-12-11-mappa-k`](2026-12-11-mappa-k/README.md) | Kaggle (2 × T4, JAX, 32³) | il guadagno ricorrente k da 1,00 a 1,15 con la normalizzazione dei pesi, su 8 semi nuovi, per scegliere la baseline 7 |
 | 52 | 11 dic | [`2026-12-11-direzioni-deboli`](2026-12-11-direzioni-deboli/README.md) | Pi 4 (Numba, 16³) | l'uscita plastica impara il primo stimolo e lo XOR con l'ingresso normalizzato, la decisione dopo lo stimolo o R̄ comune? (banco sugli stati registrati) |
+| 53 | 12–13 dic | [`2026-12-12-espansione`](2026-12-12-espansione/README.md) | Pi 4 (16³, banco) | uno strato di espansione fisso fra cubo e uscita fa imparare lo XOR? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -868,6 +869,18 @@ l'anello chiuso. Sulla baseline 7 la regola del primo stimolo si impara già sen
 mediana 319 prove) e con `normalizza` in 115–177 prove; sulla baseline 6 `normalizza` porta da 0 a
 4 su 6. Lo XOR mai: al massimo 3 sequenze su 4, il limite di una lettura lineare.
 
+### 53. Espansione ([`2026-12-12-espansione`](2026-12-12-espansione/README.md))
+
+**Perché**: lo XOR di due stimoli non ha una direzione propria negli stati del cubo e l'uscita
+lineare si ferma su 3 sequenze su 4 (prova 52). Si mette fra cubo e uscita uno strato di
+espansione fisso (`Espansione`: unità che sommano 32 neuroni a caso con segni casuali, rettificate
+sopra una soglia omeostatica che le tiene accese una frazione f del tempo), sul banco della prova 52.
+
+**Risultati**: lo XOR si impara, 6 su 6 stabili con 1.000 unità e f 20–30% (mediana 243–286
+prove), tutte e quattro le sequenze giuste. Il d′ dello XOR sale da 0,2–0,7 a 5,3; il numero di
+unità quasi non conta. R̄ comune no (0 su 6). Le regole del primo e del secondo stimolo restano
+imparate, ma in circa il doppio delle prove.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1216,6 +1229,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 52 fatta (direzioni deboli, banco): con la baseline 7 e `normalizza` l'uscita impara la
    regola del primo stimolo in 115–177 prove; lo XOR resta fuori portata di una lettura lineare
    (prossimo: strato di espansione fisso).
+   Prova 53 fatta (espansione): uno strato fisso di 1.000 unità rettificate con soglia omeostatica
+   (f 20–30%) fa imparare lo XOR in 243–286 prove, 6 casi su 6; le regole facili restano ma sono
+   due volte più lente (prossimo: uscita che legge cubo ed espansione insieme).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

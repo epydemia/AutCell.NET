@@ -639,6 +639,25 @@ che in 200–1.400; sulla baseline 6 passa da 0 a 4 casi su 6. Lo XOR resta fuor
 lettura lineare l'uscita si ferma su 3 sequenze giuste su 4. Vedi
 `docs/esperimenti/2026-12-11-direzioni-deboli/README.md`.
 
+**Strato di espansione (`Espansione`, prova 53).** Per lo XOR serve una non linearità fra cubo e
+uscita. `Espansione(n_in, n_exp, fan_in=32, frazione=0,1, tau=1000, eta_soglia=0,01, seed=0)` è
+uno strato fisso, come le cellule dei granuli del cervelletto (Marr 1969; Albus 1971;
+Litwin-Kumar e colleghi 2017). A ogni ciclo:
+
+```
+z  = (y − ȳ) / √(v + 10⁻⁴)        ingresso centrato e normalizzato per neurone (τ)
+u  = P · z                         P fissa e sparsa, fan_in ingressi a caso per riga, pesi ±1/√fan_in
+h  = max(u − θ, 0)                 va all'uscita: RewardOutput(n_exp, …, normalizza=True)
+θ ← θ + η_θ · (1[u > θ] − f)       soglia omeostatica per unità, θ₀ = Φ⁻¹(1 − f)
+```
+
+Un'unità che pesa sia la traccia del primo stimolo sia lo stimolo presente supera la soglia solo
+quando ci sono entrambi: diventa una direzione propria per la loro combinazione. La soglia è
+locale come quella dei neuroni (§4.2); P non impara. Esito (prova 53, banco a 16³): lo XOR passa
+da 0 a 6 casi su 6 con 1.000 unità e f 20–30% (243–286 prove); il d′ dello XOR sale da 0,2–0,7 a
+5,3. Le regole che una lettura lineare già risolve restano imparate, ma in circa il doppio delle
+prove. Vedi `docs/esperimenti/2026-12-12-espansione/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1111,6 +1130,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 11 dic 2026 | uscita plastica: pesi a due scale `W_lento` (`rate_lento`, `gate_lento`, `consolida`) (§4.8) | conservare la memoria lunga mentre la parte rapida decade | prova 47: le due scale peggiorano (10–11 inversioni su 12); λ 0,03 solo se R̄ ≤ −0,9 con un solo W: 12 su 12 e 0,98 sulla memoria lunga |
 | 11 dic 2026 | uscita plastica: nessuna modifica al codice, regola consigliata λ 0,1 se R̄_s ≤ −0,8 (§4.8) | riprendere più in fretta quando la rete è bloccata | prova 48: caso bloccato 166 prove contro 237, nessun costo sulla memoria lunga; con un cambio ogni 150 prove il limite è la latenza di R̄ |
 | 11 dic 2026 | uscita plastica: `normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone (§4.8) | l'uscita trova solo la direzione dominante, lo stimolo presente (prova 50) | prova 52: primo stimolo 6/6 in 115–177 prove sulla baseline 7 (senza: mediana 319); XOR ancora no |
+| 12 dic 2026 | **strato di espansione** `Espansione` fra cubo e uscita (§4.8) | lo XOR non ha una direzione propria negli stati del cubo e una lettura lineare si ferma su 3 sequenze su 4 (prova 52) | prova 53: XOR 6/6 con 1.000 unità e f 20–30% (243–286 prove), d′ 0,2–0,7 → 5,3; regole facili ~2× più lente |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
@@ -1180,6 +1200,12 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   al bordo del caos (scoperta 3 del diario).
 - A. E. Hoerl, R. W. Kennard (1970), *Ridge regression: biased estimation for
   nonorthogonal problems*, Technometrics 12(1): 55–67. La regressione ridge del lettore.
+
+**Strato di espansione (§4.8, prova 53)**
+- D. Marr (1969), *A theory of cerebellar cortex*, Journal of Physiology 202(2): 437–470.
+- J. S. Albus (1971), *A theory of cerebellar function*, Mathematical Biosciences 10(1–2): 25–61.
+- A. Litwin-Kumar, K. D. Harris, R. Axel, H. Sompolinsky, L. F. Abbott (2017), *Optimal degrees of
+  synaptic connectivity*, Neuron 93(5): 1153–1164. Espansione sparsa con pochi ingressi per unità.
 
 **Uscita che rientra nella rete (idee per lo showcase, `showcase/IDEE.md`)**
 - H. Jaeger, H. Haas (2004), *Harnessing nonlinearity: predicting chaotic systems and
