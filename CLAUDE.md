@@ -341,6 +341,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   cambio della 56 con z = [c·y_norm, h_norm]. **c 0,5: XOR dopo un cambio 1/6 (seconda regola), 0/6 (terza)**; **c 0,25: 3/6 e 6/6
   (375 prove; espansione sola 4/6 e 6/6, 265)**. Regole lineari rapide (secondo dopo un cambio 53–77). Lettura di riferimento
   **cubo ×0,25 + espansione**; più peso al cubo = più rigido verso lo XOR.
+- **Peso del cubo adattivo** (esp. 58, `docs/esperimenti/2026-12-13-peso-adattivo/`, branch `claude/peso-adattivo`, Pi 16³, banco della 52):
+  c = 0,5 − 0,4·min(1, g/0,05), g = media mobile (τ 50 prove) del cancello del decadimento (R̄ ≤ −0,8). 3 ordini (nuovo XOR → primo → secondo).
+  **Adattivo: regole lineari come c 0,5 (primo 125, secondo 51), XOR dopo un cambio 12/12 al 90% (~305)**; ma c risale e XOR ricade
+  in 3/6 (primo → XOR). c 0,1 fisso flessibile ma lento. XOR da zero non apre il cancello (= c 0,5, 240). Prossimo: risalita di c lenta.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

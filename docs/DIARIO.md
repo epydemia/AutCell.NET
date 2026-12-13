@@ -1149,6 +1149,23 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   regole lineari ma irrigidisce il passaggio allo XOR: dopo un cambio la parte del cubo porta
   ancora la soluzione vecchia.
 
+### 58. Peso del cubo piccolo o adattivo
+
+- **Obiettivo**: avere insieme la rapidità di c = 0,5 sulle regole lineari e la flessibilità verso
+  lo XOR che nella prova 57 c'è solo con c = 0,25.
+- **Perché**: con c fisso bisogna scegliere fra le due cose.
+- **Come**: c = 0,1 fisso, e un c adattivo comandato dal cancello del decadimento: 0,5 finché
+  nessuna sequenza sbaglia di seguito, giù fino a 0,1 quando succede. Tre ordini di regole (uno
+  nuovo con lo XOR all'inizio), banco della 52, 48 apprendimenti, 95 minuti sul Pi.
+- **Risultato**:
+  - il peso adattivo è la lettura migliore finora: regole lineari rapide come con c = 0,5, XOR
+    dopo un cambio al 90% in 12 casi su 12 (~305 prove; c = 0,5: 1 su 12, c = 0,25: 9 su 12);
+  - ma quando lo XOR è imparato il cancello si chiude, c risale e in 3 casi su 6 lo XOR ricade;
+  - c = 0,1 fisso è flessibile ma lento su tutte le regole lineari;
+  - lo XOR imparato da zero non apre il cancello, quindi lì il peso adattivo va come c = 0,5.
+- **Conseguenza**: lettura di riferimento con c adattivo. Prossimo ritocco: far risalire c più
+  lentamente di quanto scende.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

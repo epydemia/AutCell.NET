@@ -669,6 +669,16 @@ consigliata: c 0,25–0,5. In generale, ingressi di natura diversa affiancati da
 `RewardOutput` vanno bilanciati in potenza. Per ora è nello script del compito, non nella
 libreria. Vedi `docs/esperimenti/2026-12-13-cambio-regola/README.md`.
 
+**Peso del cubo adattivo (prove 57–58).** Quando la regola cambia, c fisso impone un
+compromesso: con c = 0,5 lo XOR dopo un cambio non si impara più (1 caso su 12), con c = 0,25 sì
+(9 su 12) ma le regole lineari rallentano. Il peso adattivo usa il cancello del decadimento come
+segnale di regola cambiata: g = media mobile (τ 50 prove) del cancello, c = 0,5 − 0,4 · min(1,
+g / 0,05). Finché nessuna sequenza sbaglia di seguito c = 0,5 (regole lineari rapide); dopo un
+cambio c scende a 0,1, l'espansione prende la potenza dell'ingresso e i pesi vecchi sul cubo
+contano 5 volte meno. Risultato: XOR dopo un cambio 12 casi su 12 al 90% (~305 prove), regole
+lineari come con c = 0,5. Limite: quando lo XOR è imparato c risale e in 3 casi su 6 lo XOR
+ricade. Anche questo è nello script. Vedi `docs/esperimenti/2026-12-13-peso-adattivo/README.md`.
+
 ---
 
 ## 5. Inizializzazione

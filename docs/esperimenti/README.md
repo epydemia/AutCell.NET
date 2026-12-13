@@ -79,6 +79,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 54 | 12 dic | [`2026-12-12-sequenze-32`](2026-12-12-sequenze-32/README.md) | Kaggle (2 × T4) | a 32³ la traccia del primo stimolo è più forte e lo XOR prende una direzione propria? |
 | 56 | 13 dic | [`2026-12-13-cambio-regola`](2026-12-13-cambio-regola/README.md) | Pi 4 (16³, banco) | con l'espansione l'uscita sa cambiare regola? quanto piccola può essere? come leggere insieme cubo ed espansione? |
 | 57 | 13 dic | [`2026-12-13-cambio-pesato`](2026-12-13-cambio-pesato/README.md) | Pi 4 (16³, banco) | la lettura cubo ×c + espansione sa cambiare regola? |
+| 58 | 13 dic | [`2026-12-13-peso-adattivo`](2026-12-13-peso-adattivo/README.md) | Pi 4 (16³, banco) | peso del cubo piccolo (0,1) o adattivo: rapidi sulle regole lineari e flessibili sullo XOR? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -912,6 +913,16 @@ sapere se resta flessibile quando la regola cambia ogni 500 prove.
 c = 0,25 sì, quasi come con l'espansione da sola (terza regola 6 su 6 in 375 prove, seconda 3 su
 6). Lettura di riferimento: cubo ×0,25 + espansione.
 
+### 58. Peso del cubo piccolo o adattivo ([`2026-12-13-peso-adattivo`](2026-12-13-peso-adattivo/README.md))
+
+**Perché**: con c fisso bisogna scegliere fra regole lineari rapide (c = 0,5) e flessibilità verso
+lo XOR (c = 0,25). Un c comandato dal cancello del decadimento (0,5 di norma, giù fino a 0,1
+quando una sequenza sbaglia di seguito) potrebbe dare tutte e due.
+
+**Risultati**: con il peso adattivo le regole lineari vanno come con c = 0,5 e lo XOR dopo un
+cambio arriva al 90% in 12 casi su 12 (~305 prove). Quando c risale lo XOR ricade in 3 casi su 6
+(ordine primo → XOR). c = 0,1 fisso è flessibile ma lento. Lettura di riferimento: c adattivo.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1271,6 +1282,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 57 fatta (cambio di regola con la lettura pesata, banco): con c = 0,25 la lettura resta
    flessibile (XOR dopo un cambio 6 su 6 come terza regola, 3 su 6 come seconda); con c = 0,5 lo
    XOR dopo un cambio si perde. Lettura di riferimento: cubo ×0,25 + espansione.
+   Prova 58 fatta (peso del cubo adattivo, banco): c comandato dal cancello del decadimento
+   (0,5 ↔ 0,1) tiene le regole lineari rapide e fa arrivare lo XOR dopo un cambio in 12 casi su
+   12; quando c risale lo XOR ricade in 3 casi su 6 (prossimo: risalita più lenta).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
