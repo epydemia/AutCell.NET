@@ -1,0 +1,42 @@
+# Esperimento 54, sequenze a 32³: risultati
+
+## Strato d'uscita: 32³ (Kaggle, 6 cubi × 2 semi) contro 16³ (banco della prova 52, 3 cubi × 2 semi)
+
+Stabile = ultime 200 prove ≥ 0,9. Mediana e massimo delle prove al 90% sui casi che lo toccano.
+
+| variante | regola | lato | stabili | toccato il 90% | prove al 90% (mediana) | (max) | ultime 200 | cancello |
+|---|---|---|---|---|---|---|---|---|
+| come la prova 50 | secondo | 32³ | 12 / 12 | 12 / 12 | 50 | 52 | 1.00 | 0.0% |
+| come la prova 50 | secondo | 16³ | 6 / 6 | 6 / 6 | 50 | 52 | 1.00 | 0.0% |
+| come la prova 50 | primo | 32³ | 8 / 12 | 12 / 12 | 460 | 1406 | 0.91 | 3.3% |
+| come la prova 50 | primo | 16³ | 4 / 6 | 6 / 6 | 319 | 1399 | 0.93 | 3.0% |
+| come la prova 50 | XOR | 32³ | 0 / 12 | 0 / 12 | — | — | 0.52 | 16.4% |
+| come la prova 50 | XOR | 16³ | 0 / 6 | 0 / 6 | — | — | 0.49 | 15.9% |
+| normalizza | secondo | 32³ | 12 / 12 | 12 / 12 | 50 | 58 | 1.00 | 0.0% |
+| normalizza | secondo | 16³ | 6 / 6 | 6 / 6 | 52 | 58 | 1.00 | 0.0% |
+| normalizza | primo | 32³ | 11 / 12 | 12 / 12 | 143 | 197 | 0.98 | 0.0% |
+| normalizza | primo | 16³ | 5 / 6 | 6 / 6 | 138 | 177 | 0.96 | 0.0% |
+| normalizza | XOR | 32³ | 0 / 12 | 0 / 12 | — | — | 0.54 | 13.1% |
+| normalizza | XOR | 16³ | 0 / 6 | 0 / 6 | — | — | 0.52 | 13.2% |
+| normalizza + dopo + R̄ comune | secondo | 32³ | 12 / 12 | 12 / 12 | 54 | 67 | 1.00 | 0.0% |
+| normalizza + dopo + R̄ comune | secondo | 16³ | 6 / 6 | 6 / 6 | 53 | 64 | 1.00 | 0.0% |
+| normalizza + dopo + R̄ comune | primo | 32³ | 12 / 12 | 12 / 12 | 150 | 232 | 1.00 | 0.0% |
+| normalizza + dopo + R̄ comune | primo | 16³ | 6 / 6 | 6 / 6 | 152 | 192 | 0.98 | 0.0% |
+| normalizza + dopo + R̄ comune | XOR | 32³ | 0 / 12 | 1 / 12 | 861 | 861 | 0.63 | 0.0% |
+| normalizza + dopo + R̄ comune | XOR | 16³ | 0 / 6 | 0 / 6 | — | — | 0.65 | 0.0% |
+
+## d′ lungo la differenza delle medie (ultime 400 prove, cicli 50–60), grezzo (normalizzato)
+
+| lato | cubo | attività | vivi | secondo | primo | XOR |
+|---|---|---|---|---|---|---|
+| 32³ | 0 | 0.328 | 1.00 | 22.49 (23.6) | 8.51 (11.57) | 0.35 (0.53) |
+| 32³ | 1 | 0.327 | 1.00 | 21.89 (23.7) | 1.88 (6.65) | 0.18 (0.29) |
+| 32³ | 2 | 0.327 | 1.00 | 20.05 (21.41) | 2.92 (7.51) | 0.22 (0.34) |
+| 32³ | 3 | 0.327 | 1.00 | 20.76 (21.43) | 1.77 (5.43) | 0.17 (0.3) |
+| 32³ | 4 | 0.326 | 1.00 | 20.15 (20.86) | 1.73 (5.34) | 0.31 (0.72) |
+| 32³ | 5 | 0.327 | 1.00 | 20.21 (21.53) | 1.25 (3.92) | 0.2 (0.31) |
+| 16³ | 0 | — | — | 20.1 (23.3) | 9.5 (15.2) | 0.4 (0.5) |
+| 16³ | 1 | — | — | 22.5 (24.4) | 2.1 (7.3) | 0.2 (0.3) |
+| 16³ | 2 | — | — | 20.1 (21.6) | 3.1 (8.8) | 0.2 (0.4) |
+
+32³: versione 7621063 (branch claude/sequenze-32); 2 × Tesla T4, JAX 0.11.1, un processo per GPU (BatchSimulation, 3 semi insieme); Python 3.13.16, NumPy 2.1.3, 4 CPU; 68 minuti per 3 cubi su una GPU.

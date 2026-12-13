@@ -1099,6 +1099,19 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: l'informazione c'è nel cubo, e una non linearità fissa e locale la rende
   leggibile. Prossimo: uscita che legge sia il cubo sia l'espansione, poi compiti più lunghi.
 
+### 54. Sequenze a 32³
+
+- **Obiettivo**: vedere se la scala aiuta da sola: a 32³ la traccia del primo stimolo è più forte,
+  e lo XOR prende una direzione propria?
+- **Perché**: le prove 50–53 sono a 16³; se 8 volte più neuroni bastassero, l'espansione non
+  servirebbe.
+- **Come**: il compito della prova 52 su Kaggle (2 × T4, JAX), 6 cubi; il cubo gira in batch sulla
+  GPU e 18 strati d'uscita per cubo imparano in parallelo sulla CPU, ad anello chiuso.
+- **Risultato**: tutto come a 16³. Secondo stimolo 12 su 12 in 50 prove, primo 11 su 12 in 143
+  con `normalizza`, XOR mai. I d′ non crescono (primo 3,9–11,6 normalizzato, XOR 0,17–0,35).
+- **Conseguenza**: per lo XOR serve l'espansione, non la scala; i compiti di memoria si studiano a
+  16³ sul Pi con il banco.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
