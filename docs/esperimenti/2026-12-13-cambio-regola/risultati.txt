@@ -1,0 +1,50 @@
+# Esperimento 56, cambio di regola e lettura pesata: risultati
+
+## Cambio di regola ogni 500 prove (3 cubi × 2 semi d'uscita)
+
+| ordine | lettura | segmento | regola | al 90% (casi) | prove al 90% (mediana) | (max) | ultime 100 ≥ 0,9 | ultime 100 | cancello |
+|---|---|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | cubo | 1 | primo | 6 / 6 | 138 | 177 | 6 / 6 | 0.99 | 0.0% |
+| primo → XOR → secondo | cubo | 2 | XOR | 0 / 6 | — | — | 0 / 6 | 0.55 | 12.9% |
+| primo → XOR → secondo | cubo | 3 | secondo | 6 / 6 | 56 | 100 | 6 / 6 | 1.00 | 0.7% |
+| primo → XOR → secondo | espansione | 1 | primo | 6 / 6 | 259 | 365 | 4 / 6 | 0.92 | 3.0% |
+| primo → XOR → secondo | espansione | 2 | XOR | 4 / 6 | 441 | 490 | 2 / 6 | 0.87 | 7.3% |
+| primo → XOR → secondo | espansione | 3 | secondo | 6 / 6 | 88 | 176 | 6 / 6 | 1.00 | 0.0% |
+| primo → XOR → secondo | cubo + espansione | 1 | primo | 6 / 6 | 133 | 173 | 6 / 6 | 0.98 | 0.0% |
+| primo → XOR → secondo | cubo + espansione | 2 | XOR | 0 / 6 | — | — | 0 / 6 | 0.58 | 10.1% |
+| primo → XOR → secondo | cubo + espansione | 3 | secondo | 6 / 6 | 96 | 197 | 6 / 6 | 1.00 | 2.6% |
+| secondo → primo → XOR | cubo | 1 | secondo | 6 / 6 | 52 | 58 | 6 / 6 | 1.00 | 0.0% |
+| secondo → primo → XOR | cubo | 2 | primo | 4 / 6 | 183 | 321 | 4 / 6 | 0.83 | 3.8% |
+| secondo → primo → XOR | cubo | 3 | XOR | 0 / 6 | — | — | 0 / 6 | 0.60 | 11.8% |
+| secondo → primo → XOR | espansione | 1 | secondo | 6 / 6 | 116 | 327 | 6 / 6 | 1.00 | 1.7% |
+| secondo → primo → XOR | espansione | 2 | primo | 5 / 6 | 329 | 366 | 4 / 6 | 0.88 | 4.2% |
+| secondo → primo → XOR | espansione | 3 | XOR | 6 / 6 | 265 | 405 | 6 / 6 | 0.97 | 3.8% |
+| secondo → primo → XOR | cubo + espansione | 1 | secondo | 6 / 6 | 51 | 55 | 6 / 6 | 1.00 | 0.0% |
+| secondo → primo → XOR | cubo + espansione | 2 | primo | 4 / 6 | 103 | 147 | 4 / 6 | 0.83 | 3.2% |
+| secondo → primo → XOR | cubo + espansione | 3 | XOR | 0 / 6 | — | — | 0 / 6 | 0.58 | 11.8% |
+
+## Dimensione dell'espansione, XOR (stessi semi della prova 53)
+
+| espansione | regola | stabili (ultime 200 ≥ 0,9) | toccato il 90% | prove al 90% (mediana) | ultime 200 | d′ XOR (norm.) | accese |
+|---|---|---|---|---|---|---|---|
+| N 250 f 0.20 K 32 | XOR | 5 / 6 | 6 / 6 | 311 | 0.96 | 4.7 (5.4) | 23.1% |
+| N 500 f 0.20 K 32 | XOR | 6 / 6 | 6 / 6 | 345 | 1.00 | 4.7 (5.9) | 22.7% |
+
+## Lettura cubo ×c + espansione, regola fissa per 1.500 prove
+
+| regola | peso del cubo | stabili (ultime 200 ≥ 0,9) | toccato il 90% | prove al 90% (mediana) | ultime 200 | quota di |x|² dell'espansione |
+|---|---|---|---|---|---|---|
+| XOR | 1.0 | 1 / 6 | 2 / 6 | 366 | 0.66 | 21% |
+| XOR | 0.5 | 6 / 6 | 6 / 6 | 240 | 0.99 | 50% |
+| XOR | 0.25 | 6 / 6 | 6 / 6 | 158 | 1.00 | 79% |
+| primo | 0.5 | 6 / 6 | 6 / 6 | 125 | 1.00 | 50% |
+| primo | 0.25 | 6 / 6 | 6 / 6 | 159 | 1.00 | 79% |
+
+Riferimenti sullo stesso banco: cubo da solo (prova 52, normalizza) e espansione da sola (prova 53, N 1000 f 0.20 K 32).
+
+| lettura | regola | stabili | prove al 90% (mediana) |
+|---|---|---|---|
+| cubo | primo | 5 / 6 | 138 |
+| espansione | primo | 6 / 6 | 259 |
+| cubo | XOR | 0 / 6 | — |
+| espansione | XOR | 6 / 6 | 286 |
