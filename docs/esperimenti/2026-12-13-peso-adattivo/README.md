@@ -1,6 +1,6 @@
 # Prova 58: peso del cubo piccolo o adattivo (13 dicembre 2026)
 
-**Versione**: branch `claude/peso-adattivo`, da master `837938a` (merge della prova 57);
+**Versione**: `db41711` (branch `claude/peso-adattivo`, da master `837938a`, merge della prova 57);
 `peso_adattivo.py`, `grafici.py` e i risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. 95 minuti.
