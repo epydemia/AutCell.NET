@@ -8,7 +8,7 @@ sequenza, decadimento su errore 0,1), più una configurazione con R̄ comune.
 Alla fine misura il d' dello XOR lungo la differenza delle medie sull'uscita dell'espansione
 (ultime 400 prove, cicli 50–60), da confrontare con 0,2–0,7 degli stati del cubo.
 
-Uso: python espansione.py CARTELLA_STATI CARTELLA_OUT [processi]  |  python espansione.py _ OUT --tabella
+Uso: [ESP_REGOLE='XOR|primo'] [ESP_CONF='N 1000 f 0.20 K 32|…'] python espansione.py CARTELLA_STATI CARTELLA_OUT [processi]  |  python espansione.py _ OUT --tabella
 """
 import os, sys, json, time, itertools
 import numpy as np
@@ -24,6 +24,7 @@ CONF = {f"N {n} f {f:.2f} K 32": dict(n=n, f=f, k=32, comune=False) for n in (10
 CONF.update({"N 4000 f 0.10 K 8": dict(n=4000, f=0.1, k=8, comune=False),
              "N 4000 f 0.10 K 128": dict(n=4000, f=0.1, k=128, comune=False),
              "N 4000 f 0.10 K 32, R̄ comune": dict(n=4000, f=0.1, k=32, comune=True)})
+CONF.update({f"N {n} f {f:.2f} K 32": dict(n=n, f=f, k=32, comune=False) for n, f in ((1000, 0.3), (1000, 0.4), (4000, 0.3))})
 SEMI_USCITA = (0, 1)
 
 
@@ -68,14 +69,14 @@ def gioca(j):
 
 def tabella(OUT):
     R = [json.loads(l) for l in open(os.path.join(OUT, "espansione.jsonl"))]
-    print("| espansione | regola | imparato (90%) | prove al 90% (mediana) | ultime 200 | d′ XOR (norm.) | accese |")
-    print("|---|---|---|---|---|---|---|")
+    print("| espansione | regola | stabili (ultime 200 ≥ 0,9) | toccato il 90% | prove al 90% (mediana) | ultime 200 | d′ XOR (norm.) | accese |")
+    print("|---|---|---|---|---|---|---|---|")
     for cn in CONF:
         for rg in REGOLE:
             rr = [r for r in R if r["conf"] == cn and r["regola"] == rg]
             if not rr: continue
             p = [r["prove_al_90"] for r in rr if r["prove_al_90"] is not None]
-            print(f"| {cn} | {rg} | {len(p)} / {len(rr)} | {int(np.median(p)) if p else '—'} | "
+            print(f"| {cn} | {rg} | {sum(r['ultime_200'] >= 0.9 for r in rr)} / {len(rr)} | {len(p)} / {len(rr)} | {int(np.median(p)) if p else '—'} | "
                   f"{np.mean([r['ultime_200'] for r in rr]):.2f} | {np.mean([r['dprime_xor'] for r in rr]):.1f} "
                   f"({np.mean([r['dprime_xor_norm'] for r in rr]):.1f}) | {np.mean([r['accese'] for r in rr]):.1%} |")
 
@@ -89,9 +90,10 @@ if __name__ == "__main__":
     cubi = sorted(int(f[7:-4]) for f in os.listdir(ST) if f.startswith("stati_s"))
     path = os.path.join(OUT, "espansione.jsonl")
     fatti = {(r["conf"], r["regola"], r["cubo"], r["uscita"]) for r in map(json.loads, open(path))} if os.path.exists(path) else set()
-    ordine = ["XOR", "primo", "secondo"]                    # prima lo XOR, la domanda della prova
+    ordine = os.environ.get("ESP_REGOLE", "XOR|primo|secondo").split("|")   # prima lo XOR, la domanda della prova
+    scelte = os.environ.get("ESP_CONF", "|".join(CONF)).split("|")         # sottoinsieme delle configurazioni
     jobs = [dict(conf=cn, regola=rg, cubo=c, uscita=u, stati=ST) for rg, cn, c, u in
-            itertools.product(ordine, CONF, cubi, SEMI_USCITA) if (cn, rg, c, u) not in fatti]
+            itertools.product(ordine, CONF, cubi, SEMI_USCITA) if (cn, rg, c, u) not in fatti and cn in scelte]
     print(f"{len(jobs)} apprendimenti da fare", flush=True); t0 = time.time()
     with Pool(nproc) as p, open(path, "a") as fh:
         for r in p.imap_unordered(gioca, jobs):
