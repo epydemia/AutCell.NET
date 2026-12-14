@@ -114,3 +114,21 @@ misura direttamente quali unità servono allo XOR.
 - Prossimo passo: combinarla con la lettura di riferimento (cubo ×c + espansione, c adattivo con
   risalita lenta, prova 59) sui cambi di regola, e provare quote e protezioni diverse (1–10%,
   vita minima 100–400 prove).
+
+## Letteratura
+
+Il risultato principale di questa prova era già noto, in altri sistemi:
+- Mahmood e Sutton (2013), "generate and test": feature casuali, utilità misurata dal peso in
+  uscita, sostituzione periodica delle meno utili. È in pratica la nostra regola.
+- Dohare e colleghi (Nature, 2024): reinizializzare una piccola quota delle unità meno usate
+  ("continual backprop") mantiene la capacità di riadattarsi quando il compito cambia. È la nostra
+  conclusione: la scultura serve a riadattarsi, non a imparare più in fretta.
+- Sul lato biologico: dendriti non lineari e plasticità strutturale aumentano la capacità di un
+  neurone (Poirazi e Mel, 2001); i neuroni nati nell'adulto nell'ippocampo favoriscono la
+  flessibilità (Burghardt e colleghi, 2012). Un singolo neurone umano calcola lo XOR con i dendriti
+  (Gidon e colleghi, 2020).
+- Potatura e ricrescita di connessioni in reti sparse: Mocanu e colleghi (2018).
+
+Di nostro restano il contesto e la verifica: la regola funziona senza gradienti, con un solo
+segnale di premio, sopra un cubo che si auto-organizza. Inoltre il "vivaio" è misurato: solo il
+~27% dei posti viene mai ricablato. Riferimenti completi in `docs/model.md` §10.
