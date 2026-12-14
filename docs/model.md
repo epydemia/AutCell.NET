@@ -684,6 +684,14 @@ bersaglio c* è sopra c. Con τ 200 tutti i segmenti dei due ordini toccano il 9
 restano stabili; il primo stimolo dopo il secondo rallenta un poco (244 prove invece di 164).
 Vedi `docs/esperimenti/2026-12-14-risalita-lenta/README.md`.
 
+**Scultura dell'espansione (prova 60).** Plasticità strutturale dello strato di espansione: ogni
+50 prove il 3% delle unità con almeno 200 prove di vita e utilità |W_X − W_Y| più bassa riceve 32
+ingressi nuovi a caso. Soglia, pesi d'uscita, traccia e statistiche di quell'ingresso ripartono.
+Non accelera lo XOR a regola fissa, ma lo rende più stabile. Dopo un cambio di regola (primo →
+XOR) lo fa imparare in 5 casi su 6 invece di 3 (N 500). I posti deboli fanno da vivaio di
+combinazioni nuove, selezionate dalla regola del momento. È nello script (`scultura.py`), non nella
+libreria. Vedi `docs/esperimenti/2026-12-14-scultura/README.md`.
+
 ---
 
 ## 5. Inizializzazione
