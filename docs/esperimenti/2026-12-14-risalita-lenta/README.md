@@ -87,3 +87,11 @@ prove al 90% dopo il cambio.
   entrambi gli ordini.
 - Resta la fragilità dello XOR in alcuni casi, già presente con la sola espansione. La prova 60
   (espansione che si scolpisce) può aiutare anche lì.
+
+## Letteratura
+
+Un segnale che sale rapido al cambio e si smaltisce lentamente ricorda la neuromodulazione
+noradrenergica ai cambi di contesto (Yu e Dayan, 2005; Bouret e Sara, 2005). Anche i modelli di
+apprendimento con punti di cambio alzano subito il tasso di apprendimento e lo riabbassano man mano
+che le osservazioni confermano il nuovo regime (Nassar e colleghi, 2010). La risalita lenta è
+l'analogo per il peso c. Riferimenti completi in `docs/model.md` §10.
