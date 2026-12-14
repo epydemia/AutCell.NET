@@ -105,3 +105,14 @@ prove al 90% dopo il cambio. c = 0,5 e 0,25 nei primi due ordini vengono dalla p
 - Lo XOR imparato da zero non beneficia del peso adattivo, perché il segnale (errori sistematici
   su una sequenza) c'è solo dopo un cambio. Un segnale diverso, per esempio l'accuratezza media
   che resta bassa a lungo, potrebbe abbassare c anche lì.
+
+## Letteratura
+
+L'idea di cambiare il modo di imparare quando gli errori segnalano che il mondo è cambiato è nota:
+- incertezza "inattesa" segnalata dalla noradrenalina ai cambi di contesto (Yu e Dayan, Neuron 2005);
+- "network reset" noradrenergico (Bouret e Sara, TINS 2005);
+- tasso di apprendimento che cresce dopo un punto di cambio (Nassar e colleghi, J Neurosci 2010).
+
+Non conosciamo pubblicata la forma specifica: un cancello che sposta il peso fra una via lineare
+(il cubo) e una non lineare (l'espansione). È però una variante naturale di quelle idee, non un
+principio nuovo. Riferimenti completi in `docs/model.md` §10.

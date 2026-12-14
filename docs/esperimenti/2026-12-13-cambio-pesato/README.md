@@ -84,3 +84,10 @@ che per lo XOR non servono, e il decadimento su errore li riduce solo nelle sequ
 - Possibili rimedi, da provare se il cambio di regola diventa importante: c più piccolo
   (0,1), decadimento più forte o esteso a tutte le sequenze quando R̄ crolla, oppure c che si
   adatta (alto finché la regola lineare funziona, basso quando gli errori restano).
+
+## Letteratura
+
+Il compromesso fra rapidità e flessibilità al cambio di regola è un tema noto (perdita di
+plasticità: Dohare e colleghi, Nature 2024). Il risultato specifico, cioè che la parte lineare
+della lettura frena il passaggio allo XOR, dipende dalla nostra lettura combinata e non ha un
+precedente diretto che conosciamo. Riferimenti in `docs/model.md` §10.
