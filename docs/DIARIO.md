@@ -1180,6 +1180,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   - τ 500 non aggiunge nulla e rallenta la regola successiva.
 - **Conseguenza**: lettura di riferimento con c adattivo, discesa immediata e risalita τ 200.
 
+### 60. Espansione che si scolpisce
+
+- **Obiettivo**: vedere se la plasticità strutturale (rami inutili che si ritirano, rami nuovi che
+  crescono) migliora lo strato di espansione.
+- **Perché**: l'espansione è un neurone con rami dendritici fissi e casuali; nel cervello i rami
+  si rimodellano. Lo spunto viene da un testo sui dendriti frattali auto-organizzanti; è anche la
+  voce "apoptosi e scultura" del piano.
+- **Come**: ogni 50 prove il 3% delle unità meno utili per la decisione viene ricablato a caso.
+  XOR con 250, 500, 1.000 unità e cambio di regola con 500, fissa contro scolpita; banco della 52,
+  48 apprendimenti, 44 minuti sul Pi.
+- **Risultato**:
+  - lo XOR a regola fissa non si impara più in fretta, ma resta più stabile;
+  - dopo un cambio di regola lo XOR arriva e resta in 5 casi su 6 invece di 3 (meglio anche di
+    un'espansione fissa grande il doppio);
+  - i ricablaggi cadono sempre sugli stessi posti deboli, che fanno da vivaio di combinazioni nuove
+    selezionate dalla regola del momento.
+- **Conseguenza**: la scultura serve a riadattarsi, non a imparare più in fretta. Prossimo:
+  combinarla con la lettura di riferimento.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

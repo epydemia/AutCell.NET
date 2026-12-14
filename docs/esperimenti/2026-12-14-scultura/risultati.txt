@@ -1,0 +1,33 @@
+# Esperimento 60, espansione che si scolpisce: risultati
+
+## Espansione fissa e scolpita (3 cubi × 2 semi d'uscita)
+
+XOR a regola fissa
+
+| N | espansione | stabili (ultime 200 ≥ 0,9) | toccato il 90% | prove al 90% (mediana) | (max) | ultime 200 | unità mai ricablate |
+|---|---|---|---|---|---|---|---|
+| 250 | fissa | 5 / 6 | 6 / 6 | 311 | 444 | 0.96 | 100% |
+| 250 | scolpita | 6 / 6 | 6 / 6 | 325 | 408 | 1.00 | 72% |
+| 500 | fissa | 6 / 6 | 6 / 6 | 345 | 693 | 1.00 | 100% |
+| 500 | scolpita | 6 / 6 | 6 / 6 | 338 | 681 | 1.00 | 73% |
+| 1000 | fissa | 6 / 6 | 6 / 6 | 286 | 460 | 1.00 | 100% |
+| 1000 | scolpita | 6 / 6 | 6 / 6 | 292 | 406 | 1.00 | 75% |
+
+Cambio di regola ogni 500 prove: primo → XOR → secondo
+
+| N | espansione | segmento | regola | al 90% (casi) | prove al 90% (mediana) | ultime 100 ≥ 0,9 | ultime 100 |
+|---|---|---|---|---|---|---|---|
+| 500 | fissa | 1 | primo | 6 / 6 | 268 | 5 / 6 | 0.94 |
+| 500 | fissa | 2 | XOR | 3 / 6 | 410 | 2 / 6 | 0.81 |
+| 500 | fissa | 3 | secondo | 6 / 6 | 101 | 6 / 6 | 0.99 |
+| 500 | scolpita | 1 | primo | 6 / 6 | 263 | 5 / 6 | 0.93 |
+| 500 | scolpita | 2 | XOR | 5 / 6 | 362 | 5 / 6 | 0.94 |
+| 500 | scolpita | 3 | secondo | 6 / 6 | 76 | 6 / 6 | 1.00 |
+
+## XOR, caso per caso: prove al 90% (fissa → scolpita)
+
+| N | cubo 0 uscita 0 | cubo 0 uscita 1 | cubo 1 uscita 0 | cubo 1 uscita 1 | cubo 2 uscita 0 | cubo 2 uscita 1 |
+|---|---|---|---|---|---|---|
+| 250 | 435 → 408 | 444 → 386 | 101 → 101 | 301 → 300 | 282 → 282 | 322 → 351 |
+| 500 | 346 → 329 | 693 → 681 | 134 → 134 | 347 → 347 | 126 → 126 | 345 → 351 |
+| 1000 | 271 → 271 | 443 → 376 | 108 → 108 | 301 → 313 | 154 → 154 | 460 → 406 |

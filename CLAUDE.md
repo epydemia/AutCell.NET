@@ -349,6 +349,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   c ← c* se c* < c, altrimenti c ← c + (c* − c)/τ_su. **τ_su 200: tutti i 36 segmenti al 90%, 35 stabili** (58: 32); primo dopo secondo
   244 invece di 164; τ 500 niente in più. Caso instabile residuo (cubo 1 / uscita 0) perde lo XOR con c già 0,10–0,15.
   **Lettura di riferimento: cubo ×c + espansione, c adattivo, discesa immediata, risalita τ 200.**
+- **Scultura dell'espansione** (esp. 60, `docs/esperimenti/2026-12-14-scultura/`, branch `claude/scultura`, Pi 16³, banco della 52):
+  ogni 50 prove il 3% delle unità (vita ≥ 200 prove) con |W_X − W_Y| minimo → 32 ingressi nuovi a caso, soglia/pesi/traccia/statistiche
+  ripartono (`ricabla`, righe di P csr). Lettura sola espansione. **XOR fisso: velocità uguale (N 250/500/1000: 325/338/292 vs 311/345/286),
+  più stabile (N 250 6/6 vs 5/6). Cambio primo → XOR, N 500: XOR 5/5 vs 3/2** (56, N 1000: 4/2). Ricablati solo ~27% dei posti (vivaio).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
