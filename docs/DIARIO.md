@@ -1238,3 +1238,8 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     d'uscita non cambia il cubo, quindi gli stati registrati una volta bastano per provarne molte
     varianti, esattamente come ad anello chiuso. Prima di fidarsi, due controlli: il banco deve
     ridare un risultato vecchio e una run ad anello chiuso con gli stessi semi.
+16. **Prima di costruire un meccanismo nuovo, cercare se esiste già in letteratura** (esp. 58–60):
+    costa pochi minuti e cambia come si presenta il risultato. La scultura della prova 60 è, in
+    pratica, il "generate and test" di Mahmood e Sutton (2013) e il "continual backprop" di Dohare
+    e colleghi (2024): il risultato resta utile come verifica nel nostro contesto, ma non è una
+    scoperta. Ogni README di prova ha ora una sezione "Letteratura".
