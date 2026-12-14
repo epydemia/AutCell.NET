@@ -1227,6 +1227,44 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
 - J. S. Albus (1971), *A theory of cerebellar function*, Mathematical Biosciences 10(1–2): 25–61.
 - A. Litwin-Kumar, K. D. Harris, R. Axel, H. Sompolinsky, L. F. Abbott (2017), *Optimal degrees of
   synaptic connectivity*, Neuron 93(5): 1153–1164. Espansione sparsa con pochi ingressi per unità.
+- T. M. Cover (1965), *Geometrical and statistical properties of systems of linear inequalities
+  with applications in pattern recognition*, IEEE Transactions on Electronic Computers EC-14(3):
+  326–334. Più dimensioni non lineari rendono separabile ciò che non lo era (a memoria).
+- A. Rahimi, B. Recht (2007), *Random features for large-scale kernel machines*, NIPS 20. Feature
+  casuali fisse con lettura lineare (a memoria).
+- A. Gidon e colleghi (2020), *Dendritic action potentials and computation in human layer 2/3
+  cortical neurons*, Science 367(6473): 83–87. Un solo neurone umano calcola lo XOR con i suoi
+  dendriti: l'espansione come rami dendritici (prova 60).
+
+**Lettura combinata e peso del cubo adattivo (§4.8, prove 56–59)**
+- J. Nagumo, A. Noda (1967), *A learning method for system identification*, IEEE Transactions on
+  Automatic Control 12(3): 282–287. Il passo diviso per |x|² (NLMS): ingressi affiancati vanno
+  bilanciati in potenza (prova 56; a memoria).
+- A. J. Yu, P. Dayan (2005), *Uncertainty, neuromodulation, and attention*, Neuron 46(4): 681–692.
+  Incertezza attesa (acetilcolina) e inattesa (noradrenalina) dopo un cambio di contesto.
+- S. Bouret, S. J. Sara (2005), *Network reset: a simplified overarching theory of locus coeruleus
+  noradrenaline function*, Trends in Neurosciences 28(11): 574–582. Un segnale fasico ai cambi
+  riorganizza le reti bersaglio.
+- M. R. Nassar, R. C. Wilson, B. Heasly, J. I. Gold (2010), *An approximately Bayesian delta-rule
+  model explains the dynamics of belief updating in a changing environment*, Journal of
+  Neuroscience 30(37): 12366–12378. Tasso di apprendimento che cresce dopo un punto di cambio.
+
+**Scultura dell'espansione (§4.8, prova 60)**
+- A. R. Mahmood, R. S. Sutton (2013), *Representation search through generate and test*, AAAI
+  Workshop on Learning Rich Representations from Low-Level Sensors (WS-13-12). Feature casuali,
+  utilità dal peso in uscita, sostituzione delle meno utili: la stessa regola della prova 60.
+- S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, R. S. Sutton (2024),
+  *Loss of plasticity in deep continual learning*, Nature 632: 768–774. Reinizializzare le unità
+  poco usate mantiene la capacità di riadattarsi ai cambi di compito (continual backprop).
+- P. Poirazi, B. W. Mel (2001), *Impact of active dendrites and structural plasticity on the memory
+  capacity of neural tissue*, Neuron 29(3): 779–796. Dendriti non lineari e plasticità strutturale
+  aumentano la capacità di un neurone.
+- D. C. Mocanu e colleghi (2018), *Scalable training of artificial neural networks with adaptive
+  sparse connectivity inspired by network science*, Nature Communications 9: 2383. Potatura e
+  ricrescita delle connessioni (a memoria).
+- N. S. Burghardt, E. H. Park, R. Hen, A. A. Fenton (2012), *Adult-born hippocampal neurons
+  promote cognitive flexibility in mice*, Hippocampus 22(9): 1795–1808. Neuroni nuovi e
+  flessibilità.
 
 **Uscita che rientra nella rete (idee per lo showcase, `showcase/IDEE.md`)**
 - H. Jaeger, H. Haas (2004), *Harnessing nonlinearity: predicting chaotic systems and
