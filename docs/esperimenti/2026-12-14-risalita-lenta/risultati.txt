@@ -1,0 +1,31 @@
+# Esperimento 59, peso del cubo adattivo con risalita lenta: risultati
+
+## Peso adattivo con risalita lenta (3 cubi × 2 semi d'uscita)
+
+| ordine | τ risalita | segmento | regola | al 90% (casi) | prove al 90% (mediana) | (max) | ultime 100 ≥ 0,9 | ultime 100 | cancello | c medio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 200 | 1 | primo | 6 / 6 | 125 | 179 | 6 / 6 | 0.99 | 0.0% | 0.50 |
+| primo → XOR → secondo | 200 | 2 | XOR | 6 / 6 | 312 | 402 | 5 / 6 | 0.93 | 4.9% | 0.27 |
+| primo → XOR → secondo | 200 | 3 | secondo | 6 / 6 | 93 | 186 | 6 / 6 | 1.00 | 0.0% | 0.41 |
+| primo → XOR → secondo | 500 | 1 | primo | 6 / 6 | 125 | 179 | 6 / 6 | 0.99 | 0.0% | 0.50 |
+| primo → XOR → secondo | 500 | 2 | XOR | 6 / 6 | 310 | 402 | 5 / 6 | 0.92 | 4.9% | 0.25 |
+| primo → XOR → secondo | 500 | 3 | secondo | 6 / 6 | 114 | 242 | 6 / 6 | 1.00 | 0.6% | 0.28 |
+| secondo → primo → XOR | 200 | 1 | secondo | 6 / 6 | 51 | 64 | 6 / 6 | 1.00 | 0.0% | 0.50 |
+| secondo → primo → XOR | 200 | 2 | primo | 6 / 6 | 244 | 356 | 6 / 6 | 0.97 | 2.3% | 0.39 |
+| secondo → primo → XOR | 200 | 3 | XOR | 6 / 6 | 321 | 402 | 6 / 6 | 0.98 | 3.7% | 0.24 |
+| secondo → primo → XOR | 500 | 1 | secondo | 6 / 6 | 51 | 64 | 6 / 6 | 1.00 | 0.0% | 0.50 |
+| secondo → primo → XOR | 500 | 2 | primo | 6 / 6 | 244 | 356 | 6 / 6 | 0.97 | 2.3% | 0.39 |
+| secondo → primo → XOR | 500 | 3 | XOR | 6 / 6 | 321 | 402 | 6 / 6 | 0.97 | 3.7% | 0.20 |
+
+## Confronto (stessi stati, ordini e semi)
+
+| ordine | segmento | regola | espansione (56) | c = 0,25 (57) | adattivo, risalita rapida (58) | risalita τ 200 | risalita τ 500 |
+|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 1 | primo | 6/4 (259) | 6/5 (159) | 6/6 (125) | 6/6 (125) | 6/6 (125) |
+| primo → XOR → secondo | 2 | XOR | 4/2 (441) | 3/2 (440) | 6/3 (309) | 6/5 (312) | 6/5 (310) |
+| primo → XOR → secondo | 3 | secondo | 6/6 (88) | 6/6 (77) | 6/6 (91) | 6/6 (93) | 6/6 (114) |
+| secondo → primo → XOR | 1 | secondo | 6/6 (116) | 6/6 (51) | 6/6 (51) | 6/6 (51) | 6/6 (51) |
+| secondo → primo → XOR | 2 | primo | 5/4 (329) | 5/5 (324) | 5/5 (164) | 6/6 (244) | 6/6 (244) |
+| secondo → primo → XOR | 3 | XOR | 6/6 (265) | 6/5 (375) | 6/6 (305) | 6/6 (321) | 6/6 (321) |
+
+Celle: casi che toccano il 90% / casi stabili (ultime 100 ≥ 0,9), su 6; tra parentesi la mediana delle prove al 90% dopo il cambio.

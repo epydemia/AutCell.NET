@@ -80,6 +80,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 56 | 13 dic | [`2026-12-13-cambio-regola`](2026-12-13-cambio-regola/README.md) | Pi 4 (16³, banco) | con l'espansione l'uscita sa cambiare regola? quanto piccola può essere? come leggere insieme cubo ed espansione? |
 | 57 | 13 dic | [`2026-12-13-cambio-pesato`](2026-12-13-cambio-pesato/README.md) | Pi 4 (16³, banco) | la lettura cubo ×c + espansione sa cambiare regola? |
 | 58 | 13 dic | [`2026-12-13-peso-adattivo`](2026-12-13-peso-adattivo/README.md) | Pi 4 (16³, banco) | peso del cubo piccolo (0,1) o adattivo: rapidi sulle regole lineari e flessibili sullo XOR? |
+| 59 | 14 dic | [`2026-12-14-risalita-lenta`](2026-12-14-risalita-lenta/README.md) | Pi 4 (16³, banco) | il peso adattivo con risalita lenta evita la ricaduta dello XOR? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -923,6 +924,15 @@ quando una sequenza sbaglia di seguito) potrebbe dare tutte e due.
 cambio arriva al 90% in 12 casi su 12 (~305 prove). Quando c risale lo XOR ricade in 3 casi su 6
 (ordine primo → XOR). c = 0,1 fisso è flessibile ma lento. Lettura di riferimento: c adattivo.
 
+### 59. Peso del cubo adattivo con risalita lenta ([`2026-12-14-risalita-lenta`](2026-12-14-risalita-lenta/README.md))
+
+**Perché**: nella prova 58 lo XOR ricade in 3 casi su 6 quando c risale a 0,5. Qui c scende subito
+ma risale con costante di tempo 200 o 500 prove.
+
+**Risultati**: con τ 200 tutti i segmenti toccano il 90% e 35 su 36 restano stabili (58: 32). Il
+caso ancora instabile perde lo XOR con c già basso. Il primo stimolo dopo il secondo rallenta un
+poco (244 prove invece di 164). τ 500 non aggiunge nulla.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1285,6 +1295,8 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 58 fatta (peso del cubo adattivo, banco): c comandato dal cancello del decadimento
    (0,5 ↔ 0,1) tiene le regole lineari rapide e fa arrivare lo XOR dopo un cambio in 12 casi su
    12; quando c risale lo XOR ricade in 3 casi su 6 (prossimo: risalita più lenta).
+   Prova 59 fatta (risalita lenta di c, banco): c giù subito e su con τ 200 prove toglie la
+   ricaduta dello XOR; 35 segmenti su 36 stabili. Lettura di riferimento.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
