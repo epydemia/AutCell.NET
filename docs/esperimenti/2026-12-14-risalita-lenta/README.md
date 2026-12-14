@@ -1,6 +1,6 @@
 # Prova 59: peso del cubo adattivo con risalita lenta (14 dicembre 2026)
 
-**Versione**: branch `claude/risalita-lenta`, dal branch della prova 58 (`claude/peso-adattivo`,
+**Versione**: `a541516` (branch `claude/risalita-lenta`), dal branch della prova 58 (`claude/peso-adattivo`,
 `db41711`); `risalita.py`, `grafici.py` e i risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. 48 minuti.
