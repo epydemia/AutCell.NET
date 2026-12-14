@@ -1,0 +1,46 @@
+# Esperimento 58, peso del cubo piccolo o adattivo: risultati
+
+## Cambio di regola ogni 500 prove, lettura cubo ×c + espansione con c 0,1 o adattivo (3 cubi × 2 semi d'uscita)
+
+| ordine | lettura | segmento | regola | al 90% (casi) | prove al 90% (mediana) | (max) | ultime 100 ≥ 0,9 | ultime 100 | cancello | c medio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 0.1 | 1 | primo | 6 / 6 | 251 | 346 | 5 / 6 | 0.94 | 1.5% | 0.10 |
+| primo → XOR → secondo | 0.1 | 2 | XOR | 4 / 6 | 302 | 377 | 3 / 6 | 0.85 | 7.4% | 0.10 |
+| primo → XOR → secondo | 0.1 | 3 | secondo | 6 / 6 | 123 | 261 | 6 / 6 | 0.99 | 0.6% | 0.10 |
+| primo → XOR → secondo | adattivo | 1 | primo | 6 / 6 | 125 | 179 | 6 / 6 | 0.99 | 0.0% | 0.50 |
+| primo → XOR → secondo | adattivo | 2 | XOR | 6 / 6 | 309 | 402 | 3 / 6 | 0.85 | 4.9% | 0.34 |
+| primo → XOR → secondo | adattivo | 3 | secondo | 6 / 6 | 91 | 181 | 6 / 6 | 1.00 | 1.1% | 0.45 |
+| secondo → primo → XOR | 0.1 | 1 | secondo | 6 / 6 | 110 | 275 | 6 / 6 | 1.00 | 1.5% | 0.10 |
+| secondo → primo → XOR | 0.1 | 2 | primo | 5 / 6 | 326 | 442 | 5 / 6 | 0.94 | 3.7% | 0.10 |
+| secondo → primo → XOR | 0.1 | 3 | XOR | 5 / 6 | 370 | 407 | 5 / 6 | 0.95 | 5.9% | 0.10 |
+| secondo → primo → XOR | adattivo | 1 | secondo | 6 / 6 | 51 | 64 | 6 / 6 | 1.00 | 0.0% | 0.50 |
+| secondo → primo → XOR | adattivo | 2 | primo | 5 / 6 | 164 | 356 | 5 / 6 | 0.95 | 2.3% | 0.42 |
+| secondo → primo → XOR | adattivo | 3 | XOR | 6 / 6 | 305 | 402 | 6 / 6 | 0.96 | 3.3% | 0.37 |
+| XOR → primo → secondo | 0.1 | 1 | XOR | 6 / 6 | 203 | 349 | 6 / 6 | 0.99 | 2.5% | 0.10 |
+| XOR → primo → secondo | 0.1 | 2 | primo | 6 / 6 | 330 | 388 | 5 / 6 | 0.91 | 3.8% | 0.10 |
+| XOR → primo → secondo | 0.1 | 3 | secondo | 6 / 6 | 85 | 190 | 6 / 6 | 1.00 | 0.4% | 0.10 |
+| XOR → primo → secondo | adattivo | 1 | XOR | 6 / 6 | 240 | 349 | 5 / 6 | 0.95 | 1.1% | 0.47 |
+| XOR → primo → secondo | adattivo | 2 | primo | 6 / 6 | 295 | 357 | 6 / 6 | 0.97 | 4.1% | 0.36 |
+| XOR → primo → secondo | adattivo | 3 | secondo | 6 / 6 | 65 | 112 | 6 / 6 | 1.00 | 0.0% | 0.50 |
+| XOR → primo → secondo | 0.5 | 1 | XOR | 6 / 6 | 240 | 451 | 5 / 6 | 0.95 | 1.5% | 0.50 |
+| XOR → primo → secondo | 0.5 | 2 | primo | 6 / 6 | 321 | 407 | 6 / 6 | 0.96 | 4.4% | 0.50 |
+| XOR → primo → secondo | 0.5 | 3 | secondo | 6 / 6 | 69 | 131 | 6 / 6 | 1.00 | 0.0% | 0.50 |
+| XOR → primo → secondo | 0.25 | 1 | XOR | 6 / 6 | 158 | 451 | 6 / 6 | 0.98 | 1.8% | 0.25 |
+| XOR → primo → secondo | 0.25 | 2 | primo | 5 / 6 | 321 | 395 | 5 / 6 | 0.93 | 5.0% | 0.25 |
+| XOR → primo → secondo | 0.25 | 3 | secondo | 6 / 6 | 121 | 344 | 6 / 6 | 1.00 | 0.9% | 0.25 |
+
+## Tutte le letture a confronto (stessi stati, ordini e semi; c = 0,5 e 0,25 dalla prova 57 per i primi due ordini)
+
+| ordine | segmento | regola | cubo (56) | espansione (56) | c = 0,5 | c = 0,25 | c = 0,1 | c adattivo |
+|---|---|---|---|---|---|---|---|---|
+| primo → XOR → secondo | 1 | primo | 6/6 (138) | 6/4 (259) | 6/6 (125) | 6/5 (159) | 6/5 (251) | 6/6 (125) |
+| primo → XOR → secondo | 2 | XOR | 0/0 (—) | 4/2 (441) | 1/0 (306) | 3/2 (440) | 4/3 (302) | 6/3 (309) |
+| primo → XOR → secondo | 3 | secondo | 6/6 (56) | 6/6 (88) | 6/6 (53) | 6/6 (77) | 6/6 (123) | 6/6 (91) |
+| secondo → primo → XOR | 1 | secondo | 6/6 (52) | 6/6 (116) | 6/6 (51) | 6/6 (51) | 6/6 (110) | 6/6 (51) |
+| secondo → primo → XOR | 2 | primo | 4/4 (183) | 5/4 (329) | 5/5 (164) | 5/5 (324) | 5/5 (326) | 5/5 (164) |
+| secondo → primo → XOR | 3 | XOR | 0/0 (—) | 6/6 (265) | 0/0 (—) | 6/5 (375) | 5/5 (370) | 6/6 (305) |
+| XOR → primo → secondo | 1 | XOR | — | — | 6/5 (240) | 6/6 (158) | 6/6 (203) | 6/5 (240) |
+| XOR → primo → secondo | 2 | primo | — | — | 6/6 (321) | 5/5 (321) | 6/5 (330) | 6/6 (295) |
+| XOR → primo → secondo | 3 | secondo | — | — | 6/6 (69) | 6/6 (121) | 6/6 (85) | 6/6 (65) |
+
+Celle: casi che toccano il 90% / casi stabili (ultime 100 ≥ 0,9), su 6; tra parentesi la mediana delle prove al 90% dopo il cambio.
