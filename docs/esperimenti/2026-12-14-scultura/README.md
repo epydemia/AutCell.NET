@@ -1,6 +1,6 @@
 # Prova 60: espansione che si scolpisce (14 dicembre 2026)
 
-**Versione**: branch `claude/scultura`, dal branch della prova 59 (`claude/risalita-lenta`,
+**Versione**: `5f2793a` (branch `claude/scultura`), dal branch della prova 59 (`claude/risalita-lenta`,
 `2abd061`); `scultura.py`, `grafici.py` e i risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. 44 minuti.
