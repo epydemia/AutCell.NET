@@ -1242,4 +1242,4 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
     costa pochi minuti e cambia come si presenta il risultato. La scultura della prova 60 è, in
     pratica, il "generate and test" di Mahmood e Sutton (2013) e il "continual backprop" di Dohare
     e colleghi (2024): il risultato resta utile come verifica nel nostro contesto, ma non è una
-    scoperta. Ogni README di prova ha ora una sezione "Letteratura".
+    scoperta. I README delle prove 56–60 hanno ora una sezione "Letteratura".
