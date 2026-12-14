@@ -1166,6 +1166,20 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: lettura di riferimento con c adattivo. Prossimo ritocco: far risalire c più
   lentamente di quanto scende.
 
+### 59. Peso del cubo adattivo con risalita lenta
+
+- **Obiettivo**: togliere la ricaduta dello XOR della prova 58, che avviene quando c risale.
+- **Perché**: il peso adattivo è la lettura migliore, ma in 3 casi su 6 perde lo XOR appena
+  imparato.
+- **Come**: c scende subito come prima, ma risale con costante di tempo 200 o 500 prove. Due
+  ordini di regole, banco della 52, stessi semi, 24 apprendimenti, 48 minuti sul Pi.
+- **Risultato**:
+  - con τ 200 tutti i 36 segmenti toccano il 90% e 35 restano stabili (prova 58: 35 e 32);
+  - l'unico caso ancora instabile perde lo XOR con c già basso, quindi non per colpa di c;
+  - prezzo: il primo stimolo dopo il secondo arriva in 244 prove invece di 164;
+  - τ 500 non aggiunge nulla e rallenta la regola successiva.
+- **Conseguenza**: lettura di riferimento con c adattivo, discesa immediata e risalita τ 200.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

@@ -345,6 +345,10 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   c = 0,5 − 0,4·min(1, g/0,05), g = media mobile (τ 50 prove) del cancello del decadimento (R̄ ≤ −0,8). 3 ordini (nuovo XOR → primo → secondo).
   **Adattivo: regole lineari come c 0,5 (primo 125, secondo 51), XOR dopo un cambio 12/12 al 90% (~305)**; ma c risale e XOR ricade
   in 3/6 (primo → XOR). c 0,1 fisso flessibile ma lento. XOR da zero non apre il cancello (= c 0,5, 240). Prossimo: risalita di c lenta.
+- **Risalita lenta del peso adattivo** (esp. 59, `docs/esperimenti/2026-12-14-risalita-lenta/`, branch `claude/risalita-lenta`, Pi 16³, banco della 52):
+  c ← c* se c* < c, altrimenti c ← c + (c* − c)/τ_su. **τ_su 200: tutti i 36 segmenti al 90%, 35 stabili** (58: 32); primo dopo secondo
+  244 invece di 164; τ 500 niente in più. Caso instabile residuo (cubo 1 / uscita 0) perde lo XOR con c già 0,10–0,15.
+  **Lettura di riferimento: cubo ×c + espansione, c adattivo, discesa immediata, risalita τ 200.**
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

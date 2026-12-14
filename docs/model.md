@@ -679,6 +679,11 @@ contano 5 volte meno. Risultato: XOR dopo un cambio 12 casi su 12 al 90% (~305 p
 lineari come con c = 0,5. Limite: quando lo XOR è imparato c risale e in 3 casi su 6 lo XOR
 ricade. Anche questo è nello script. Vedi `docs/esperimenti/2026-12-13-peso-adattivo/README.md`.
 
+Rimedio (prova 59): discesa immediata ma risalita lenta, c ← c + (c* − c) / 200 quando il
+bersaglio c* è sopra c. Con τ 200 tutti i segmenti dei due ordini toccano il 90% e 35 su 36
+restano stabili; il primo stimolo dopo il secondo rallenta un poco (244 prove invece di 164).
+Vedi `docs/esperimenti/2026-12-14-risalita-lenta/README.md`.
+
 ---
 
 ## 5. Inizializzazione
