@@ -94,3 +94,14 @@ Prossimo: il cambio di regola con la lettura pesata, e compiti con pause più lu
 - `cambio/cambio.jsonl` (con le decisioni prova per prova), `dimensione/espansione.jsonl`,
   `unione/unione.jsonl`;
 - `grafici.py` → `risultati.txt`, `cambio_regola_sintesi.png`.
+
+## Letteratura
+
+Che uno strato casuale, sparso e non lineare renda separabile ciò che una lettura lineare non
+separa è un risultato classico: Cover (1965), il cervelletto di Marr (1969) e Albus (1971), le
+feature casuali di Rahimi e Recht (2007); pochi ingressi per unità bastano (Litwin-Kumar e colleghi,
+2017). Anche il bilanciamento della lettura combinata non è nuovo. Quando il passo è diviso per la
+potenza dell'ingresso, come nell'NLMS (Nagumo e Noda, 1967), ingressi affiancati di scala diversa
+vanno riscalati. Qui lo abbiamo ritrovato da un fallimento (c = 1). Di nostro c'è il contesto: una
+lettura a tre fattori con il solo premio, sopra un cubo che si auto-organizza. Riferimenti completi
+in `docs/model.md` §10.
