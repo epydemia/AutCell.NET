@@ -1,6 +1,6 @@
 # Prova 61: lettura di riferimento con espansione scolpita (15 dicembre 2026)
 
-**Versione**: branch `claude/combinata`, da master `8ea9a74` (merge delle prove 58–60);
+**Versione**: `9dc542c` (branch `claude/combinata`), da master `8ea9a74` (merge delle prove 58–60);
 `combinata.py`, `grafici.py` e i risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. 70 minuti.
