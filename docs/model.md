@@ -690,7 +690,9 @@ ingressi nuovi a caso. Soglia, pesi d'uscita, traccia e statistiche di quell'ing
 Non accelera lo XOR a regola fissa, ma lo rende più stabile. Dopo un cambio di regola (primo →
 XOR) lo fa imparare in 5 casi su 6 invece di 3 (N 500). I posti deboli fanno da vivaio di
 combinazioni nuove, selezionate dalla regola del momento. È nello script (`scultura.py`), non nella
-libreria. Vedi `docs/esperimenti/2026-12-14-scultura/README.md`.
+libreria. Vedi `docs/esperimenti/2026-12-14-scultura/README.md`. Unita alla lettura di riferimento
+(prova 61) non aggiunge nulla: la flessibilità la dà già il peso c adattivo. Vedi
+`docs/esperimenti/2026-12-15-combinata/README.md`.
 
 ---
 

@@ -82,6 +82,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 58 | 13 dic | [`2026-12-13-peso-adattivo`](2026-12-13-peso-adattivo/README.md) | Pi 4 (16³, banco) | peso del cubo piccolo (0,1) o adattivo: rapidi sulle regole lineari e flessibili sullo XOR? |
 | 59 | 14 dic | [`2026-12-14-risalita-lenta`](2026-12-14-risalita-lenta/README.md) | Pi 4 (16³, banco) | il peso adattivo con risalita lenta evita la ricaduta dello XOR? |
 | 60 | 14 dic | [`2026-12-14-scultura`](2026-12-14-scultura/README.md) | Pi 4 (16³, banco) | ricablare le unità di espansione inutili aiuta lo XOR e il cambio di regola? |
+| 61 | 15 dic | [`2026-12-15-combinata`](2026-12-15-combinata/README.md) | Pi 4 (16³, banco) | la scultura migliora la lettura di riferimento (c adattivo + espansione)? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -944,6 +945,15 @@ meglio.
 invece di 5). Dopo un cambio di regola lo XOR arriva e resta in 5 casi su 6 invece di 3 (N 500).
 La scultura serve a riadattarsi.
 
+### 61. Lettura di riferimento con espansione scolpita ([`2026-12-15-combinata`](2026-12-15-combinata/README.md))
+
+**Perché**: unire i due risultati migliori sui cambi di regola, la lettura della prova 59 e la
+scultura della prova 60.
+
+**Risultati**: nessun guadagno (segmenti al 90% 54 → 53 su 54, stabili 51 → 50). La scultura sposta
+i singoli casi nei due sensi; la flessibilità la dà già il peso c adattivo. La lettura di
+riferimento resta quella della 59, con l'espansione fissa.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1311,6 +1321,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 60 fatta (scultura dell'espansione, banco): ricablare il 3% delle unità meno utili ogni
    50 prove non accelera lo XOR, ma lo stabilizza; dopo un cambio di regola lo XOR arriva e resta
    in 5 casi su 6 invece di 3 (prossimo: scultura + lettura di riferimento).
+   Prova 61 fatta (lettura di riferimento + scultura, banco): nessun guadagno, 53 segmenti su 54
+   al 90% contro 54; la scultura resta utile solo con la sola espansione. Casi fragili residui
+   legati al cancello a soglia che si riapre dopo lo XOR.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.
