@@ -1,0 +1,24 @@
+{"compito": "terzo", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "secondo", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "primo", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "maggioranza", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.1, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "XOR 2-3", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "XOR 1-3", "cubo": 0, "dec_cubo": 0.998, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "XOR 1-2", "cubo": 0, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "parità", "cubo": 0, "dec_cubo": 0.944, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.5}
+{"compito": "terzo", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "secondo", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "primo", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "maggioranza", "cubo": 1, "dec_cubo": 0.996, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "XOR 2-3", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "XOR 1-3", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "XOR 1-2", "cubo": 1, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "parità", "cubo": 1, "dec_cubo": 0.928, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 545.7}
+{"compito": "terzo", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "secondo", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "primo", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "maggioranza", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "XOR 2-3", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "XOR 1-3", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "XOR 1-2", "cubo": 2, "dec_cubo": 1.0, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}
+{"compito": "parità", "cubo": 2, "dec_cubo": 0.92, "dec_esp": 1.0, "lambda_cubo": 0.01, "lambda_esp": 0.01, "secs": 546.0}

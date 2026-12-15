@@ -357,6 +357,11 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   lettura della 59 (τ_su 200) con espansione fissa o scolpita (regola della 60 sulle colonne n+j, statistiche di `Norma`), 3 ordini.
   **Nessun guadagno: segmenti al 90% 54/54 → 53/54, stabili 51 → 50**; sposta casi nei due sensi (salva cubo 1/uscita 0 XOR 0,72 → 0,93,
   perde altri). Differenze dovute al cancello a soglia che si riapre dopo lo XOR. Riferimento resta 59 con espansione fissa.
+- **Scala di difficoltà** (esp. 62, `docs/esperimenti/2026-12-15-difficolta/`, branch `claude/difficolta`, Pi 16³, stati NUOVI con 3 stimoli,
+  `registra3.py`, 120 cicli, 8 sequenze; stati fuori repo in `~/dev/AutCell-k62-stati`, 4,4 GB). 8 compiti letti a fine terzo stimolo.
+  **Decodificatore ridge ideale (0–999 → 1000–1499): solo cubo 100% su 7/8, parità 0,93 (1,00 con espansione)**; etichette mescolate 0,54;
+  XOR 1-2 al 95% con 64 prove. **Lettura a premio (59) stabili/6: terzo, secondo, primo, XOR 2-3 6; XOR 1-3 2; maggioranza, XOR 1-2, parità 0**
+  (maggioranza sbaglia AAB/BBA: lo stimolo presente vince sulle tracce vecchie). **Collo di bottiglia = regola d'uscita, non il cubo.**
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
