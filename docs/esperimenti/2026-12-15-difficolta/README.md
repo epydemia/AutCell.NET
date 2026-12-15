@@ -1,7 +1,7 @@
 # Prova 62: scala di difficoltà con tre stimoli (15 dicembre 2026)
 
 **Versione**: registrazione a `35d00a8` (branch `claude/difficolta`, dal branch della prova 61
-`claude/combinata`); script e risultati nel commit di questa prova.
+`claude/combinata`); script e risultati in `5a3b800`.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
 NumPy 2.5.5, Numba 0.68.1. Registrazione 48 minuti, decodifica 10, apprendimenti 131, controlli 10.
 **Rete**: baseline 7 a 16³, 3 cubi (semi 0, 1, 2).
