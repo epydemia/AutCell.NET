@@ -1199,6 +1199,23 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la scultura serve a riadattarsi, non a imparare più in fretta. Prossimo:
   combinarla con la lettura di riferimento.
 
+### 61. Lettura di riferimento con espansione scolpita
+
+- **Obiettivo**: vedere se la scultura dell'espansione (prova 60) migliora la lettura di
+  riferimento (prova 59, cubo ×c adattivo + espansione).
+- **Perché**: le due prove hanno dato i due risultati migliori sui cambi di regola, ciascuna con una
+  lettura diversa; restavano casi fragili.
+- **Come**: la lettura della prova 59 con l'espansione fissa o scolpita, tre ordini di regole,
+  banco della 52, 36 apprendimenti, 70 minuti sul Pi. Con l'espansione fissa si riottiene la 59
+  prova per prova.
+- **Risultato**:
+  - nessun guadagno: segmenti al 90% 54 su 54 con la fissa e 53 con la scolpita, stabili 51 e 50;
+  - la scultura sposta i singoli casi nei due sensi: salva il caso fragile della 59 (XOR 0,72 →
+    0,93) e ne perde altri;
+  - le differenze nascono soprattutto dal cancello a soglia, che dopo lo XOR si riapre o no.
+- **Conseguenza**: la lettura di riferimento resta quella della 59, con l'espansione fissa. La
+  scultura serve quando la lettura è la sola espansione; qui la flessibilità la dà già il peso c.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
