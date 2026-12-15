@@ -83,6 +83,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 59 | 14 dic | [`2026-12-14-risalita-lenta`](2026-12-14-risalita-lenta/README.md) | Pi 4 (16³, banco) | il peso adattivo con risalita lenta evita la ricaduta dello XOR? |
 | 60 | 14 dic | [`2026-12-14-scultura`](2026-12-14-scultura/README.md) | Pi 4 (16³, banco) | ricablare le unità di espansione inutili aiuta lo XOR e il cambio di regola? |
 | 61 | 15 dic | [`2026-12-15-combinata`](2026-12-15-combinata/README.md) | Pi 4 (16³, banco) | la scultura migliora la lettura di riferimento (c adattivo + espansione)? |
+| 62 | 15 dic | [`2026-12-15-difficolta`](2026-12-15-difficolta/README.md) | Pi 4 (16³, stati nuovi) | con tre stimoli, cosa c'è negli stati del cubo e cosa impara la lettura a premio? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -954,6 +955,15 @@ scultura della prova 60.
 i singoli casi nei due sensi; la flessibilità la dà già il peso c adattivo. La lettura di
 riferimento resta quella della 59, con l'espansione fissa.
 
+### 62. Scala di difficoltà con tre stimoli ([`2026-12-15-difficolta`](2026-12-15-difficolta/README.md))
+
+**Perché**: capire se il limite è il cubo o il lettore, con otto compiti su sequenze di tre
+stimoli, un decodificatore lineare ideale e la lettura a premio della prova 59.
+
+**Risultati**: il decodificatore legge dal solo cubo tutti i compiti al 100% (parità 93%). La
+lettura a premio impara quelli in cui la risposta sta in un segnale forte e fallisce maggioranza,
+XOR 1-2 e parità. Il collo di bottiglia è la regola d'uscita, non il cubo.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1324,6 +1334,9 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 61 fatta (lettura di riferimento + scultura, banco): nessun guadagno, 53 segmenti su 54
    al 90% contro 54; la scultura resta utile solo con la sola espansione. Casi fragili residui
    legati al cancello a soglia che si riapre dopo lo XOR.
+   Prova 62 fatta (scala di difficoltà, tre stimoli): gli stati del cubo contengono tutti gli otto
+   compiti (decodificatore ideale ~100%), la lettura a premio ne impara cinque. Prossimo: una
+   regola d'uscita con attribuzione del premio migliore; compiti con più storie per il cubo.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

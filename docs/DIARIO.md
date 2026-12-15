@@ -1216,6 +1216,25 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
 - **Conseguenza**: la lettura di riferimento resta quella della 59, con l'espansione fissa. La
   scultura serve quando la lettura è la sola espansione; qui la flessibilità la dà già il peso c.
 
+### 62. Scala di difficoltà con tre stimoli
+
+- **Obiettivo**: capire se il limite è il cubo o il lettore.
+- **Perché**: le prove 53–61 ottimizzavano la lettura su un compito minuscolo, con differenze ormai
+  di un caso su 54, senza sapere cosa sa fare il cubo.
+- **Come**: stati nuovi con sequenze di tre stimoli (8 sequenze), otto compiti dal più facile
+  (stimolo presente) al più difficile (parità). Per ogni compito un decodificatore lineare ideale
+  offline e la lettura a premio della prova 59; 3 cubi, 48 apprendimenti, ~3,5 ore sul Pi.
+- **Risultato**:
+  - il decodificatore ideale legge dal solo cubo tutti i compiti al 100% (parità 93%, 100% con
+    l'espansione); allo XOR fra due stimoli passati bastano 64 prove etichettate;
+  - la lettura a premio impara stimolo presente, secondo, primo e XOR 2-3, ma fallisce maggioranza
+    (0,63), XOR 1-2 (0,56) e parità (0,53); XOR 1-3 stabile solo in 2 casi su 6;
+  - non dipende dall'essere lineare: la maggioranza è lineare e fallisce. Sbaglia dove lo stimolo
+    presente, forte, va contro le due tracce passate, deboli.
+- **Conseguenza**: il collo di bottiglia è la regola d'uscita (perturbazione dei nodi), non il
+  cubo. Prossimo: una lettura con attribuzione del premio migliore sugli stessi stati; per trovare
+  il limite del cubo servono compiti con molte più storie diverse.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

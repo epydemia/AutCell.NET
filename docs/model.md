@@ -1264,6 +1264,17 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   model explains the dynamics of belief updating in a changing environment*, Journal of
   Neuroscience 30(37): 12366–12378. Tasso di apprendimento che cresce dopo un punto di cambio.
 
+**Informazione negli stati e lettura (prova 62)**
+- H. Jaeger (2001), *The "echo state" approach to analysing and training recurrent neural networks*,
+  GMD Report 148; J. Dambre, D. Verstraeten, B. Schrauwen, S. Massar (2012), *Information processing
+  capacity of dynamical systems*, Scientific Reports 2: 514. Capacità di memoria e di calcolo
+  misurate con decodificatori lineari sugli stati (a memoria).
+- R. J. Williams (1992), *Simple statistical gradient-following algorithms for connectionist
+  reinforcement learning*, Machine Learning 8: 229–256; J. Werfel, X. Xie, H. S. Seung (2005),
+  *Learning curves for stochastic gradient descent in linear feedforward networks*, Neural
+  Computation 17: 2699–2718. La stima del gradiente per perturbazione è rumorosa e il rumore cresce
+  con il numero di ingressi (a memoria).
+
 **Scultura dell'espansione (§4.8, prova 60)**
 - A. R. Mahmood, R. S. Sutton (2013), *Representation search through generate and test*, AAAI
   Workshop on Learning Rich Representations from Low-Level Sensors (WS-13-12). Feature casuali,
