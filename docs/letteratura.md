@@ -166,6 +166,17 @@ metodo (controlli contro gli imbrogli, calibrazione su sintetici, conferme su se
   ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7367848)). Tracce di eleggibilità locali per
   un segnale di apprendimento dall'alto: si avvicina alla retropropagazione nel tempo senza
   propagare all'indietro.
+- **Hu, Glatz e Palmer (2026)**, "Local processors: Active dendrites and artificial
+  intelligence", *Current Research in Neurobiology* 11: 100169
+  ([doi](https://doi.org/10.1016/j.crneur.2026.100169), open access; aggiunta il 30 dicembre,
+  segnalata da Francesco Biancheri, PR #71). Review: i dendriti delle piramidali sono
+  sottounità non lineari. Contenuti:
+  - errore locale dalla differenza fra compartimento apicale (insegnante) e basale;
+  - spine che crescono e si potano contro la dimenticanza catastrofica;
+  - codice sparso;
+  - un segnale locale (dove) più un neuromodulatore globale (quando).
+
+  → [`proposte/2026-12-30-idee-francesco.md`](proposte/2026-12-30-idee-francesco.md).
 
 ## 7. Metodo: le fitness si aggirano
 
