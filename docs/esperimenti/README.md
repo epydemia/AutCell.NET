@@ -84,6 +84,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 60 | 14 dic | [`2026-12-14-scultura`](2026-12-14-scultura/README.md) | Pi 4 (16³, banco) | ricablare le unità di espansione inutili aiuta lo XOR e il cambio di regola? |
 | 61 | 15 dic | [`2026-12-15-combinata`](2026-12-15-combinata/README.md) | Pi 4 (16³, banco) | la scultura migliora la lettura di riferimento (c adattivo + espansione)? |
 | 62 | 15 dic | [`2026-12-15-difficolta`](2026-12-15-difficolta/README.md) | Pi 4 (16³, stati nuovi) | con tre stimoli, cosa c'è negli stati del cubo e cosa impara la lettura a premio? |
+| 63 | 30 dic | [`2026-12-30-regola-locale`](2026-12-30-regola-locale/README.md) | Pi 4 (16³, stati della 62) | con un errore locale (regola delta, insegnante dal premio) la lettura impara quello che il cubo sa? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -964,6 +965,17 @@ stimoli, un decodificatore lineare ideale e la lettura a premio della prova 59.
 lettura a premio impara quelli in cui la risposta sta in un segnale forte e fallisce maggioranza,
 XOR 1-2 e parità. Il collo di bottiglia è la regola d'uscita, non il cubo.
 
+### 63. Lettura con errore locale ([`2026-12-30-regola-locale`](2026-12-30-regola-locale/README.md))
+
+**Perché**: chiudere il divario della prova 62 con una regola d'uscita che usa un errore locale. In
+un compito a due scelte l'insegnante si ricava dal premio e dalla scelta; ogni uscita si corregge
+con la regola delta (la forma a frequenze della regola a due compartimenti).
+
+**Risultati**: casi stabili 47 su 48 contro 26 della lettura a premio. Maggioranza, XOR 1-3 e
+XOR 1-2 a 6 su 6, parità 0,94 invece di 0,53; i compiti già riusciti 2–5 volte più in fretta. Senza
+espansione gli XOR non si imparano online. Con le etichette mescolate resta al caso. Nuova lettura
+di riferimento.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1337,6 +1349,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    Prova 62 fatta (scala di difficoltà, tre stimoli): gli stati del cubo contengono tutti gli otto
    compiti (decodificatore ideale ~100%), la lettura a premio ne impara cinque. Prossimo: una
    regola d'uscita con attribuzione del premio migliore; compiti con più storie per il cubo.
+   Prova 63 fatta (errore locale, stati della 62): con la regola delta e l'insegnante ricavato dal
+   premio la lettura impara 47 casi su 48 (premio 26), parità compresa al 94%. Nuova lettura di
+   riferimento. Prossimo: la proposta del 30 dicembre (idee di Francesco), a partire dal Rall
+   semplificato; verificare la regola delta sui cambi di regola.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

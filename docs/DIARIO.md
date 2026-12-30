@@ -1235,6 +1235,31 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   cubo. Prossimo: una lettura con attribuzione del premio migliore sugli stessi stati; per trovare
   il limite del cubo servono compiti con molte più storie diverse.
 
+### 63. Lettura con errore locale
+
+- **Obiettivo**: vedere se una regola d'uscita con errore locale chiude il divario della prova 62
+  fra quello che il cubo sa e quello che la lettura impara.
+- **Perché**: la prova 62 indicava come collo di bottiglia la perturbazione dei nodi. È anche il
+  passo 0 della proposta con le idee di Francesco: le prove sul cubo servono di una lettura che
+  mostri le differenze.
+- **Come**:
+  - gli stati e le feature della prova 62;
+  - l'insegnante si ricava da premio e scelta (a due scelte, se la scelta è sbagliata era giusta
+    l'altra);
+  - ogni uscita corregge i pesi con la regola delta normalizzata (forma a frequenze della regola a
+    due compartimenti);
+  - varianti "solo sugli errori" e "solo cubo"; controllo con etichette mescolate; 17 minuti sul Pi.
+- **Risultato**:
+  - casi stabili 47 su 48 contro 26 della lettura a premio;
+  - maggioranza, XOR 1-3 e XOR 1-2 a 6 su 6, parità 0,94 (5 su 6) invece di 0,53;
+  - i compiti già riusciti si imparano 2–5 volte più in fretta;
+  - spariscono gli errori su AAB e BBA della maggioranza;
+  - senza espansione gli XOR non si imparano online;
+  - con le etichette mescolate l'accuratezza resta al caso.
+- **Conseguenza**: la lettura di riferimento diventa la regola delta con l'espansione. Il limite delle
+  prove 53–61 era la regola; ora la lettura online arriva quasi al decodificatore ideale. Da
+  verificare sui cambi di regola, dove imparare in fretta può voler dire dimenticare in fretta.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

@@ -35,7 +35,7 @@ lontani. Tutto quello che va oltre il nucleo dell'originale si accende da config
 | normalizzazione | afferenze riscalate a un totale fisso | §4.5 | `plasticity.normalize` | spenta |
 | tre fattori | traccia di eleggibilità × neuromodulatore globale | §4.6 | `plasticity.three_factor` | spenta |
 | Hebb temporale | prima il pre, poi il post | §4.7 | `plasticity.temporal` | spento |
-| uscita plastica | unità d'uscita fuori dal cubo, pesi a tre fattori (perturbazione dei nodi) | §4.8 | `autcell.output_layer.RewardOutput` (non in TOML) | non usata |
+| uscita plastica | unità d'uscita fuori dal cubo, pesi a tre fattori (perturbazione dei nodi); negli script anche la regola delta con insegnante dal premio (prova 63) | §4.8 | `autcell.output_layer.RewardOutput` (non in TOML) | non usata |
 | inizializzazione | pesi casuali, segno per neurone (Dale) | §5 | `init` | — |
 | tipi di neurone | popolazioni (lastre, a caso, gradiente, interneuroni) con parametri propri | §5.1 | `[[populations]]` | una sola |
 | misure | attività, Lyapunov, compiti e lettore, rapporto di ramificazione m | §7 | — | — |
@@ -694,6 +694,34 @@ libreria. Vedi `docs/esperimenti/2026-12-14-scultura/README.md`. Unita alla lett
 (prova 61) non aggiunge nulla: la flessibilità la dà già il peso c adattivo. Vedi
 `docs/esperimenti/2026-12-15-combinata/README.md`.
 
+**Errore locale: regola delta con insegnante dal premio (prova 63).** È un'alternativa alla
+perturbazione dei nodi, per compiti a due scelte. È nello script (`regola_locale.py`), non nella
+libreria.
+
+*Perché.* La prova 62 ha mostrato che gli stati contengono compiti che la perturbazione dei nodi non
+impara: la sua stima del gradiente è rumorosa e il rumore cresce con il numero di ingressi, quindi
+le direzioni deboli (tracce vecchie) restano sepolte. Nelle piramidali l'errore locale fra
+dendrite apicale (insegnante) e basale (ingresso) guida la plasticità senza retropropagazione; in
+forma a frequenze è la regola delta.
+
+*Come.* Per ogni prova si usa la media `z` dell'ingresso della lettura nella finestra di decisione
+(più una costante 1). Poi:
+- uscite `u = W z`; la scelta è l'unità con `u` più grande;
+- premio `R = ±1`;
+- insegnante: `t = R` sull'unità scelta e `t = −R` sull'altra (a due scelte il premio dice quale
+  uscita era giusta);
+- `W ← W + η (t − u) zᵀ / (|z|² + 1)`, con W iniziale nullo e η = 1.
+
+Variante: aggiornare solo quando `R = −1`.
+
+*Risultato.* Sugli otto compiti a tre stimoli:
+- casi stabili 47 su 48 contro 26 della perturbazione dei nodi, parità al 94%;
+- 2–5 volte più veloce sui compiti già riusciti;
+- senza l'espansione gli XOR non si imparano.
+
+È la lettura di riferimento dalla prova 63. Limite: con più di due scelte il premio negativo non
+dice quale uscita era giusta. Vedi `docs/esperimenti/2026-12-30-regola-locale/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1167,6 +1195,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 11 dic 2026 | uscita plastica: nessuna modifica al codice, regola consigliata λ 0,1 se R̄_s ≤ −0,8 (§4.8) | riprendere più in fretta quando la rete è bloccata | prova 48: caso bloccato 166 prove contro 237, nessun costo sulla memoria lunga; con un cambio ogni 150 prove il limite è la latenza di R̄ |
 | 11 dic 2026 | uscita plastica: `normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone (§4.8) | l'uscita trova solo la direzione dominante, lo stimolo presente (prova 50) | prova 52: primo stimolo 6/6 in 115–177 prove sulla baseline 7 (senza: mediana 319); XOR ancora no |
 | 12 dic 2026 | **strato di espansione** `Espansione` fra cubo e uscita (§4.8) | lo XOR non ha una direzione propria negli stati del cubo e una lettura lineare si ferma su 3 sequenze su 4 (prova 52) | prova 53: XOR 6/6 con 1.000 unità e f 20–30% (243–286 prove), d′ 0,2–0,7 → 5,3; regole facili ~2× più lente |
+| 30 dic 2026 | **regola delta con insegnante dal premio** nella lettura (§4.8, negli script) | la perturbazione dei nodi non impara compiti che gli stati contengono (prova 62) | prova 63: casi stabili 47/48 contro 26/48 sugli otto compiti a tre stimoli, parità 0,94; nuova lettura di riferimento |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
@@ -1274,6 +1303,19 @@ Le fonti dei metodi di misura (§7). Il modello di neurone viene dall'originale 
   *Learning curves for stochastic gradient descent in linear feedforward networks*, Neural
   Computation 17: 2699–2718. La stima del gradiente per perturbazione è rumorosa e il rumore cresce
   con il numero di ingressi (a memoria).
+
+**Errore locale nella lettura (§4.8, prova 63)**
+- B. Widrow, M. E. Hoff (1960), *Adaptive switching circuits*, IRE WESCON Convention Record 4:
+  96–104. La regola delta (a memoria).
+- R. Urbanczik, W. Senn (2014), *Learning by the dendritic prediction of somatic spiking*, Neuron
+  81(3): 521–528. Plasticità locale da compartimento dendritico e soma; in forma a frequenze è la
+  regola delta (a memoria).
+- A. G. Barto, P. Anandan (1985), *Pattern-recognizing stochastic learning automata*, IEEE
+  Transactions on Systems, Man, and Cybernetics 15(3): 360–375. Regola associative reward-penalty:
+  il premio fa da insegnante (a memoria).
+- Y. Hu, N. S. Glatz, L. M. Palmer (2026), *Local processors: Active dendrites and artificial
+  intelligence*, Current Research in Neurobiology 11: 100169, doi:10.1016/j.crneur.2026.100169.
+  Review: errore locale apicale/basale, plasticità strutturale, codice sparso.
 
 **Scultura dell'espansione (§4.8, prova 60)**
 - A. R. Mahmood, R. S. Sutton (2013), *Representation search through generate and test*, AAAI

@@ -362,6 +362,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   **Decodificatore ridge ideale (0–999 → 1000–1499): solo cubo 100% su 7/8, parità 0,93 (1,00 con espansione)**; etichette mescolate 0,54;
   XOR 1-2 al 95% con 64 prove. **Lettura a premio (59) stabili/6: terzo, secondo, primo, XOR 2-3 6; XOR 1-3 2; maggioranza, XOR 1-2, parità 0**
   (maggioranza sbaglia AAB/BBA: lo stimolo presente vince sulle tracce vecchie). **Collo di bottiglia = regola d'uscita, non il cubo.**
+- **Errore locale** (esp. 63, `docs/esperimenti/2026-12-30-regola-locale/`, branch `claude/regola-locale` da `claude/difficolta`, stati e feature
+  della 62; feature in cache `feat_s{c}_u{u}.npy` accanto agli stati). Insegnante da premio e scelta (2 scelte), regola delta NLMS
+  `ΔW = η (t − u) zᵀ / (|z|² + 1)` su z mediato nella finestra di decisione, W = 0. **Stabili 47/48 (premio 26/48)**: maggioranza, XOR 1-3,
+  XOR 1-2 6/6; parità 0,94 (5/6). 2–5× più veloce sui compiti già riusciti. "Solo errori" quasi uguale, insensibile a η; solo cubo: XOR no.
+  Mescolate 0,48–0,53. η 1 (al bordo; NLMS < 2). **Nuova lettura di riferimento: delta + espansione.** Da provare sui cambi di regola.
+  Proposta con le idee di Francesco: `docs/proposte/2026-12-30-idee-francesco.md` (PR #72).
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,
