@@ -1,6 +1,6 @@
 # Prova 63: lettura con errore locale (30 dicembre 2026)
 
-**Versione**: branch `claude/regola-locale`, dal branch della prova 62 `claude/difficolta`
+**Versione**: `f55aaa1` (branch `claude/regola-locale`), dal branch della prova 62 `claude/difficolta`
 (`f663c10`); gli stati sono quelli registrati nella prova 62 (`registra3.py` a `35d00a8`). Script e
 risultati nel commit di questa prova.
 **Hardware**: Raspberry Pi 4 (aarch64, 4 core), 3 processi × 1 thread; Python 3.14.4,
