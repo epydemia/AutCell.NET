@@ -29,6 +29,7 @@ lontani. Tutto quello che va oltre il nucleo dell'originale si accende da config
 | corrente esterna | gli stimoli dei compiti | §3.5 | `Simulation.ext` | — |
 | rumore intrinseco | gaussiano o a impulsi, stesso su tutti i backend | §3.6 | `neuron.noise_sigma` | spento |
 | sinapsi lente NMDA | corrente lenta eccitatoria aperta dal potenziale | §3.7 | `synapse.nmda` | spente |
+| Rall semplificato | attenuazione dendritica fissa per sinapsi, base^(−generazione) | §3.8 | `synapse.rall_base` | spento (1) |
 | Hebb | con dimenticanza | §4.1 | `plasticity.hebb` | acceso |
 | Kandel, retrodiffusione | leggi dell'originale | §4.2–4.3 | `plasticity.kandel`, `retro` | spente |
 | plasticità a breve termine | facilitazione e depressione di Tsodyks e Markram | §4.4 | `synapse.stp` | spenta |
@@ -320,6 +321,38 @@ depolarizzati, ed è questo che la rende non lineare e capace di bistabilità. P
 **Perché.** Nei modelli di Wang la memoria di lavoro poggia su questa corrente lenta. Da noi una
 parte del ruolo la fa già α piccolo; va provata dopo M3 (plasticità a breve termine). Passo M8.
 Backend: NumPy, Numba e JAX; MLX per ora la rifiuta.
+
+### 3.8 Rall semplificato (`synapse.rall_base`, 31 dicembre 2026)
+
+Idea di Francesco Biancheri (nota al documento sui neuroni frattali,
+[`proposte/2026-12-28-neuroni-frattali.md`](proposte/2026-12-28-neuroni-frattali.md)): l'equazione
+del cavo di Rall approssimata come ordine di grandezza, `base^livello`, con il livello = la
+generazione del ramo dendritico su cui sta la sinapsi. Più il ramo è lontano dal soma, meno la
+sinapsi pesa.
+
+AutCell non ha dendriti con una forma. Ogni sinapsi riceve quindi una generazione a caso, fissa
+per tutta la simulazione:
+
+```
+g[a, i] ∈ {1, …, G}  con probabilità 2^g / Σ_h 2^h     (i rami raddoppiano a ogni generazione)
+f[a, i] = base^(−g) / E[base^(−g)]                    (media attesa 1)
+net(i)  = g_i · Σ_a w[a, i] · f[a, i] · u[a, i] (+ I_ext)
+```
+
+- **Il fattore sta nella dinamica, non nei pesi.** Hebb e la normalizzazione (§4.5) lavorano su
+  `w` come prima; il fattore moltiplica solo l'ingresso (e la parte eccitatoria delle sinapsi
+  NMDA, §3.7). Così nessuna delle due lo cancella col tempo.
+- **Media 1.** Senza riscalare, una base più alta abbasserebbe soltanto il guadagno ricorrente, che
+  è già un gene del GA. Con la media fissa cambia solo la disomogeneità: poche sinapsi prossimali
+  forti, molte distali deboli (con base 2 e G = 3: fattori 2,33, 1,17 e 0,58, quote 1/7, 2/7 e 4/7).
+- **Perché non la distanza nell'intorno.** I "livelli" della griglia (§1) non sono rami: con
+  `grid.levels` = 1 tutte le 26 sinapsi locali sono allo stesso livello, e un'attenuazione con la
+  distanza toccherebbe solo le connessioni lontane.
+
+Parametri: `rall_base` (default 1: nessun effetto, identico bit per bit), `rall_generations` G
+(3), `rall_seed` (0; negli esperimenti uguale al seme della rete). Backend: NumPy e Numba; JAX e MLX
+la rifiutano. Test in `tests/test_rall.py`. Prima prova: la 64
+([`esperimenti/2026-12-31-rall`](esperimenti/2026-12-31-rall/README.md)).
 
 ---
 
@@ -1122,6 +1155,8 @@ troppo deboli (r₁ ≈ 0,03) e la funzione restituisce 0 o 0,54. Su un AR(1) co
 | | `tau_f`, `tau_d` | — | 150, 20 | cicli: facilitazione e recupero delle risorse |
 | | `nmda` | — | `false` | sinapsi lente (§3.7) |
 | | `nmda_fraction`, `nmda_alpha` | — | 0,2, 0,05 | ρ e α_s |
+| | `rall_base` | — | 1 | Rall semplificato (§3.8): base dell'attenuazione, 1 = spento |
+| | `rall_generations`, `rall_seed` | — | 3, 0 | generazioni dei rami e seme della loro estrazione |
 | `[[populations]]` | `name`, `region`, `axis`, `start`, `stop`, `fraction`, `sign` | — | lista vuota | tipi di neurone (§5.1) |
 | | `gain`, `threshold_rate`, `membrane_alpha`, `membrane_alpha_min`, `inhibitory_fraction`, `long_range` | — | ereditati | per popolazione |
 | | `stp_U`, `stp_tau_f`, `stp_tau_d`, `input_scale` | — | ereditati, 1 | STP e scala della corrente esterna |
@@ -1196,6 +1231,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 11 dic 2026 | uscita plastica: `normalizza`, ingresso diviso per la deviazione standard mobile di ogni neurone (§4.8) | l'uscita trova solo la direzione dominante, lo stimolo presente (prova 50) | prova 52: primo stimolo 6/6 in 115–177 prove sulla baseline 7 (senza: mediana 319); XOR ancora no |
 | 12 dic 2026 | **strato di espansione** `Espansione` fra cubo e uscita (§4.8) | lo XOR non ha una direzione propria negli stati del cubo e una lettura lineare si ferma su 3 sequenze su 4 (prova 52) | prova 53: XOR 6/6 con 1.000 unità e f 20–30% (243–286 prove), d′ 0,2–0,7 → 5,3; regole facili ~2× più lente |
 | 30 dic 2026 | **regola delta con insegnante dal premio** nella lettura (§4.8, negli script) | la perturbazione dei nodi non impara compiti che gli stati contengono (prova 62) | prova 63: casi stabili 47/48 contro 26/48 sugli otto compiti a tre stimoli, parità 0,94; nuova lettura di riferimento |
+| 31 dic 2026 | **Rall semplificato** `synapse.rall_base`, `rall_generations`, `rall_seed` (§3.8) | approssimare l'attenuazione dendritica dell'equazione del cavo come `base^livello` (idea di Francesco, proposta del 30 dicembre); il livello è una generazione del ramo a caso, perché nella baseline 7 le sinapsi locali sono tutte a distanza 1 | prova 64: U rovesciata con l'ottimo a 1,1–1,3 (lettura solo cubo 26/48 casi stabili contro 18, decodificatore con poche prove più rapido, batteria 0,780 contro 0,775); base 2 rompe la memoria di lavoro (0,44) e allunga MC300 (91 contro 62); spento di default |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).

@@ -1260,6 +1260,32 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   prove 53–61 era la regola; ora la lettura online arriva quasi al decodificatore ideale. Da
   verificare sui cambi di regola, dove imparare in fretta può voler dire dimenticare in fretta.
 
+### 64. Rall semplificato
+
+- **Obiettivo**: vedere se un'attenuazione dendritica alla Rall, `base^(−livello)`, cambia le
+  capacità del cubo, e con quale base.
+- **Perché**: è il passo 1 della proposta con le idee di Francesco: approssimare l'equazione del
+  cavo come ordine di grandezza, con la base nel GA a partire da 1,1.
+- **Come**:
+  - ogni sinapsi riceve a caso una generazione del ramo `g = 1…3` (quote 1/7, 2/7, 4/7), perché
+    nella baseline 7 le sinapsi locali sono tutte a distanza 1 e la distanza non distingue nulla;
+  - peso efficace `w · base^(−g)`, diviso per la media perché il guadagno non cambi; il fattore sta
+    nella dinamica, così Hebb e la normalizzazione non lo cancellano;
+  - basi 1; 1,1; 1,3; 1,6; 2 su 3 cubi: stati a tre stimoli, decodificatore ideale anche con poche
+    prove, lettura delta della prova 63, batteria della baseline 7;
+  - controllo: base 1,3 con un'altra estrazione dei rami.
+- **Risultato**:
+  - U rovesciata con l'ottimo a 1,1–1,3: lettura solo cubo 26 casi stabili su 48 contro 18,
+    parità online 0,96–0,98 contro 0,94, decodificatore con 32 prove 0,89 contro 0,85;
+  - il controllo ripete tutto questo, ma non il piccolo guadagno nella batteria (0,776 contro
+    0,775);
+  - base 2: MC300 da 62 a 91, memoria di lavoro da 0,98 a 0,44, batteria 0,61;
+  - con 1.000 prove il decodificatore legge tutto con tutte le basi: gli stati sono più facili da
+    leggere, non più ricchi.
+- **Conseguenza**: base 1,3 è un candidato per la prossima baseline, senza costi nella batteria;
+  resta spenta di default finché un'altra misura non la conferma. Da 1,6 in su si scambia memoria
+  di lavoro con eco più lunga, come con NMDA e la STP che facilita.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in

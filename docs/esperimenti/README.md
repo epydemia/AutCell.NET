@@ -85,6 +85,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 61 | 15 dic | [`2026-12-15-combinata`](2026-12-15-combinata/README.md) | Pi 4 (16³, banco) | la scultura migliora la lettura di riferimento (c adattivo + espansione)? |
 | 62 | 15 dic | [`2026-12-15-difficolta`](2026-12-15-difficolta/README.md) | Pi 4 (16³, stati nuovi) | con tre stimoli, cosa c'è negli stati del cubo e cosa impara la lettura a premio? |
 | 63 | 30 dic | [`2026-12-30-regola-locale`](2026-12-30-regola-locale/README.md) | Pi 4 (16³, stati della 62) | con un errore locale (regola delta, insegnante dal premio) la lettura impara quello che il cubo sa? |
+| 64 | 31 dic | [`2026-12-31-rall`](2026-12-31-rall/README.md) | Pi 4 (16³, stati nuovi) | un'attenuazione dendritica `base^(−g)` per generazione del ramo (Rall semplificato) cambia le capacità del cubo? con quale base? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -976,6 +977,17 @@ XOR 1-2 a 6 su 6, parità 0,94 invece di 0,53; i compiti già riusciti 2–5 vol
 espansione gli XOR non si imparano online. Con le etichette mescolate resta al caso. Nuova lettura
 di riferimento.
 
+### 64. Rall semplificato ([`2026-12-31-rall`](2026-12-31-rall/README.md))
+
+**Perché**: il passo 1 della proposta con le idee di Francesco. Ogni sinapsi riceve a caso una
+generazione del ramo e pesa `base^(−g)`, normalizzato a media 1 (nuova opzione
+`synapse.rall_base`, `docs/model.md` §3.8).
+
+**Risultati**: U rovesciata con l'ottimo a 1,1–1,3. Lettura solo cubo 26 casi stabili su 48 contro
+18, parità online 0,96 contro 0,94, decodificatore con poche prove più rapido; un'altra estrazione
+dei rami lo conferma. Batteria alla pari (0,776–0,780 contro 0,775). Base 2 allunga MC300 (91 contro
+62) e rompe la memoria di lavoro (0,44).
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1353,6 +1365,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    premio la lettura impara 47 casi su 48 (premio 26), parità compresa al 94%. Nuova lettura di
    riferimento. Prossimo: la proposta del 30 dicembre (idee di Francesco), a partire dal Rall
    semplificato; verificare la regola delta sui cambi di regola.
+   Prova 64 fatta (Rall semplificato, stati nuovi): con base 1,1–1,3 gli stati sono più facili da
+   leggere (solo cubo 26 casi stabili su 48 contro 18), confermato da un'altra estrazione dei rami;
+   batteria alla pari; da 1,6 in su si perde memoria di lavoro. Prossimo: la base nel GA oppure la
+   prova 65 (consolidamento) con base 1,3.
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

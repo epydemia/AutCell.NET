@@ -30,13 +30,14 @@ G = 3
 # ----------------------------------------------------------------- 1. stati a tre stimoli
 def registra(args):
     """registra3.registra della prova 62 con synapse.rall_base = base."""
-    out, seed, prove, nproc, base = args
+    out, seed, prove, nproc, base, rseed = (tuple(args) + (None,))[:6]
+    rseed = seed if rseed is None else rseed
     import registra3 as R3
     from autcell import Config, Simulation
     t0 = time.time()
     d = tomllib.load(open(os.path.join(ROOT, "configs/baseline7.toml"), "rb"))
     d["grid"]["shape"] = [R3.LATO] * 3; d["init"]["seed"] = seed; d["run"]["backend"] = "numba"
-    d.setdefault("synapse", {}).update(rall_base=float(base), rall_generations=G, rall_seed=seed)
+    d.setdefault("synapse", {}).update(rall_base=float(base), rall_generations=G, rall_seed=rseed)
     sim = Simulation(Config.from_dict(d))
     n = int(np.prod(sim.topo.shape))
     perm = np.random.default_rng(1000 + seed).permutation(n); k = int(R3.FRAC * n)
@@ -56,7 +57,7 @@ def registra(args):
             X[i, t] = sim.state.last_activity.reshape(-1)
     X.flush()
     np.save(os.path.join(out, f"seq_s{seed}.npy"), np.array(qs))
-    meta = dict(seed=seed, prove=prove, base=base, generazioni=G, versione=R3.versione(), hardware=R3.hardware(nproc),
+    meta = dict(seed=seed, prove=prove, base=base, generazioni=G, rall_seed=rseed, versione=R3.versione(), hardware=R3.hardware(nproc),
                 secs=round(time.time() - t0, 1), attivita=float(X[-50:].astype(np.float32).mean()),
                 vivi=float(sim.state.alive.mean()))
     json.dump(meta, open(os.path.join(out, f"meta_s{seed}.json"), "w"), ensure_ascii=False)
@@ -89,8 +90,35 @@ def analizza(args):
     return res
 
 
+# ----------------------------------------------------------------- 2b. decodificatore con poche prove
+POCHE = (16, 32, 64, 128, 256)
+
+
+def poche(args):
+    """Decodificatore ridge allenato sulle prime n prove (λ scelto sulle 800–999, prova sulle 1.000–1.499).
+
+    Il decodificatore della prova 62 con 1.000 prove è al tetto (1,00) su quasi tutti i compiti, quindi
+    non può mostrare un miglioramento; con poche prove sì. Le feature sono quelle della cache della
+    lettura (uscita 0: espansione con il seme 5000 + 10·cubo, come il decodificatore).
+    """
+    ST, cubo, base = args
+    import decodifica as D, regola_locale as RL
+    F = RL.feature(ST, cubo, 0).astype(np.float64); n = F.shape[1] - 1000
+    qs = np.array([str(q) for q in np.load(os.path.join(ST, f"seq_s{cubo}.npy"))])
+    acc = lambda p, t: float(np.mean(np.sign(p) == t))
+    res = []
+    for cp, f in RL.COMPITI.items():
+        y = np.array([1.0 if f(q) == "X" else -1.0 for q in qs])
+        for nome, X in (("cubo", F[:, :n]), ("cubo + espansione", F)):
+            for k in POCHE:
+                lam = max(D.LAMBDA, key=lambda l: acc(D.ridge(X[:k], y[:k], X[800:1000], l), y[800:1000]))
+                res.append(dict(misura="poche", compito=cp, cubo=cubo, base=base, feature=nome, prove=k, lam=lam,
+                                acc=acc(D.ridge(X[:k], y[:k], X[1000:], lam), y[1000:])))
+    return res
+
+
 # ----------------------------------------------------------------- 3. batteria della baseline 7
-CUR_BASE = [1.0]
+CUR_BASE = [1.0, 0]                                         # base e scarto del seme dei rami
 
 
 def _batteria_setup():
@@ -100,7 +128,7 @@ def _batteria_setup():
 
     def cfg_rall(ind, seed):
         c = nuovi(ind, seed)
-        c.synapse.rall_base, c.synapse.rall_generations, c.synapse.rall_seed = float(CUR_BASE[0]), G, int(seed)
+        c.synapse.rall_base, c.synapse.rall_generations, c.synapse.rall_seed = float(CUR_BASE[0]), G, int(seed) + CUR_BASE[1]
         return c.validate()
     ga11.ga10._cfg = cfg_rall
     return ga11
@@ -108,11 +136,11 @@ def _batteria_setup():
 
 def batteria_job(j):
     ga11 = _batteria_setup()
-    CUR_BASE[0] = j["base"]
+    CUR_BASE[0], CUR_BASE[1] = j["base"], j.get("dr", 0)
     r = ga11.run_job(dict(genes=dict(ga11.SPENTO, norm=1.0, k=1.12), seed=j["seed"], task=j["task"],
                           out=j["out"], gk=j["gk"]))
     r.pop("genes", None)
-    r.update(base=j["base"], generazioni=G)
+    r.update(base=j["base"], generazioni=G, rall_dr=j.get("dr", 0))
     return r
 
 
@@ -123,8 +151,9 @@ if __name__ == "__main__":
         base, ST = float(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(ST, exist_ok=True)
         semi = [int(s) for s in (sys.argv[4] if len(sys.argv) > 4 else "0,1,2").split(",")]
         prove = int(sys.argv[5]) if len(sys.argv) > 5 else 1500
+        dr = int(sys.argv[6]) if len(sys.argv) > 6 else 0        # controllo: rall_seed = seme + dr
         with Pool(len(semi)) as p:
-            for m in p.imap_unordered(registra, [(ST, s, prove, len(semi), base) for s in semi]):
+            for m in p.imap_unordered(registra, [(ST, s, prove, len(semi), base, s + dr) for s in semi]):
                 print(json.dumps(m, ensure_ascii=False), flush=True)
     elif cmd == "analizza":
         base, ST, OUT = float(sys.argv[2]), os.path.abspath(sys.argv[3]), os.path.abspath(sys.argv[4])
@@ -138,17 +167,27 @@ if __name__ == "__main__":
                     fh.write(json.dumps(r, ensure_ascii=False) + "\n")
                 fh.flush()
                 print(f"[{(time.time() - t0) / 60:.1f} min] base {base} cubo {rr[-1]['cubo']} uscita {rr[-1]['uscita']}", flush=True)
+    elif cmd == "poche":                                 # python rall.py poche OUT BASE:STATI ...
+        OUT = os.path.abspath(sys.argv[2])
+        jobs = [(os.path.abspath(os.path.expanduser(a.split(":", 1)[1])), c, float(a.split(":", 1)[0]))
+                for a in sys.argv[3:] for c in (0, 1, 2)]
+        with Pool(3) as p, open(os.path.join(OUT, "poche.jsonl"), "a") as fh:
+            for rr in p.imap_unordered(poche, jobs):
+                for r in rr:
+                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                fh.flush(); print(f"base {rr[0]['base']} cubo {rr[0]['cubo']} fatto", flush=True)
     elif cmd == "batteria":
         OUT = os.path.abspath(sys.argv[2]); os.makedirs(os.path.join(OUT, "tracce"), exist_ok=True)
         basi = [float(b) for b in sys.argv[3].split(",")] if len(sys.argv) > 3 else BASI
         semi = [int(s) for s in sys.argv[4].split(",")] if len(sys.argv) > 4 else (0, 1, 2)
         nproc = int(sys.argv[5]) if len(sys.argv) > 5 else 3
+        dr = int(sys.argv[6]) if len(sys.argv) > 6 else 0        # controllo: rall_seed = seme + dr
         ga11 = _batteria_setup()
         fn = os.path.join(OUT, "batteria.jsonl")
         fatti = set()
         if os.path.exists(fn):
             fatti = {(r["base"], r["seed"], r["task"]) for r in map(json.loads, open(fn))}
-        jobs = [dict(base=b, seed=s, task=t, out=OUT, gk=f"rall{b:g}")
+        jobs = [dict(base=b, seed=s, task=t, out=OUT, gk=f"rall{b:g}" + (f"r{dr}" if dr else ""), dr=dr)
                 for b in basi for s in semi for t in ga11.TASKS if (b, s, t) not in fatti]
         jobs.sort(key=lambda j: -ga11.LEN[j["task"]])
         t0 = time.time()
