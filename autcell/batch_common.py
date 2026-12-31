@@ -89,6 +89,8 @@ def check_compatible(configs, jitter: bool = False) -> None:
         missing = unsupported(c)
         if c.grid.delay_jitter > 0 and not jitter:
             missing = missing + ["grid.delay_jitter"]
+        if c.synapse.rall_base != 1.0:
+            missing = missing + ["synapse.rall_base"]
         if missing:
             raise ValueError(f"rete {i}: il batch non supporta " + ", ".join(missing))
 
