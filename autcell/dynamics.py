@@ -84,6 +84,24 @@ def alpha_map(cfg: NeuronConfig, shape, seed: int) -> np.ndarray | None:
     return np.exp(rng.uniform(lo, hi, size=tuple(shape))).astype(np.float32)
 
 
+def rall_map(cfg_syn, K: int, shape) -> np.ndarray | None:
+    """Attenuazione dendritica per sinapsi (§3.8): (K, *shape) float32, o None se rall_base = 1.
+
+    Generazione del ramo g = 1…G con probabilità 2^g / Σ 2^g (seme ``rall_seed``); fattore
+    base^(−g) / E[base^(−g)], così la media attesa è 1 e cambia solo la disomogeneità.
+    """
+    b, G = float(cfg_syn.rall_base), int(cfg_syn.rall_generations)
+    if b == 1.0:
+        return None
+    g = np.arange(1, G + 1)
+    pg = 2.0 ** g / (2.0 ** g).sum()
+    f = b ** (-g.astype(np.float64))
+    f = f / float((pg * f).sum())
+    rng = np.random.default_rng([int(cfg_syn.rall_seed), 0x4A11])
+    idx = rng.choice(G, size=(K, *tuple(shape)), p=pg)
+    return f[idx].astype(np.float32)
+
+
 def activation(
     w: np.ndarray, u: np.ndarray, theta: np.ndarray, cfg: NeuronConfig, v_prev: np.ndarray | None = None,
     ext: np.ndarray | None = None, alpha: np.ndarray | None = None, gain: np.ndarray | None = None,

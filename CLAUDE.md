@@ -368,6 +368,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   XOR 1-2 6/6; parità 0,94 (5/6). 2–5× più veloce sui compiti già riusciti. "Solo errori" quasi uguale, insensibile a η; solo cubo: XOR no.
   Mescolate 0,48–0,53. η 1 (al bordo; NLMS < 2). **Nuova lettura di riferimento: delta + espansione.** Da provare sui cambi di regola.
   Proposta con le idee di Francesco: `docs/proposte/2026-12-30-idee-francesco.md` (PR #72).
+- **Rall semplificato** (esp. 64, `docs/esperimenti/2026-12-31-rall/`, branch `claude/rall` da `claude/regola-locale`, Pi 16³, stati nuovi
+  fuori repo in `~/dev/AutCell-k64-stati/b{base}`). `synapse.rall_base` (1 = spento, bit-identico), `rall_generations` 3, `rall_seed`:
+  generazione del ramo g a caso con p ∝ 2^g, fattore `base^(−g)/E[base^(−g)]` nella dinamica (NumPy e Numba, non in `w`; JAX/MLX rifiutano).
+  `docs/model.md` §3.8, `tests/test_rall.py`. Basi 1/1,1/1,3/1,6/2: **ottimo 1,1–1,3**: solo cubo stabili 18→26/48, parità delta 0,94→0,96,
+  poche prove 32: 0,85→0,89; controllo rall_seed+100 conferma. Batteria alla pari (0,775 / 0,780, controllo 0,776). Base 2: MC300 62→91,
+  mem. lavoro 0,98→0,44, batteria 0,61. Stati più leggibili, non più ricchi. Spento di default.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

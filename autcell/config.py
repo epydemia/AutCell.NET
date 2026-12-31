@@ -251,8 +251,17 @@ class SynapseConfig:
     nmda: bool = False
     nmda_fraction: float = 0.2
     nmda_alpha: float = 0.05
+    # Rall semplificato (docs/model.md §3.8, idea di Francesco Biancheri): ogni sinapsi sta su un
+    # ramo dendritico di generazione g = 1…rall_generations, estratta a caso con probabilità ∝ 2^g
+    # (i rami raddoppiano a ogni generazione); peso efficace w · rall_base^(−g), riscalato perché
+    # la media attesa dei fattori sia 1. rall_base = 1 (default): nessun effetto, bit per bit.
+    rall_base: float = 1.0
+    rall_generations: int = 3
+    rall_seed: int = 0
 
     def validate(self) -> None:
+        if self.rall_base < 1 or self.rall_generations < 1:
+            raise ConfigError("synapse.rall_base deve essere >= 1 e synapse.rall_generations >= 1")
         if self.nmda_fraction < 0 or not 0 < self.nmda_alpha <= 1:
             raise ConfigError("synapse.nmda_fraction deve essere >= 0 e synapse.nmda_alpha in (0, 1]")
         if not 0 < self.U <= 1:

@@ -1,0 +1,1200 @@
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.988}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.584}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.606}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.722}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.91}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.948}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.636}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.708}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 10, "acc": 0.704}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.808}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.952}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.708}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.758}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.988}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.688}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.782}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.95}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.982}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.732}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.822}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.55}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 1, "acc": 0.544}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.7}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.838}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.498}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.688}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.948}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.936}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.988}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.89}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 0.996}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.772}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.864}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.984}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.92}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.444}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.644}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 1, "acc": 0.718}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.922}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.976}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.708}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.894}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.744}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.812}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.952}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.98}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.666}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.832}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.994}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.566}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.508}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.65}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.802}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.846}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.602}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.832}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.936}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.766}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.85}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.748}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.728}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.948}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.482}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.544}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.832}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.854}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.972}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.676}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.99}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.588}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.758}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.896}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.796}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.994}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.622}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.644}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.662}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.762}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.796}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.584}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.78}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.626}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.674}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.774}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.982}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.926}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.73}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.752}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.924}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.704}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.756}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.99}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.792}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.86}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.986}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.746}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.894}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.498}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 1, "acc": 0.542}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.728}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.892}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.506}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.702}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.948}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.944}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.986}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.926}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.854}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.958}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.994}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.444}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.702}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.796}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.984}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.934}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.928}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.618}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.902}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.986}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.754}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.91}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.58}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.522}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.624}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.84}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.922}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.66}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.794}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.978}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.776}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.748}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.84}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.986}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.538}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.638}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.922}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.922}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.7}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.858}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.622}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.828}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.95}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.64}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.842}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.99}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.726}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.646}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.798}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.886}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.846}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.1, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.624}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.63}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.846}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.91}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.684}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.688}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.8}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.952}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.742}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.764}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.85}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.88}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.8}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.862}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.49}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.582}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.74}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.9}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.684}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.974}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.774}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.748}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.844}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.986}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.546}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.684}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.902}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.936}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.69}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.624}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.944}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.63}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.844}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.76}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.664}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.806}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.89}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.648}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.852}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.972}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.996}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.95}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.934}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.988}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.978}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.444}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.706}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.87}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.804}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.922}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.624}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.884}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.796}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.89}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.558}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.526}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.632}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.814}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.898}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.63}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.752}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.972}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.3, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.688}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.97}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.636}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 1, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.692}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.93}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 100, "acc": 0.522}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.522}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.806}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.964}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.696}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.712}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.712}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.652}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.684}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.866}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.534}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.554}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.684}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.908}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.63}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.986}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.748}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.748}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.534}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.584}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.642}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.886}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.946}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.712}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.516}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.826}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.992}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.524}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.85}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.686}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.732}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.582}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.766}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.93}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.652}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.964}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.962}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.966}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.994}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.968}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.444}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.622}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.806}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.59}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.84}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.558}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.824}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.998}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.774}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.862}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.57}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 32, "lam": 1, "acc": 0.496}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 64, "lam": 1, "acc": 0.664}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.774}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.874}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.554}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.734}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.92}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 1.6, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.744}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.928}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.742}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 0.872}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.614}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.862}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.748}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.626}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.522}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.74}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.944}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.1, "acc": 0.656}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 0.664}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.618}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.6}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.696}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.49}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 10, "acc": 0.534}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.6}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.8}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.492}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.502}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.874}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 0, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.1, "acc": 0.796}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.1, "acc": 0.998}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.758}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.528}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.762}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.736}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.5}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.562}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.732}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.94}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.514}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.822}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.572}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.744}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.934}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.53}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.758}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.988}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.628}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.626}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 0.498}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.612}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.63}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.67}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.814}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.836}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 0.93}
+{"misura": "poche", "compito": "parità", "cubo": 1, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "terzo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "secondo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "primo", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.892}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.896}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.1, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "maggioranza", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.718}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.982}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.72}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 2-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 10, "acc": 0.444}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.65}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 0.736}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.53}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.856}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.976}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-3", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 0.01, "acc": 0.726}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 10, "acc": 0.634}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 0.01, "acc": 0.636}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 10, "acc": 0.65}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.996}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "XOR 1-2", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 16, "lam": 1, "acc": 0.494}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 32, "lam": 0.01, "acc": 0.58}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 64, "lam": 1, "acc": 0.682}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 128, "lam": 0.01, "acc": 0.718}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo", "prove": 256, "lam": 0.01, "acc": 0.832}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 16, "lam": 1, "acc": 0.544}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 32, "lam": 0.01, "acc": 0.694}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 64, "lam": 0.01, "acc": 0.888}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 128, "lam": 0.01, "acc": 1.0}
+{"misura": "poche", "compito": "parità", "cubo": 2, "base": 2.0, "feature": "cubo + espansione", "prove": 256, "lam": 0.01, "acc": 1.0}

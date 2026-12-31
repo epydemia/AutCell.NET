@@ -66,7 +66,7 @@ if numba is not None:
               ext, has_ext, alpha_arr, het, th_rate, th_leak, log_theta0, dmap, has_dmap,
               gain_arr, has_gain, rate_arr, has_rate, sbuf, stp, su, sx, sU, sitf, sitd, norm_on, n_te, n_ti,
               lsrc, has_lsrc, n_loc, tf_on, elig, ybar, tf_decay, tf_rm, tf_ity, tf_cubic, tf_noise, zarr, tm_on, tm_rate,
-              nm_on, nmda, nm_rho, nm_alpha):
+              nm_on, nmda, nm_rho, nm_alpha, ra_on, ratt):
         # Parallelo sui piani i; dentro un piano, per ogni sinapsi a si scorre il piano
         # (j, k) in ordine di memoria. Così i pesi w[a, i, :, :] si leggono a blocchi
         # contigui: con l'ordine "per neurone" le 26 sinapsi di un neurone distano
@@ -95,6 +95,8 @@ if numba is not None:
                         if freq:
                             pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
                         wv = float(w[a, i, j, k])
+                        if ra_on:          # Rall semplificato (§3.8)
+                            wv = wv * float(ratt[a, i, j, k])
                         net[j, k] += wv * pa
                         if nm_on and wv > 0.0:
                             netE[j, k] += wv * pa
@@ -118,6 +120,8 @@ if numba is not None:
                         if freq:
                             pa = pa * math.cos(two_pi * pa * ac_old[ii, jj, kk] + level_phase[a])
                         wv = float(w[a, i, j, k])
+                        if ra_on:          # Rall semplificato (§3.8)
+                            wv = wv * float(ratt[a, i, j, k])
                         net[j, k] += wv * pa
                         if nm_on and wv > 0.0:
                             netE[j, k] += wv * pa
@@ -326,6 +330,13 @@ class NumbaStepper:
                 tf.trace == "cubic", tf.trace == "noise",
                 self._one if tf.trace != "noise" else np.ascontiguousarray(sim._z, dtype=np.float32))
 
+    def _rall(self, sim):
+        if sim.rall is None:
+            return np.ones((1, 1, 1, 1), np.float32)
+        if not sim.rall.flags.c_contiguous:
+            sim.rall = np.ascontiguousarray(sim.rall)
+        return sim.rall
+
     def _nmda(self, sim):
         sy = sim.config.synapse
         if not sy.nmda:
@@ -370,6 +381,7 @@ class NumbaStepper:
               self._map(sim.gain_map), sim.gain_map is not None, self._map(sim.th_rate_map), sim.th_rate_map is not None,
               *self._stp(sim), pc.normalize.enabled and t % pc.normalize.every == 0, *sim._norm_targets,
               self.lsrc, sim.topo.long_src is not None, int(sim.topo.n_local), *self._tf(sim),
-              bool(pc.temporal.enabled), float(pc.temporal.rate), *self._nmda(sim))
+              bool(pc.temporal.enabled), float(pc.temporal.rate), *self._nmda(sim),
+              sim.rall is not None, self._rall(sim))
         s.active_count, self._ac_spare = self._ac_spare, s.active_count
         return s.buf[t % s.buf.shape[0]]

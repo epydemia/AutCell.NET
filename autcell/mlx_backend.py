@@ -131,6 +131,8 @@ class MLXStepper:
             missing = missing + ["synapse.stp"]
         if sim.config.synapse.nmda:
             missing = missing + ["synapse.nmda"]
+        if sim.config.synapse.rall_base != 1.0:
+            missing = missing + ["synapse.rall_base"]
         if sim.config.plasticity.temporal.enabled:
             missing = missing + ["plasticity.temporal"]
         if sim.config.plasticity.three_factor.enabled:

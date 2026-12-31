@@ -41,6 +41,8 @@ class Simulation:
             if pm.alpha is not None:
                 self.alpha = pm.alpha
         self._norm_targets = normalize.targets(config, self.topo.K)
+        # Rall semplificato (§3.8): fattore fisso per sinapsi sul peso efficace, None = spento
+        self.rall = dynamics.rall_map(config.synapse, self.topo.K, self.topo.shape)
         # plasticità a breve termine (§4.4): U, 1/τ_f, 1/τ_d per neurone presinaptico (float32)
         self.stp = None
         if config.synapse.stp:
@@ -109,11 +111,12 @@ class Simulation:
         # 2. attivazione
         u = dynamics.effective_input(topo, p, nc, counts)
         ext = self._ext()
+        w_eff = s.w if self.rall is None else (s.w * self.rall).astype(np.float32)
         if cfg.synapse.nmda:          # sinapsi lente NMDA (§3.7): una corrente in più
             g = np.float32(nc.gain) if self.gain_map is None else self.gain_map
-            s.nmda, i_nmda = dynamics.nmda_step(s.nmda, s.w, u, s.v, s.theta, g, cfg.synapse, nc.slope)
+            s.nmda, i_nmda = dynamics.nmda_step(s.nmda, w_eff, u, s.v, s.theta, g, cfg.synapse, nc.slope)
             ext = i_nmda if ext is None else (ext + i_nmda).astype(np.float32)
-        net, y = dynamics.activation(s.w, u, s.theta, nc, s.v, ext, self.alpha, self.gain_map)
+        net, y = dynamics.activation(w_eff, u, s.theta, nc, s.v, ext, self.alpha, self.gain_map)
         y = np.where(s.alive, y, np.float32(0.0))
         s.v = np.where(s.alive, net, np.float32(0.0)).astype(np.float32)
 
