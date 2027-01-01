@@ -86,6 +86,7 @@ esperimenti prima di qualsiasi modifica alla dinamica).
 | 62 | 15 dic | [`2026-12-15-difficolta`](2026-12-15-difficolta/README.md) | Pi 4 (16³, stati nuovi) | con tre stimoli, cosa c'è negli stati del cubo e cosa impara la lettura a premio? |
 | 63 | 30 dic | [`2026-12-30-regola-locale`](2026-12-30-regola-locale/README.md) | Pi 4 (16³, stati della 62) | con un errore locale (regola delta, insegnante dal premio) la lettura impara quello che il cubo sa? |
 | 64 | 31 dic | [`2026-12-31-rall`](2026-12-31-rall/README.md) | Pi 4 (16³, stati nuovi) | un'attenuazione dendritica `base^(−g)` per generazione del ramo (Rall semplificato) cambia le capacità del cubo? con quale base? |
+| 65 | 1 gen | [`2027-01-01-consolidamento`](2027-01-01-consolidamento/README.md) | Pi 4 (16³, stati della 62 e della 64) | un consolidamento per peso (Francesco) protegge la lettura dalla dimenticanza senza bloccare l'apprendimento nuovo? |
 | — | 11 dic | [**baseline 7**](#la-baseline-7-11-dicembre-2026) | Kaggle (2 × T4) | la baseline 6 con la normalizzazione e k 1,12 |
 | — | 9 dic | [**baseline 6**](#la-baseline-6-9-dicembre-2026) | Kaggle (2 × T4) | il vincitore del GA sulle due popolazioni, con il ritmo v2 |
 
@@ -988,6 +989,17 @@ generazione del ramo e pesa `base^(−g)`, normalizzato a media 1 (nuova opzione
 dei rami lo conferma. Batteria alla pari (0,776–0,780 contro 0,775). Base 2 allunga MC300 (91 contro
 62) e rompe la memoria di lavoro (0,44).
 
+### 65. Consolidamento dei pesi d'uscita ([`2027-01-01-consolidamento`](2027-01-01-consolidamento/README.md))
+
+**Perché**: il passo 2 della proposta con le idee di Francesco: un ramo saturo con errore basso non
+dimentica più. Plasticità di ogni peso d'uscita η·(1 − c), c cresce sui pesi saturi o utili quando
+la lettura va bene; confronto con la proiezione ortogonale (OWM).
+
+**Risultati**: la regola delta dimentica del tutto un dominio imparato prima (1,00 → 0,01). Il
+consolidamento per peso protegge solo bloccando (al meglio 0,21 con il secondo dominio imparato, o
+0,65 senza). La proiezione tiene entrambi i domini (1,00 / 1,00); nei cambi di regola la
+protezione forte rallenta il cambio, con α 1 no.
+
 ## La baseline 2 (5 dicembre 2026)
 
 Lo stato del modello dopo gli esperimenti 6–19, fissato dal tag `baseline-2026-12-05`,
@@ -1369,6 +1381,10 @@ Il piano completo, deciso con Daniele il 5 dicembre, è in
    leggere (solo cubo 26 casi stabili su 48 contro 18), confermato da un'altra estrazione dei rami;
    batteria alla pari; da 1,6 in su si perde memoria di lavoro. Prossimo: la base nel GA oppure la
    prova 65 (consolidamento) con base 1,3.
+   Prova 65 fatta (consolidamento, solo lettura): il consolidamento per peso non protegge senza
+   bloccare; la proiezione ortogonale sugli ingressi già imparati sì (due domini in sequenza 1,00 /
+   1,00). Prossimo: una versione locale della proiezione o un ingresso di contesto; poi la
+   potatura con budget energetico (prova 66).
 4. Dopo: moduli, apoptosi e scultura, apprendimento a tre fattori
    ([proposta](../proposte/2026-12-05-tre-fattori.md)), apprendimento motorio (equilibrio,
    canto), ecologia prede/predatori, multiverso.

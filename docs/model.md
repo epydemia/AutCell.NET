@@ -36,7 +36,7 @@ lontani. Tutto quello che va oltre il nucleo dell'originale si accende da config
 | normalizzazione | afferenze riscalate a un totale fisso | §4.5 | `plasticity.normalize` | spenta |
 | tre fattori | traccia di eleggibilità × neuromodulatore globale | §4.6 | `plasticity.three_factor` | spenta |
 | Hebb temporale | prima il pre, poi il post | §4.7 | `plasticity.temporal` | spento |
-| uscita plastica | unità d'uscita fuori dal cubo, pesi a tre fattori (perturbazione dei nodi); negli script anche la regola delta con insegnante dal premio (prova 63) | §4.8 | `autcell.output_layer.RewardOutput` (non in TOML) | non usata |
+| uscita plastica | unità d'uscita fuori dal cubo, pesi a tre fattori (perturbazione dei nodi); negli script anche la regola delta con insegnante dal premio (prova 63) e la proiezione contro la dimenticanza (prova 65) | §4.8 | `autcell.output_layer.RewardOutput` (non in TOML) | non usata |
 | inizializzazione | pesi casuali, segno per neurone (Dale) | §5 | `init` | — |
 | tipi di neurone | popolazioni (lastre, a caso, gradiente, interneuroni) con parametri propri | §5.1 | `[[populations]]` | una sola |
 | misure | attività, Lyapunov, compiti e lettore, rapporto di ramificazione m | §7 | — | — |
@@ -755,6 +755,34 @@ Variante: aggiornare solo quando `R = −1`.
 È la lettura di riferimento dalla prova 63. Limite: con più di due scelte il premio negativo non
 dice quale uscita era giusta. Vedi `docs/esperimenti/2026-12-30-regola-locale/README.md`.
 
+**Consolidamento e proiezione (prova 65).** Due modi di proteggere la lettura delta dalla
+dimenticanza quando i compiti si susseguono. Sono nello script (`consolidamento.py`), non nella
+libreria.
+
+*Perché.* La regola delta non ha decadimento: dimentica perché l'apprendimento nuovo sovrascrive i
+pesi. Insegnando lo stesso compito prima sulle sequenze che iniziano con A e poi su quelle con B,
+il primo dominio passa da 1,00 a 0,01.
+
+*Consolidamento per peso* (idea di Francesco: un ramo saturo con errore basso non dimentica più):
+- la correzione di ogni peso è moltiplicata per `1 − c`;
+- con accuratezza recente Ā ≥ 0,9 (media mobile su 50 prove): `c ← c + κ s (1 − c)`, altrimenti
+  `c ← c (1 − ρ)`;
+- `s = |W| / max |W|` (peso saturo) oppure il contributo accumulato alla riduzione dell'errore
+  (synaptic intelligence).
+
+Risultato: protegge solo bloccando l'apprendimento nuovo (al meglio 0,21 con il secondo dominio
+imparato, 0,65 senza).
+
+*Proiezione* (orthogonal weights modification, Zeng e colleghi 2019):
+- gli ingressi delle prove con Ā ≥ 0,9 si accumulano in Z;
+- `ΔW = η (t − u) (P z)ᵀ / (zᵀ P z + 1)`, con `P = I − Zᵀ (αI + Z Zᵀ)⁻¹ Z` e α in unità di |z|²;
+- le correzioni non cambiano più la risposta agli stati già imparati.
+
+Risultato: con α 0,01–0,1 entrambi i domini a 1,00. Nei cambi di regola, dove gli stessi stati
+chiedono risposte opposte, la protezione forte rallenta il cambio; con α 1 no (domini 0,85). Non è
+una regola locale: ogni correzione dipende da tutti gli ingressi. Vedi
+`docs/esperimenti/2027-01-01-consolidamento/README.md`.
+
 ---
 
 ## 5. Inizializzazione
@@ -1232,6 +1260,7 @@ retrodiffusione 1,2, rapporto 7/6, solo Hebb, seme 2, ampiezza, tipo 2): vedi
 | 12 dic 2026 | **strato di espansione** `Espansione` fra cubo e uscita (§4.8) | lo XOR non ha una direzione propria negli stati del cubo e una lettura lineare si ferma su 3 sequenze su 4 (prova 52) | prova 53: XOR 6/6 con 1.000 unità e f 20–30% (243–286 prove), d′ 0,2–0,7 → 5,3; regole facili ~2× più lente |
 | 30 dic 2026 | **regola delta con insegnante dal premio** nella lettura (§4.8, negli script) | la perturbazione dei nodi non impara compiti che gli stati contengono (prova 62) | prova 63: casi stabili 47/48 contro 26/48 sugli otto compiti a tre stimoli, parità 0,94; nuova lettura di riferimento |
 | 31 dic 2026 | **Rall semplificato** `synapse.rall_base`, `rall_generations`, `rall_seed` (§3.8) | approssimare l'attenuazione dendritica dell'equazione del cavo come `base^livello` (idea di Francesco, proposta del 30 dicembre); il livello è una generazione del ramo a caso, perché nella baseline 7 le sinapsi locali sono tutte a distanza 1 | prova 64: U rovesciata con l'ottimo a 1,1–1,3 (lettura solo cubo 26/48 casi stabili contro 18, decodificatore con poche prove più rapido, batteria 0,780 contro 0,775); base 2 rompe la memoria di lavoro (0,44) e allunga MC300 (91 contro 62); spento di default |
+| 1 gen 2027 | consolidamento per peso e **proiezione ortogonale** nella lettura (§4.8, negli script) | la regola delta dimentica del tutto un dominio imparato prima; idea di Francesco: un ramo saturo con errore basso non dimentica più | prova 65: il consolidamento per peso protegge solo bloccando (0,21 / 0,99 o 0,65 / 0,61); la proiezione tiene entrambi i domini (1,00 / 1,00); non locale |
 
 Prossime modifiche proposte (adattamento lento, eterogeneità tra neuroni): vedi
 [`proposte/2026-12-03-processi-lenti.md`](proposte/2026-12-03-processi-lenti.md).
