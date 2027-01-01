@@ -374,6 +374,12 @@ sappiano **apprendere** (memoria degli ingressi, reservoir computing).
   `docs/model.md` §3.8, `tests/test_rall.py`. Basi 1/1,1/1,3/1,6/2: **ottimo 1,1–1,3**: solo cubo stabili 18→26/48, parità delta 0,94→0,96,
   poche prove 32: 0,85→0,89; controllo rall_seed+100 conferma. Batteria alla pari (0,775 / 0,780, controllo 0,776). Base 2: MC300 62→91,
   mem. lavoro 0,98→0,44, batteria 0,61. Stati più leggibili, non più ricchi. Spento di default.
+- **Consolidamento** (esp. 65, `docs/esperimenti/2027-01-01-consolidamento/`, branch `claude/consolidamento` da `claude/rall`, solo lettura,
+  feature della 62 e della 64 b1.3). Delta NLMS con plasticità η(1 − c); c ← c + κ s (1 − c) se Ā ≥ 0,9, altrimenti c(1 − ρ); s = |W|/max
+  ("saturo", Francesco) o ω/max ("utile", synaptic intelligence). Confronto OWM: ΔW ∝ (t − u)(Pz)ᵀ/(zᵀPz + 1), P = I − Zᵀ(αI + ZZᵀ)⁻¹Z sugli z
+  con Ā ≥ 0,9, α in unità |z|². **Domini in sequenza (parità, XOR 1-2 su A.. poi B..): delta 0,01/1,00 (dimentica tutto), per peso al meglio
+  0,21/0,99 o 0,65/0,61 (protegge bloccando), proiezione α 0,01–0,1 1,00/1,00**, α 1 0,85/1,00 (b1.3 meglio di b1). Cambio A→B→A: nessuno batte
+  delta nel ritorno; proiezione forte rallenta (0,53 contro 0,85). Proiezione non locale. ~1 h per caso sul Pi.
 - **Piano approvato** (5 dicembre): `docs/proposte/2026-12-05-piano.md`. Esp. 22 soglia
   (branch `claude/soglia`, parametri `neuron.threshold_rate`/`threshold_leak`), baseline 3,
   esp. 23 bRain ritardi, esp. 24 ritardi e compiti, esp. 25 sequenze, esp. 26 connessioni lontane, esp. 27 ritardi eterogenei, esp. 28 MC lunga, esp. 29–30 GA con i ritardi e conferma, esp. 31 due popolazioni, esp. 32 moduli e scala, esp. 33 conferma dei moduli, esp. 34 moduli isolati, esp. 35 moduli piccoli, esp. 36 il ritmo è un orologio; poi moduli, apoptosi, tre fattori, apprendimento motorio,

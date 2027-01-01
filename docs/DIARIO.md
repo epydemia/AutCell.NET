@@ -1286,6 +1286,36 @@ il conflitto breve/lungo non era un limite duro. Restano l'ordine e l'EEG.
   resta spenta di default finché un'altra misura non la conferma. Da 1,6 in su si scambia memoria
   di lavoro con eco più lunga, come con NMDA e la STP che facilita.
 
+### 65. Consolidamento dei pesi d'uscita
+
+- **Obiettivo**: vedere se il consolidamento proposto da Francesco (un ramo saturo con errore basso
+  non dimentica più) protegge la lettura dalla dimenticanza senza bloccare l'apprendimento nuovo.
+- **Perché**: è il passo 2 della proposta con le idee di Francesco. La lettura di riferimento
+  (regola delta) impara in fretta, e imparare in fretta può voler dire dimenticare in fretta.
+- **Come**:
+  - sugli stati delle prove 62 (base 1) e 64 (base 1,3), solo nella lettura;
+  - plasticità di ogni peso η·(1 − c), con c che cresce sui pesi saturi (o utili, come nella
+    synaptic intelligence) quando l'accuratezza recente è ≥ 0,9;
+  - confronto con la proiezione ortogonale della letteratura (OWM), che protegge direzioni
+    dell'ingresso invece di singoli pesi; controlli con η più basso;
+  - due misure: lo stesso compito su due metà delle sequenze in sequenza (domini), e cambi di
+    regola A → B → A; sonda a pesi fermi su prove tenute da parte.
+- **Risultato**:
+  - la regola delta dimentica del tutto: dopo il secondo dominio il primo passa da 1,00 a 0,01;
+    con η più basso è uguale;
+  - il consolidamento per peso protegge solo bloccando: al meglio 0,21 / 0,99 (primo dominio
+    conservato / secondo imparato), oppure 0,65 / 0,61;
+  - la proiezione con α 0,01–0,1 tiene 1,00 / 1,00 in 12 casi su 12 e impara il secondo dominio in
+    fretta quanto la regola delta;
+  - nei cambi di regola nessuna variante batte la regola delta nel ritorno ad A, e la proiezione
+    forte rallenta il cambio (prime 50 prove 0,53 contro 0,85); con α 1 il cambio è rapido e i
+    domini restano a 0,85;
+  - con gli stati a base 1,3 la proiezione debole protegge di più (parità 0,92 contro 0,60).
+- **Conseguenza**: proteggere il singolo peso non basta, perché la risposta della lettura è la
+  somma di migliaia di pesi; va protetta la risposta agli stati già imparati. La proiezione è un
+  candidato per la lettura quando i compiti si susseguono, ma non è locale: il prossimo passo è
+  una versione locale, oppure un ingresso di contesto per i cambi di regola.
+
 ## Lezioni di metodo, in ordine di apparizione
 
 1. **Guardare le tracce prima di annunciare un vincitore** (esp. 2; cinque imbrogli in
